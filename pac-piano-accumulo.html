@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://palestradelrisparmio.github.io/pac-piano-accumulo.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +41,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">PAC</span></nav>
@@ -48,6 +54,7 @@
     <article>
       <p class="eyebrow">Basi e PAC · 6 minuti</p>
       <h1>PAC: cos'è un piano di accumulo</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#pac"></use></svg></figure>
       <p class="lead">Un Piano di Accumulo del Capitale investe una somma a intervalli regolari. Può aiutare a creare un'abitudine, ma non garantisce guadagni né protegge dalle perdite.</p>
       <div class="answer"><strong>In breve</strong><p>Con un PAC versi periodicamente una cifra scelta in uno o più strumenti. Prima di iniziare valuta se l'importo è sostenibile, i costi, il rischio e quando ti servirà il denaro.</p></div>
 
@@ -57,7 +64,7 @@
       <p>Comprare più quote quando il prezzo scende non significa che siano necessariamente “a sconto”: il prezzo può continuare a scendere e il valore dell'investimento può diminuire.</p>
 
       <h2>Perché alcune persone lo scelgono</h2>
-      <p>Un versamento regolare può rendere più semplice mantenere una routine e ridurre la pressione di decidere quando investire una somma intera. In genere è più coerente con obiettivi lontani, una cifra sostenibile e abbastanza costante e la capacità di tollerare oscillazioni anche ampie. Non elimina però l'incertezza del mercato e non assicura un prezzo medio favorevole.</p>
+      <p>Un versamento regolare può rendere più semplice mantenere una routine e ridurre il rischio di investire tutta una somma in un unico momento. In genere è più coerente con obiettivi lontani, una cifra sostenibile e la capacità di tollerare oscillazioni anche ampie. Non elimina però l'incertezza del mercato né assicura un prezzo medio favorevole. I ribassi possono durare a lungo: il valore può diminuire senza garanzia di recupero, e il rischio in euro aumenta quando cresce il capitale accumulato.</p>
 
       <h2>PAC o versamento unico (PIC)?</h2>
       <p>Con il <strong>PAC</strong> investi a intervalli regolari una parte del denaro; con il <strong>PIC</strong> (Piano di Investimento del Capitale) investi una somma disponibile in un'unica soluzione. Il PAC può risultare più facile da gestire emotivamente e distribuisce gli acquisti nel tempo, ma una parte del denaro resta temporaneamente non investita. Il PIC espone subito l'intera somma al mercato: storicamente, quando i mercati crescono, investire prima ha spesso avuto un rendimento atteso maggiore, ma espone anche da subito alle oscillazioni. Nessuno dei due metodi garantisce un risultato o è adatto a tutti: conta il tuo obiettivo, la tua situazione e come reagiresti a una perdita.
@@ -69,6 +76,7 @@
       <h2>Costi, acquisti e tipo di proventi</h2>
       <p>Controlla le commissioni per ogni ordine: un costo fisso ripetuto su versamenti piccoli può incidere molto. Verifica anche eventuali spese della piattaforma, differenze tra acquisto automatico e manuale e se il broker offre ETF inclusi in un PAC a zero commissioni; “zero commissioni” non significa necessariamente assenza di ogni costo. Leggi il prospetto dei costi e le condizioni del tuo intermediario.</p>
       <p>Un ETF ad <strong>accumulazione</strong> reinveste i proventi nel fondo; uno a <strong>distribuzione</strong> li paga periodicamente. Questa scelta non determina da sola la convenienza: considera obiettivo, gestione dei flussi e trattamento fiscale applicabile alla tua situazione, verificando il KID e le regole aggiornate.</p>
+      <p>Un PAC diluisce nel tempo gli acquisti e riduce il rischio di investire tutta la somma in un unico giorno, ma non elimina il rischio di mercato: quando il capitale accumulato è maggiore, anche le oscillazioni in euro possono essere ampie. I ribassi temporanei fanno parte del rischio dell'investimento e il recupero non è garantito; una vendita in perdita rende definitiva quella perdita. Anche la sequenza dei rendimenti può incidere sul risultato, in particolare se ti avvicini al momento in cui dovrai usare o prelevare il capitale.</p>
 
       <aside class="answer">
         <strong>Cosa controllare prima di comprare un ETF</strong>
@@ -101,7 +109,9 @@
     </section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
     <p class="disclaimer"><strong>Disclaimer educativo e informativo:</strong> i contenuti del sito hanno finalità esclusivamente informative ed educative. Non costituiscono consulenza finanziaria, fiscale, legale o di investimento personalizzata, né una raccomandazione o sollecitazione al pubblico risparmio. Gli esempi sono didattici e ipotetici; il PAC non garantisce rendimenti. Prima di decidere, verifica le condizioni aggiornate e valuta la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. Le simulazioni e gli esempi sono ipotetici; rendimenti, fiscalità e costi non sono garantiti e vanno verificati sui documenti aggiornati. Contenuto educativo, non consulenza personalizzata.</p>
     <a href="index.html">Torna alla homepage</a>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://palestradelrisparmio.github.io/risparmiare-o-investire.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +41,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Risparmiare o investire</span></nav>
@@ -48,6 +54,7 @@
     <article>
       <p class="eyebrow">Fondamenta · 5 minuti</p>
       <h1>Risparmiare e investire non sono la stessa cosa</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#saving"></use></svg></figure>
       <p class="lead">Mettere da parte protegge il presente; investire può aiutare a perseguire obiettivi lontani, ma comporta oscillazioni e possibili perdite.</p>
       <div class="answer"><strong>In breve</strong><p>Il risparmio privilegia disponibilità e stabilità. L'investimento espone il capitale ai mercati nel tentativo di ottenere un risultato nel tempo: non è garantito e non è adatto a ogni obiettivo.</p></div>
 
@@ -56,6 +63,13 @@
 
       <h2>Investire: accettare il rischio per un obiettivo di lungo periodo</h2>
       <p>Investire significa acquistare strumenti il cui valore può salire o scendere. L'orizzonte temporale, i costi e la capacità di sostenere perdite sono elementi da capire prima di scegliere. Un rendimento atteso non è una promessa.</p>
+      <h2>Tre contenitori, tre orizzonti</h2>
+      <ul>
+        <li><strong>Liquidità per imprevisti:</strong> fondo accessibile e a bassa volatilità, da usare solo se serve.</li>
+        <li><strong>Obiettivi a breve, circa 12–24 mesi:</strong> denaro per spese già previste; privilegia disponibilità e coerenza con la scadenza, senza affidarlo a strumenti che possono perdere valore proprio quando dovrai venderli.</li>
+        <li><strong>Investimenti di lungo periodo, per esempio 10 anni o più:</strong> solo capitale non necessario a breve e con una quota di rischio compatibile con la tua capacità di sostenere cali anche prolungati.</li>
+      </ul>
+      <p>Gli orizzonti sono esempi orientativi, non soglie universali. Separare le somme per obiettivo aiuta a non confondere un investimento per il futuro con denaro destinato a un acquisto vicino.</p>
 
       <h2>Inflazione spiegata con un esempio</h2>
       <p>L'inflazione è l'aumento generale dei prezzi. Se un paniere di spesa costa oggi 1.000 € e i prezzi aumentano del 2% in un anno, lo stesso paniere costerebbe circa 1.020 €. I 1.000 € fermi sul conto comprerebbero quindi un po' meno di quel paniere.</p>
@@ -79,7 +93,9 @@
     </section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
     <p class="disclaimer"><strong>Disclaimer educativo e informativo:</strong> i contenuti del sito hanno finalità esclusivamente informative ed educative. Non costituiscono consulenza finanziaria, fiscale, legale o di investimento personalizzata, né una raccomandazione o sollecitazione al pubblico risparmio. Gli esempi sono didattici e ipotetici; prima di decidere, verifica le condizioni aggiornate e valuta la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. Gli orizzonti indicati sono esempi educativi, non raccomandazioni; verifica condizioni e rischi dei prodotti reali. Contenuto educativo, non consulenza personalizzata.</p>
     <a href="index.html">Torna alla homepage</a>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

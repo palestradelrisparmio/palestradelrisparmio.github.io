@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://palestradelrisparmio.github.io/chi-siamo.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,6 +40,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Chi siamo</span></nav>
@@ -47,6 +53,7 @@
     <article>
       <p class="eyebrow">Il progetto</p>
       <h1>Chi siamo</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#articles"></use></svg></figure>
       <p class="lead">Palestra del Risparmio è un progetto di educazione finanziaria pensato per chi vuole capire meglio le decisioni quotidiane sul denaro, senza sentirsi sopraffatto dal gergo.</p>
 
       <h2>Cosa trovi sul sito</h2>
@@ -67,7 +74,9 @@
     </section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
     <p class="disclaimer"><strong>Disclaimer educativo e informativo:</strong> i contenuti del sito hanno finalità esclusivamente informative ed educative. Non costituiscono consulenza finanziaria, fiscale, legale o di investimento personalizzata, né una raccomandazione o sollecitazione al pubblico risparmio. Gli esempi sono didattici e ipotetici; prima di decidere, verifica le condizioni aggiornate e valuta la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. Il sito è un progetto di educazione finanziaria generale: contenuti, esempi e strumenti non sono consulenza personalizzata né raccomandazioni.</p>
     <a href="index.html">Torna alla homepage</a>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

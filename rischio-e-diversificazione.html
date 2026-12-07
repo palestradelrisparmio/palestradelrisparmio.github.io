@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://palestradelrisparmio.github.io/rischio-e-diversificazione.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +41,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Rischio e diversificazione</span></nav>
@@ -48,12 +54,14 @@
     <article>
       <p class="eyebrow">Prima di investire · 6 minuti</p>
       <h1>Rischio e diversificazione, senza promesse</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#risk"></use></svg></figure>
       <p class="lead">Ogni investimento comporta rischi. Diversificare può ridurre la dipendenza da un singolo strumento, ma non elimina le perdite né garantisce un rendimento.</p>
       <div class="answer"><strong>In breve</strong><p>Prima di investire, collega il denaro a un obiettivo e a un orizzonte temporale. Comprendi le possibili oscillazioni, i costi e anche il rischio di perdere capitale.</p></div>
 
       <h2>Cosa significa rischio</h2>
       <p>Il valore di alcuni strumenti può oscillare anche molto nel breve periodo. Esistono inoltre rischi legati all'emittente, alla liquidità e alla necessità di vendere in un momento sfavorevole. In alcuni casi è possibile perdere parte o tutto il capitale investito.</p>
       <p>Un rendimento potenziale più alto non è una certezza: è associato a incertezza e possibili perdite. Diffida delle promesse di guadagno elevato e sicuro.</p>
+      <p>La volatilità è il “prezzo del biglietto” per esporsi ai rendimenti incerti: i ribassi temporanei, anche marcati (<em>drawdown</em>), fanno parte del percorso. Finché non vendi una perdita non è realizzata, ma il valore del portafoglio è comunque diminuito e il recupero non è garantito. Anche la sequenza dei rendimenti conta: gli stessi rendimenti medi, in ordine diverso, possono produrre risultati diversi, soprattutto se fai prelievi durante i ribassi.</p>
 
       <h2>Che cosa può fare la diversificazione</h2>
       <p>Distribuire gli investimenti tra più strumenti, aziende, settori o aree geografiche riduce la dipendenza da un singolo elemento. È un po' come non affidare tutta la spesa a un solo negozio.</p>
@@ -77,7 +85,9 @@
     </section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
     <p class="disclaimer"><strong>Disclaimer educativo e informativo:</strong> i contenuti del sito hanno finalità esclusivamente informative ed educative. Non costituiscono consulenza finanziaria, fiscale, legale o di investimento personalizzata, né una raccomandazione o sollecitazione al pubblico risparmio. Gli esempi sono didattici e ipotetici; prima di decidere, verifica le condizioni aggiornate e valuta la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. Le oscillazioni e gli scenari descritti sono generali, non previsioni; perdite e tempi di recupero non sono determinabili in anticipo. Contenuto educativo, non consulenza personalizzata.</p>
     <a href="index.html">Torna alla homepage</a>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

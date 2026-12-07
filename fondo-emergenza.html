@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://palestradelrisparmio.github.io/fondo-emergenza.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,6 +41,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Fondo di emergenza</span></nav>
@@ -48,15 +54,17 @@
     <article>
       <p class="eyebrow">Sicurezza · 6 minuti</p>
       <h1>Fondo di emergenza: quanto mettere da parte</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"></use></svg></figure>
       <p class="lead">È una riserva di denaro accessibile, destinata agli imprevisti essenziali. La dimensione dipende dalle tue spese e dalla stabilità delle entrate.</p>
       <div class="answer"><strong>In breve</strong><p>Stima le spese essenziali di un mese, scegli un obiettivo progressivo e conserva la riserva in modo facilmente accessibile. Non è un investimento pensato per massimizzare il rendimento.</p></div>
 
       <h2>Come stimare l'obiettivo</h2>
       <p>Somma le spese necessarie a sostenerti: casa, bollette, alimentari, trasporti, assicurazioni e rate indispensabili. Una regola orientativa spesso usata è coprire da tre a sei mesi di queste spese; non è una soglia valida per ogni persona.</p>
+      <p>Calibra il numero di mesi anche sulla stabilità delle entrate: un reddito dipendente regolare può avere esigenze diverse da un'attività autonoma, stagionale o variabile. Considera persone a carico, eventuali entrate alternative e coperture assicurative di base per salute, infortuni o abitazione; le polizze possono avere esclusioni e non sostituiscono automaticamente la liquidità. Se l'incertezza è maggiore, può essere prudente puntare a una riserva più ampia.</p>
       <div class="example"><strong>Esempio:</strong> con 1.200 € di spese essenziali mensili, tre mesi corrispondono a 3.600 € e sei mesi a 7.200 €. Sono importi illustrativi; reddito variabile, persone a carico e altre risorse possono cambiare l'obiettivo.</div>
 
       <h2>Dove tenerlo</h2>
-      <p>La priorità è che il denaro sia accessibile quando serve e che non sia esposto a oscillazioni di mercato. Può essere utile tenerlo separato dal conto delle spese quotidiane per non confonderlo con il budget disponibile.</p>
+      <p>La priorità è che il denaro sia accessibile quando serve e non esposto a oscillazioni di mercato proprio nel momento del bisogno. Orientati su liquidità pronta e bassa volatilità, separata dal conto delle spese quotidiane; un investimento che può scendere non è un sostituto della riserva.</p>
       <p>Prima di scegliere un conto o un deposito, leggi le condizioni, i tempi di svincolo, i costi e le tutele applicabili. La disponibilità e le garanzie dipendono dal prodotto e dall'intermediario.</p>
 
       <h2>Costruirlo poco alla volta</h2>
@@ -77,7 +85,9 @@
     </section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
     <p class="disclaimer"><strong>Disclaimer educativo e informativo:</strong> i contenuti del sito hanno finalità esclusivamente informative ed educative. Non costituiscono consulenza finanziaria, fiscale, legale o di investimento personalizzata, né una raccomandazione o sollecitazione al pubblico risparmio. Gli esempi sono didattici e ipotetici; prima di decidere, verifica le condizioni aggiornate e valuta la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. La regola dei mesi è indicativa: calibra la riserva su reddito, spese, persone a carico e coperture. Contenuto educativo, non consulenza personalizzata.</p>
     <a href="index.html">Torna alla homepage</a>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

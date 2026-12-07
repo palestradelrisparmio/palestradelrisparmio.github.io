@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Articoli | Palestra del Risparmio" />
   <meta name="twitter:description" content="Guide su budget, risparmio, investimenti, PAC, rischio e fondo di emergenza." />
   <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -26,6 +27,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
   <header class="site-header"><div class="site-header-inner">
     <a class="brand" href="index.html">Palestra del Risparmio</a>
     <nav class="main-nav" aria-label="Menu principale">
@@ -40,6 +46,7 @@
     <article>
       <p class="eyebrow">Guide della redazione</p>
       <h1>Articoli</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#articles"></use></svg></figure>
       <p class="lead">Approfondimenti semplici con esempi numerici, punti di attenzione ed errori da evitare.</p>
       <div class="page-grid two">
         <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#saving"></use></svg></figure><h2>Risparmiare e investire</h2><p>Disponibilità, obiettivi e rischio: due parole diverse per due funzioni diverse.</p><a class="button-link" href="risparmiare-o-investire.html">Leggi la guida</a></section>
@@ -55,6 +62,8 @@
   <footer class="site-footer"><div class="site-footer-inner">
     <section class="footer-about"><h2>Chi siamo</h2><p>Educazione finanziaria pratica per principianti.</p><p><a href="chi-siamo.html">Scopri il progetto</a></p></section>
     <p class="contact"><strong>Contatti:</strong> <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+    <p class="disclaimer">Aggiornato il 7 dicembre 2026. Gli articoli sono materiali educativi generali, non consulenza personalizzata; tassi, regole e condizioni possono cambiare.</p>
   </div></footer>
+<script src="accessibilita.js"></script>
 </body>
 </html>

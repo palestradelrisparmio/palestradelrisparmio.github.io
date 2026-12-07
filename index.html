@@ -812,8 +812,7 @@
     .growth-step:nth-child(3) { width: 88%; }
     .growth-step:nth-child(4) { width: 82%; }
     .growth-step:nth-child(5) { width: 76%; }
-    .growth-step:nth-child(6) { width: 70%; }
-    .growth-step:nth-child(7) { width: 64%; border-radius: 18px 18px 4px 4px; }
+    .growth-step:nth-child(6) { width: 70%; border-radius: 18px 18px 4px 4px; }
     .growth-step:nth-child(2n) { background: linear-gradient(110deg, rgba(12, 66, 64, .98), rgba(7, 28, 48, .98)); }
     .growth-number {
       display: grid;
@@ -835,8 +834,7 @@
     }
     .growth-step:nth-child(4) .growth-athlete,
     .growth-step:nth-child(5) .growth-athlete { color: #86EFAC; }
-    .growth-step:nth-child(6) .growth-athlete,
-    .growth-step:nth-child(7) .growth-athlete { color: var(--gold); }
+    .growth-step:nth-child(6) .growth-athlete { color: var(--gold); }
     .growth-copy h3 { margin-bottom: 4px; font-size: 1rem; line-height: 1.3; }
     .growth-copy p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
     .growth-note {
@@ -850,6 +848,19 @@
       font-size: .88rem;
       text-align: center;
     }
+    .advanced-guide {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 18px 24px;
+      border-left: 4px solid var(--gold);
+    }
+    .advanced-guide svg { width: 82px; height: 70px; }
+    .advanced-guide h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .advanced-guide p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
     @media (max-width: 520px) {
       .growth-step:nth-child(n) {
         width: 100%;
@@ -861,6 +872,8 @@
       .growth-athlete { width: 70px; height: 68px; }
       .growth-copy h3 { font-size: .95rem; }
       .growth-copy p { font-size: .84rem; }
+      .advanced-guide { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 16px; }
+      .advanced-guide svg { width: 58px; height: 58px; }
     }
 
     /* ==========================================================================
@@ -1358,6 +1371,7 @@
     @media (max-width: 980px) { .stats-strip, .key-nums { grid-template-columns: 1fr; } .loan-extra { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
   </style>
+  <link rel="stylesheet" href="accessibilita.css" />
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -1368,6 +1382,11 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="progress" id="progress"></div>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
 
   <!-- ========================================================================
        1. NAVBAR STICKY CON LOGO SVG 3D
@@ -1748,7 +1767,7 @@
             <span class="path-number">4</span>
             <div>
               <h3>Impara a far crescere i risparmi</h3>
-              <p>Dopo budget, riserva e debiti onerosi, approfondisci orizzonte, rischio, costi e funzionamento di un PAC prima di decidere.</p>
+              <p>Prima separa liquidità, obiettivi a breve e investimenti di lungo periodo; poi approfondisci orizzonte, rischio, costi e funzionamento di un PAC. Un obiettivo vicino non è denaro da investire in azioni.</p>
               <a href="pac-piano-accumulo.html" class="text-link">Leggi la guida al PAC →</a>
               <a href="etf-all-world-pac/" class="text-link">Confronta gli ETF All World →</a>
             </div>
@@ -1843,7 +1862,7 @@
           <p class="section-desc">Si parte dalla base: anche una piccola somma accantonata ogni mese è un buon primo allenamento. Gradino dopo gradino, le illustrazioni mostrano l'atleta che acquista forza: proprio come i muscoli, anche le abitudini finanziarie si costruiscono con costanza.</p>
         </div>
 
-        <ol class="growth-pyramid" aria-label="Sette gradini, dalla base alla cima della crescita finanziaria">
+        <ol class="growth-pyramid" aria-label="Sei gradini, dalla base alla crescita finanziaria">
           <li class="growth-step">
             <span class="growth-number" aria-hidden="true">1</span>
             <svg class="growth-athlete" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
@@ -2012,39 +2031,16 @@
               <a class="text-link" href="rischio-e-diversificazione.html">Impara a valutare il rischio →</a>
             </div>
           </li>
-          <li class="growth-step">
-            <span class="growth-number" aria-hidden="true">7</span>
-            <svg class="growth-athlete" viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="growth-body-7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7ed"/><stop offset=".48" stop-color="#f97316"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
-                <radialGradient id="growth-skin-7"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
-              </defs>
-              <rect x="3" y="3" width="114" height="94" rx="15" fill="#071b2f" stroke="#fff" stroke-opacity=".14"/>
-              <circle cx="60" cy="49" r="37" fill="#f97316" opacity=".14"/>
-              <path d="M12 82h96" stroke="#fbbf24" stroke-opacity=".4" stroke-width="2"/>
-              <ellipse cx="60" cy="84" rx="38" ry="4" fill="#020c24" opacity=".75"/>
-              <path d="M18 12h84" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-              <path d="M15 0v24m-6-20v16m96-20v24m6-20v16" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
-              <path d="M35 44L42 31L40 16M85 44L78 31L80 16" fill="none" stroke="url(#growth-skin-7)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="60" cy="28" r="7" fill="url(#growth-skin-7)"/>
-              <path d="M53 25q3-8 12-4l3 5q-8-3-15 1Z" fill="#422006"/>
-              <path d="M33 39Q60 24 87 39L82 67Q60 80 38 67Z" fill="url(#growth-body-7)" stroke="#ffedd5" stroke-opacity=".72" stroke-width="2"/>
-              <path d="M39 45l40 9m-40 5 39 8" stroke="#fff" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/>
-              <path d="M38 67h44l-6 12H44Z" fill="#0f172a"/>
-              <path d="M52 78L48 85m20-7 4 7" stroke="url(#growth-skin-7)" stroke-width="13" stroke-linecap="round"/>
-              <path d="M39 87h17m8 0h17" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
-            </svg>
-            <div class="growth-copy">
-              <h3>Livello avanzato</h3>
-              <p>Livello avanzato: solo per chi ha già solide fondamenta e sa gestire le oscillazioni.</p>
-              <p>Non è un punto di partenza: prima servono un cuscinetto di liquidità, un orizzonte lungo e la capacità di tollerare ribassi importanti.</p>
-              <a class="text-link" href="livello-avanzato.html">Approfondisci requisiti, rischi e strumenti →</a>
-              <p>Una volta l'anno o quando cambia la tua vita, verifica obiettivi, riserva e abitudini. Crescere significa anche sapersi adattare.</p>
-              <a class="text-link" href="percorso-da-zero.html">Rivedi il percorso completo →</a>
-            </div>
-          </li>
         </ol>
-        <p class="growth-note">Percorso educativo e indicativo: le priorità dipendono dalla tua situazione. Non è necessario investire, e nessun rendimento è certo.</p>
+        <aside class="glass-card advanced-guide" aria-labelledby="advanced-guide-title">
+          <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#risk"></use></svg>
+          <div>
+            <h3 id="advanced-guide-title">Approfondimento avanzato, fuori dal percorso base</h3>
+            <p>Analisi fondamentale e screener sono strumenti esplorativi, non segnali d'acquisto. Prima vengono pianificazione, obiettivi, costi e capacità di sostenere il rischio.</p>
+            <a class="text-link" href="livello-avanzato.html">Leggi limiti, requisiti e uso dei widget →</a>
+          </div>
+        </aside>
+        <p class="growth-note">Percorso educativo e indicativo: le priorità dipendono dalla tua situazione. Rivedi obiettivi e riserva una volta l'anno o quando cambia la tua vita. Non è necessario investire, e nessun rendimento è certo.</p>
       </div>
     </section>
 
@@ -2080,7 +2076,7 @@
         <div class="section-head">
           <span class="section-eyebrow">Attrezzo Interattivo</span>
           <h2 class="section-title">Simulatore di Piccoli Investimenti</h2>
-          <p class="section-desc">Sposta i cursori e confronta in tempo reale la crescita dell'interesse composto con il semplice risparmio sul conto corrente.</p>
+          <p class="section-desc">Sposta i cursori e confronta in tempo reale una crescita composta ipotetica con il semplice risparmio. Il grafico semplifica i rendimenti come costanti e non mostra le oscillazioni reali dei mercati.</p>
         </div>
 
         <div class="glass-card sim-card">
@@ -2154,7 +2150,10 @@
           </div>
 
           <div class="sim-note">
-            * Simulazione a scopo esclusivamente educativo (al lordo di imposte, commissioni e inflazione). I rendimenti passati non garantiscono risultati futuri.
+            Simulazione didattica: rendimento costante ipotetico, al lordo di imposte, commissioni e inflazione; non rappresenta volatilità, drawdown o sequenza dei rendimenti. I rendimenti passati non garantiscono risultati futuri.
+          </div>
+          <div class="sim-note">
+            <strong>Un confronto con gli attriti:</strong> con 10.000 € investiti una volta per 15 anni, ipotizzando rendimento lordo annuo 5%, costi annui 0,2%, imposta ipotetica del 26% sul guadagno finale e inflazione 2%, si ottengono circa 20.200 € nominali dopo i costi e prima delle imposte, circa 17.550 € dopo l'imposta e un potere d'acquisto pari a circa 13.040 € di oggi. Esempio semplificato, non previsione: fiscalità, costi e risultati effettivi dipendono dallo strumento e possono cambiare.
           </div>
         </div>
       </div>
@@ -2315,7 +2314,7 @@
         </div>
         <aside class="glass-card transparency-note">
           <h3>Trasparenza prima di tutto</h3>
-          <p>Il sito è indipendente e ha finalità educative: non vende prodotti finanziari e non offre raccomandazioni personalizzate. Gli esempi numerici sono ipotetici e servono a spiegare i concetti; non sono previsioni né promesse di rendimento. Quando confronti strumenti reali, verifica documenti, costi, rischi e condizioni aggiornate.</p>
+          <p>Aggiornato il 7 dicembre 2026. Il sito è indipendente e ha finalità educative: non vende prodotti finanziari e non offre raccomandazioni personalizzate. Tassi, rendimenti e fiscalità negli esempi sono ipotesi dichiarate, non previsioni; i simulatori semplificano i mercati e possono escludere costi, imposte e inflazione, salvo diversa indicazione. Quando confronti strumenti reali, verifica documenti, costi, rischi e condizioni aggiornate.</p>
         </aside>
       </div>
     </section>
@@ -2338,6 +2337,7 @@
       <p class="footer-disclaimer">
         <strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.
       </p>
+      <p class="footer-disclaimer">Aggiornato il 7 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
     </div>
   </footer>
 
@@ -2569,7 +2569,7 @@
           paragraphs: [
             "Per iniziare non servono tabelle infinite. Dividi le uscite in necessità (casa, bollette, cibo, trasporti), desideri e obiettivi (risparmio o rimborso dei debiti), poi confrontale con gli addebiti effettivi.",
             "La regola 50/30/20 propone, come riferimento, di destinare il 50% del reddito netto alle necessità, il 30% ai desideri e il 20% a risparmio e obiettivi. È un punto di partenza: affitto, reddito e composizione familiare possono renderla irrealistica.",
-            "Carte revolving e finanziamenti possono avere costi elevati. Per confrontarli, guarda tasso, spese, durata e totale da restituire, non soltanto la rata pubblicizzata. Le condizioni effettive sono quelle indicate nei documenti contrattuali."
+            "Carte revolving e finanziamenti possono avere costi elevati. Per confrontarli, guarda TAN, TAEG, spese, durata e totale da restituire, non soltanto la rata pubblicizzata. Il costo del debito si confronta con rendimenti d'investimento incerti e al netto di costi e imposte, mai con promesse."
           ]
         },
         {
@@ -2584,7 +2584,7 @@
           commonMistake: "Confondere un investimento diversificato con un investimento sicuro o pensare che un rendimento elevato sia certo.",
           todayAction: "Prima di scegliere uno strumento, annota quando ti serviranno i soldi e quale perdita temporanea riusciresti a sostenere.",
           paragraphs: [
-            "Il valore di un investimento può oscillare; in alcuni casi puoi perdere parte o tutto il capitale. Esistono anche rischi legati all'emittente, alla liquidità e alla possibilità di dover vendere in un momento sfavorevole.",
+            "Il valore di un investimento può oscillare; drawdown anche marcati e prolungati sono possibili. Finché non vendi la perdita non è realizzata, ma il valore è diminuito e il recupero non è garantito.",
             "Diversificare significa distribuire l'esposizione tra più strumenti, aziende, settori o aree geografiche, invece di dipendere da un solo titolo. Può ridurre il rischio concentrato, ma non annulla le perdite quando interi mercati scendono.",
             "Prima di confrontare azioni, obbligazioni, fondi o ETF, considera l'obiettivo, l'orizzonte temporale, i costi e quanto puoi sopportare le oscillazioni. Diffida delle promesse di guadagno alto e sicuro."
           ]
@@ -2602,7 +2602,7 @@
           todayAction: "Verifica prima che la cifra sia sostenibile e che il denaro non ti serva per le spese vicine o il fondo di emergenza.",
           paragraphs: [
             "Un <strong>PAC (Piano di Accumulo del Capitale)</strong> è semplicemente un modo ordinato e automatico per investire una piccola cifra a intervalli regolari — di solito ogni mese — invece di mettere tutto in una volta sola.",
-            "Un versamento regolare può aiutare a mantenere una routine e ridurre la pressione di investire una somma intera in un solo momento. Non rende però irrilevante il momento degli acquisti, non garantisce un prezzo medio favorevole e non evita le perdite.",
+            "Un versamento regolare riduce il rischio di investire tutta la somma in un solo momento, ma non elimina i ribassi né la sequenza dei rendimenti. Quando il capitale cresce, anche le oscillazioni in euro possono diventare ampie.",
             "Un PAC ha più senso per obiettivi lontani e somme che non ti serviranno a breve, se l'importo è sostenibile e riesci a tollerare le oscillazioni. Controlla costi per ordine e condizioni del broker; anche durante i ribassi rivaluta il piano alla luce dei tuoi obiettivi, senza interromperlo automaticamente né seguirlo alla cieca."
           ]
         },
@@ -2618,9 +2618,9 @@
           commonMistake: "Usare proiezioni ipotetiche come se fossero previsioni certe o ignorare inflazione, imposte e costi.",
           todayAction: "Prova il simulatore cambiando durata e rendimento ipotetico, poi ricorda che il risultato non è una previsione.",
           paragraphs: [
-            "L'<strong>interesse composto</strong> entra in gioco quando i guadagni generati dal tuo capitale non vengono prelevati, ma restano investiti e iniziano a produrre a loro volta nuovi rendimenti.",
-            "Abbinato a un PAC mensile, crea un effetto 'palla di neve': all'inizio la differenza rispetto al semplice risparmio sul conto sembra contenuta, ma col passare degli anni la curva accelera perché gli interessi lavorano su una base sempre più ampia.",
-            "Per questo, nella finanza personale, il tempo è spesso più potente della cifra iniziale: iniziare oggi con 50 € o 100 € al mese ti dà anni preziosi di capitalizzazione."
+            "L'<strong>interesse composto</strong> entra in gioco quando i guadagni restano investiti e possono generare ulteriori rendimenti, ma i risultati dei mercati non sono costanti né garantiti.",
+            "Le proiezioni nominali non sono potere d'acquisto: costi ricorrenti, imposte e inflazione riducono il risultato. Una simulazione trasparente dichiara queste ipotesi e non è una previsione.",
+            "Il tempo può amplificare la crescita ma anche costi e perdite. Prima di usare un simulatore, separa il denaro per emergenze e obiettivi vicini da quello che puoi lasciare investito a lungo."
           ]
         },
         {
@@ -2636,7 +2636,7 @@
           todayAction: "Somma le spese essenziali di un mese e scegli un primo obiettivo di riserva raggiungibile.",
           paragraphs: [
             "Prima di pensare a far crescere i risparmi nel lungo periodo, serve una base solida: il <strong>fondo di emergenza</strong> è una riserva di liquidità facilmente accessibile pensata solo per imprevisti reali, come una riparazione urgente, una spesa medica o un cambio di lavoro.",
-            "Una regola pratica per chi inizia è puntare a coprire tra <strong>3 e 6 mesi di spese essenziali</strong> (affitto/mutuo, bollette, spesa alimentare, trasporti), costruendola a piccoli passi ogni mese.",
+            "Una regola orientativa è coprire alcuni mesi di spese essenziali, ma la quantità va calibrata su stabilità del reddito, persone a carico, altre entrate e coperture assicurative effettive.",
             "Avere questo cuscinetto ti evita di dover vendere investimenti in un momento sfavorevole o di ricorrere a finanziamenti costosi quando capita un imprevisto."
           ]
         }
@@ -2654,6 +2654,11 @@
       const readModalContent = document.getElementById("readModalContent");
 
       const EXTRA = {
+        "budget-debiti-costosi": `
+          <h4>Quali debiti confrontare</h4>
+          <p>Il TAN descrive il tasso nominale; il TAEG comprende anche le spese considerate secondo le regole applicabili. Controlla contratto e documenti: carte revolving e scoperti possono avere costi alti, mentre altri finanziamenti possono avere condizioni diverse.</p>
+          <p>Confronta il costo del debito al netto di eventuali agevolazioni con il rendimento d'investimento realistico, al netto di costi e imposte: quest'ultimo è incerto e può essere negativo, mentre gli interessi evitati sono un risparmio più prevedibile.</p>`,
+
         "pac-spiegato-semplice": `
           <h4>Un esempio con i numeri</h4>
           <p>Immagina di investire <strong>100 € al mese</strong> in uno strumento il cui prezzo oscilla. Ecco cosa succede in tre mesi:</p>
@@ -2682,23 +2687,24 @@
 
         "pac-interesse-composto": `
           <h4>La formula, senza paura</h4>
-          <p>Il capitale dopo <em>t</em> anni è <strong>C × (1 + r)<sup>t</sup></strong>, dove <em>r</em> è il rendimento annuo. Non serve calcolarla a mano: il simulatore qui sopra lo fa per te. Con 500 € iniziali, 100 € al mese e il 7% annuo, dopo 25 anni arrivi a circa <strong>83.900 €</strong> versandone solo 30.500.</p>
+          <p>Il capitale dopo <em>t</em> anni è <strong>C × (1 + r)<sup>t</sup></strong>, dove <em>r</em> è il rendimento annuo. Il simulatore mostra un valore ipotetico lordo: non calcola automaticamente costi, imposte o inflazione e non rappresenta le oscillazioni dei mercati.</p>
           <div class="key-nums">
             <div><b>72 ÷ r</b>anni per raddoppiare il capitale (regola del 72)</div>
             <div><b>12 anni</b>per raddoppiare al 6% annuo</div>
-            <div><b>≈ 2×</b>l'effetto di 10 anni di anticipo</div>
+            <div><b>Ipotesi</b>non una previsione</div>
           </div>
-          <h4>Chi parte prima vince</h4>
-          <p>Con un rendimento ipotetico del 6% annuo costante e 100 € al mese, chi parte a 25 anni e versa fino ai 65 accumula circa <strong>199.000 €</strong> (48.000 € versati). Chi parte a 35 e versa per 30 anni arriva a circa <strong>100.000 €</strong> (36.000 € versati). Dieci anni di anticipo, con soli 12.000 € in più di versamenti, raddoppiano il risultato.</p>
-          <h4>I tre nemici dell'effetto palla di neve</h4>
+          <h4>Un esempio al netto degli attriti</h4>
+          <p>10.000 € per 15 anni, con rendimento lordo ipotetico del 5%, costi annui dello 0,2%, imposta ipotetica del 26% sul guadagno finale e inflazione del 2%: circa 20.200 € nominali dopo i costi e prima delle imposte, 17.550 € dopo l'imposta e un potere d'acquisto pari a circa 13.040 € di oggi. Calcolo semplificato, non previsione: le regole fiscali e i risultati effettivi dipendono da strumento e situazione.</p>
+          <h4>Costi, imposte, inflazione e incertezza</h4>
           <ul>
-            <li><strong>I costi:</strong> un costo annuo più alto di un punto percentuale (ad esempio 6% netto al posto del 7%) può ridurre il capitale finale di quasi il 18% su 30 anni.</li>
-            <li><strong>L'inflazione:</strong> riduce il potere d'acquisto. Un 7% nominale con inflazione al 2% vale circa 5% reale.</li>
-            <li><strong>Le interruzioni:</strong> fermare i versamenti nei momenti di calo spezza la capitalizzazione.</li>
+            <li><strong>I costi:</strong> TER e commissioni riducono la somma che resta investita.</li>
+            <li><strong>Le imposte:</strong> dipendono dallo strumento, dai flussi e dalle norme applicabili.</li>
+            <li><strong>L'inflazione:</strong> riduce il potere d'acquisto di una cifra futura.</li>
+            <li><strong>La sequenza:</strong> rendimenti in ordine diverso possono cambiare il risultato, soprattutto se prelevi durante i ribassi.</li>
           </ul>
           <h4>Il rovescio della medaglia</h4>
           <p>L'interesse composto lavora anche contro di te quando sei tu a dover pagare: sui debiti a tasso alto gli interessi si sommano al capitale. Per questo, prima di investire, conviene estinguere i debiti più cari: confronta quanto ti costano con il <a href="#finanziamento" onclick="document.getElementById('readModal').classList.remove('open')">simulatore del finanziamento</a>.</p>
-          <div class="highlight-box"><strong>Ricorda:</strong> i rendimenti usati negli esempi sono ipotetici, costanti e al lordo di tasse. I mercati reali oscillano e i risultati passati non garantiscono quelli futuri.</div>`,
+          <div class="highlight-box"><strong>Ricorda:</strong> gli esempi dichiarano le proprie ipotesi e non sono previsioni; i mercati reali oscillano e i risultati passati non garantiscono quelli futuri.</div>`,
 
         "fondo-emergenza-scudo": `
           <h4>Quanto devi accantonare: un esempio</h4>
@@ -2712,11 +2718,11 @@
           <p>Con queste spese il tuo obiettivo è <strong>3.600 €</strong> (3 mesi) fino a <strong>7.200 €</strong> (6 mesi).</p>
           <h4>Tre o sei mesi? Dipende da te</h4>
           <ul>
-            <li><strong>3 mesi:</strong> lavoro dipendente stabile, nessuna persona a carico, spese contenute.</li>
-            <li><strong>6 mesi o più:</strong> lavoro autonomo o reddito variabile, famiglia con un solo stipendio, settore instabile.</li>
+            <li><strong>Una riserva più contenuta può bastare in alcuni casi:</strong> entrate stabili, più fonti di reddito, poche persone a carico e spese flessibili.</li>
+            <li><strong>Una riserva più ampia può essere utile:</strong> reddito autonomo o stagionale, una sola entrata familiare, persone a carico o maggiori spese essenziali.</li>
           </ul>
           <h4>Dove tenerlo</h4>
-          <p>Il fondo deve essere <strong>disponibile in pochi giorni, senza vincoli e senza rischio di perdita</strong>: un conto di risparmio o un conto deposito svincolato, separato dal conto corrente per non spenderlo per errore. Non è un investimento: il suo rendimento è la tranquillità. In Europa i depositi sono tutelati dal sistema di garanzia fino a 100.000 € per depositante e per banca.</p>
+          <p>Privilegia liquidità accessibile e bassa volatilità; un conto separato può aiutarti a non confonderlo con le spese quotidiane. Verifica tempi di svincolo, costi e garanzie: la tutela dei depositi si applica secondo requisiti e limiti del sistema competente e non rende tutti i prodotti equivalenti.</p>
           <h4>Cos'è (e cosa non è) un'emergenza</h4>
           <ul>
             <li><strong>Sì:</strong> riparazione urgente dell'auto o della casa, spese mediche, perdita del lavoro.</li>
@@ -3176,5 +3182,6 @@
 
     })();
   </script>
+  <script src="accessibilita.js"></script>
 </body>
 </html>
