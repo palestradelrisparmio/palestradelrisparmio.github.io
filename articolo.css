@@ -175,6 +175,15 @@ h3 { font-size: 1.1rem; }
   height: 100%;
 }
 .screener-fallback { padding: 18px; }
+.glossary-list { display: grid; gap: 12px; margin: 24px 0; }
+.glossary-list > div { padding: 15px 17px; border: 1px solid var(--border); border-radius: 12px; background: rgba(11, 28, 52, .9); scroll-margin-top: 18px; }
+.glossary-list dt { color: #86efac; font-weight: 800; font-size: 1.05rem; }
+.glossary-list dd { margin: 5px 0 0; color: #e2e8f0; }
+/* Small screens: avoid accidental horizontal overflow and keep controls tappable. */
+img, svg, video, iframe { max-width: 100%; }
+pre, code, a { overflow-wrap: anywhere; }
+button, input, select, textarea { font: inherit; }
+button, input[type="button"], input[type="submit"] { min-height: 44px; }
 @media (max-width: 520px) {
   .site-header-inner, .site-footer-inner, .article { width: min(100% - 24px, 780px); }
   .site-header-inner { padding-block: 14px; }
@@ -195,6 +204,9 @@ h3 { font-size: 1.1rem; }
   }
   .page-grid.two { grid-template-columns: 1fr; }
   .main-nav { gap: 10px 14px; }
+  .article, .site-header-inner, .site-footer-inner { min-width: 0; }
+  .glossary-list > div { padding: 14px; }
+  .tradingview-screener-container { max-width: calc(100vw - 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

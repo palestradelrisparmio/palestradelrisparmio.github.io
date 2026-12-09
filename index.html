@@ -11,16 +11,19 @@
   <meta name="apple-mobile-web-app-title" content="Palestra" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Palestra del Risparmio | Educazione finanziaria</title>
-  <meta name="description" content="Finanza personale per principianti: guide su budget, fondo di emergenza, debiti e investimenti, con simulatori e risorse gratuite." />
+  <meta name="description" content="Guide pratiche di educazione finanziaria per principianti: organizza il budget, crea un fondo di emergenza e scopri da dove iniziare con risparmio e investimenti." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
   <meta property="og:title" content="Palestra del Risparmio | Educazione finanziaria" />
-  <meta property="og:description" content="Finanza personale per principianti: guide semplici, simulatori gratuiti e risorse per gestire il budget e capire gli investimenti." />
+  <meta property="og:description" content="Guide pratiche di educazione finanziaria per principianti: organizza il budget, crea un fondo di emergenza e scopri da dove iniziare con risparmio e investimenti." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/icons/icon-512.png" />
+  <meta property="og:image:alt" content="Palestra del Risparmio: educazione finanziaria" />
   <meta property="og:url" content="https://palestradelrisparmio.github.io/" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/icons/icon-512.png" />
   <meta name="twitter:title" content="Palestra del Risparmio | Educazione finanziaria" />
   <meta name="twitter:description" content="Guide semplici e strumenti gratuiti per iniziare a gestire i tuoi soldi con più consapevolezza." />
   <script type="application/ld+json">
@@ -833,14 +836,14 @@
       grid-template-columns: 42px 96px minmax(0, 1fr);
       align-items: center;
       gap: 14px;
-      min-height: 122px;
-      padding: 14px 30px;
+      min-height: 138px;
+      padding: 18px 30px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .18);
       border-bottom-color: rgba(0, 0, 0, .35);
       background: linear-gradient(110deg, rgba(14, 53, 65, .98), rgba(7, 28, 48, .98));
       box-shadow: 0 8px 18px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .12);
-      transform: rotateX(-2deg);
+      transform: none;
     }
     .growth-step::after {
       position: absolute;
@@ -853,11 +856,11 @@
       pointer-events: none;
     }
     .growth-step:nth-child(1) { width: 100%; border-radius: 12px 12px 18px 18px; }
-    .growth-step:nth-child(2) { width: 94%; }
-    .growth-step:nth-child(3) { width: 88%; }
-    .growth-step:nth-child(4) { width: 82%; }
-    .growth-step:nth-child(5) { width: 76%; }
-    .growth-step:nth-child(6) { width: 70%; border-radius: 18px 18px 4px 4px; }
+    .growth-step:nth-child(2) { width: 97%; }
+    .growth-step:nth-child(3) { width: 94%; }
+    .growth-step:nth-child(4) { width: 91%; }
+    .growth-step:nth-child(5) { width: 88%; }
+    .growth-step:nth-child(6) { width: 85%; border-radius: 18px 18px 4px 4px; }
     .growth-step:nth-child(2n) { background: linear-gradient(110deg, rgba(12, 66, 64, .98), rgba(7, 28, 48, .98)); }
     .growth-number {
       display: grid;
@@ -880,8 +883,10 @@
     .growth-step:nth-child(4) .growth-athlete,
     .growth-step:nth-child(5) .growth-athlete { color: #86EFAC; }
     .growth-step:nth-child(6) .growth-athlete { color: var(--gold); }
-    .growth-copy h3 { margin-bottom: 4px; font-size: 1rem; line-height: 1.3; }
-    .growth-copy p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .growth-copy { min-width: 0; }
+    .growth-copy h3 { margin: 0 0 6px; color: #fff; font-size: 1.08rem; line-height: 1.35; }
+    .growth-copy p { margin: 0 0 8px; color: #e2e8f0; font-size: .98rem; line-height: 1.55; }
+    .growth-copy .text-link { display: inline-block; padding-block: 4px; font-weight: 750; line-height: 1.5; }
     .growth-note {
       max-width: 850px;
       margin: 20px auto 0;
@@ -893,38 +898,30 @@
       font-size: .88rem;
       text-align: center;
     }
-    .advanced-guide {
-      display: grid;
-      grid-template-columns: 82px minmax(0, 1fr);
-      align-items: center;
-      gap: 18px;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 18px 24px;
-      border-left: 4px solid var(--gold);
-    }
-    .advanced-guide svg { width: 82px; height: 70px; }
-    .advanced-guide h3 { margin: 0 0 6px; font-size: 1.08rem; }
-    .advanced-guide p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+    .advanced-guide { margin: 12px 0 0; padding: 12px 14px; border: 1px solid rgba(251, 191, 36, .55); border-left: 4px solid var(--gold); border-radius: 12px; background: rgba(2, 12, 36, .72); }
+    .advanced-guide summary { color: #fde68a; cursor: pointer; font-weight: 800; line-height: 1.45; }
+    .advanced-guide summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; border-radius: 3px; }
+    .advanced-guide p { margin: 10px 0 4px; color: #e2e8f0; font-size: .96rem; line-height: 1.55; }
     @media (max-width: 520px) {
-      .growth-step:nth-child(n) {
-        width: 100%;
-        grid-template-columns: 34px 70px minmax(0, 1fr);
-        gap: 10px;
-        padding: 12px 16px;
-        transform: none;
-      }
-      .growth-athlete { width: 70px; height: 68px; }
-      .growth-copy h3 { font-size: .95rem; }
-      .growth-copy p { font-size: .84rem; }
-      .advanced-guide { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 16px; }
-      .advanced-guide svg { width: 58px; height: 58px; }
+      .growth-step:nth-child(n) { width: 100%; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px; min-height: 0; }
+      .growth-athlete { display: none; }
+      .growth-copy h3 { font-size: 1.08rem; }
+      .growth-copy p { font-size: 1rem; line-height: 1.55; }
+      .advanced-guide { padding: 12px; }
     }
 
     /* ==========================================================================
        9. SIMULATORE INTERATTIVO (SVG NATIVO)
        ========================================================================== */
     .sim-card { padding: 28px; }
+    .preset-panel { margin-bottom: 20px; padding: 18px; border: 1px solid rgba(74, 222, 128, .38); border-radius: 14px; background: rgba(2, 12, 36, .72); }
+    .preset-panel h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .preset-panel p { margin: 0 0 12px; color: #e2e8f0; font-size: .92rem; }
+    .preset-buttons { display: flex; flex-wrap: wrap; gap: 9px; }
+    .preset-button { min-height: 44px; padding: 9px 14px; border: 1px solid #86efac; border-radius: 10px; background: #123b35; color: #f0fdf4; font-weight: 750; text-align: left; }
+    .preset-button:hover, .preset-button[aria-pressed="true"] { background: #166534; border-color: #bbf7d0; }
+    .preset-button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+    .preset-panel .preset-explanation { margin: 12px 0 0; color: #f1f5f9; }
 
     .sim-grid {
       display: grid;
@@ -1443,12 +1440,11 @@
       .section-head { margin-bottom: 28px; }
       .section-title { font-size: 1.62rem; }
       .section-desc { font-size: 0.94rem; }
-      .growth-step { grid-template-columns: 30px 58px minmax(0, 1fr) !important; gap: 8px !important; padding: 12px 10px !important; }
-      .growth-athlete { width: 58px !important; height: 60px !important; }
-      .growth-copy p { line-height: 1.42; }
-      .advanced-guide { grid-template-columns: 48px minmax(0, 1fr) !important; }
-      .advanced-guide svg { width: 48px !important; }
+      .growth-step { grid-template-columns: 36px minmax(0, 1fr) !important; gap: 10px !important; padding: 14px 12px !important; }
       .sim-card { padding: 16px; }
+      .preset-panel { padding: 14px; }
+      .preset-buttons { display: grid; grid-template-columns: 1fr; }
+      .preset-button { width: 100%; text-align: center; }
       .sim-controls { padding: 16px; }
       .sim-grid > * { min-width: 0; }
       .sim-controls, .sim-right, .sim-chart-wrap, .loan-extra { max-width: 100%; }
@@ -1483,8 +1479,7 @@
       .navbar .brand svg { width: 32px; height: 32px; }
       .hero h1 { font-size: 1.75rem; }
       .hero-sub { font-size: 0.94rem; }
-      .growth-step { grid-template-columns: 26px 52px minmax(0, 1fr) !important; }
-      .growth-athlete { width: 52px !important; }
+      .growth-step { grid-template-columns: 34px minmax(0, 1fr) !important; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
   </style>
@@ -1589,6 +1584,7 @@
           </p>
           <div class="hero-actions">
             <a href="percorso-da-zero.html" class="btn btn-primary">Inizia da zero</a>
+            <a href="risparmiare-o-investire.html" class="btn btn-outline">Capire se risparmiare o investire</a>
             <a href="articoli.html" class="btn btn-outline">Leggi gli Articoli</a>
             <a href="https://www.youtube.com/@PalestradelRisparmio" class="btn btn-youtube" target="_blank" rel="noopener noreferrer" aria-label="Apri il canale YouTube ufficiale di Palestra del Risparmio in una nuova scheda">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -1995,7 +1991,7 @@
         <div class="section-head">
           <span class="section-eyebrow">La tua progressione</span>
           <h2 id="growth-title" class="section-title">La piramide della crescita finanziaria</h2>
-          <p class="section-desc">Si parte dalla base: anche una piccola somma accantonata ogni mese è un buon primo allenamento. Gradino dopo gradino, le illustrazioni mostrano l'atleta che acquista forza: proprio come i muscoli, anche le abitudini finanziarie si costruiscono con costanza.</p>
+          <p class="section-desc">Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti.</p>
         </div>
 
         <ol class="growth-pyramid" aria-label="Sei gradini, dalla base alla crescita finanziaria">
@@ -2023,7 +2019,7 @@
             </svg>
             <div class="growth-copy">
               <h3>Inizia con una piccola cifra</h3>
-              <p>Scegli una somma sostenibile, anche 10 € al mese. La prima vittoria è creare l'abitudine, senza mettere in difficoltà il budget.</p>
+              <p>Comincia con una cifra sostenibile, anche piccola. L'accantonamento non deve mettere in difficoltà le spese essenziali.</p>
               <a class="text-link" href="#simulatore">Simula i versamenti →</a>
             </div>
           </li>
@@ -2051,7 +2047,7 @@
             </svg>
             <div class="growth-copy">
               <h3>Metti ordine e automatizza</h3>
-              <p>Segna entrate e uscite e, se puoi, programma l'accantonamento appena ricevi il reddito. Adatta l'importo alla tua realtà.</p>
+              <p>Annota entrate e uscite. Se è adatto alla tua situazione, programma l'accantonamento e rivedilo quando cambia il budget.</p>
               <a class="text-link" href="#calcolatore-budget">Fai una fotografia del budget →</a>
             </div>
           </li>
@@ -2079,7 +2075,7 @@
             </svg>
             <div class="growth-copy">
               <h3>Costruisci il fondo imprevisti</h3>
-              <p>Accantona con gradualità una riserva accessibile: puoi puntare prima a un traguardo piccolo e poi a più mesi di spese essenziali.</p>
+              <p>Costruisci gradualmente una riserva accessibile. Parti da un obiettivo raggiungibile e aumentalo in base alle spese essenziali.</p>
               <a class="text-link" href="fondo-emergenza.html">Scopri il fondo di emergenza →</a>
             </div>
           </li>
@@ -2107,7 +2103,7 @@
             </svg>
             <div class="growth-copy">
               <h3>Affronta i debiti più costosi</h3>
-              <p>Confronta tassi e costi delle rate: ridurre un debito oneroso può essere prioritario rispetto ad assumere nuovo rischio.</p>
+              <p>Confronta tassi e costi. Ridurre un debito oneroso può avere priorità rispetto ad assumere nuovo rischio.</p>
               <a class="text-link" href="budget-e-debiti-costosi.html">Fai il punto sui debiti →</a>
             </div>
           </li>
@@ -2135,7 +2131,7 @@
             </svg>
             <div class="growth-copy">
               <h3>Dai un orizzonte ai tuoi obiettivi</h3>
-              <p>Separa i progetti vicini da quelli lontani e tieni disponibili i soldi che potrebbero servirti a breve.</p>
+              <p>Definisci quando ti serviranno i soldi. Mantieni disponibili le somme destinate agli obiettivi vicini.</p>
               <a class="text-link" href="interesse-composto.html">Capisci come cresce il capitale →</a>
             </div>
           </li>
@@ -2163,19 +2159,16 @@
             </svg>
             <div class="growth-copy">
               <h3>Valuta gli investimenti con metodo</h3>
-              <p>Solo per obiettivi di lungo periodo e dopo aver compreso rischi, costi e diversificazione: i rendimenti non sono garantiti.</p>
+              <p>Valuta l'investimento solo dopo aver considerato orizzonte, rischi, costi e diversificazione. Il capitale può diminuire.</p>
               <a class="text-link" href="rischio-e-diversificazione.html">Impara a valutare il rischio →</a>
+              <details class="advanced-guide">
+                <summary>Approfondimento avanzato, fuori dal percorso base</summary>
+                <p>Analisi fondamentale e screener aiutano a esplorare i dati, ma non sono segnali d'acquisto. Prima vengono obiettivi, pianificazione, costi e capacità di sostenere il rischio.</p>
+                <a class="text-link" href="livello-avanzato.html">Leggi limiti e uso degli strumenti →</a>
+              </details>
             </div>
           </li>
         </ol>
-        <aside class="glass-card advanced-guide" aria-labelledby="advanced-guide-title">
-          <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#risk"></use></svg>
-          <div>
-            <h3 id="advanced-guide-title">Approfondimento avanzato, fuori dal percorso base</h3>
-            <p>Analisi fondamentale e screener sono strumenti esplorativi, non segnali d'acquisto. Prima vengono pianificazione, obiettivi, costi e capacità di sostenere il rischio.</p>
-            <a class="text-link" href="livello-avanzato.html">Leggi limiti, requisiti e uso dei widget →</a>
-          </div>
-        </aside>
         <p class="growth-note">Percorso educativo e indicativo: le priorità dipendono dalla tua situazione. Rivedi obiettivi e riserva una volta l'anno o quando cambia la tua vita. Non è necessario investire, e nessun rendimento è certo.</p>
       </div>
     </section>
@@ -2216,6 +2209,16 @@
         </div>
 
         <div class="glass-card sim-card">
+          <div class="preset-panel" aria-labelledby="preset-invest-title">
+            <h3 id="preset-invest-title">Prova un esempio</h3>
+            <p>Ogni preset modifica capitale iniziale, versamento, rendimento ipotetico e durata. Puoi poi spostare i cursori: il risultato si aggiorna subito.</p>
+            <div class="preset-buttons" role="group" aria-label="Preset per il simulatore di investimento">
+              <button type="button" class="preset-button" data-preset-invest="prudente">Budget prudente</button>
+              <button type="button" class="preset-button" data-preset-invest="emergenza">Fondo emergenza 6 mesi</button>
+              <button type="button" class="preset-button" data-preset-invest="pac">PAC costante nel tempo</button>
+            </div>
+            <p class="preset-explanation" id="invest-preset-explanation" aria-live="polite">Scegli un esempio per vedere quali ipotesi cambiano. Sono scenari didattici, non proposte di investimento.</p>
+          </div>
           <div class="sim-grid">
             <div class="sim-controls">
               <div class="sim-field">
@@ -2304,6 +2307,16 @@
         </div>
 
         <div class="glass-card sim-card">
+          <div class="preset-panel" aria-labelledby="preset-loan-title">
+            <h3 id="preset-loan-title">Confronta scenari di finanziamento</h3>
+            <p>I preset cambiano importo, TAN, durata e spese. La durata più lunga può ridurre la rata e aumentare il costo complessivo.</p>
+            <div class="preset-buttons" role="group" aria-label="Preset per il simulatore del finanziamento">
+              <button type="button" class="preset-button" data-preset-loan="breve">Importo contenuto, durata breve</button>
+              <button type="button" class="preset-button" data-preset-loan="base">Esempio base</button>
+              <button type="button" class="preset-button" data-preset-loan="lungo">Durata lunga</button>
+            </div>
+            <p class="preset-explanation" id="loan-preset-explanation" aria-live="polite">Seleziona un preset, poi prova a modificare un parametro alla volta per confrontarne l'effetto.</p>
+          </div>
           <div class="sim-grid">
             <div class="sim-controls">
               <div class="sim-field">
@@ -2475,6 +2488,7 @@
       </p>
       <p class="footer-disclaimer">Aggiornato il 7 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
     </div>
+          <a href="glossario.html">Glossario essenziale</a>
   </footer>
 
   <!-- ========================================================================
@@ -3263,6 +3277,32 @@
         $("l-body").innerHTML = rows;
       }
       ["l-amt", "l-tan", "l-mon", "l-fee", "l-ins", "l-inc"].forEach(function (id) { $(id).addEventListener("input", renderLoan); });
+      function applyPreset(button, values, fields, explanationId, message, render) {
+        fields.forEach(function (id, index) { $(id).value = values[index]; $(id).dispatchEvent(new Event("input", { bubbles: true })); });
+        document.getElementById(explanationId).textContent = message;
+        button.parentElement.querySelectorAll("button").forEach(function (item) { item.setAttribute("aria-pressed", String(item === button)); });
+        render();
+      }
+      document.querySelectorAll("[data-preset-invest]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const presets = {
+            prudente: { values: [0, 50, 3, 10], message: "Scenario illustrativo con versamento contenuto e rendimento ipotetico più basso. Riducendo il tasso cambia soprattutto la stima finale; il percorso reale può oscillare." },
+            emergenza: { values: [6000, 25, 0, 5], message: "Esempio: 6.000 € corrispondono a sei mesi di spese essenziali da 1.000 €. Il simulatore ha un orizzonte minimo di cinque anni: qui mostra l'effetto di mantenere la riserva senza rendimento ipotizzato, non il tempo necessario a costruirla." },
+            pac: { values: [500, 100, 5, 25], message: "Versamento mensile costante su un orizzonte lungo con rendimento ipotetico del 5%. Il modello non rappresenta volatilità, costi, imposte o garanzie." }
+          }[button.dataset.presetInvest];
+          applyPreset(button, presets.values, ["initial", "monthly", "rate", "years"], "invest-preset-explanation", presets.message, renderChart);
+        });
+      });
+      document.querySelectorAll("[data-preset-loan]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const presets = {
+            breve: { values: [5000, 6, 24, 100, 0, 1800], message: "Importo più contenuto e durata breve: la rata può essere più alta, mentre si riducono i mesi in cui maturano interessi." },
+            base: { values: [15000, 7.5, 60, 200, 3, 1800], message: "Ripristinato l'esempio base. Cambia durata o TAN per osservare come variano rata e costo totale." },
+            lungo: { values: [15000, 7.5, 120, 200, 3, 1800], message: "Stesso importo e TAN dell'esempio base, durata raddoppiata: la rata può scendere, ma il totale degli interessi può aumentare." }
+          }[button.dataset.presetLoan];
+          applyPreset(button, presets.values, ["l-amt", "l-tan", "l-mon", "l-fee", "l-ins", "l-inc"], "loan-preset-explanation", presets.message, renderLoan);
+        });
+      });
       renderLoan();
 
       /* ----------------------------------------------------------------------
