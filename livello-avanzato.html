@@ -10,20 +10,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Palestra" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Investimenti avanzati: rischi e screener | Palestra del Risparmio</title>
+  <title>Guida avanzata: rischio e screener | Palestra del Risparmio</title>
   <meta name="description" content="Approfondimenti educativi su rischio, rendimento, analisi fondamentale e screener: impara a conoscere strumenti, limiti e criteri di lettura." />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/livello-avanzato.html" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
-  <meta property="og:title" content="Investimenti avanzati: rischi e screener" />
+  <meta property="og:title" content="Guida avanzata: rischio e screener | Palestra del Risparmio" />
   <meta property="og:description" content="Approfondimenti educativi su rischio, rendimento, analisi fondamentale e screener: impara a conoscere strumenti, limiti e criteri di lettura." />
   <meta property="og:image" content="https://palestradelrisparmio.github.io/icons/icon-512.png" />
   <meta property="og:image:alt" content="Palestra del Risparmio: educazione finanziaria" />
   <meta property="og:url" content="https://palestradelrisparmio.github.io/livello-avanzato.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://palestradelrisparmio.github.io/icons/icon-512.png" />
-  <meta name="twitter:title" content="Investimenti avanzati: rischi e screener" />
+  <meta name="twitter:title" content="Guida avanzata: rischio e screener | Palestra del Risparmio" />
   <meta name="twitter:description" content="Un approfondimento per chi ha già solide fondamenta: rischio, rendimento potenziale, portafoglio core-satellite e screener." />
   <link rel="stylesheet" href="articolo.css?v=3f90b3d" />
   <link rel="stylesheet" href="accessibilita.css" />
@@ -97,16 +97,16 @@
       </ul>
 
       <h2>Screener TradingView: uso e limiti</h2>
-      <p>TradingView mette a disposizione uno Screener incorporabile che può filtrare simboli per indicatori fondamentali e tecnici. Le condizioni dei mercati disponibili variano: per la borsa italiana, la documentazione TradingView indica il mercato MIL come dati di fine giornata (EOD), non un flusso in tempo reale. Controlla la copertura e i ritardi per ogni mercato prima di interpretare i dati.</p>
+      <p>Lo screener qui sotto è impostato sul mercato azionario europeo. Le colonne evidenziano redditività, debito, multipli e dati di conto economico e stato patrimoniale, da usare come spunti di analisi. Non sono soglie automatiche: per impostare filtri numerici occorre scegliere valori e intervalli, che dipendono da settore e contesto. La copertura e la tempestività variano per borsa: TradingView indica, per esempio, dati di fine giornata (EOD) per MIL (Borsa Italiana). Verifica sempre mercato, valuta e ritardi mostrati dal widget.</p>
       <p>Questa pagina è un approfondimento separato dal percorso per principianti. Lo screener e i widget servono a esplorare dati, non a suggerire cosa comprare: non sostituiscono il metodo passivo a tappe, la valutazione dei propri obiettivi o una consulenza professionale quando necessaria.</p>
       <div class="answer">
         <strong>Trasparenza e attribuzione</strong>
         <p>Il widget è fornito da TradingView e deve mantenere visibili il branding e il link di attribuzione originali. I dati vanno mostrati, non copiati, estratti o ridistribuiti. TradingView dichiara che il widget non imposta cookie, ma può ricevere l'URL della pagina, il tipo di widget, il simbolo mostrato e l'indirizzo IP: questa nota non sostituisce l'informativa privacy del sito.</p>
       </div>
-      <p>Lo Screener qui sotto usa il codice copiato dal configuratore ufficiale, con interfaccia italiana, colonne “performance” e schermata “top gainers”. I rialzi mostrati descrivono l'andamento passato nel periodo selezionato, non sono previsioni né raccomandazioni. In questa configurazione il mercato iniziale è USA e la valuta è USD; puoi modificarli dai controlli del widget. I dati possono essere ritardati.</p>
+      <p>Lo Screener qui sotto è configurato per l'area europea, con colonne fondamentali e schermata “più capitalizzate”. I criteri elencati sopra aiutano a leggere i dati, ma non costituiscono una formula di selezione né una raccomandazione. I dati possono essere ritardati e la valuta dipende dalla quotazione; controlla la borsa di ciascun titolo e le condizioni indicate da TradingView.</p>
       <div class="tradingview-screener-container">
         <script type="module" src="https://widgets.tradingview-widget.com/w/it/tv-screener.js"></script>
-        <tv-screener screener-type="stock" columns="performance" screen="top_gainers">
+        <tv-screener screener-type="stock" market="europe" columns="margins,balance_sheet,valuation,income_statement" screen="most_capitalized">
           <p class="screener-fallback">Caricamento dello Screener TradingView. Se non appare, apri il configuratore ufficiale.</p>
         </tv-screener>
       </div>
