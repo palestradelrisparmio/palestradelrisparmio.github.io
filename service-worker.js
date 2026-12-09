@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v2";
+var CACHE_NAME = "palestra-risparmio-v3";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -15,6 +15,7 @@ var APP_SHELL = [
   "/rischio-e-diversificazione.html",
   "/risorse.html",
   "/risparmiare-o-investire.html",
+  "/scheda-liquidita.html",
   "/etf-all-world-pac/",
   "/site.webmanifest",
   "/pwa.js",
@@ -29,7 +30,7 @@ var APP_SHELL = [
   "/checklist-5-passi.pdf",
   "/foglio-budget-mensile.xlsx",
   "/robots.txt",
-  "/sitemap-index.xml"
+  "/videos.json"
 ];
 
 self.addEventListener("install", function (event) {
@@ -76,6 +77,21 @@ self.addEventListener("fetch", function (event) {
             return cachedPage || caches.match("/index.html");
           });
         })
+    );
+    return;
+  }
+
+  if (requestUrl.pathname === "/videos.json") {
+    event.respondWith(
+      fetch(request)
+        .then(function (response) {
+          if (response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE_NAME).then(function (cache) { return cache.put(request, copy); });
+          }
+          return response;
+        })
+        .catch(function () { return caches.match(request); })
     );
     return;
   }
