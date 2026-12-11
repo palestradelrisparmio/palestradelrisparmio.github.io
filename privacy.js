@@ -21,7 +21,7 @@
     stored = choice;
     applyChoice(choice);
     hideBanner();
-    if ((revokeAnalytics && window.__pdrGtmLoaded) || (revokeExternal && window.__pdrTradingViewLoaded)) window.location.reload();
+    if ((revokeAnalytics && window.__pdrGtmLoaded) || (revokeExternal && (window.__pdrTradingViewLoaded || window.__pdrSteadyLoaded))) window.location.reload();
   }
   function applyChoice(choice) {
     if (choice.analytics && !window.__pdrGtmLoaded) {
@@ -63,7 +63,7 @@
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "privacyTitle");
   banner.hidden = true;
-  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Il widget TradingView e la richiesta meteo inviano dati tecnici ai rispettivi fornitori; il meteo invia le coordinate solo dopo la tua autorizzazione alla posizione. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView e meteo Open-Meteo. I video YouTube si aprono solo se li selezioni.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Il widget TradingView e la richiesta meteo inviano dati tecnici ai rispettivi fornitori; il meteo invia le coordinate solo dopo la tua autorizzazione alla posizione. Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView, modulo newsletter Steady e meteo Open-Meteo. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
   document.body.appendChild(banner);
   var manage = document.createElement("button");
   manage.type = "button";
@@ -136,6 +136,50 @@
         window.__pdrTradingViewLoading = false;
         button.textContent = "Screener caricato";
       }).catch(showFailure);
+    }, { once: true });
+    document.head.appendChild(script);
+  });
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-load-steady]");
+    if (!button) return;
+    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus(); return; }
+    if (window.__pdrSteadyLoaded || window.__pdrSteadyLoading) return;
+    var container = document.querySelector("[data-steady-container]");
+    var status = container.querySelector("[data-steady-status]");
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://steady.page/widget_loader/8dabc338-9af0-409b-a5d2-94e6f9a7ec79";
+    window.__pdrSteadyLoading = true;
+    button.disabled = true;
+    button.textContent = "Caricamento del modulo…";
+    status.textContent = "Connessione a Steady in corso…";
+    var failed = false;
+    var timeout = window.setTimeout(showFailure, 15000);
+    function showFailure() {
+      if (failed || window.__pdrSteadyLoaded) return;
+      failed = true;
+      window.clearTimeout(timeout);
+      window.__pdrSteadyLoading = false;
+      button.disabled = false;
+      button.textContent = "Riprova a caricare il modulo";
+      status.textContent = "Steady non ha risposto. Controlla la connessione oppure iscriviti direttamente dalla pagina Steady.";
+      var fallback = document.createElement("a");
+      fallback.href = "https://steady.page/it/palestra-del-risparmio/newsletter/sign_up";
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.textContent = "Iscriviti su Steady ↗";
+      status.appendChild(document.createTextNode(" "));
+      status.appendChild(fallback);
+      script.remove();
+    }
+    script.addEventListener("error", showFailure, { once: true });
+    script.addEventListener("load", function () {
+      window.clearTimeout(timeout);
+      window.__pdrSteadyLoaded = true;
+      window.__pdrSteadyLoading = false;
+      button.hidden = true;
+      status.textContent = "Modulo caricato: compila i campi qui sopra per iscriverti.";
     }, { once: true });
     document.head.appendChild(script);
   });
