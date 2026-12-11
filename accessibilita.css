@@ -3,7 +3,7 @@ html { font-size: var(--reader-text-scale, 100%); }
 .reading-controls {
   position: fixed;
   right: 16px;
-  bottom: 16px;
+  bottom: 74px;
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -51,7 +51,7 @@ html { font-size: var(--reader-text-scale, 100%); }
   50% { transform: translateY(-7px) rotate(1deg); }
 }
 @media (max-width: 520px) {
-  .reading-controls { right: 8px; bottom: 8px; gap: 3px; padding: 4px; }
+  .reading-controls { right: 8px; bottom: 66px; gap: 3px; padding: 4px; }
   .reading-controls button { min-width: 36px; min-height: 36px; }
   .reading-controls output { min-width: 38px; font-size: .78rem; }
   .topic-illustration { min-height: 126px; }
