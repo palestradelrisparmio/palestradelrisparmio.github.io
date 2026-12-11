@@ -221,29 +221,23 @@
     }
   }
 
-  Promise.allSettled([fetchJson("/news.json"), fetchJson("/agenda.json")]).then(function (results) {
-    var news = results[0].status === "fulfilled" && Array.isArray(results[0].value.stories) ? results[0].value.stories : [];
-    var events = results[1].status === "fulfilled" && Array.isArray(results[1].value.events) ? results[1].value.events : [];
+  fetchJson("/agenda.json").then(function (data) {
+    var events = Array.isArray(data.events) ? data.events : [];
     var group = document.createElement("div");
     group.className = "ticker-group";
     var today = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(new Date());
 
-    events.slice(0, 4).forEach(function (event) {
+    events.slice(0, 6).forEach(function (event) {
       var starts = new Date(event.starts);
       if (!Number.isFinite(starts.getTime()) || !event.title || !event.url) return;
       var day = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(starts);
       var timeLabel = event.allDay ? "tutto il giorno" : new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(starts);
       addTickerLink(group, "Evento", event.title, event.url, event.source || "Istat", day === today ? "oggi · " + timeLabel : day + " · " + timeLabel, event.license);
     });
-    news.slice(0, 5).forEach(function (story) {
-      if (!story.title || !story.url) return;
-      addTickerLink(group, "News", story.title, story.url, story.source || "Fonte", "", story.license);
-    });
-
     if (!group.childElementCount) {
       var empty = document.createElement("span");
       empty.className = "ticker-item";
-      empty.textContent = "Nessun evento o aggiornamento disponibile al momento.";
+      empty.textContent = "Nessun evento Istat in agenda al momento.";
       group.appendChild(empty);
       tickerToggle.disabled = true;
       tickerTrack.replaceChildren(group);
@@ -270,68 +264,4 @@
     tickerToggle.textContent = paused ? "Riprendi" : "Pausa";
   });
 
-  var newsList = document.getElementById("economicNews");
-  var newsUpdated = document.getElementById("newsUpdated");
-  var newsDialog = document.getElementById("newsDialog");
-  var newsDialogTitle = document.getElementById("newsDialogTitle");
-  var newsDialogMeta = document.getElementById("newsDialogMeta");
-  var newsDialogAttribution = document.getElementById("newsDialogAttribution");
-  var newsDialogSource = document.getElementById("newsDialogSource");
-  var newsDialogClose = document.getElementById("newsDialogClose");
-  fetch("/news.json", { cache: "no-store" }).then(function (response) {
-    if (!response.ok) throw new Error("notizie non disponibili");
-    return response.json();
-  }).then(function (data) {
-    var stories = Array.isArray(data.stories) ? data.stories : [];
-    if (!stories.length) {
-      newsList.innerHTML = "<p class=\"youtube-status\">Al momento non ci sono articoli che superano i controlli di accessibilità gratuita e completezza.</p>";
-      return;
-    }
-    var cards = stories.slice(0, 9).map(function (story) {
-      var card = document.createElement("article");
-      card.className = "news-card";
-      var meta = document.createElement("div");
-      meta.className = "news-meta";
-      var source = document.createElement("span");
-      source.className = "news-source";
-      source.textContent = story.source;
-      var time = document.createElement("time");
-      var published = new Date(story.published);
-      time.dateTime = published.toISOString();
-      time.textContent = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(published);
-      meta.append(source, time);
-      var link = document.createElement("button");
-      link.type = "button";
-      link.className = "news-open";
-      link.textContent = story.title;
-      link.addEventListener("click", function () {
-        newsDialogTitle.textContent = story.title;
-        newsDialogMeta.textContent = story.source + " · " + new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeStyle: "short" }).format(published);
-        newsDialogAttribution.textContent = story.license
-          ? "Titolo riprodotto con attribuzione secondo la licenza " + story.license + ". Consulta la fonte per il contenuto completo."
-          : "Il titolo è mostrato con attribuzione alla testata. Per leggere il testo completo consulta la pagina originale.";
-        newsDialogSource.href = story.url;
-        newsDialogSource.textContent = "Leggi la notizia sul sito originale ↗";
-        newsDialog.showModal();
-      });
-      var sourceLink = document.createElement("a");
-      sourceLink.href = story.sourceInfo;
-      sourceLink.target = "_blank";
-      sourceLink.rel = "noopener noreferrer";
-      sourceLink.textContent = "Feed e condizioni della fonte ↗";
-      card.append(meta, link, sourceLink);
-      return card;
-    });
-    newsList.replaceChildren.apply(newsList, cards);
-    if (data.updated) newsUpdated.textContent = "Aggiornato " + new Intl.DateTimeFormat("it-IT", { dateStyle: "medium", timeStyle: "short" }).format(new Date(data.updated)) + ". Gli articoli sono selezionati automaticamente; verifica sempre la pagina originale.";
-  }).catch(function () {
-    newsList.innerHTML = "<p class=\"youtube-status\">Le notizie non sono disponibili al momento.</p>";
-  });
-
-  if (newsDialog && newsDialogClose) {
-    newsDialogClose.addEventListener("click", function () { newsDialog.close(); });
-    newsDialog.addEventListener("click", function (event) {
-      if (event.target === newsDialog) newsDialog.close();
-    });
-  }
 })();
