@@ -48,5 +48,11 @@
   <url>
     <loc>https://palestradelrisparmio.github.io/privacy-cookie.html</loc>
   </url>
-  <url><loc>https://palestradelrisparmio.github.io/glossario.html</loc></url>
+  <url>
+    <loc>https://palestradelrisparmio.github.io/glossario.html</loc>
+  </url>
+  <url>
+    <loc>https://palestradelrisparmio.github.io/note-legali.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
 </urlset>
