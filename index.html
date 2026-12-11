@@ -1596,6 +1596,11 @@
     .faq-list p{margin-top:10px;color:var(--muted);line-height:1.6}
     .faq-list p a{color:#4ADE80}
 
+  
+    .pdr-share-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:.9rem;color:var(--muted)}
+    .pdr-share-btn{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+    .pdr-share-btn:hover{border-color:#4ADE80;color:#4ADE80}
+
   </style>
   <link rel="stylesheet" href="accessibilita.css" />
 </head>
@@ -1706,12 +1711,10 @@
           </div>
           <h1>Allena i tuoi risparmi, <span>un passo alla volta.</span></h1>
           <p class="hero-sub">
-            Palestra del Risparmio è il tuo spazio pratico per imparare a gestire lo stipendio, proteggere i tuoi soldi e costruire obiettivi finanziari, con guide semplici, esempi chiari e strumenti gratuiti pensati per chi parte da zero. Come per i muscoli, anche il benessere economico cresce con costanza: piccoli esercizi e versamenti regolari, ripetuti nel tempo, fanno la differenza.
+            Guide semplici, esempi chiari e strumenti gratuiti per gestire lo stipendio, proteggere i tuoi soldi e costruire obiettivi finanziari — pensati per chi parte da zero.
           </p>
           <div class="hero-actions">
             <a href="percorso-da-zero.html" class="btn btn-primary">Inizia da zero</a>
-            <a href="risparmiare-o-investire.html" class="btn btn-outline">Capire se risparmiare o investire</a>
-            <a href="articoli.html" class="btn btn-outline">Leggi gli Articoli</a>
             <a href="https://www.youtube.com/@PalestradelRisparmio" class="btn btn-youtube" target="_blank" rel="noopener noreferrer" aria-label="Apri il canale YouTube ufficiale di Palestra del Risparmio in una nuova scheda">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
@@ -1739,9 +1742,9 @@
             <div class="pdr-search-results" id="pdrSearchResults" role="listbox" aria-label="Risultati della ricerca"></div>
           </form>
           <div class="hero-trust">
-            <span>✓ 100% Gratuito</span>
-            <span>✓ Zero gergo bancario</span>
-            <span>✓ Pensato per principianti</span>
+            <span><strong>14</strong>&nbsp;guide e strumenti</span>
+            <span><strong>6</strong>&nbsp;video in home</span>
+            <span><strong>100%</strong>&nbsp;gratuito</span>
           </div>
         </div>
 
@@ -2026,7 +2029,7 @@
             <p class="section-desc">Nuovi video aggiunti automaticamente ogni giorno. Seleziona una miniatura per guardarli qui.</p>
           </div>
           <div id="youtubeVideos" class="video-grid" aria-live="polite"><p class="youtube-status">Caricamento dei video…</p></div>
-          <p style="margin-top:18px"><a class="text-link" href="https://www.youtube.com/@PalestradelRisparmio" target="_blank" rel="noopener noreferrer">Apri il canale YouTube completo →</a></p>
+          <p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="text-link" href="https://www.youtube.com/@PalestradelRisparmio" target="_blank" rel="noopener noreferrer">Apri il canale YouTube completo →</a><a class="btn btn-youtube btn-sm" href="https://www.youtube.com/@PalestradelRisparmio?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Iscriviti al canale</a><button type="button" class="btn btn-outline btn-sm" id="pdrShareChannel">Condividi il canale</button></p>
         </div>
       </section>
 
@@ -2570,6 +2573,14 @@
         </div>
 
         <div class="articles-grid" id="articlesGrid"></div>
+        <div class="pdr-share-row">
+          <span>Ti è utile? Condividilo:</span>
+          <a class="pdr-share-btn" href="https://wa.me/?text=Palestra%20del%20Risparmio%20%E2%80%94%20educazione%20finanziaria%20senza%20paroloni%20https%3A%2F%2Fpalestradelrisparmio.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="pdr-share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpalestradelrisparmio.github.io%2F&amp;text=Palestra%20del%20Risparmio%20%E2%80%94%20educazione%20finanziaria%20senza%20paroloni" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="pdr-share-btn" href="https://twitter.com/intent/tweet?text=Palestra%20del%20Risparmio%20%E2%80%94%20educazione%20finanziaria%20senza%20paroloni&amp;url=https%3A%2F%2Fpalestradelrisparmio.github.io%2F" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="pdr-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpalestradelrisparmio.github.io%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <button type="button" class="pdr-share-btn" id="pdrCopyLink">Copia link</button>
+        </div>
         <noscript>
           <div class="articles-grid">
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
@@ -2691,6 +2702,11 @@
       <h3 class="section-title" id="readModalTitle" style="font-size:1.55rem; padding-right:34px;">Titolo Articolo</h3>
       <div class="modal-art-visual" id="readModalVisual"></div>
       <div class="modal-art-content" id="readModalContent"></div>
+      <div class="pdr-share-row" style="margin-top:16px">
+        <span>Condividi questo articolo:</span>
+        <button type="button" class="pdr-share-btn" id="pdrShareArticle">Condividi</button>
+        <button type="button" class="pdr-share-btn" id="pdrCopyArticle">Copia link</button>
+      </div>
     </div>
   </div>
 
@@ -3707,6 +3723,39 @@
     input.addEventListener("focus", function () { if (input.value) render(input.value); });
     document.addEventListener("click", function (e) { if (!e.target.closest(".pdr-search")) box.classList.remove("open"); });
     input.addEventListener("keydown", function (e) { if (e.key === "Escape") { box.classList.remove("open"); input.blur(); } });
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    function copyText(text, btn) {
+      function done() { if (btn) { var t = btn.textContent; btn.textContent = "Link copiato ✓"; setTimeout(function () { btn.textContent = t; }, 2000); } }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); }); }
+      else { fallbackCopy(text); done(); }
+    }
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function shareOrCopy(title, text, url, btn) {
+      if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); }
+      else { copyText(url, btn); }
+    }
+    var channelBtn = document.getElementById("pdrShareChannel");
+    if (channelBtn) channelBtn.addEventListener("click", function () {
+      shareOrCopy("Palestra del Risparmio", "Educazione finanziaria senza paroloni", "https://www.youtube.com/@PalestradelRisparmio", channelBtn);
+    });
+    var copyBtn = document.getElementById("pdrCopyLink");
+    if (copyBtn) copyBtn.addEventListener("click", function () { copyText("https://palestradelrisparmio.github.io/", copyBtn); });
+    var shareArt = document.getElementById("pdrShareArticle");
+    if (shareArt) shareArt.addEventListener("click", function () {
+      var title = document.getElementById("readModalTitle");
+      shareOrCopy(title ? title.textContent : "Palestra del Risparmio", "Guida di Palestra del Risparmio", "https://palestradelrisparmio.github.io/", shareArt);
+    });
+    var copyArt = document.getElementById("pdrCopyArticle");
+    if (copyArt) copyArt.addEventListener("click", function () { copyText("https://palestradelrisparmio.github.io/", copyArt); });
   })();
   </script>
 </body>
