@@ -31,7 +31,7 @@
     ".home-weather{min-width:min(560px,100%)}",
     ".wx-details{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;font-size:.82rem;color:#cbd5e1}",
     ".wx-chip{white-space:nowrap}",
-    ".wx-hours{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}",
+    ".wx-hours{display:flex;gap:12px;flex-wrap:wrap;flex:1 1 auto;justify-content:space-evenly}",
     ".wx-hour{display:grid;justify-items:center;gap:2px;min-width:52px;text-align:center;font-size:.78rem;color:#cbd5e1}",
     ".wx-hour strong{font-size:.85rem;color:#fff}",
     ".wx-hour-icon{display:inline-flex;width:28px;height:28px}",
@@ -161,7 +161,7 @@
             var hh = parseInt(data.hourly.time[j].slice(11, 13), 10);
             var day = (hh >= 7 && hh < 19) ? 1 : 0;
             var prob = data.hourly.precipitation_probability && typeof data.hourly.precipitation_probability[j] === "number" ? data.hourly.precipitation_probability[j] : null;
-            items.push('<span class="wx-hour"><span>' + hh + ':00</span><span class="wx-hour-icon">' + weatherScene(data.hourly.weather_code[j], day) + '</span><strong>' + Math.round(data.hourly.temperature_2m[j]) + '°</strong>' + (prob !== null ? '<span>' + prob + '% pioggia</span>' : '') + '</span>');
+            items.push('<span class="wx-hour"><span>' + hh + ':00</span><span class="wx-hour-icon">' + weatherScene(data.hourly.weather_code[j], day) + '</span><strong>' + Math.round(data.hourly.temperature_2m[j]) + '°</strong>' + (prob !== null && prob > 0 ? '<span>' + prob + '% pioggia</span>' : '') + '</span>');
             if (j === start && prob !== null) chips.push('<span class="wx-chip">Pioggia ' + prob + '%</span>');
           }
           hoursHtml = '<span class="wx-hours">' + items.join("") + '</span>';
@@ -227,12 +227,12 @@
     group.className = "ticker-group";
     var today = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(new Date());
 
-    events.slice(0, 6).forEach(function (event) {
+    events.slice(0, 8).forEach(function (event) {
       var starts = new Date(event.starts);
       if (!Number.isFinite(starts.getTime()) || !event.title || !event.url) return;
       var day = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(starts);
       var timeLabel = event.allDay ? "tutto il giorno" : new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(starts);
-      addTickerLink(group, "Evento", event.title, event.url, event.source || "Istat", day === today ? "oggi · " + timeLabel : day + " · " + timeLabel, event.license);
+      addTickerLink(group, "Evento", event.title, event.url, event.source || "Istat", day === today ? "oggi · " + timeLabel : day + " · " + timeLabel, null);
     });
     if (!group.childElementCount) {
       var empty = document.createElement("span");
@@ -245,6 +245,8 @@
     }
 
     tickerTrack.replaceChildren(group);
+    var groupWidth = group.offsetWidth || group.scrollWidth || 0;
+    if (groupWidth > 0 && !reduceMotion) tickerTrack.style.animationDuration = Math.max(18, Math.min(40, Math.round(groupWidth / 90))) + "s";
     if (!reduceMotion) {
       var duplicate = group.cloneNode(true);
       duplicate.setAttribute("aria-hidden", "true");
