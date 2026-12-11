@@ -14,10 +14,17 @@
   weatherStyle.textContent = [
     ".weather-result .weather-icon{display:inline-flex;width:52px;height:52px;min-width:52px;flex:0 0 auto;vertical-align:middle;font-size:0;line-height:0}",
     ".weather-result .weather-icon svg{width:52px;height:52px;overflow:visible}",
-    ".home-clock{flex-wrap:wrap}",
-    ".weather-result{max-width:380px;flex:1 1 280px}",
-    ".home-weather-status{max-width:300px;text-align:right;overflow-wrap:break-word}",
-    ".home-ticker{flex:1 1 320px;min-width:0}",
+    ".home-clock{display:grid;grid-template-columns:1fr auto;grid-template-areas:\"time weather\" \"ticker ticker\";align-items:center;gap:12px 18px}",
+    ".home-clock-time{grid-area:time}",
+    ".home-ticker{grid-area:ticker;min-width:0;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}",
+    ".home-weather{grid-area:weather;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:rgba(74,222,128,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;justify-items:stretch}",
+    ".home-weather button{order:2;flex:0 0 auto}",
+    ".weather-result{order:1;flex:1 1 200px;max-width:340px;margin:0}",
+    ".home-weather-status{display:grid;gap:2px;max-width:300px;text-align:left;overflow-wrap:break-word}",
+    ".wx-temp{display:block;font-size:1.55rem;font-weight:800;line-height:1.1;color:#fff}",
+    ".wx-cond{display:block;font-size:.82rem;line-height:1.35}",
+    ".home-weather-credit{order:3;flex-basis:100%;text-align:right;margin:0}",
+    "@media (max-width:720px){.home-clock{grid-template-columns:1fr;grid-template-areas:\"time\" \"weather\" \"ticker\"}.home-weather{width:100%}}",
     ".wx-sun-rays{transform-box:fill-box;transform-origin:center;animation:pdr-sun-spin 10s linear infinite}",
     ".wx-sun-core{transform-box:fill-box;transform-origin:center;animation:pdr-sun-pulse 2.5s ease-in-out infinite}",
     ".wx-cloud,.wx-cloud-slow,.wx-drop,.wx-flake,.wx-fog,.wx-bolt{transform-box:fill-box}",
@@ -125,7 +132,7 @@
         var low = data.daily && data.daily.temperature_2m_min && data.daily.temperature_2m_min[0];
         weatherIcon.innerHTML = weatherScene(current.weather_code, current.is_day);
         weatherIcon.setAttribute("aria-label", weatherDescription(current.weather_code));
-        weatherStatus.textContent = weatherDescription(current.weather_code) + ", " + Math.round(current.temperature_2m) + "°C · oggi " + Math.round(low) + "°–" + Math.round(high) + "°";
+        weatherStatus.innerHTML = '<span class="wx-temp">' + Math.round(current.temperature_2m) + '°C</span><span class="wx-cond">' + weatherDescription(current.weather_code).charAt(0).toUpperCase() + weatherDescription(current.weather_code).slice(1) + ' · percepiti ' + Math.round(current.apparent_temperature) + '°C · oggi ' + Math.round(low) + '°–' + Math.round(high) + '°</span>';
         weatherCredit.hidden = false;
         weatherButton.textContent = "Aggiorna il meteo";
       }).catch(function () {
