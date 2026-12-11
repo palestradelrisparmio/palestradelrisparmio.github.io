@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -34,6 +34,22 @@
       "url": "https://palestradelrisparmio.github.io/",
       "inLanguage": "it-IT",
       "description": "Educazione finanziaria per principianti con guide, simulatori e risorse gratuite."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Quanto devo mettere da parte ogni mese?", "acceptedAnswer": {"@type": "Answer", "text": "Non esiste una cifra valida per tutti: dipende da entrate, spese fisse e obiettivi. Un punto di partenza molto usato è la regola 50/30/20, con circa il 20% delle entrate destinato a risparmio e rimborso dei debiti, da adattare alla propria situazione. L'importante è una cifra sostenibile e regolare, anche piccola."}},
+        {"@type": "Question", "name": "Quanto deve essere il fondo di emergenza?", "acceptedAnswer": {"@type": "Answer", "text": "Come riferimento generale, da 3 a 6 mesi di spese essenziali, da tenere in uno strumento liquido e facilmente accessibile. Chi ha entrate meno stabili può puntare verso la parte alta di questa fascia. La cifra esatta va calcolata sulle proprie spese mensili."}},
+        {"@type": "Question", "name": "Meglio risparmiare o investire?", "acceptedAnswer": {"@type": "Answer", "text": "Sono due passi diversi: prima si mette da parte una riserva liquida per gli imprevisti, poi si valuta se investire per obiettivi di medio-lungo termine, accettando che il valore possa oscillare. Investire senza una riserva significa rischiare di dover vendere nel momento sbagliato."}},
+        {"@type": "Question", "name": "Cos'è un PAC e come funziona?", "acceptedAnswer": {"@type": "Answer", "text": "Un PAC, piano di accumulo del capitale, è un versamento regolare e automatico di una cifra fissa in uno strumento finanziario, per esempio un fondo o un ETF. Permette di investire a poco a poco nel tempo, senza dover scegliere il momento giusto per entrare, ma non elimina il rischio di perdita."}},
+        {"@type": "Question", "name": "Cos'è l'interesse composto?", "acceptedAnswer": {"@type": "Answer", "text": "È l'effetto per cui gli interessi maturati si sommano al capitale e generano a loro volta interessi negli anni successivi. Per questo il tempo è un fattore decisivo: a parità di cifra versata, iniziare prima può contare più di versare di più, ma i rendimenti non sono garantiti."}},
+        {"@type": "Question", "name": "Cos'è un ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Un ETF è un fondo negoziato in borsa che replica, in genere, un indice e contiene molti strumenti diversi. Offre diversificazione con un unico prodotto e costi in genere contenuti, ma il suo valore segue l'andamento dei mercati e può scendere."}},
+        {"@type": "Question", "name": "Come iniziare a risparmiare con uno stipendio basso?", "acceptedAnswer": {"@type": "Answer", "text": "Si parte da una fotografia del budget: spese fisse, spese variabili e piccole uscite ripetute. Anche 20 o 50 euro al mese, automatizzati il giorno dello stipendio, sono un inizio concreto. La priorità è costruire l'abitudine e un piccolo cuscinetto, prima di pensare agli investimenti."}},
+        {"@type": "Question", "name": "Dove tenere il fondo di emergenza?", "acceptedAnswer": {"@type": "Answer", "text": "In uno strumento liquido, sicuro e accessibile in pochi giorni, per esempio un conto corrente o un conto deposito svincolabile. Non è il posto per cercare rendimento: lo scopo del fondo di emergenza è essere disponibile quando serve, non crescere."}}
+      ]
     }
   </script>
   <style>
@@ -1556,6 +1572,30 @@
       .growth-step { grid-template-columns: 34px minmax(0, 1fr) !important; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
+  
+    /* Ricerca in home + FAQ */
+    .pdr-search{position:relative;max-width:560px;margin:0 0 18px}
+    .pdr-search input{width:100%;padding:13px 46px 13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(2,12,36,.55);color:#fff;font-size:1rem;outline:none}
+    .pdr-search input:focus{border-color:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+    .pdr-search input::placeholder{color:#94A3B8}
+    .pdr-search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#22C55E;color:#020c24;border:0;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}
+    .pdr-search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#062238;border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;z-index:50;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;text-align:left}
+    .pdr-search-results.open{display:block}
+    .pdr-search-results a{display:block;padding:11px 14px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+    .pdr-search-results a:last-child{border-bottom:0}
+    .pdr-search-results a:hover,.pdr-search-results a:focus{background:rgba(74,222,128,.14)}
+    .pdr-search-results a small{display:block;color:#CBD5E1;font-size:.83rem;margin-top:2px}
+    .pdr-search-empty{padding:12px 14px;color:#CBD5E1;font-size:.9rem}
+    .faq-section{padding:48px 0}
+    .faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px}
+    .faq-list details{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:1.05rem;color:#fff;list-style:none}
+    .faq-list summary::-webkit-details-marker{display:none}
+    .faq-list summary::after{content:" +";color:#4ADE80;float:right}
+    .faq-list details[open] summary::after{content:" \2212"}
+    .faq-list p{margin-top:10px;color:var(--muted);line-height:1.6}
+    .faq-list p a{color:#4ADE80}
+
   </style>
   <link rel="stylesheet" href="accessibilita.css" />
 </head>
@@ -1692,6 +1732,12 @@
             <p><strong>iPhone o iPad:</strong> apri il sito in Safari, tocca Condividi e seleziona “Aggiungi alla schermata Home”.</p>
             <p>L’app raccoglie le pagine e le risorse principali per consultarle anche senza connessione dopo averle caricate online.</p>
           </details>
+          <form class="pdr-search" id="pdrSearch" role="search" action="#" onsubmit="return false;">
+            <label for="pdrSearchInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Cerca guide, glossario e strumenti</label>
+            <input type="search" id="pdrSearchInput" placeholder="Cerca: fondo di emergenza, PAC, ETF, budget…" autocomplete="off" aria-describedby="pdrSearchResults" />
+            <button type="submit" class="pdr-search-btn" aria-label="Cerca">Cerca</button>
+            <div class="pdr-search-results" id="pdrSearchResults" role="listbox" aria-label="Risultati della ricerca"></div>
+          </form>
           <div class="hero-trust">
             <span>✓ 100% Gratuito</span>
             <span>✓ Zero gergo bancario</span>
@@ -2610,6 +2656,25 @@
           <h3>Trasparenza prima di tutto</h3>
           <p>Aggiornato il 7 dicembre 2026. Il sito è indipendente e ha finalità educative: non vende prodotti finanziari e non offre raccomandazioni personalizzate. Tassi, rendimenti e fiscalità negli esempi sono ipotesi dichiarate, non previsioni; i simulatori semplificano i mercati e possono escludere costi, imposte e inflazione, salvo diversa indicazione. Quando confronti strumenti reali, verifica documenti, costi, rischi e condizioni aggiornate.</p>
         </aside>
+      </div>
+    </section>
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Domande frequenti</span>
+          <h2 class="section-title">Domande frequenti</h2>
+          <p class="section-desc">Le risposte alle domande che arrivano più spesso. Sono risposte generali a scopo educativo, non consulenza personalizzata: la tua situazione va valutata caso per caso.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Quanto devo mettere da parte ogni mese?</summary><p>Non esiste una cifra valida per tutti: dipende da entrate, spese fisse e obiettivi. Un punto di partenza molto usato è la regola 50/30/20, con circa il 20% delle entrate destinato a risparmio e rimborso dei debiti, da adattare alla propria situazione. L'importante è una cifra sostenibile e regolare, anche piccola. <a href="budget-e-debiti-costosi.html">Vedi la guida al budget →</a></p></details>
+          <details><summary>Quanto deve essere il fondo di emergenza?</summary><p>Come riferimento generale, da 3 a 6 mesi di spese essenziali, da tenere in uno strumento liquido e facilmente accessibile. Chi ha entrate meno stabili può puntare verso la parte alta di questa fascia. <a href="fondo-emergenza.html">Vedi la guida al fondo di emergenza →</a></p></details>
+          <details><summary>Meglio risparmiare o investire?</summary><p>Sono due passi diversi: prima si mette da parte una riserva liquida per gli imprevisti, poi si valuta se investire per obiettivi di medio-lungo termine, accettando che il valore possa oscillare. <a href="risparmiare-o-investire.html">Leggi la guida →</a></p></details>
+          <details><summary>Cos'è un PAC e come funziona?</summary><p>Un PAC, piano di accumulo del capitale, è un versamento regolare e automatico di una cifra fissa in uno strumento finanziario, per esempio un fondo o un ETF. Permette di investire a poco a poco nel tempo, senza dover scegliere il momento giusto per entrare, ma non elimina il rischio di perdita. <a href="pac-piano-accumulo.html">Vedi la guida al PAC →</a></p></details>
+          <details><summary>Cos'è l'interesse composto?</summary><p>È l'effetto per cui gli interessi maturati si sommano al capitale e generano a loro volta interessi negli anni successivi. Per questo il tempo è un fattore decisivo, ma i rendimenti non sono garantiti. <a href="interesse-composto.html">Vedi la guida →</a></p></details>
+          <details><summary>Cos'è un ETF?</summary><p>Un ETF è un fondo negoziato in borsa che replica, in genere, un indice e contiene molti strumenti diversi. Offre diversificazione con un unico prodotto e costi in genere contenuti, ma il suo valore segue l'andamento dei mercati e può scendere. <a href="etf-all-world-pac/">Confronta gli ETF All World →</a></p></details>
+          <details><summary>Come iniziare a risparmiare con uno stipendio basso?</summary><p>Si parte da una fotografia del budget: spese fisse, spese variabili e piccole uscite ripetute. Anche 20 o 50 euro al mese, automatizzati il giorno dello stipendio, sono un inizio concreto. <a href="percorso-da-zero.html">Inizia dal percorso da zero →</a></p></details>
+          <details><summary>Dove tenere il fondo di emergenza?</summary><p>In uno strumento liquido, sicuro e accessibile in pochi giorni, per esempio un conto corrente o un conto deposito svincolabile. Non è il posto per cercare rendimento: lo scopo del fondo è essere disponibile quando serve. <a href="scheda-liquidita.html">Vedi la scheda sulla liquidità →</a></p></details>
+        </div>
       </div>
     </section>
   </main>
@@ -3622,5 +3687,51 @@
   <script src="/pwa.js"></script>
   <script src="/home-widgets.js"></script>
   <script src="/privacy.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var input = document.getElementById("pdrSearchInput");
+    var box = document.getElementById("pdrSearchResults");
+    if (!input || !box) return;
+    var index = [
+      {t: "Percorso da zero", d: "Le tappe in sequenza per mettere ordine alle tue finanze.", u: "percorso-da-zero.html", k: "iniziare partire da zero primi passi"},
+      {t: "Budget semplice e debiti costosi", d: "Organizza le uscite e valuta il costo complessivo delle rate.", u: "budget-e-debiti-costosi.html", k: "budget stipendio spese 50 30 20 regola debiti rate mutuo"},
+      {t: "Il fondo di emergenza", d: "Come costruire una riserva accessibile per gli imprevisti.", u: "fondo-emergenza.html", k: "fondo emergenza cuscinetto imprevisti riserva 3 6 mesi"},
+      {t: "Risparmiare e investire non sono la stessa cosa", d: "Le basi per distinguere disponibilità, obiettivi e rischio.", u: "risparmiare-o-investire.html", k: "risparmiare investire differenza quando"},
+      {t: "Rischio e diversificazione, senza promesse", d: "Capire il rischio e perché non mettere tutto in un solo strumento.", u: "rischio-e-diversificazione.html", k: "rischio diversificazione volatilità"},
+      {t: "Cos'è un PAC spiegato semplice", d: "Il piano di accumulo: versamenti regolari e automatici nel tempo.", u: "pac-piano-accumulo.html", k: "pac piano accumulo versamenti regolari"},
+      {t: "Il PAC e la magia dell'interesse composto", d: "Come l'interesse composto lavora nel tempo.", u: "interesse-composto.html", k: "interesse composto capitalizzazione tempo"},
+      {t: "Confronta gli ETF All World", d: "Confronto tra ETF globali per un PAC.", u: "etf-all-world-pac/", k: "etf all world indice globale msci ter costi"},
+      {t: "Scheda liquidità", d: "Dove tenere i soldi che devono restare disponibili.", u: "scheda-liquidita.html", k: "liquidità conto corrente conto deposito disponibile"},
+      {t: "Attrezzi da Palestra", d: "Simulazioni per capire crescita, tassi e costo delle rate.", u: "attrezzi.html", k: "simulatore calcolatore finanziamento crescita investimento"},
+      {t: "Articoli della redazione", d: "Guide semplici su budget, rischio, PAC e interesse composto.", u: "articoli.html", k: "articoli guide approfondimenti"},
+      {t: "Glossario senza gergo", d: "Inflazione, interesse composto, diversificazione, TER, BTP ed ETF.", u: "glossario.html", k: "glossario inflazione ter btp etf tasso fisso variabile significato"},
+      {t: "Risorse gratuite", d: "Checklist dei 5 passi e foglio budget mensile da scaricare.", u: "risorse.html", k: "risorse gratis checklist pdf excel foglio budget scaricare"},
+      {t: "Livello avanzato", d: "Per chi ha già le basi e vuole approfondire.", u: "livello-avanzato.html", k: "avanzato approfondire"}
+    ];
+    function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function render(q) {
+      var nq = norm(q).trim();
+      if (nq.length < 2) { box.classList.remove("open"); box.innerHTML = ""; return; }
+      var words = nq.split(/\s+/);
+      var hits = index.filter(function (it) {
+        var hay = norm(it.t + " " + it.d + " " + it.k);
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      }).slice(0, 8);
+      if (!hits.length) {
+        box.innerHTML = '<div class="pdr-search-empty">Nessun risultato per “' + q.replace(/</g, "&lt;") + '”. Prova con “fondo di emergenza”, “PAC” o “ETF”.</div>';
+      } else {
+        box.innerHTML = hits.map(function (it) {
+          return '<a href="' + it.u + '" role="option">' + it.t + '<small>' + it.d + '</small></a>';
+        }).join("");
+      }
+      box.classList.add("open");
+    }
+    input.addEventListener("input", function () { render(input.value); });
+    input.addEventListener("focus", function () { if (input.value) render(input.value); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".pdr-search")) box.classList.remove("open"); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") { box.classList.remove("open"); input.blur(); } });
+  })();
+  </script>
 </body>
 </html>
