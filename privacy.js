@@ -85,20 +85,58 @@
     var button = event.target.closest("[data-load-tradingview]");
     if (!button) return;
     if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus(); return; }
-    if (window.__pdrTradingViewLoaded) return;
-    window.__pdrTradingViewLoaded = true;
+    if (window.__pdrTradingViewLoaded || window.__pdrTradingViewLoading) return;
     var container = document.querySelector("[data-tradingview-container]");
+    var status = container.querySelector("[data-tradingview-status]");
     var script = document.createElement("script");
     script.type = "module";
     script.src = "https://widgets.tradingview-widget.com/w/it/tv-screener.js";
-    container.before(script);
-    var widget = document.createElement("tv-screener");
-    widget.setAttribute("screener-type", "stock");
-    widget.setAttribute("market", "europe");
-    widget.setAttribute("columns", "margins,balance_sheet,valuation,income_statement");
-    widget.setAttribute("screen", "most_capitalized");
-    container.replaceChildren(widget);
+    window.__pdrTradingViewLoading = true;
     button.disabled = true;
-    button.textContent = "Screener caricato";
+    button.textContent = "Caricamento dello screener…";
+    status.textContent = "Connessione a TradingView in corso…";
+
+    var failed = false;
+    var timeout = window.setTimeout(showFailure, 15000);
+    function showFailure() {
+      if (failed || window.__pdrTradingViewLoaded) return;
+      failed = true;
+      window.clearTimeout(timeout);
+      window.__pdrTradingViewLoading = false;
+      button.disabled = false;
+      button.textContent = "Riprova a caricare lo screener";
+      status.textContent = "TradingView non ha risposto. Controlla la connessione oppure apri il suo screener in una nuova scheda.";
+      var fallback = document.createElement("a");
+      fallback.href = "https://www.tradingview.com/screener/";
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.textContent = "Apri TradingView Screener ↗";
+      status.appendChild(document.createTextNode(" "));
+      status.appendChild(fallback);
+      script.remove();
+    }
+    script.addEventListener("error", showFailure, { once: true });
+    script.addEventListener("load", function () {
+      if (!window.customElements || !window.customElements.whenDefined) {
+        showFailure();
+        return;
+      }
+      window.customElements.whenDefined("tv-screener").then(function () {
+        if (failed) return;
+        window.clearTimeout(timeout);
+        var widget = document.createElement("tv-screener");
+        widget.setAttribute("screener-type", "stock");
+        widget.setAttribute("market", "europe");
+        widget.setAttribute("columns", "overview");
+        widget.setAttribute("screen", "most_capitalized");
+        widget.setAttribute("theme", "dark");
+        widget.setAttribute("locale", "it");
+        container.replaceChildren(widget);
+        window.__pdrTradingViewLoaded = true;
+        window.__pdrTradingViewLoading = false;
+        button.textContent = "Screener caricato";
+      }).catch(showFailure);
+    }, { once: true });
+    document.head.appendChild(script);
   });
 })();

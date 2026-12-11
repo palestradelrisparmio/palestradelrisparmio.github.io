@@ -164,17 +164,29 @@ h3 { font-size: 1.1rem; }
 .tradingview-screener-container {
   position: relative;
   left: 50%;
-  width: min(1120px, calc(100vw - 32px));
-  height: clamp(720px, 82vh, 900px);
+  width: min(1440px, calc(100vw - 32px));
+  max-width: calc(100vw - 24px);
   margin-block: 20px;
   transform: translateX(-50%);
 }
-.tradingview-screener-container tv-screener {
+.tradingview-screener-frame {
+  width: 100%;
+  min-width: 0;
+  height: clamp(720px, 82vh, 960px);
+  height: clamp(720px, 82svh, 960px);
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(11, 28, 52, .9);
+}
+.tradingview-screener-frame tv-screener {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
-.screener-fallback { padding: 18px; }
+.screener-fallback { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: rgba(11, 28, 52, .9); }
 .glossary-list { display: grid; gap: 12px; margin: 24px 0; }
 .glossary-list > div { padding: 15px 17px; border: 1px solid var(--border); border-radius: 12px; background: rgba(11, 28, 52, .9); scroll-margin-top: 18px; }
 .glossary-list dt { color: #86efac; font-weight: 800; font-size: 1.05rem; }
@@ -200,7 +212,11 @@ button, input[type="button"], input[type="submit"] { min-height: 44px; }
   .table-scroll { margin-inline: -2px; }
   .tradingview-screener-container {
     width: calc(100vw - 24px);
-    height: 640px;
+    max-width: calc(100vw - 24px);
+  }
+  .tradingview-screener-frame {
+    height: clamp(620px, 82vh, 760px);
+    height: clamp(620px, 82svh, 760px);
   }
   .page-grid.two { grid-template-columns: 1fr; }
   .main-nav { gap: 10px 14px; }

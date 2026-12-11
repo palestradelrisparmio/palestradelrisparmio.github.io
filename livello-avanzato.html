@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/livello-avanzato.png" />
   <meta name="twitter:title" content="Guida avanzata: rischio e screener | Palestra del Risparmio" />
   <meta name="twitter:description" content="Un approfondimento per chi ha già solide fondamenta: rischio, rendimento potenziale, portafoglio core-satellite e screener." />
-  <link rel="stylesheet" href="articolo.css?v=3f90b3d" />
+  <link rel="stylesheet" href="articolo.css?v=4c2b9e1" />
   <link rel="stylesheet" href="accessibilita.css" />
   <script type="application/ld+json">
   {
@@ -104,7 +104,7 @@
       </ul>
 
       <h2>Screener TradingView: uso e limiti</h2>
-      <p>Lo screener qui sotto è impostato sul mercato azionario europeo. Le colonne evidenziano redditività, debito, multipli e dati di conto economico e stato patrimoniale, da usare come spunti di analisi. Non sono soglie automatiche: per impostare filtri numerici occorre scegliere valori e intervalli, che dipendono da settore e contesto. La copertura e la tempestività variano per borsa: TradingView indica, per esempio, dati di fine giornata (EOD) per MIL (Borsa Italiana). Verifica sempre mercato, valuta e ritardi mostrati dal widget.</p>
+      <p>Lo screener qui sotto è impostato sul mercato azionario europeo con la vista Overview, più adatta a uno spazio responsive. Puoi cambiare vista, colonne e filtri dai comandi dello screener, quando disponibili. La copertura e la tempestività variano per borsa: TradingView indica, per esempio, dati di fine giornata (EOD) per MIL (Borsa Italiana). Verifica sempre mercato, valuta e ritardi mostrati dal widget.</p>
       <p>Questa pagina è un approfondimento separato dal percorso per principianti. Lo screener e i widget servono a esplorare dati, non a suggerire cosa comprare: non sostituiscono il metodo passivo a tappe, la valutazione dei propri obiettivi o una consulenza professionale quando necessaria.</p>
       <div class="answer">
         <strong>Trasparenza e attribuzione</strong>
@@ -112,9 +112,11 @@
       </div>
       <p>Lo Screener qui sotto è configurato per l'area europea, con colonne fondamentali e schermata “più capitalizzate”. I criteri elencati sopra aiutano a leggere i dati, ma non costituiscono una formula di selezione né una raccomandazione. I dati possono essere ritardati e la valuta dipende dalla quotazione; controlla la borsa di ciascun titolo e le condizioni indicate da TradingView.</p>
       <div class="tradingview-screener-container">
-        <p>Il widget è fornito da TradingView. Se lo carichi, TradingView riceve dati tecnici come l’indirizzo IP e la pagina di provenienza.</p>
+        <p>Il widget è fornito da TradingView. Se lo carichi, TradingView riceve dati tecnici come l’indirizzo IP e la pagina di provenienza. Il riquadro adatta la larghezza allo schermo; i comandi possono variare sui dispositivi mobili.</p>
         <button type="button" class="button-link" data-load-tradingview>Carica lo screener TradingView</button>
-        <div data-tradingview-container></div>
+        <div class="tradingview-screener-frame" data-tradingview-container role="region" aria-label="Screener azionario TradingView">
+          <p class="screener-fallback" data-tradingview-status aria-live="polite">Lo screener viene caricato solo dopo la tua richiesta e il consenso ai servizi esterni.</p>
+        </div>
       </div>
       <div class="download-row">
         <a class="button-link" href="https://www.tradingview.com/widget-docs/widgets/screeners/screener/" target="_blank" rel="noopener noreferrer">Apri il configuratore ufficiale</a>

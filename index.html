@@ -664,10 +664,27 @@
     .home-clock-time { display: grid; gap: 2px; }
     .home-clock-date { color: var(--muted); font-size: .9rem; }
     .home-clock-time time { color: var(--text); font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .home-ticker { display: flex; flex: 1 1 40%; min-width: 0; align-items: center; gap: 10px; order: 2; }
+    .ticker-label { flex: 0 0 auto; color: var(--green-light); font-size: .76rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .ticker-window { min-width: 0; flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+    .ticker-track { display: flex; width: max-content; animation: dailyTickerScroll 52s linear infinite; }
+    .ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 28px; padding-right: 28px; }
+    .home-ticker.is-paused .ticker-track { animation-play-state: paused; }
+    .ticker-item { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-size: .83rem; text-decoration: none; white-space: nowrap; }
+    .ticker-item:hover { color: var(--green-light); text-decoration: underline; }
+    .ticker-kind { color: var(--gold); font-size: .67rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+    .ticker-separator { color: var(--muted); }
+    .ticker-license { flex: 0 0 auto; color: var(--muted); font-size: .67rem; white-space: nowrap; }
+    .ticker-toggle { flex: 0 0 auto; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; }
+    .ticker-toggle:hover { color: var(--text); border-color: var(--green-light); }
+    @keyframes dailyTickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker-window { overflow-x: auto; mask-image: none; } }
     .home-weather { display: grid; justify-items: end; gap: 5px; }
     .home-weather button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--green-light); border-radius: 999px; background: rgba(74,222,128,.1); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
     .home-weather button:hover { background: rgba(74,222,128,.2); }
     .home-weather-status { margin: 0; color: var(--muted); font-size: .85rem; text-align: right; }
+    .weather-result { display: flex; align-items: center; justify-content: flex-end; gap: 8px; max-width: 290px; }
+    .weather-icon { min-width: 1.65em; color: var(--text); font-size: 1.65rem; line-height: 1; text-align: center; }
     .home-weather-credit { color: var(--muted); font-size: .72rem; }
     .news-section { padding-top: 38px; }
     .news-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 14px; }
@@ -736,7 +753,8 @@
       min-height: 190px;
       object-fit: cover;
     }
-    .comparison-visual { min-height: 190px; background: radial-gradient(ellipse at 30% 35%, rgba(74,222,128,.36), transparent 58%), linear-gradient(135deg, #0b2940, #071628); }
+    .comparison-visual { display: grid; min-height: 190px; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 30% 35%, rgba(74,222,128,.36), transparent 58%), linear-gradient(135deg, #0b2940, #071628); }
+    .comparison-visual svg { display: block; width: min(90%, 300px); max-height: 205px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.24)); }
 
     .comparison-copy {
       align-self: center;
@@ -1345,7 +1363,10 @@
     }
 
     @media (max-width: 720px) {
-      .home-clock { align-items: flex-start; }
+      .home-clock { align-items: flex-start; flex-wrap: wrap; }
+      .home-ticker { flex-basis: 100%; order: 3; }
+      .home-clock-time { order: 1; }
+      .home-weather { order: 2; margin-left: auto; }
       section { padding: 48px 0; }
       .mission-section { padding: 36px 0 8px; }
       .mission-card { grid-template-columns: 1fr; }
@@ -1616,9 +1637,14 @@
         <span class="home-clock-date" id="homeDate"></span>
         <time id="homeTime" aria-label="Ora italiana"></time>
       </div>
+      <div class="home-ticker" id="dailyTicker" aria-label="Eventi economici e notizie rapide">
+        <span class="ticker-label">Agenda e news</span>
+        <div class="ticker-window" id="tickerWindow"><div class="ticker-track" id="dailyTickerTrack"><div class="ticker-group"><span class="ticker-item">Caricamento degli aggiornamenti della giornata…</span></div></div></div>
+        <button class="ticker-toggle" id="tickerToggle" type="button" aria-pressed="false" aria-controls="tickerWindow">Pausa</button>
+      </div>
       <div class="home-weather">
         <button id="weatherButton" type="button">Mostra il meteo locale</button>
-        <p class="home-weather-status" id="weatherStatus" aria-live="polite">La posizione viene richiesta solo se premi il pulsante.</p>
+        <p class="weather-result" aria-live="polite"><span class="weather-icon" id="weatherIcon" aria-hidden="true"></span><span class="home-weather-status" id="weatherStatus">La posizione viene richiesta solo se premi il pulsante.</span></p>
         <a class="home-weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden id="weatherCredit">Dati meteo: Open-Meteo</a>
       </div>
     </section>
@@ -1762,14 +1788,37 @@
       </div>
       <div class="container hero-comparison" aria-label="Il parallelo tra allenamento e risparmio">
         <article class="glass-card comparison-card">
-          <div class="comparison-visual" aria-hidden="true"></div>
+          <div class="comparison-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle cx="160" cy="105" r="78" fill="#4ADE80" fill-opacity=".08"/>
+              <path d="M91 72h138M91 138h138" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/>
+              <path d="M116 51v108M204 51v108" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round"/>
+              <path d="M101 67v78M219 67v78" stroke="#4ADE80" stroke-width="9" stroke-linecap="round"/>
+              <path d="M160 65c-15 0-27 12-27 27v18l-22 24c-4 5-1 13 6 13h54l19-20-10-28c-4-11-9-34-20-34Z" fill="#38BDF8" stroke="#BAE6FD" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="161" cy="49" r="15" fill="#FBBF24"/>
+              <path d="m155 138-18 25m49-25 16 24" stroke="#FBBF24" stroke-width="9" stroke-linecap="round"/>
+              <path d="M106 176h108" stroke="#4ADE80" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="comparison-copy">
             <h2>In palestra: progressi un allenamento alla volta</h2>
             <p>La crescita muscolare richiede esercizio regolare, pazienza e recupero. Non arriva con una sola seduta: si costruisce ripetendo buone abitudini e aumentando gradualmente l'impegno.</p>
           </div>
         </article>
         <article class="glass-card comparison-card">
-          <div class="comparison-visual" aria-hidden="true"></div>
+          <div class="comparison-visual" aria-hidden="true">
+            <svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle cx="160" cy="105" r="78" fill="#38BDF8" fill-opacity=".08"/>
+              <path d="M83 112c0-15 12-27 27-27h90c20 0 37 16 37 36v20H83v-29Z" fill="#F472B6" stroke="#FBCFE8" stroke-width="4"/>
+              <path d="M109 87c5-18 24-29 44-25 17 3 28 16 30 33" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="218" cy="119" r="4" fill="#0F172A"/>
+              <path d="M83 126h-15c-10 0-18-8-18-18v-8" stroke="#F472B6" stroke-width="9" stroke-linecap="round"/>
+              <path d="M101 140v18m102-18v18" stroke="#FBCFE8" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="128" cy="75" rx="13" ry="8" fill="#FBBF24"/><path d="M115 75v8c0 5 6 9 13 9s13-4 13-9v-8" fill="#F59E0B" stroke="#FDE68A" stroke-width="3"/>
+              <ellipse cx="166" cy="57" rx="13" ry="8" fill="#FBBF24"/><path d="M153 57v8c0 5 6 9 13 9s13-4 13-9v-8" fill="#F59E0B" stroke="#FDE68A" stroke-width="3"/>
+              <path d="M100 169h111" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="comparison-copy">
             <h2>Nel risparmio: risultati versamento dopo versamento</h2>
             <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
@@ -1783,8 +1832,8 @@
         <div class="section-head">
           <span class="section-eyebrow">Fonti giornalistiche</span>
           <h2 class="section-title" id="news-title">Economia e finanza: le ultime notizie</h2>
-          <p class="section-desc">Titoli e collegamenti alle fonti originali. Mostriamo solo pagine per cui il controllo automatico rileva un articolo completo e accessibile senza abbonamento.</p>
-          <p class="home-weather-credit">Fonti attive: <a href="https://www.repubblica.it/static/servizi/rss/index.html" target="_blank" rel="noopener noreferrer">la Repubblica</a> e <a href="https://www.ilsole24ore.com/rss/" target="_blank" rel="noopener noreferrer">Il Sole 24 Ore</a>. <a href="https://www.ansa.it/sito/static/ansa_rss.html" target="_blank" rel="noopener noreferrer">ANSA è esclusa</a>: le condizioni RSS non autorizzano la pubblicazione web dei titoli senza permesso.</p>
+          <p class="section-desc">Massimo 9 titoli per aggiornamento, con link alle fonti. Le testate sono verificate per accessibilità gratuita e completezza; i contenuti Istat sono riutilizzati con attribuzione CC BY 4.0.</p>
+          <p class="home-weather-credit">Fonti attive: <a href="https://www.repubblica.it/static/servizi/rss/index.html" target="_blank" rel="noopener noreferrer">la Repubblica</a>, <a href="https://www.ilsole24ore.com/rss/" target="_blank" rel="noopener noreferrer">Il Sole 24 Ore</a> e <a href="https://www.istat.it/altri-servizi/feed-rss/" target="_blank" rel="noopener noreferrer">Istat (feed su famiglie e condizioni economiche)</a>. Istat rilascia i contenuti del sito con licenza <a href="https://www.istat.it/note-legali/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://www.ansa.it/sito/static/ansa_rss.html" target="_blank" rel="noopener noreferrer">ANSA è esclusa</a>: le condizioni RSS non autorizzano la pubblicazione web dei titoli senza permesso.</p>
         </div>
         <div id="economicNews" class="news-grid" aria-live="polite"><p class="youtube-status">Caricamento delle notizie…</p></div>
         <p class="home-weather-credit" id="newsUpdated"></p>
@@ -1795,7 +1844,7 @@
       <p class="section-eyebrow">Notizia e fonte</p>
       <h2 id="newsDialogTitle"></h2>
       <p class="news-dialog-meta" id="newsDialogMeta"></p>
-      <p>Il titolo è mostrato con attribuzione alla testata. Per leggere il testo completo consulta la pagina originale.</p>
+      <p id="newsDialogAttribution"></p>
       <div class="news-dialog-actions">
         <a class="news-dialog-source" id="newsDialogSource" href="#" target="_blank" rel="noopener noreferrer"></a>
         <button class="news-dialog-close" id="newsDialogClose" type="button">Resta nella home</button>
