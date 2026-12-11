@@ -35,8 +35,8 @@
     }
     document.documentElement.dataset.externalContent = choice.external ? "allowed" : "blocked";
     document.querySelectorAll("img[data-external-src]").forEach(function (image) {
-      if (choice.external) image.src = image.dataset.externalSrc;
-      else if (image.src) image.removeAttribute("src");
+      if (choice.external && image.complete && image.naturalWidth === 0) image.src = image.dataset.externalSrc;
+      else if (!choice.external && image.src.indexOf("i.ytimg.com") >= 0) image.src = image.dataset.localSrc;
     });
   }
   function hideBanner() { var banner = document.getElementById("privacyBanner"); if (banner) banner.hidden = true; }
@@ -63,7 +63,7 @@
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "privacyTitle");
   banner.hidden = true;
-  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Le miniature YouTube e il widget TradingView possono contattare i rispettivi fornitori; il video YouTube si carica solo quando lo selezioni. Puoi rifiutare o modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Contenuti esterni</strong> — miniature YouTube e widget TradingView. Il widget si carica solo su tua richiesta.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Il widget TradingView e la richiesta meteo inviano dati tecnici ai rispettivi fornitori; il meteo invia le coordinate solo dopo la tua autorizzazione alla posizione. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView e meteo Open-Meteo. I video YouTube si aprono solo se li selezioni.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
   document.body.appendChild(banner);
   var manage = document.createElement("button");
   manage.type = "button";

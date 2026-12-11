@@ -660,6 +660,31 @@
     .youtube-player iframe { display: block; width: 100%; height: 100%; border: 0; }
     .youtube-dialog-fallback { margin: 10px 0 2px; color: var(--muted); font-size: .9rem; }
     .youtube-status { color: var(--muted); }
+    .home-clock { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 16px auto 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(6,20,38,.78); box-shadow: var(--shadow-3d); }
+    .home-clock-time { display: grid; gap: 2px; }
+    .home-clock-date { color: var(--muted); font-size: .9rem; }
+    .home-clock-time time { color: var(--text); font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .home-weather { display: grid; justify-items: end; gap: 5px; }
+    .home-weather button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--green-light); border-radius: 999px; background: rgba(74,222,128,.1); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+    .home-weather button:hover { background: rgba(74,222,128,.2); }
+    .home-weather-status { margin: 0; color: var(--muted); font-size: .85rem; text-align: right; }
+    .home-weather-credit { color: var(--muted); font-size: .72rem; }
+    .news-section { padding-top: 38px; }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 14px; }
+    .news-card { display: grid; gap: 9px; min-height: 145px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(6,20,38,.78); box-shadow: var(--shadow-3d); }
+    .news-card a { color: var(--text); font-weight: 750; line-height: 1.45; text-decoration: none; }
+    .news-card a:hover { color: var(--green-light); text-decoration: underline; }
+    .news-open { padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 750; line-height: 1.45; text-align: left; cursor: pointer; }
+    .news-open:hover { color: var(--green-light); text-decoration: underline; }
+    .news-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .82rem; }
+    .news-source { color: var(--green-light); font-weight: 700; }
+    .news-dialog { width: min(620px, calc(100vw - 28px)); padding: 24px; border: 1px solid var(--border); border-radius: 18px; background: #061426; color: var(--text); box-shadow: var(--shadow-3d); }
+    .news-dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(4px); }
+    .news-dialog h2 { margin: 10px 0; line-height: 1.35; }
+    .news-dialog-meta { color: var(--muted); font-size: .9rem; }
+    .news-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; }
+    .news-dialog-close { padding: 10px 15px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+    .news-dialog-source { color: var(--green-light); font-weight: 700; }
 
     .home-page-card {
       display: block;
@@ -1320,6 +1345,7 @@
     }
 
     @media (max-width: 720px) {
+      .home-clock { align-items: flex-start; }
       section { padding: 48px 0; }
       .mission-section { padding: 36px 0 8px; }
       .mission-card { grid-template-columns: 1fr; }
@@ -1336,6 +1362,10 @@
     }
 
     @media (max-width: 520px) {
+      .home-clock { gap: 8px; padding: 12px; }
+      .home-clock-time time { font-size: 1.15rem; }
+      .home-weather button { font-size: .8rem; }
+      .home-weather-status { max-width: 175px; }
       .nav-inner { min-height: 66px; }
       .navbar .brand { gap: 8px; font-size: 0.98rem; }
       .navbar .brand svg { width: 36px; height: 36px; }
@@ -1580,6 +1610,20 @@
     </div>
   </header>
 
+  <div class="container">
+    <section class="home-clock" aria-label="Data, ora e previsioni meteo">
+      <div class="home-clock-time">
+        <span class="home-clock-date" id="homeDate"></span>
+        <time id="homeTime" aria-label="Ora italiana"></time>
+      </div>
+      <div class="home-weather">
+        <button id="weatherButton" type="button">Mostra il meteo locale</button>
+        <p class="home-weather-status" id="weatherStatus" aria-live="polite">La posizione viene richiesta solo se premi il pulsante.</p>
+        <a class="home-weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden id="weatherCredit">Dati meteo: Open-Meteo</a>
+      </div>
+    </section>
+  </div>
+
   <main>
     <!-- ======================================================================
          2. HERO BANNER 3D
@@ -1733,6 +1777,30 @@
         </article>
       </div>
     </section>
+
+    <section class="news-section" id="news-economia" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Fonti giornalistiche</span>
+          <h2 class="section-title" id="news-title">Economia e finanza: le ultime notizie</h2>
+          <p class="section-desc">Titoli e collegamenti alle fonti originali. Mostriamo solo pagine per cui il controllo automatico rileva un articolo completo e accessibile senza abbonamento.</p>
+          <p class="home-weather-credit">Fonti attive: <a href="https://www.repubblica.it/static/servizi/rss/index.html" target="_blank" rel="noopener noreferrer">la Repubblica</a> e <a href="https://www.ilsole24ore.com/rss/" target="_blank" rel="noopener noreferrer">Il Sole 24 Ore</a>. <a href="https://www.ansa.it/sito/static/ansa_rss.html" target="_blank" rel="noopener noreferrer">ANSA è esclusa</a>: le condizioni RSS non autorizzano la pubblicazione web dei titoli senza permesso.</p>
+        </div>
+        <div id="economicNews" class="news-grid" aria-live="polite"><p class="youtube-status">Caricamento delle notizie…</p></div>
+        <p class="home-weather-credit" id="newsUpdated"></p>
+      </div>
+    </section>
+
+    <dialog class="news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+      <p class="section-eyebrow">Notizia e fonte</p>
+      <h2 id="newsDialogTitle"></h2>
+      <p class="news-dialog-meta" id="newsDialogMeta"></p>
+      <p>Il titolo è mostrato con attribuzione alla testata. Per leggere il testo completo consulta la pagina originale.</p>
+      <div class="news-dialog-actions">
+        <a class="news-dialog-source" id="newsDialogSource" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button class="news-dialog-close" id="newsDialogClose" type="button">Resta nella home</button>
+      </div>
+    </dialog>
 
     <section class="mission-section" aria-labelledby="mission-title">
       <div class="container">
@@ -3471,8 +3539,14 @@
             var thumbnail = document.createElement("span");
             thumbnail.className = "video-thumb";
             var image = document.createElement("img");
+            image.dataset.localSrc = "/images/youtube/" + video.id + ".jpg";
             image.dataset.externalSrc = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
-            if (document.documentElement.dataset.externalContent === "allowed") image.src = image.dataset.externalSrc;
+            image.src = image.dataset.localSrc;
+            image.addEventListener("error", function () {
+              if (document.documentElement.dataset.externalContent === "allowed") {
+                image.src = image.dataset.externalSrc;
+              }
+            }, { once: true });
             image.alt = "Anteprima del video: " + button.dataset.videoTitle;
             image.loading = "lazy";
             image.decoding = "async";
@@ -3496,6 +3570,7 @@
   </script>
   <script src="accessibilita.js"></script>
   <script src="/pwa.js"></script>
+  <script src="/home-widgets.js"></script>
   <script src="/privacy.js"></script>
 </body>
 </html>

@@ -13,15 +13,17 @@ permissions:
   pages: write
 
 concurrency:
-  group: update-youtube-videos
+  group: update-homepage-data
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out site
+      - name: Check out current main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,7 +33,7 @@ jobs:
       - name: Install YouTube extractor
         run: python -m pip install --upgrade yt-dlp
 
-      - name: Read latest channel videos
+      - name: Read latest channel videos and save thumbnails locally
         run: python scripts/update_youtube_videos.py
 
       - name: Publish changed video list
@@ -39,15 +41,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- videos.json; then
-            echo "No video changes to commit."
+          git add videos.json images/youtube/
+          if git diff --cached --quiet -- videos.json images/youtube/; then
+            echo "No video or thumbnail changes to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json
-          git commit -m "Update YouTube videos on homepage"
+          git commit -m "Update homepage YouTube videos and thumbnails"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

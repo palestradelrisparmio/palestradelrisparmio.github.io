@@ -5,6 +5,8 @@ import json
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 
@@ -12,16 +14,61 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "videos.json"
 CHANNEL_VIDEOS = "https://www.youtube.com/@PalestradelRisparmio/videos"
 LIMIT = 6
+FETCH_LIMIT = 18
+THUMBNAIL_DIR = ROOT / "images" / "youtube"
+
+
+def thumbnail_dimensions(data: bytes) -> tuple[int, int] | None:
+    """Read JPEG dimensions without adding an image library dependency."""
+    if not data.startswith(b"\xff\xd8"):
+        return None
+    index = 2
+    while index + 9 < len(data):
+        if data[index] != 0xFF:
+            index += 1
+            continue
+        marker = data[index + 1]
+        index += 2
+        if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+            continue
+        if index + 2 > len(data):
+            break
+        segment_length = int.from_bytes(data[index:index + 2], "big")
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            height = int.from_bytes(data[index + 3:index + 5], "big")
+            width = int.from_bytes(data[index + 5:index + 7], "big")
+            return width, height
+        index += segment_length
+    return None
+
+
+def save_thumbnail(video_id: str) -> str:
+    THUMBNAIL_DIR.mkdir(parents=True, exist_ok=True)
+    output = THUMBNAIL_DIR / f"{video_id}.jpg"
+    for quality in ("maxresdefault", "sddefault", "hqdefault"):
+        request = urllib.request.Request(
+            f"https://i.ytimg.com/vi/{video_id}/{quality}.jpg",
+            headers={"User-Agent": "PalestraDelRisparmioVideoUpdater/1.0"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                data = response.read(2_000_001)
+        except (urllib.error.URLError, TimeoutError):
+            continue
+        dimensions = thumbnail_dimensions(data)
+        if dimensions and dimensions[0] >= 320 and dimensions[1] >= 180:
+            output.write_bytes(data)
+            return f"/images/youtube/{video_id}.jpg"
+    raise RuntimeError(f"Could not retrieve a valid thumbnail for {video_id}; keeping the previous list.")
 
 
 def main() -> int:
     result = subprocess.run(
         [
             "yt-dlp",
-            "--flat-playlist",
             "--dump-single-json",
             "--playlist-end",
-            str(LIMIT),
+            str(FETCH_LIMIT),
             CHANNEL_VIDEOS,
         ],
         check=True,
@@ -40,7 +87,7 @@ def main() -> int:
                 "id": video_id,
                 "title": entry.get("title") or "Video di Palestra del Risparmio",
                 "url": f"https://www.youtube.com/watch?v={video_id}",
-                "thumbnail": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+                "thumbnail": "",
                 "published": entry.get("upload_date") or "",
             }
         )
@@ -52,6 +99,9 @@ def main() -> int:
 
     if not videos:
         raise RuntimeError("YouTube returned no valid public videos; keeping the current list.")
+
+    for video in videos:
+        video["thumbnail"] = save_thumbnail(video["id"])
 
     payload = json.dumps({"videos": videos}, ensure_ascii=False, indent=2) + "\n"
     old_payload = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
