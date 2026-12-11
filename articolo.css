@@ -228,3 +228,17 @@ button, input[type="button"], input[type="submit"] { min-height: 44px; }
   html { scroll-behavior: auto; }
   .card-illustration svg { animation: none; }
 }
+
+/* Piè di pagina a 3 colonne (stesso su tutto il sito) */
+.arc-footer { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding: 36px 0 28px; background: rgba(2,12,36,.55); }
+.arc-footer-grid { display: grid; grid-template-columns: 1fr 1.4fr .8fr; gap: 28px; text-align: left; }
+.arc-footer h2 { font-size: 1rem; margin: 0 0 8px; color: #fff; }
+.arc-footer p { color: var(--muted); font-size: .88rem; line-height: 1.6; margin: 0 0 8px; }
+.arc-footer-brand { font-weight: 800; font-size: 1.05rem; color: #fff; }
+.arc-footer a { color: #4ADE80; text-decoration: none; }
+.arc-footer a:hover { text-decoration: underline; }
+.arc-footer nav a { display: block; padding: 3px 0; color: var(--text); }
+.arc-disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; margin-top: 20px; }
+@media (max-width: 720px) {
+  .arc-footer-grid { grid-template-columns: 1fr; gap: 20px; }
+}
