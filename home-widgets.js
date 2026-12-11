@@ -12,20 +12,27 @@
   // aggiungono librerie né richieste esterne: i dati restano quelli di Open-Meteo.
   var weatherStyle = document.createElement("style");
   weatherStyle.textContent = [
-    ".weather-icon{display:inline-flex;width:56px;height:56px;flex:0 0 auto;vertical-align:middle}",
-    ".weather-icon svg{width:100%;height:100%;overflow:visible}",
-    ".wx-sun-rays{transform-origin:32px 26px;animation:pdr-sun-spin 24s linear infinite}",
+    ".weather-result .weather-icon{display:inline-flex;width:52px;height:52px;min-width:52px;flex:0 0 auto;vertical-align:middle;font-size:0;line-height:0}",
+    ".weather-result .weather-icon svg{width:52px;height:52px;overflow:visible}",
+    ".home-clock{flex-wrap:wrap}",
+    ".weather-result{max-width:380px;flex:1 1 280px}",
+    ".home-weather-status{max-width:300px;text-align:right;overflow-wrap:break-word}",
+    ".home-ticker{flex:1 1 320px;min-width:0}",
+    ".wx-sun-rays{transform-box:fill-box;transform-origin:center;animation:pdr-sun-spin 10s linear infinite}",
+    ".wx-sun-core{transform-box:fill-box;transform-origin:center;animation:pdr-sun-pulse 2.5s ease-in-out infinite}",
+    ".wx-cloud,.wx-cloud-slow,.wx-drop,.wx-flake,.wx-fog,.wx-bolt{transform-box:fill-box}",
     ".wx-cloud{animation:pdr-drift 4s ease-in-out infinite}",
     ".wx-cloud-slow{animation:pdr-drift 6s ease-in-out infinite}",
-    ".wx-drop{animation:pdr-rain 1.4s ease-in infinite}",
-    ".wx-drop:nth-child(2){animation-delay:.45s}",
-    ".wx-drop:nth-child(3){animation-delay:.9s}",
-    ".wx-flake{animation:pdr-snow 2.2s linear infinite}",
-    ".wx-flake:nth-child(2){animation-delay:.7s}",
-    ".wx-flake:nth-child(3){animation-delay:1.4s}",
+    ".wx-drop{animation:pdr-rain 1.2s ease-in infinite}",
+    ".wx-drop:nth-child(2){animation-delay:.4s}",
+    ".wx-drop:nth-child(3){animation-delay:.8s}",
+    ".wx-flake{animation:pdr-snow 2s linear infinite}",
+    ".wx-flake:nth-child(2){animation-delay:.65s}",
+    ".wx-flake:nth-child(3){animation-delay:1.3s}",
     ".wx-fog{animation:pdr-fog 3.5s ease-in-out infinite}",
-    ".wx-bolt{animation:pdr-flash 2.4s ease-in-out infinite}",
+    ".wx-bolt{animation:pdr-flash 2s ease-in-out infinite}",
     "@keyframes pdr-sun-spin{to{transform:rotate(360deg)}}",
+    "@keyframes pdr-sun-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}",
     "@keyframes pdr-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}",
     "@keyframes pdr-rain{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}",
     "@keyframes pdr-snow{0%{transform:translateY(0) rotate(0deg);opacity:0}30%{opacity:1}100%{transform:translateY(8px) rotate(120deg);opacity:0}}",
@@ -69,7 +76,7 @@
   }
 
   function weatherScene(code, isDay) {
-    var sun = '<g class="wx-sun-rays" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="40" x2="32" y2="46"/><line x1="12" y1="26" x2="18" y2="26"/><line x1="46" y1="26" x2="52" y2="26"/><line x1="18" y1="12" x2="22" y2="16"/><line x1="42" y1="36" x2="46" y2="40"/><line x1="46" y1="12" x2="42" y2="16"/><line x1="18" y1="40" x2="22" y2="36"/></g><circle cx="32" cy="26" r="10" fill="#fbbf24"/>';
+    var sun = '<g class="wx-sun-rays" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="40" x2="32" y2="46"/><line x1="12" y1="26" x2="18" y2="26"/><line x1="46" y1="26" x2="52" y2="26"/><line x1="18" y1="12" x2="22" y2="16"/><line x1="42" y1="36" x2="46" y2="40"/><line x1="46" y1="12" x2="42" y2="16"/><line x1="18" y1="40" x2="22" y2="36"/></g><circle class="wx-sun-core" cx="32" cy="26" r="10" fill="#fbbf24"/>';
     var moon = '<path d="M40 8a20 20 0 1 0 8 36 16 16 0 0 1-8-36z" fill="#e2e8f0"/>';
     var cloud = '<g class="wx-cloud" fill="#e2e8f0"><ellipse cx="34" cy="42" rx="18" ry="10"/><ellipse cx="24" cy="38" rx="11" ry="8"/><ellipse cx="44" cy="38" rx="11" ry="8"/></g>';
     var cloudSmall = '<g class="wx-cloud-slow" fill="#cbd5e1"><ellipse cx="42" cy="44" rx="13" ry="7"/><ellipse cx="34" cy="41" rx="8" ry="6"/><ellipse cx="49" cy="41" rx="8" ry="6"/></g>';
@@ -118,7 +125,7 @@
         var low = data.daily && data.daily.temperature_2m_min && data.daily.temperature_2m_min[0];
         weatherIcon.innerHTML = weatherScene(current.weather_code, current.is_day);
         weatherIcon.setAttribute("aria-label", weatherDescription(current.weather_code));
-        weatherStatus.textContent = weatherDescription(current.weather_code) + ", " + Math.round(current.temperature_2m) + "°C (percepiti " + Math.round(current.apparent_temperature) + "°C); oggi " + Math.round(low) + "° / " + Math.round(high) + "°.";
+        weatherStatus.textContent = weatherDescription(current.weather_code) + ", " + Math.round(current.temperature_2m) + "°C · oggi " + Math.round(low) + "°–" + Math.round(high) + "°";
         weatherCredit.hidden = false;
         weatherButton.textContent = "Aggiorna il meteo";
       }).catch(function () {
