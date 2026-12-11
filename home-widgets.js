@@ -7,6 +7,34 @@
   var weatherIcon = document.getElementById("weatherIcon");
   var weatherCredit = document.getElementById("weatherCredit");
 
+  // Widget meteo animato: CSS iniettato qui, così non serve modificare index.html.
+  // Le animazioni sono solo CSS, rispettano prefers-reduced-motion e non
+  // aggiungono librerie né richieste esterne: i dati restano quelli di Open-Meteo.
+  var weatherStyle = document.createElement("style");
+  weatherStyle.textContent = [
+    ".weather-icon{display:inline-flex;width:56px;height:56px;flex:0 0 auto;vertical-align:middle}",
+    ".weather-icon svg{width:100%;height:100%;overflow:visible}",
+    ".wx-sun-rays{transform-origin:32px 26px;animation:pdr-sun-spin 24s linear infinite}",
+    ".wx-cloud{animation:pdr-drift 4s ease-in-out infinite}",
+    ".wx-cloud-slow{animation:pdr-drift 6s ease-in-out infinite}",
+    ".wx-drop{animation:pdr-rain 1.4s ease-in infinite}",
+    ".wx-drop:nth-child(2){animation-delay:.45s}",
+    ".wx-drop:nth-child(3){animation-delay:.9s}",
+    ".wx-flake{animation:pdr-snow 2.2s linear infinite}",
+    ".wx-flake:nth-child(2){animation-delay:.7s}",
+    ".wx-flake:nth-child(3){animation-delay:1.4s}",
+    ".wx-fog{animation:pdr-fog 3.5s ease-in-out infinite}",
+    ".wx-bolt{animation:pdr-flash 2.4s ease-in-out infinite}",
+    "@keyframes pdr-sun-spin{to{transform:rotate(360deg)}}",
+    "@keyframes pdr-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}",
+    "@keyframes pdr-rain{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}",
+    "@keyframes pdr-snow{0%{transform:translateY(0) rotate(0deg);opacity:0}30%{opacity:1}100%{transform:translateY(8px) rotate(120deg);opacity:0}}",
+    "@keyframes pdr-fog{0%,100%{transform:translateX(-3px);opacity:.6}50%{transform:translateX(3px);opacity:1}}",
+    "@keyframes pdr-flash{0%,55%,100%{opacity:0}60%,70%{opacity:1}}",
+    "@media (prefers-reduced-motion: reduce){.weather-icon svg *{animation:none !important}}"
+  ].join("\n");
+  document.head.appendChild(weatherStyle);
+
   function updateClock() {
     var now = new Date();
     dateNode.textContent = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
@@ -28,16 +56,39 @@
     return "condizioni variabili";
   }
 
-  function weatherSymbol(code) {
-    if (code === 0) return "☀️";
-    if ([1, 2].includes(code)) return "🌤️";
-    if (code === 3) return "☁️";
-    if ([45, 48].includes(code)) return "🌫️";
-    if ([51, 53, 55, 56, 57].includes(code)) return "🌦️";
-    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "🌧️";
-    if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️";
-    if ([95, 96, 99].includes(code)) return "⛈️";
-    return "🌡️";
+  function weatherCategory(code) {
+    if (code === 0) return "clear";
+    if ([1, 2].includes(code)) return "partly";
+    if (code === 3) return "overcast";
+    if ([45, 48].includes(code)) return "fog";
+    if ([51, 53, 55, 56, 57].includes(code)) return "drizzle";
+    if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "rain";
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
+    if ([95, 96, 99].includes(code)) return "storm";
+    return "unknown";
+  }
+
+  function weatherScene(code, isDay) {
+    var sun = '<g class="wx-sun-rays" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="12"/><line x1="32" y1="40" x2="32" y2="46"/><line x1="12" y1="26" x2="18" y2="26"/><line x1="46" y1="26" x2="52" y2="26"/><line x1="18" y1="12" x2="22" y2="16"/><line x1="42" y1="36" x2="46" y2="40"/><line x1="46" y1="12" x2="42" y2="16"/><line x1="18" y1="40" x2="22" y2="36"/></g><circle cx="32" cy="26" r="10" fill="#fbbf24"/>';
+    var moon = '<path d="M40 8a20 20 0 1 0 8 36 16 16 0 0 1-8-36z" fill="#e2e8f0"/>';
+    var cloud = '<g class="wx-cloud" fill="#e2e8f0"><ellipse cx="34" cy="42" rx="18" ry="10"/><ellipse cx="24" cy="38" rx="11" ry="8"/><ellipse cx="44" cy="38" rx="11" ry="8"/></g>';
+    var cloudSmall = '<g class="wx-cloud-slow" fill="#cbd5e1"><ellipse cx="42" cy="44" rx="13" ry="7"/><ellipse cx="34" cy="41" rx="8" ry="6"/><ellipse cx="49" cy="41" rx="8" ry="6"/></g>';
+    var drops = '<g class="wx-drops" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><line class="wx-drop" x1="24" y1="52" x2="24" y2="58"/><line class="wx-drop" x1="34" y1="52" x2="34" y2="58"/><line class="wx-drop" x1="44" y1="52" x2="44" y2="58"/></g>';
+    var flakes = '<g fill="#fff"><circle class="wx-flake" cx="24" cy="52" r="2.5"/><circle class="wx-flake" cx="34" cy="52" r="2.5"/><circle class="wx-flake" cx="44" cy="52" r="2.5"/></g>';
+    var fog = '<g class="wx-fog" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"><line x1="18" y1="52" x2="46" y2="52"/><line x1="22" y1="58" x2="50" y2="58"/></g>';
+    var bolt = '<path class="wx-bolt" d="M34 48l-6 10h5l-3 10 8-12h-5l3-8z" fill="#fbbf24"/>';
+    var category = weatherCategory(code);
+    var inner = "";
+    if (category === "clear") inner = isDay === 0 ? moon : sun;
+    else if (category === "partly") inner = (isDay === 0 ? moon : sun) + cloudSmall;
+    else if (category === "overcast") inner = cloud;
+    else if (category === "fog") inner = cloud + fog;
+    else if (category === "drizzle") inner = cloud + drops;
+    else if (category === "rain") inner = cloud + drops;
+    else if (category === "snow") inner = cloud + flakes;
+    else if (category === "storm") inner = cloud + bolt + drops;
+    else inner = cloud;
+    return '<svg viewBox="0 0 64 64" role="img" aria-label="' + weatherDescription(code) + '">' + inner + "</svg>";
   }
 
   weatherButton.addEventListener("click", function () {
@@ -57,7 +108,7 @@
       var latitude = position.coords.latitude;
       var longitude = position.coords.longitude;
       weatherStatus.textContent = "Carico le previsioni per la tua posizione…";
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&current=temperature_2m,apparent_temperature,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
       fetch(url).then(function (response) {
         if (!response.ok) throw new Error("meteo non disponibile");
         return response.json();
@@ -65,7 +116,7 @@
         var current = data.current;
         var high = data.daily && data.daily.temperature_2m_max && data.daily.temperature_2m_max[0];
         var low = data.daily && data.daily.temperature_2m_min && data.daily.temperature_2m_min[0];
-        weatherIcon.textContent = weatherSymbol(current.weather_code);
+        weatherIcon.innerHTML = weatherScene(current.weather_code, current.is_day);
         weatherIcon.setAttribute("aria-label", weatherDescription(current.weather_code));
         weatherStatus.textContent = weatherDescription(current.weather_code) + ", " + Math.round(current.temperature_2m) + "°C (percepiti " + Math.round(current.apparent_temperature) + "°C); oggi " + Math.round(low) + "° / " + Math.round(high) + "°.";
         weatherCredit.hidden = false;
