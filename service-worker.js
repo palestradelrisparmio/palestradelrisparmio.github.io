@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v18";
+var CACHE_NAME = "palestra-risparmio-v19";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -14,6 +14,8 @@ var APP_SHELL = [
   "/percorso-da-zero.html",
   "/privacy-cookie.html",
   "/agenda.json",
+  "/cosa-cambia.json",
+  "/archivio-cosa-cambia.html",
   "/rischio-e-diversificazione.html",
   "/risorse.html",
   "/risparmiare-o-investire.html",
@@ -86,7 +88,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  if (requestUrl.pathname === "/videos.json" || requestUrl.pathname === "/agenda.json") {
+  if (requestUrl.pathname === "/videos.json" || requestUrl.pathname === "/agenda.json" || requestUrl.pathname === "/cosa-cambia.json") {
     event.respondWith(
       fetch(request)
         .then(function (response) {

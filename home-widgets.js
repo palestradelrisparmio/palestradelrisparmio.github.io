@@ -296,15 +296,51 @@
     return null;
   }
   function renderCosaCambia(dateLabel, sourceTitle, sourceUrl, title, body, link, linkText) {
-    cosaCambia.innerHTML = '<article class="glass-card" style="padding:20px 22px">'
+    return '<article class="glass-card" style="padding:20px 22px">'
       + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(dateLabel) + '</time> · Fonte: <a href="' + sourceUrl + '" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">' + escapeHtml(sourceTitle) + '</a></p>'
       + '<h3 style="font-size:1.2rem;margin-bottom:10px">' + escapeHtml(title) + '</h3>'
       + '<p style="color:var(--muted);line-height:1.6">' + escapeHtml(body) + '</p>'
       + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="' + link + '" style="color:#4ADE80">' + escapeHtml(linkText) + '</a></p>'
       + '</article>';
   }
+  function formatItalianDate(isoDate) {
+    try {
+      return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
+    } catch (e) { return isoDate; }
+  }
+  // Rende fino a 3 voci dell'archivio (le più recenti per prime). Stesso
+  // commento che usava la voce singola: dipende solo dal tipo di evento.
+  function renderCosaCambiaList(entries) {
+    var html = "";
+    for (var i = 0; i < entries.length && i < 3; i++) {
+      var entry = entries[i];
+      var c = commentFor(entry.title);
+      if (c) {
+        html += renderCosaCambia(formatItalianDate(entry.date), entry.title, entry.url || "https://www.istat.it/", c.title, c.body, c.link, c.linkText);
+      } else {
+        html += renderCosaCambia(formatItalianDate(entry.date), entry.title, entry.url || "https://www.istat.it/", "Istat pubblica: " + entry.title, "Istat diffonde questo dato. Da solo non dice come devi gestire i tuoi soldi: è un'informazione di contesto. Quello che conta resta il budget mensile e la riserva per gli imprevisti.", "fondo-emergenza.html", "Vedi come costruire il fondo di emergenza →");
+      }
+    }
+    cosaCambia.innerHTML = html;
+  }
+  function commentPriority(title) {
+    var c = commentFor(title);
+    return c ? COMMENTS.indexOf(c) : COMMENTS.length;
+  }
   if (cosaCambia) {
-    fetchJson("/agenda.json").then(function (data) {
+    // Prima l'archivio: le ultime 3 voci restano in sezione, le altre
+    // vivono nella pagina archivio-cosa-cambia.html.
+    fetchJson("/cosa-cambia.json").then(function (data) {
+      var entries = Array.isArray(data.entries) ? data.entries.slice() : [];
+      if (!entries.length) throw new Error("empty archive");
+      entries.sort(function (a, b) {
+        var d = String(b.date || "").localeCompare(String(a.date || ""));
+        return d !== 0 ? d : commentPriority(a.title) - commentPriority(b.title);
+      });
+      renderCosaCambiaList(entries);
+    }).catch(function () {
+      // Archivio non ancora disponibile: voce del giorno dall'agenda.
+      return fetchJson("/agenda.json").then(function (data) {
       var events = Array.isArray(data.events) ? data.events.slice() : [];
       if (!events.length) return;
       events.sort(function (a, b) { return String(a.starts || "").localeCompare(String(b.starts || "")); });
@@ -321,17 +357,18 @@
       if (chosen) {
         var c = commentFor(chosen.title);
         if (c) {
-          renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", c.title, c.body, c.link, c.linkText);
+          cosaCambia.innerHTML = renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", c.title, c.body, c.link, c.linkText);
         } else {
-          renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", "Oggi Istat pubblica: " + chosen.title, "Oggi Istat diffonde questo dato. Da solo non dice come devi gestire i tuoi soldi: è un'informazione di contesto. Quello che conta resta il budget mensile e la riserva per gli imprevisti.", "fondo-emergenza.html", "Vedi come costruire il fondo di emergenza →");
+          cosaCambia.innerHTML = renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", "Oggi Istat pubblica: " + chosen.title, "Oggi Istat diffonde questo dato. Da solo non dice come devi gestire i tuoi soldi: è un'informazione di contesto. Quello che conta resta il budget mensile e la riserva per gli imprevisti.", "fondo-emergenza.html", "Vedi come costruire il fondo di emergenza →");
         }
         return;
       }
       var next = events[0];
       var dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
       var tip = TIPS[dayOfYear % TIPS.length];
-      renderCosaCambia("Prossimo appuntamento: " + (next.title || "Agenda Istat"), next.title || "Agenda Istat", next.url || "https://www.istat.it/", tip.title, tip.body, tip.link, tip.linkText);
+      cosaCambia.innerHTML = renderCosaCambia("Prossimo appuntamento: " + (next.title || "Agenda Istat"), next.title || "Agenda Istat", next.url || "https://www.istat.it/", tip.title, tip.body, tip.link, tip.linkText);
     }).catch(function () { /* resta la voce statica in pagina */ });
+    });
   }
 
 })();

@@ -2105,11 +2105,13 @@
 
 
     <!-- ======================================================================
-         COSA CAMBIA PER TE — aggiornare a mano, una voce al giorno.
-         Come aggiornare: copia il blocco <article class="glass-card"> più in alto,
-         cambia data, titolo, testo e link, e mettilo per primo. Tieni al massimo
-         3 voci, poi cancella la più vecchia. Dati sempre da fonte primaria (Istat,
-         Banca d'Italia) con link alla fonte. Nessuna previsione, nessuna raccomandazione.
+         COSA CAMBIA PER TE — aggiornamento automatico.
+         Le voci arrivano da cosa-cambia.json, scritto dal flusso automatico
+         scripts/update_economic_news.py (una voce per evento Istat del giorno,
+         ultime 30 conservate). La sezione mostra le ultime 3 voci, la pagina
+         archivio-cosa-cambia.html le mostra tutte. I commenti sono scelti in
+         home-widgets.js in base al tipo di evento. Nessuna previsione,
+         nessuna raccomandazione.
          ====================================================================== -->
     <section id="cosa-cambia" class="faq-section">
       <div class="container">
@@ -2126,6 +2128,7 @@
             <p style="color:var(--muted);line-height:1.6;margin-top:10px"><strong style="color:#fff">Cosa cambia per te:</strong> se hai un contratto a termine o sei autonomo — le due categorie in calo — il fondo di emergenza diventa la priorità, prima di qualsiasi investimento. Se hai un contratto stabile, è il momento di consolidare la riserva, non di allargare le spese fisse contando su aumenti. E con un'economia che cresce piano, un PAC regolare ha più senso di una scommessa su un singolo momento di ingresso. <a href="fondo-emergenza.html" style="color:#4ADE80">Vedi come costruire il fondo di emergenza →</a></p>
           </article>
         </div>
+          <p style="margin-top:16px"><a href="archivio-cosa-cambia.html" style="color:#4ADE80">Vedi tutte le voci dell'archivio →</a></p>
       </div>
     </section>
 
