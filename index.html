@@ -794,7 +794,7 @@
     }
 
     .mission-section {
-      padding: 56px 0 24px;
+      padding: 28px 0 16px;
       text-align: center;
     }
 
@@ -804,7 +804,7 @@
       margin: 0 auto;
       padding: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       overflow: hidden;
       text-align: left;
     }
@@ -814,24 +814,26 @@
       display: block;
       width: 100%;
       height: 100%;
-      min-height: 340px;
+      min-height: 240px;
+      max-height: 300px;
       object-fit: cover;
     }
 
     .mission-copy {
-      padding: clamp(24px, 4vw, 48px);
+      padding: clamp(20px, 3vw, 32px);
     }
 
     .mission-card h2 {
       max-width: 700px;
       margin: 10px 0 14px;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.5rem, 3vw, 2rem);
       line-height: 1.15;
     }
 
     .mission-card p {
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1rem;
+      line-height: 1.55;
     }
 
     #percorso,
@@ -1585,8 +1587,8 @@
       section { padding: 48px 0; }
       .mission-section { padding: 36px 0 8px; }
       .mission-card { grid-template-columns: 1fr; }
-      .mission-card img { height: 220px; min-height: 0; }
-      .mission-card .mission-artwork { height: min(300px, 72vw); min-height: 0; }
+      .mission-card img { height: 180px; min-height: 0; }
+      .mission-card .mission-artwork { height: min(220px, 56vw); min-height: 0; }
       .mission-copy { padding: 24px 20px; }
       .home-pages { grid-template-columns: 1fr 1fr; }
       .sim-summary { grid-template-columns: 1fr; }
