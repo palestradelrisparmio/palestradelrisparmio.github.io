@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T09:23:36.205471+00:00",
+  "updated": "2026-12-11T09:43:39.674395+00:00",
   "stories": [
     {
       "title": "Il dollaro non riesce a consolidare i recenti forti rialzi dopo le indicazioni restrittive della Fed",
@@ -56,6 +56,14 @@
       "source": "la Repubblica",
       "sourceInfo": "https://www.repubblica.it/static/servizi/rss/index.html",
       "published": "2026-12-10T13:00:00+00:00"
+    },
+    {
+      "title": "Noi Italia – 100 statistiche per capire il Paese in cui viviamo",
+      "url": "https://www.istat.it/comunicato-stampa/noi-italia-100-statistiche-per-capire-il-paese-in-cui-viviamo-edizione-2026-2/",
+      "source": "Istat",
+      "sourceInfo": "https://www.istat.it/note-legali/",
+      "published": "2026-12-10T10:01:52+00:00",
+      "license": "CC BY 4.0"
     }
   ]
 }
