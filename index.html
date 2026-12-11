@@ -1601,6 +1601,18 @@
     .pdr-share-btn{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font:inherit;cursor:pointer}
     .pdr-share-btn:hover{border-color:#4ADE80;color:#4ADE80}
 
+  
+    .pdr-newsletter{display:grid;gap:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .pdr-newsletter label{font-weight:700;color:#fff}
+    .pdr-newsletter input[type="email"],.pdr-newsletter input[type="text"]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(2,12,36,.55);color:#fff;font-size:1rem;outline:none}
+    .pdr-newsletter input:focus{border-color:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+    .pdr-consent{display:flex;gap:10px;align-items:flex-start;font-weight:400 !important;font-size:.9rem;color:var(--muted);line-height:1.5}
+    .pdr-consent input{margin-top:3px;flex:0 0 auto}
+    .pdr-consent a{color:#4ADE80}
+    .pdr-news-note{font-size:.85rem;color:var(--muted);line-height:1.5}
+    .pdr-news-note a{color:#4ADE80}
+    .pdr-news-error{font-size:.9rem;color:#FCA5A5}
+
   </style>
   <link rel="stylesheet" href="accessibilita.css" />
 </head>
@@ -1873,6 +1885,31 @@
             <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COSA CAMBIA PER TE — aggiornare a mano, una voce al giorno.
+         Come aggiornare: copia il blocco <article class="glass-card"> più in alto,
+         cambia data, titolo, testo e link, e mettilo per primo. Tieni al massimo
+         3 voci, poi cancella la più vecchia. Dati sempre da fonte primaria (Istat,
+         Banca d'Italia) con link alla fonte. Nessuna previsione, nessuna raccomandazione.
+         ====================================================================== -->
+    <section id="cosa-cambia" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">La notizia di oggi, tradotta</span>
+          <h2 class="section-title">Cosa cambia per te</h2>
+          <p class="section-desc">Una notizia al giorno, con i numeri della fonte e cosa significa in pratica per chi ha uno stipendio, un mutuo, un PAC o un fondo di emergenza. Contenuto originale, non un elenco di titoli altrui.</p>
+        </div>
+        <div class="faq-list">
+          <article class="glass-card" style="padding:20px 22px">
+            <p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time datetime="2026-12-11">11 dicembre 2026</time> · Fonte: <a href="https://www.istat.it/comunicato-stampa/il-mercato-del-lavoro-iii-trimestre-2026/" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">Istat, Il mercato del lavoro — III trimestre 2026</a></p>
+            <h3 style="font-size:1.2rem;margin-bottom:10px">Lavoro: più disoccupati, ma crescono i contratti stabili</h3>
+            <p style="color:var(--muted);line-height:1.6">Nel III trimestre 2026 gli occupati scendono a 24 milioni e 298 mila (-33 mila, -0,1% sul trimestre), mentre i disoccupati aumentano di 123 mila (+8,2%) e il tasso di disoccupazione sale al 6,3% (+0,5 punti). Crescono però i dipendenti a tempo indeterminato (+44 mila). La produzione industriale di ottobre, intanto, sale solo dello 0,2% su settembre: l'economia non accelera.</p>
+            <p style="color:var(--muted);line-height:1.6;margin-top:10px"><strong style="color:#fff">Cosa cambia per te:</strong> se hai un contratto a termine o sei autonomo — le due categorie in calo — il fondo di emergenza diventa la priorità, prima di qualsiasi investimento. Se hai un contratto stabile, è il momento di consolidare la riserva, non di allargare le spese fisse contando su aumenti. E con un'economia che cresce piano, un PAC regolare ha più senso di una scommessa su un singolo momento di ingresso. <a href="fondo-emergenza.html" style="color:#4ADE80">Vedi come costruire il fondo di emergenza →</a></p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -3596,6 +3633,7 @@
         frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         frame.allowFullscreen = true;
         frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.loading = "lazy";
         player.replaceChildren(frame);
         dialog.showModal();
         closeButton.focus();
@@ -3620,7 +3658,11 @@
         if (activeCard) activeCard.focus();
       });
 
-      fetch("/videos.json", { cache: "no-store" })
+      var videosLoaded = false;
+      function loadVideos() {
+        if (videosLoaded) return;
+        videosLoaded = true;
+        fetch("/videos.json", { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) throw new Error("Lista video non disponibile");
           return response.json();
@@ -3673,12 +3715,21 @@
           list.replaceChildren.apply(list, cards);
         })
         .catch(function () { showMessage("Non è stato possibile caricare i video. Puoi aprire il canale YouTube completo."); });
+      }
+      if ("IntersectionObserver" in window) {
+        var videoObserver = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) { videoObserver.disconnect(); loadVideos(); }
+        }, { rootMargin: "600px" });
+        videoObserver.observe(list);
+      } else {
+        loadVideos();
+      }
     })();
   </script>
-  <script src="accessibilita.js"></script>
-  <script src="/pwa.js"></script>
-  <script src="/home-widgets.js"></script>
-  <script src="/privacy.js"></script>
+  <script defer src="accessibilita.js"></script>
+  <script defer src="/pwa.js"></script>
+  <script defer src="/home-widgets.js"></script>
+  <script defer src="/privacy.js"></script>
   <script>
   (function () {
     "use strict";
@@ -3756,6 +3807,27 @@
     });
     var copyArt = document.getElementById("pdrCopyArticle");
     if (copyArt) copyArt.addEventListener("click", function () { copyText("https://palestradelrisparmio.github.io/", copyArt); });
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    var form = document.getElementById("pdrNewsletter");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      var err = document.getElementById("pdrNewsError");
+      if (form.action.indexOf("SOSTITUISCI") !== -1) {
+        e.preventDefault();
+        if (err) err.hidden = false;
+        return;
+      }
+      var email = document.getElementById("pdrNewsEmail");
+      var consent = document.getElementById("pdrNewsConsent");
+      if (!email.value || email.value.indexOf("@") === -1 || !consent.checked) {
+        e.preventDefault();
+        if (err) { err.textContent = "Inserisci un indirizzo email valido e spunta il consenso alla privacy."; err.hidden = false; }
+      }
+    });
   })();
   </script>
 </body>
