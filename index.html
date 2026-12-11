@@ -1820,6 +1820,21 @@
 
   </style>
   <link rel="stylesheet" href="accessibilita.css" />
+  <style>
+/* Piè di pagina a 3 colonne (stesso su tutto il sito) */
+.arc-footer { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding: 36px 0 28px; background: rgba(2,12,36,.55); }
+.arc-footer-grid { display: grid; grid-template-columns: 1fr 1.4fr .8fr; gap: 28px; text-align: left; }
+.arc-footer h2 { font-size: 1rem; margin: 0 0 8px; color: #fff; }
+.arc-footer p { color: var(--muted); font-size: .88rem; line-height: 1.6; margin: 0 0 8px; }
+.arc-footer-brand { font-weight: 800; font-size: 1.05rem; color: #fff; }
+.arc-footer a { color: #4ADE80; text-decoration: none; }
+.arc-footer a:hover { text-decoration: underline; }
+.arc-footer nav a { display: block; padding: 3px 0; color: var(--text); }
+.arc-disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; margin-top: 20px; }
+@media (max-width: 720px) {
+  .arc-footer-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+  </style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -2925,24 +2940,30 @@
   <!-- ========================================================================
        7. FOOTER & DISCLAIMER
        ======================================================================== -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="brand">
-        <span>Palestra del <span class="brand-accent">Risparmio</span> © 2026</span>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
       </div>
-      <section class="footer-about" aria-labelledby="footer-about-title">
-        <h2 id="footer-about-title">Chi siamo</h2>
+      <div>
+        <h2>Chi siamo</h2>
         <p>Palestra del Risparmio è un progetto di educazione finanziaria per chi vuole capire meglio budget, risparmio e investimenti. Usiamo guide ed esempi didattici, senza vendere prodotti finanziari né offrire raccomandazioni personalizzate.</p>
-        <p><a href="chi-siamo.html">Scopri il progetto</a></p>
-      </section>
-      <p class="contact">Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
-      <p class="footer-disclaimer">
-        <strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.
-      </p>
-      <p class="footer-disclaimer">Aggiornato il 7 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
+        <p><a href="chi-siamo.html">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2>Link utili</h2>
+        <a href="index.html">Home</a>
+        <a href="glossario.html">Glossario essenziale</a>
+        <a href="note-legali.html">Note legali e copyright</a>
+        <a href="privacy-cookie.html">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+      </nav>
     </div>
-          <a href="glossario.html">Glossario essenziale</a>
-          <a href="note-legali.html">Note legali e copyright</a>
+    <div class="container">
+      <p class="arc-disclaimer"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer">Aggiornato il 7 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
+    </div>
   </footer>
 
   <!-- ========================================================================
