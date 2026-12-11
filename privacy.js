@@ -180,6 +180,27 @@
       window.__pdrSteadyLoading = false;
       button.style.display = "none";
       status.textContent = "Modulo caricato: compila i campi qui sopra per iscriverti.";
+      window.setTimeout(function () {
+        var embed = document.getElementById("steady_newsletter_signup_embed");
+        if (embed && embed.children.length > 0) {
+          embed.style.display = "";
+          return;
+        }
+        window.__pdrSteadyLoaded = false;
+        window.__pdrSteadyLoading = false;
+        button.style.display = "";
+        button.disabled = false;
+        button.textContent = "Riprova a caricare il modulo";
+        status.textContent = "Il modulo non si è caricato: il tuo browser potrebbe bloccare Steady. Puoi iscriverti direttamente dalla pagina Steady.";
+        var fallback = document.createElement("a");
+        fallback.href = "https://steady.page/it/palestra-del-risparmio/newsletter/sign_up";
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        fallback.textContent = "Iscriviti su Steady ↗";
+        status.appendChild(document.createTextNode(" "));
+        status.appendChild(fallback);
+        script.remove();
+      }, 8000);
     }, { once: true });
     document.head.appendChild(script);
   });
