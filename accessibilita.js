@@ -24,3 +24,28 @@
   });
   applyScale();
 })();
+
+/* Barra di avanzamento lettura (v21): creata qui, stilata in articolo.css / index.html. */
+(function () {
+  if (!document.body) return;
+  var bar = document.createElement("div");
+  bar.className = "reading-progress";
+  bar.setAttribute("aria-hidden", "true");
+  var fill = document.createElement("span");
+  bar.appendChild(fill);
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.width = (p * 100).toFixed(2) + "%";
+    bar.style.display = max > 200 ? "" : "none";
+  }
+  function request() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  update();
+})();

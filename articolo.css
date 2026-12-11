@@ -242,3 +242,30 @@ button, input[type="button"], input[type="submit"] { min-height: 44px; }
 @media (max-width: 720px) {
   .arc-footer-grid { grid-template-columns: 1fr; gap: 20px; }
 }
+
+/* Abbellimenti leggeri (v21): solo CSS, nessun asset nuovo, nessuna richiesta in più. */
+body {
+  background-image: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1.4px), linear-gradient(145deg, #020c24, #0b3542 75%, #125852);
+  background-size: 28px 28px, auto;
+}
+.article > h2::before {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+.page-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.page-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(74, 222, 128, .45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35), 0 0 0 1px rgba(74, 222, 128, .18);
+}
+.reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; pointer-events: none; }
+.reading-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.arc-footer { padding-bottom: 120px; }
+@media (prefers-reduced-motion: reduce) {
+  .page-card { transition: none; }
+}
