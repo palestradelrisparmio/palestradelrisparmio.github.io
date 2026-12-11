@@ -1,4 +1,4 @@
-name: Update homepage economic news
+name: Update Istat agenda
 
 on:
   push:
@@ -30,26 +30,26 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Collect recent free and complete articles
+      - name: Collect upcoming Istat events
         run: python scripts/update_economic_news.py
 
-      - name: Publish changed news list
+      - name: Publish changed agenda
         id: commit
         run: |
-          if git diff --quiet -- news.json agenda.json; then
-            echo "No homepage news or agenda changes to commit."
+          if git diff --quiet -- agenda.json; then
+            echo "No homepage agenda changes to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json agenda.json
-          git commit -m "Update homepage news and agenda"
+          git add agenda.json
+          git commit -m "Update Istat agenda"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Rebuild GitHub Pages
         if: steps.commit.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
