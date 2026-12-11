@@ -28,6 +28,12 @@
   <meta name="twitter:description" content="Un approfondimento per chi ha già solide fondamenta: rischio, rendimento, screener, un esempio lavorato e la fiscalità italiana." />
   <link rel="stylesheet" href="articolo.css?v=4c2b9e1" />
   <link rel="stylesheet" href="accessibilita.css" />
+  <style>
+  /* Tabelle di questa pagina: si adattano alla colonna, senza scorrimento orizzontale */
+  .table-scroll table { min-width: 0; }
+  /* Riquadro screener: compatto finché il widget non è caricato */
+  .tradingview-screener-frame:has(> .screener-fallback) { height: auto; }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -110,11 +116,11 @@
       <div class="table-scroll" role="region" aria-label="Numeri chiave di Italian Wine Brands 2023-2026" tabindex="0">
         <table>
           <caption>Dati di bilancio IWB; il primo semestre non è confrontabile con gli anni interi per la stagionalità del vino.</caption>
-          <thead><tr><th scope="col">Milioni di euro</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">1° sem. 2026</th></tr></thead>
+          <thead><tr><th scope="col">Milioni di euro</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">H1 2026</th></tr></thead>
           <tbody>
             <tr><th scope="row">Ricavi</th><td>429,1</td><td>401,9</td><td>395,9</td><td>175,3</td></tr>
-            <tr><th scope="row">EBITDA adjusted</th><td>44,3</td><td>50,4</td><td>49,1</td><td>19,1</td></tr>
-            <tr><th scope="row">Margine EBITDA adjusted</th><td>10,3%</td><td>12,5%</td><td>12,4%</td><td>10,9%</td></tr>
+            <tr><th scope="row">EBITDA adj.</th><td>44,3</td><td>50,4</td><td>49,1</td><td>19,1</td></tr>
+            <tr><th scope="row">Margine EBITDA adj.</th><td>10,3%</td><td>12,5%</td><td>12,4%</td><td>10,9%</td></tr>
             <tr><th scope="row">Utile netto reported</th><td>16,5</td><td>22,6</td><td>16,6</td><td>7,9</td></tr>
             <tr><th scope="row">Utile netto adjusted</th><td>—</td><td>25,3</td><td>25,6</td><td>8,4</td></tr>
           </tbody>
@@ -124,12 +130,12 @@
       <p><strong>Debito:</strong> il debito netto è sceso da 146,5 a 57,6 milioni in tre anni (1,17 volte l'EBITDA adjusted a fine 2025), poi risalito a 81,8 milioni a giugno 2026 per stagionalità, dividendo e pagamenti anticipati ai fornitori.</p>
       <div class="table-scroll" role="region" aria-label="Scenari di fair value di Italian Wine Brands" tabindex="0">
         <table>
-          <caption>Fair value didattico: valore d'impresa uguale a EBITDA adjusted per un multiplo, meno il debito netto, diviso per le azioni.</caption>
-          <thead><tr><th scope="col">Scenario</th><th scope="col">Ipotesi</th><th scope="col">Valore per azione</th></tr></thead>
+          <caption>Fair value didattico: EBITDA adjusted × multiplo − debito netto, diviso per le azioni.</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Ipotesi</th><th scope="col">Valore/azione</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Prudente</th><td>Il calo del 1° semestre 2026 continua, margine verso il 10%</td><td>13,50 euro</td></tr>
-            <tr><th scope="row">Base</th><td>Ricavi piatti, margine 11,5–12%, debito che torna a scendere</td><td>22–28 euro</td></tr>
-            <tr><th scope="row">Ottimista</th><td>Top Brands e Italia spingono, acquisizioni fatte bene</td><td>circa 35 euro</td></tr>
+            <tr><th scope="row">Prudente</th><td>Calo H1 2026 continua, margine verso il 10%</td><td>13,50 euro</td></tr>
+            <tr><th scope="row">Base</th><td>Ricavi piatti, margine 11,5–12%</td><td>22–28 euro</td></tr>
+            <tr><th scope="row">Ottimista</th><td>Top Brands e Italia spingono</td><td>circa 35 euro</td></tr>
           </tbody>
         </table>
       </div>
@@ -175,11 +181,11 @@
           <caption>Aliquote 2026 per le persone fisiche, fuori da attività d'impresa.</caption>
           <thead><tr><th scope="col">Voce</th><th scope="col">Misura</th><th scope="col">Note</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Plusvalenze (azioni, ETF, obbligazioni societarie)</th><td>26%</td><td>Solo quando vendi: finché tieni lo strumento, il guadagno non è tassato.</td></tr>
-            <tr><th scope="row">Titoli di Stato (BTP, BOT e assimilati)</th><td>12,5%</td><td>Aliquota agevolata anche su interessi e cedole.</td></tr>
-            <tr><th scope="row">Dividendi e cedole</th><td>26%</td><td>Trattenuta all'incasso; 12,5% per i titoli di Stato.</td></tr>
-            <tr><th scope="row">Imposta di bollo</th><td>0,2% annuo</td><td>Sul valore del deposito titoli: con 50.000 euro sono 100 euro l'anno, anche negli anni in perdita.</td></tr>
-            <tr><th scope="row">Tobin tax</th><td>0,2% sui mercati regolamentati</td><td>Solo sugli acquisti di azioni italiane con capitalizzazione sopra 500 milioni, dal 1° gennaio 2026 (0,4% fuori mercato). Non riguarda ETF, fondi e obbligazioni.</td></tr>
+            <tr><th scope="row">Plusvalenze (azioni, ETF, bond)</th><td>26%</td><td>Solo alla vendita.</td></tr>
+            <tr><th scope="row">Titoli di Stato (BTP, BOT)</th><td>12,5%</td><td>Agevolata anche su interessi e cedole.</td></tr>
+            <tr><th scope="row">Dividendi e cedole</th><td>26%</td><td>Trattenuta all'incasso.</td></tr>
+            <tr><th scope="row">Imposta di bollo</th><td>0,2% annuo</td><td>Su 50.000 € sono 100 €/anno, anche in perdita.</td></tr>
+            <tr><th scope="row">Tobin tax</th><td>0,2% sui mercati regolamentati</td><td>Solo su azioni italiane sopra 500 mln; non su ETF e fondi.</td></tr>
           </tbody>
         </table>
       </div>
