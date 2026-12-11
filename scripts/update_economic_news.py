@@ -3,7 +3,9 @@
 
 The external news list was removed from the homepage: this script no
 longer fetches newspaper articles. It only reads the public Istat
-calendar and writes agenda.json.
+calendar and writes agenda.json, plus cosa-cambia.json: the archive of
+"Cosa cambia per te" entries (one per Istat event of the day, last 30),
+which the homepage and the archive page render automatically.
 """
 
 import json
@@ -18,6 +20,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENDA_OUTPUT = ROOT / "agenda.json"
+HISTORY_OUTPUT = ROOT / "cosa-cambia.json"
+HISTORY_MAX = 30
 NOW = datetime.now(timezone.utc)
 ROME = ZoneInfo("Europe/Rome")
 ISTAT_CALENDAR = "https://www.google.com/calendar/ical/4s57ih6d08n330qrm9ee575nog%40group.calendar.google.com/public/basic.ics"
@@ -122,7 +126,7 @@ def collect_agenda() -> list[dict[str, str]] | None:
     return events[:20]
 
 
-def update_agenda() -> int:
+def update_agenda() -> tuple[int, list[dict[str, str]]]:
     fetched_events = collect_agenda()
     feed_unavailable = fetched_events is None
     events = fetched_events or []
@@ -145,12 +149,46 @@ def update_agenda() -> int:
         except (json.JSONDecodeError, OSError, TypeError):
             pass
     AGENDA_OUTPUT.write_text(json.dumps({"updated": updated, "events": events}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    return len(events)
+    return len(events), events
+
+
+def update_history(events: list[dict[str, str]]) -> int:
+    """Append today's Istat events to the Cosa cambia archive.
+
+    One entry per event of the day (date, title, source URL). Entries are
+    deduplicated by (date, title) and only the last HISTORY_MAX are kept,
+    so the file grows to at most one entry per event, not per run.
+    """
+    today = NOW.astimezone(ROME).date().isoformat()
+    history: list[dict[str, str]] = []
+    if HISTORY_OUTPUT.exists():
+        try:
+            previous = json.loads(HISTORY_OUTPUT.read_text(encoding="utf-8"))
+            if isinstance(previous.get("entries"), list):
+                history = [e for e in previous["entries"]
+                           if isinstance(e, dict) and e.get("date") and e.get("title")]
+        except (json.JSONDecodeError, OSError, TypeError):
+            history = []
+    seen = {(e["date"], e["title"]) for e in history}
+    for event in events:
+        starts = parse_date(event.get("starts", ""))
+        if not starts or starts.astimezone(ROME).date().isoformat() != today:
+            continue
+        entry = {"date": today, "title": event["title"][:180], "url": event.get("url") or ISTAT_CALENDAR_PAGE}
+        if (entry["date"], entry["title"]) not in seen:
+            history.append(entry)
+            seen.add((entry["date"], entry["title"]))
+    history.sort(key=lambda e: (e["date"], e["title"]))
+    history = history[-HISTORY_MAX:]
+    HISTORY_OUTPUT.write_text(json.dumps({"updated": NOW.isoformat(), "entries": history}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return len(history)
 
 
 def main() -> int:
-    agenda_count = update_agenda()
+    agenda_count, events = update_agenda()
+    history_count = update_history(events)
     print(f"Published {agenda_count} upcoming Istat events.")
+    print(f"Archived {history_count} Cosa cambia entries.")
     return 0
 
 
