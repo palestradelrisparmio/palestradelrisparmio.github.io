@@ -178,7 +178,7 @@
       window.clearTimeout(timeout);
       window.__pdrSteadyLoaded = true;
       window.__pdrSteadyLoading = false;
-      button.hidden = true;
+      button.style.display = "none";
       status.textContent = "Modulo caricato: compila i campi qui sopra per iscriverti.";
     }, { once: true });
     document.head.appendChild(script);
