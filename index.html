@@ -711,6 +711,7 @@
       min-height: 190px;
       object-fit: cover;
     }
+    .comparison-visual { min-height: 190px; background: radial-gradient(ellipse at 30% 35%, rgba(74,222,128,.36), transparent 58%), linear-gradient(135deg, #0b2940, #071628); }
 
     .comparison-copy {
       align-self: center;
@@ -907,6 +908,8 @@
     .growth-copy h3 { margin: 0 0 6px; color: #fff; font-size: 1.08rem; line-height: 1.35; }
     .growth-copy p { margin: 0 0 8px; color: #e2e8f0; font-size: .98rem; line-height: 1.55; }
     .growth-copy .text-link { display: inline-block; padding-block: 4px; font-weight: 750; line-height: 1.5; }
+    .growth-step:nth-child(-n+2) { position: relative; }
+    .growth-step:nth-child(-n+2) .growth-copy .text-link::after { content: ""; position: absolute; inset: 0; }
     .growth-note {
       max-width: 850px;
       margin: 20px auto 0;
@@ -1328,7 +1331,7 @@
       .sim-card, .modal-dialog { padding: 18px; }
       .hero-comparison { grid-template-columns: 1fr; margin-top: 28px; }
       .comparison-card { grid-template-columns: 1fr; }
-      .comparison-card img { height: 190px; min-height: 0; }
+      .comparison-visual { min-height: 150px; }
       .tools-showcase { grid-template-columns: 1fr; }
     }
 
@@ -1450,7 +1453,7 @@
       .hero-trust { display: grid; grid-template-columns: 1fr; gap: 7px; }
       .hero-visual { padding: 8px; border-radius: 18px; }
       .hero-comparison { gap: 14px; }
-      .comparison-card img { height: 170px; }
+      .comparison-visual { min-height: 140px; }
       .comparison-copy { padding: 18px 16px 20px; }
       .mission-section { padding-top: 32px; }
       .mission-copy { padding: 22px 18px 24px; }
@@ -1504,15 +1507,8 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
   </style>
   <link rel="stylesheet" href="accessibilita.css" />
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-PQHJDW39');</script>
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="progress" id="progress"></div>
   <div class="reading-controls" role="group" aria-label="Dimensione del testo">
     <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
@@ -1722,14 +1718,14 @@
       </div>
       <div class="container hero-comparison" aria-label="Il parallelo tra allenamento e risparmio">
         <article class="glass-card comparison-card">
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Attrezzatura in una palestra pronta per l'allenamento" loading="lazy" />
+          <div class="comparison-visual" aria-hidden="true"></div>
           <div class="comparison-copy">
             <h2>In palestra: progressi un allenamento alla volta</h2>
             <p>La crescita muscolare richiede esercizio regolare, pazienza e recupero. Non arriva con una sola seduta: si costruisce ripetendo buone abitudini e aumentando gradualmente l'impegno.</p>
           </div>
         </article>
         <article class="glass-card comparison-card">
-          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Una persona pianifica il proprio budget con documenti e calcolatrice" loading="lazy" />
+          <div class="comparison-visual" aria-hidden="true"></div>
           <div class="comparison-copy">
             <h2>Nel risparmio: risultati versamento dopo versamento</h2>
             <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
@@ -2052,7 +2048,7 @@
             <div class="growth-copy">
               <h3>Inizia con una piccola cifra</h3>
               <p>Comincia con una cifra sostenibile, anche piccola. L'accantonamento non deve mettere in difficoltà le spese essenziali.</p>
-              <a class="text-link" href="#simulatore">Simula i versamenti →</a>
+              <a class="text-link" href="fondo-emergenza.html">Scopri come costruire una riserva →</a>
             </div>
           </li>
           <li class="growth-step">
@@ -2080,7 +2076,7 @@
             <div class="growth-copy">
               <h3>Metti ordine e automatizza</h3>
               <p>Annota entrate e uscite. Se è adatto alla tua situazione, programma l'accantonamento e rivedilo quando cambia il budget.</p>
-              <a class="text-link" href="#calcolatore-budget">Fai una fotografia del budget →</a>
+              <a class="text-link" href="budget-e-debiti-costosi.html">Fai una fotografia del budget →</a>
             </div>
           </li>
           <li class="growth-step">
@@ -3457,6 +3453,8 @@
         .then(function (data) {
           var videos = Array.isArray(data.videos) ? data.videos : [];
           videos = videos.filter(function (video) { return /^[A-Za-z0-9_-]{11}$/.test(video.id); });
+          videos.sort(function (a, b) { return (b.published || "").localeCompare(a.published || ""); });
+          videos = videos.slice(0, 6);
           if (!videos.length) {
             showMessage("I video saranno mostrati qui dopo il primo aggiornamento automatico. Nel frattempo puoi visitare il canale YouTube.");
             return;
@@ -3473,7 +3471,8 @@
             var thumbnail = document.createElement("span");
             thumbnail.className = "video-thumb";
             var image = document.createElement("img");
-            image.src = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
+            image.dataset.externalSrc = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
+            if (document.documentElement.dataset.externalContent === "allowed") image.src = image.dataset.externalSrc;
             image.alt = "Anteprima del video: " + button.dataset.videoTitle;
             image.loading = "lazy";
             image.decoding = "async";
@@ -3497,5 +3496,6 @@
   </script>
   <script src="accessibilita.js"></script>
   <script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
 </body>
 </html>

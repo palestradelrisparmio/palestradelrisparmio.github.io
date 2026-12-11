@@ -1,0 +1,15 @@
+.privacy-banner { position: fixed; z-index: 9999; inset: auto 16px 16px; max-width: 760px; margin-inline: auto; padding: 20px; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; background: #061426; color: #f8fafc; box-shadow: 0 12px 48px rgba(0,0,0,.55); font: 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.privacy-banner[hidden], .privacy-settings[hidden] { display: none; }
+.privacy-banner h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.privacy-banner p { margin: 0 0 14px; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.privacy-actions button, .privacy-settings button { min-height: 44px; padding: 9px 14px; border: 1px solid #86efac; border-radius: 8px; background: #123b32; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.privacy-actions button:hover, .privacy-settings button:hover { background: #1b5948; }
+.privacy-actions button.secondary { background: transparent; border-color: #cbd5e1; }
+.privacy-actions a { align-self: center; color: #86efac; }
+.privacy-settings { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); }
+.privacy-settings label { display: flex; align-items: flex-start; gap: 10px; }
+.privacy-settings input { width: 20px; height: 20px; flex: 0 0 auto; }
+.privacy-manage { position: fixed; z-index: 9998; right: 12px; bottom: 12px; min-height: 42px; padding: 8px 12px; border: 1px solid #86efac; border-radius: 999px; background: #061426; color: #fff; font: 700 .9rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; cursor: pointer; }
+.privacy-manage:focus-visible, .privacy-banner :focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+@media (max-width: 540px) { .privacy-banner { inset: auto 8px 8px; padding: 16px; } .privacy-manage { right: 8px; bottom: 8px; } }

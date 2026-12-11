@@ -1,0 +1,104 @@
+(function () {
+  "use strict";
+  var KEY = "pdr-privacy-choice-v1";
+  var MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+  var GTM_ID = "GTM-PQHJDW39";
+  var stored = null;
+
+  function readChoice() {
+    try {
+      var value = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (value && value.expires > Date.now()) return value;
+      localStorage.removeItem(KEY);
+    } catch (ignore) {}
+    return null;
+  }
+  function saveChoice(analytics, external) {
+    var revokeAnalytics = stored && stored.analytics && !analytics;
+    var revokeExternal = stored && stored.external && !external;
+    var choice = { analytics: !!analytics, external: !!external, updated: new Date().toISOString(), expires: Date.now() + MAX_AGE };
+    try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (ignore) {}
+    stored = choice;
+    applyChoice(choice);
+    hideBanner();
+    if ((revokeAnalytics && window.__pdrGtmLoaded) || (revokeExternal && window.__pdrTradingViewLoaded)) window.location.reload();
+  }
+  function applyChoice(choice) {
+    if (choice.analytics && !window.__pdrGtmLoaded) {
+      window.__pdrGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+      document.head.appendChild(script);
+    }
+    document.documentElement.dataset.externalContent = choice.external ? "allowed" : "blocked";
+    document.querySelectorAll("img[data-external-src]").forEach(function (image) {
+      if (choice.external) image.src = image.dataset.externalSrc;
+      else if (image.src) image.removeAttribute("src");
+    });
+  }
+  function hideBanner() { var banner = document.getElementById("privacyBanner"); if (banner) banner.hidden = true; }
+  function showBanner(settings) {
+    var banner = document.getElementById("privacyBanner");
+    if (!banner) return;
+    banner.hidden = false;
+    var panel = document.getElementById("privacySettings");
+    panel.hidden = !settings;
+    if (settings && stored) {
+      document.getElementById("privacyAnalytics").checked = stored.analytics;
+      document.getElementById("privacyExternal").checked = stored.external;
+    }
+    document.getElementById("privacyAccept").focus();
+  }
+
+  var style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "/privacy.css";
+  document.head.appendChild(style);
+  var banner = document.createElement("section");
+  banner.className = "privacy-banner";
+  banner.id = "privacyBanner";
+  banner.setAttribute("role", "region");
+  banner.setAttribute("aria-labelledby", "privacyTitle");
+  banner.hidden = true;
+  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Le miniature YouTube e il widget TradingView possono contattare i rispettivi fornitori; il video YouTube si carica solo quando lo selezioni. Puoi rifiutare o modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Contenuti esterni</strong> — miniature YouTube e widget TradingView. Il widget si carica solo su tua richiesta.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  document.body.appendChild(banner);
+  var manage = document.createElement("button");
+  manage.type = "button";
+  manage.className = "privacy-manage";
+  manage.textContent = "Privacy e cookie";
+  manage.setAttribute("aria-label", "Apri le preferenze privacy e cookie");
+  document.body.appendChild(manage);
+
+  stored = readChoice();
+  if (stored) applyChoice(stored); else showBanner(false);
+  document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true, false); });
+  document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false, false); });
+  document.getElementById("privacyCustomize").addEventListener("click", function () { showBanner(true); });
+  document.getElementById("privacySave").addEventListener("click", function () {
+    saveChoice(document.getElementById("privacyAnalytics").checked, document.getElementById("privacyExternal").checked);
+  });
+  manage.addEventListener("click", function () { showBanner(true); });
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-load-tradingview]");
+    if (!button) return;
+    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus(); return; }
+    if (window.__pdrTradingViewLoaded) return;
+    window.__pdrTradingViewLoaded = true;
+    var container = document.querySelector("[data-tradingview-container]");
+    var script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://widgets.tradingview-widget.com/w/it/tv-screener.js";
+    container.before(script);
+    var widget = document.createElement("tv-screener");
+    widget.setAttribute("screener-type", "stock");
+    widget.setAttribute("market", "europe");
+    widget.setAttribute("columns", "margins,balance_sheet,valuation,income_statement");
+    widget.setAttribute("screen", "most_capitalized");
+    container.replaceChildren(widget);
+    button.disabled = true;
+    button.textContent = "Screener caricato";
+  });
+})();

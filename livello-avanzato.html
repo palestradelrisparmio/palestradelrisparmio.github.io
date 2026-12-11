@@ -46,15 +46,8 @@
     }
   }
   </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-PQHJDW39');</script>
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQHJDW39"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <div class="reading-controls" role="group" aria-label="Dimensione del testo">
     <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
@@ -119,10 +112,9 @@
       </div>
       <p>Lo Screener qui sotto è configurato per l'area europea, con colonne fondamentali e schermata “più capitalizzate”. I criteri elencati sopra aiutano a leggere i dati, ma non costituiscono una formula di selezione né una raccomandazione. I dati possono essere ritardati e la valuta dipende dalla quotazione; controlla la borsa di ciascun titolo e le condizioni indicate da TradingView.</p>
       <div class="tradingview-screener-container">
-        <script type="module" src="https://widgets.tradingview-widget.com/w/it/tv-screener.js"></script>
-        <tv-screener screener-type="stock" market="europe" columns="margins,balance_sheet,valuation,income_statement" screen="most_capitalized">
-          <p class="screener-fallback">Caricamento dello Screener TradingView. Se non appare, apri il configuratore ufficiale.</p>
-        </tv-screener>
+        <p>Il widget è fornito da TradingView. Se lo carichi, TradingView riceve dati tecnici come l’indirizzo IP e la pagina di provenienza.</p>
+        <button type="button" class="button-link" data-load-tradingview>Carica lo screener TradingView</button>
+        <div data-tradingview-container></div>
       </div>
       <div class="download-row">
         <a class="button-link" href="https://www.tradingview.com/widget-docs/widgets/screeners/screener/" target="_blank" rel="noopener noreferrer">Apri il configuratore ufficiale</a>
@@ -158,5 +150,6 @@
   </footer>
 <script src="accessibilita.js"></script>
 <script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
 </body>
 </html>

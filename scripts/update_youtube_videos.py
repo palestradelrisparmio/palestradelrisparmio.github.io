@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "videos.json"
 CHANNEL_VIDEOS = "https://www.youtube.com/@PalestradelRisparmio/videos"
-LIMIT = 8
+LIMIT = 6
 
 
 def main() -> int:
@@ -44,8 +44,11 @@ def main() -> int:
                 "published": entry.get("upload_date") or "",
             }
         )
-        if len(videos) == LIMIT:
-            break
+
+    # Keep the homepage list in reverse chronological order when upload dates
+    # are available, then enforce the same six video limit as the page.
+    videos.sort(key=lambda video: video["published"], reverse=True)
+    videos = videos[:LIMIT]
 
     if not videos:
         raise RuntimeError("YouTube returned no valid public videos; keeping the current list.")
