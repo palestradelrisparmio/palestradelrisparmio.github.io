@@ -1,46 +1,46 @@
 {
   "videos": [
     {
+      "id": "GMr0cUFYZWs",
+      "title": "Mi sono innamorato di un chatbot cosa c'è dietro il legame con l'AI tra i più giovani",
+      "url": "https://www.youtube.com/watch?v=GMr0cUFYZWs",
+      "thumbnail": "/images/youtube/GMr0cUFYZWs.jpg",
+      "published": "20261211"
+    },
+    {
       "id": "EWE2cXcOgnk",
       "title": "EURO DIGITALE: Cos'è, Come Funzionerà e Quando Arriva (Guida Semplice)",
       "url": "https://www.youtube.com/watch?v=EWE2cXcOgnk",
       "thumbnail": "/images/youtube/EWE2cXcOgnk.jpg",
-      "published": ""
+      "published": "20261210"
     },
     {
       "id": "m2ny133IDRA",
       "title": "Lascia il portafoglio a casa: i documenti legali sull'App IO (IT-Wallet)",
       "url": "https://www.youtube.com/watch?v=m2ny133IDRA",
       "thumbnail": "/images/youtube/m2ny133IDRA.jpg",
-      "published": ""
+      "published": "20261209"
     },
     {
       "id": "t0-d_saPXqQ",
       "title": "Usare l'Intelligenza Artificiale negli Investimenti (Senza Farsi Illudere)",
       "url": "https://www.youtube.com/watch?v=t0-d_saPXqQ",
       "thumbnail": "/images/youtube/t0-d_saPXqQ.jpg",
-      "published": ""
+      "published": "20261208"
     },
     {
-      "id": "ueGDGklcJuQ",
-      "title": "Dove mettere il fondo di emergenza: conto corrente, conto deposito o ETF monetario?",
-      "url": "https://www.youtube.com/watch?v=ueGDGklcJuQ",
-      "thumbnail": "/images/youtube/ueGDGklcJuQ.jpg",
-      "published": ""
-    },
-    {
-      "id": "dsPbwzdFTxo",
-      "title": "Come iniziare a investire quando hai paura di perdere i tuoi risparmi",
-      "url": "https://www.youtube.com/watch?v=dsPbwzdFTxo",
-      "thumbnail": "/images/youtube/dsPbwzdFTxo.jpg",
-      "published": ""
-    },
-    {
-      "id": "lWr2rlzoC60",
+      "id": "pGaRKorEoJY",
       "title": "Allena i tuoi risparmi: il canale di finanza senza paroloni",
-      "url": "https://www.youtube.com/watch?v=lWr2rlzoC60",
-      "thumbnail": "/images/youtube/lWr2rlzoC60.jpg",
-      "published": ""
+      "url": "https://www.youtube.com/watch?v=pGaRKorEoJY",
+      "thumbnail": "/images/youtube/pGaRKorEoJY.jpg",
+      "published": "20261208"
+    },
+    {
+      "id": "AnAE8YnaOws",
+      "title": "Allena i tuoi risparmi: il canale di finanza senza paroloni  #educazionefinanziaria #risparmio",
+      "url": "https://www.youtube.com/watch?v=AnAE8YnaOws",
+      "thumbnail": "/images/youtube/AnAE8YnaOws.jpg",
+      "published": "20261207"
     }
   ]
 }
