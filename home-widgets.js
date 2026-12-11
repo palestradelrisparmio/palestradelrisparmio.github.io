@@ -264,4 +264,72 @@
     tickerToggle.textContent = paused ? "Riprendi" : "Pausa";
   });
 
+  // "Cosa cambia per te" dinamico: ogni giorno la voce segue l'agenda Istat
+  // già aggiornata dal flusso automatico (agenda.json, ogni 4 ore).
+  // Nessuna IA, nessun testo inventato: a ogni tipo di evento corrisponde un
+  // commento scritto in anticipo; se oggi non c'è nessun evento, mostra il
+  // prossimo in agenda oppure un consiglio a rotazione per giorno dell'anno.
+  // Se il caricamento fallisce, resta la voce statica già presente in pagina.
+  var cosaCambia = document.getElementById("cosaCambiaContent");
+  var COMMENTS = [
+    { keys: ["lavor", "occup", "disoccup"], title: "Lavoro: cosa guardare nei dati di oggi", body: "Oggi Istat pubblica i dati sul mercato del lavoro. Se il tasso di disoccupazione sale o gli occupati calano, il segnale per te non è il numero in sé, ma la stabilità del tuo reddito: chi ha un contratto a termine o è autonomo sente prima un rallentamento. In quei momenti il fondo di emergenza viene prima di qualsiasi investimento. Se invece hai un contratto stabile, è il momento di consolidare la riserva, non di allargare le spese fisse.", link: "fondo-emergenza.html", linkText: "Vedi come costruire il fondo di emergenza →" },
+    { keys: ["prezz", "inflaz"], title: "Prezzi: cosa cambia quando l'inflazione si muove", body: "Oggi Istat pubblica i prezzi al consumo. Quando i prezzi salgono, con gli stessi soldi compri meno: è il potere d'acquisto che si assottiglia, e il fondo di emergenza va ricalcolato sulle spese reali, non su quelle di un anno fa. Un aumento dei prezzi non è di per sé un motivo per investire di più, ma è un motivo per rivedere il budget e distinguere spese fisse da spese che puoi tagliare.", link: "glossario.html", linkText: "Rileggi cos'è l'inflazione nel glossario →" },
+    { keys: ["produz", "industr", "fatturat"], title: "Produzione: l'economia accelera o frena?", body: "Oggi Istat pubblica i dati sulla produzione. Se la produzione cresce piano o cala, l'economia non accelera: non è un motivo per scommettere su aumenti o bonus, né per cambiare un PAC in corso. Un piano di accumulo regolare ha più senso di una scommessa sul momento giusto, proprio quando i dati sono deboli e incerti.", link: "pac-piano-accumulo.html", linkText: "Vedi la guida al PAC →" },
+    { keys: ["pil", "conti nazionali"], title: "PIL: cosa dice della tua situazione", body: "Oggi Istat pubblica i dati sul PIL. Il PIL descrive l'economia nel suo insieme, non il tuo stipendio: può crescere mentre il tuo potere d'acquisto resta fermo. Usalo come contesto, non come segnale per investire. Quello che conta per te resta il budget mensile e la riserva per gli imprevisti.", link: "budget-e-debiti-costosi.html", linkText: "Vedi la guida al budget →" },
+    { keys: ["commercio", "import", "export"], title: "Commercio estero: perché ti riguarda", body: "Oggi Istat pubblica i dati sul commercio estero. Import ed export muovono prezzi ed energia, e quindi anche le tue bollette e la spesa. Non serve seguire ogni dato: serve sapere che, quando i prezzi dell'energia salgono, il primo passo è rivedere le spese variabili, non cercare un investimento che li compensi.", link: "risparmiare-o-investire.html", linkText: "Risparmiare o investire? Leggi la guida →" }
+  ];
+  var TIPS = [
+    { title: "Il consiglio di oggi: automatizza un piccolo versamento", body: "Anche 20 o 50 euro al mese, spostati in automatico il giorno dello stipendio, costruiscono l'abitudine prima ancora del capitale. La cifra conta meno della regolarità.", link: "percorso-da-zero.html", linkText: "Inizia dal percorso da zero →" },
+    { title: "Il consiglio di oggi: controlla una sola spesa ricorrente", body: "Abbonamenti, app e servizi che si rinnovano da soli sono le uscite più facili da dimenticare. Controllarne uno al mese è un esercizio da dieci minuti che spesso vale più di un aumento di stipendio.", link: "budget-e-debiti-costosi.html", linkText: "Vedi la guida al budget →" },
+    { title: "Il consiglio di oggi: il fondo di emergenza non è un investimento", body: "La riserva per gli imprevisti deve stare in uno strumento liquido e accessibile, non in qualcosa che può scendere proprio quando ti serve. Il suo rendimento è la tranquillità, non il guadagno.", link: "fondo-emergenza.html", linkText: "Vedi la guida al fondo di emergenza →" }
+  ];
+  function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function commentFor(title) {
+    var low = (title || "").toLowerCase();
+    for (var i = 0; i < COMMENTS.length; i++) {
+      for (var j = 0; j < COMMENTS[i].keys.length; j++) {
+        if (low.indexOf(COMMENTS[i].keys[j]) !== -1) return COMMENTS[i];
+      }
+    }
+    return null;
+  }
+  function renderCosaCambia(dateLabel, sourceTitle, sourceUrl, title, body, link, linkText) {
+    cosaCambia.innerHTML = '<article class="glass-card" style="padding:20px 22px">'
+      + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(dateLabel) + '</time> · Fonte: <a href="' + sourceUrl + '" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">' + escapeHtml(sourceTitle) + '</a></p>'
+      + '<h3 style="font-size:1.2rem;margin-bottom:10px">' + escapeHtml(title) + '</h3>'
+      + '<p style="color:var(--muted);line-height:1.6">' + escapeHtml(body) + '</p>'
+      + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="' + link + '" style="color:#4ADE80">' + escapeHtml(linkText) + '</a></p>'
+      + '</article>';
+  }
+  if (cosaCambia) {
+    fetchJson("/agenda.json").then(function (data) {
+      var events = Array.isArray(data.events) ? data.events.slice() : [];
+      if (!events.length) return;
+      events.sort(function (a, b) { return String(a.starts || "").localeCompare(String(b.starts || "")); });
+      var today = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+      var todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      var todays = events.filter(function (ev) { return String(ev.starts || "").slice(0, 10) === todayKey; });
+      var chosen = null;
+      for (var ci = 0; ci < COMMENTS.length && !chosen; ci++) {
+        for (var ti = 0; ti < todays.length; ti++) {
+          if (commentFor(todays[ti].title) === COMMENTS[ci]) { chosen = todays[ti]; break; }
+        }
+      }
+      if (!chosen && todays.length) chosen = todays[0];
+      if (chosen) {
+        var c = commentFor(chosen.title);
+        if (c) {
+          renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", c.title, c.body, c.link, c.linkText);
+        } else {
+          renderCosaCambia(today, chosen.title, chosen.url || "https://www.istat.it/", "Oggi Istat pubblica: " + chosen.title, "Oggi Istat diffonde questo dato. Da solo non dice come devi gestire i tuoi soldi: è un'informazione di contesto. Quello che conta resta il budget mensile e la riserva per gli imprevisti.", "fondo-emergenza.html", "Vedi come costruire il fondo di emergenza →");
+        }
+        return;
+      }
+      var next = events[0];
+      var dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+      var tip = TIPS[dayOfYear % TIPS.length];
+      renderCosaCambia("Prossimo appuntamento: " + (next.title || "Agenda Istat"), next.title || "Agenda Istat", next.url || "https://www.istat.it/", tip.title, tip.body, tip.link, tip.linkText);
+    }).catch(function () { /* resta la voce statica in pagina */ });
+  }
+
 })();
