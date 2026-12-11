@@ -6,6 +6,10 @@
   var weatherStatus = document.getElementById("weatherStatus");
   var weatherIcon = document.getElementById("weatherIcon");
   var weatherCredit = document.getElementById("weatherCredit");
+  var weatherDetails = document.createElement("div");
+  weatherDetails.className = "wx-details";
+  weatherDetails.id = "weatherDetails";
+  if (weatherButton && weatherButton.parentElement) weatherButton.parentElement.appendChild(weatherDetails);
 
   // Widget meteo animato: CSS iniettato qui, così non serve modificare index.html.
   // Le animazioni sono solo CSS, rispettano prefers-reduced-motion e non
@@ -23,7 +27,15 @@
     ".home-weather-status{display:grid;gap:2px;max-width:300px;text-align:left;overflow-wrap:break-word}",
     ".wx-temp{display:block;font-size:1.55rem;font-weight:800;line-height:1.1;color:#fff}",
     ".wx-cond{display:block;font-size:.82rem;line-height:1.35}",
-    ".home-weather-credit{order:3;flex-basis:100%;text-align:right;margin:0}",
+    ".home-weather-credit{order:4;flex-basis:100%;text-align:right;margin:0}",
+    ".home-weather{min-width:min(560px,100%)}",
+    ".wx-details{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;font-size:.82rem;color:#cbd5e1}",
+    ".wx-chip{white-space:nowrap}",
+    ".wx-hours{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}",
+    ".wx-hour{display:grid;justify-items:center;gap:2px;min-width:52px;text-align:center;font-size:.78rem;color:#cbd5e1}",
+    ".wx-hour strong{font-size:.85rem;color:#fff}",
+    ".wx-hour-icon{display:inline-flex;width:28px;height:28px}",
+    ".wx-hour-icon svg{width:28px;height:28px;overflow:visible}",
     "@media (max-width:720px){.home-clock{grid-template-columns:1fr;grid-template-areas:\"time\" \"weather\" \"ticker\"}.home-weather{width:100%}}",
     ".wx-sun-rays{transform-box:fill-box;transform-origin:center;animation:pdr-sun-spin 10s linear infinite}",
     ".wx-sun-core{transform-box:fill-box;transform-origin:center;animation:pdr-sun-pulse 2.5s ease-in-out infinite}",
@@ -122,7 +134,7 @@
       var latitude = position.coords.latitude;
       var longitude = position.coords.longitude;
       weatherStatus.textContent = "Carico le previsioni per la tua posizione…";
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&current=temperature_2m,apparent_temperature,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
       fetch(url).then(function (response) {
         if (!response.ok) throw new Error("meteo non disponibile");
         return response.json();
@@ -133,6 +145,28 @@
         weatherIcon.innerHTML = weatherScene(current.weather_code, current.is_day);
         weatherIcon.setAttribute("aria-label", weatherDescription(current.weather_code));
         weatherStatus.innerHTML = '<span class="wx-temp">' + Math.round(current.temperature_2m) + '°C</span><span class="wx-cond">' + weatherDescription(current.weather_code).charAt(0).toUpperCase() + weatherDescription(current.weather_code).slice(1) + ' · percepiti ' + Math.round(current.apparent_temperature) + '°C · oggi ' + Math.round(low) + '°–' + Math.round(high) + '°</span>';
+        var chips = [];
+        if (typeof current.wind_speed_10m === "number") chips.push('<span class="wx-chip">Vento ' + Math.round(current.wind_speed_10m) + ' km/h</span>');
+        if (typeof current.relative_humidity_2m === "number") chips.push('<span class="wx-chip">Umidità ' + Math.round(current.relative_humidity_2m) + '%</span>');
+        var hoursHtml = "";
+        if (data.hourly && Array.isArray(data.hourly.time)) {
+          var start = 0;
+          var nowHour = (current.time || "").slice(0, 13);
+          for (var i = 0; i < data.hourly.time.length; i++) {
+            if (data.hourly.time[i].slice(0, 13) >= nowHour) { start = i; break; }
+            start = i;
+          }
+          var items = [];
+          for (var j = start; j < Math.min(start + 4, data.hourly.time.length); j++) {
+            var hh = parseInt(data.hourly.time[j].slice(11, 13), 10);
+            var day = (hh >= 7 && hh < 19) ? 1 : 0;
+            var prob = data.hourly.precipitation_probability && typeof data.hourly.precipitation_probability[j] === "number" ? data.hourly.precipitation_probability[j] : null;
+            items.push('<span class="wx-hour"><span>' + hh + ':00</span><span class="wx-hour-icon">' + weatherScene(data.hourly.weather_code[j], day) + '</span><strong>' + Math.round(data.hourly.temperature_2m[j]) + '°</strong>' + (prob !== null ? '<span>' + prob + '% pioggia</span>' : '') + '</span>');
+            if (j === start && prob !== null) chips.push('<span class="wx-chip">Pioggia ' + prob + '%</span>');
+          }
+          hoursHtml = '<span class="wx-hours">' + items.join("") + '</span>';
+        }
+        weatherDetails.innerHTML = chips.join("") + hoursHtml;
         weatherCredit.hidden = false;
         weatherButton.textContent = "Aggiorna il meteo";
       }).catch(function () {
