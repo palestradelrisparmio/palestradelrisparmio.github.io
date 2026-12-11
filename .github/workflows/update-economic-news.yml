@@ -36,15 +36,15 @@ jobs:
       - name: Publish changed agenda
         id: commit
         run: |
-          if git diff --quiet -- agenda.json; then
+          if git diff --quiet -- agenda.json cosa-cambia.json; then
             echo "No homepage agenda changes to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add agenda.json
-          git commit -m "Update Istat agenda"
+          git add agenda.json cosa-cambia.json
+          git commit -m "Update Istat agenda and Cosa cambia archive"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
