@@ -1,22 +1,6 @@
 {
-  "updated": "2026-12-11T09:43:39.674395+00:00",
+  "updated": "2026-12-12T02:05:16.108263+00:00",
   "events": [
-    {
-      "title": "Produzione industriale | Ottobre 2026",
-      "starts": "2026-12-11T10:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
-    {
-      "title": "Il mercato del lavoro | III Trimestre 2026",
-      "starts": "2026-12-11T11:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
     {
       "title": "Prezzi al consumo | Novembre 2026",
       "starts": "2026-12-16T10:00:00+01:00",
