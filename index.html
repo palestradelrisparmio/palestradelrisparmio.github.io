@@ -148,6 +148,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Come fare l'ISEE da soli: la DSU precompilata dell'INPS passo passo",
+      "url": "https://palestradelrisparmio.github.io/isee-da-soli.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/isee-da-soli.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Risparmiare e investire non sono la stessa cosa",
       "url": "https://palestradelrisparmio.github.io/risparmiare-o-investire.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/risparmiare-o-investire.html",
@@ -2851,6 +2868,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Guide pratiche</span></div><h3><a href="isee-da-soli.html">Come fare l'ISEE da soli</a></h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza.</p><a class="btn btn-primary btn-sm" href="isee-da-soli.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="budget-e-debiti-costosi.html">Budget semplice e debiti costosi</a></h3><p>Organizza le uscite e valuta il costo complessivo delle rate.</p><a class="btn btn-primary btn-sm" href="budget-e-debiti-costosi.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Sicurezza</span></div><h3><a href="fondo-emergenza.html">Il fondo di emergenza</a></h3><p>Come costruire una riserva accessibile per gli imprevisti.</p><a class="btn btn-primary btn-sm" href="fondo-emergenza.html">Leggi la guida →</a></div></article>
@@ -3135,6 +3153,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "isee-doc") {
+          /* Documento ISEE con spunta: simbolo originale da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Documento ISEE con spunta di conferma">
+              <circle cx="260" cy="105" r="88" fill="rgba(34,197,94,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(74,222,128,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#isee" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#4ADE80" font-size="11" font-weight="700">DSU precompilata · gratis, senza CAF</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3182,6 +3212,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "isee-da-soli",
+          url: "isee-da-soli.html",
+          badge: "Guide pratiche",
+          readTime: "8 min di lettura",
+          title: "Come fare l'ISEE da soli",
+          excerpt: "DSU precompilata INPS online: documenti, passi, tempi e scadenza. Gratis, senza CAF.",
+          animType: "isee-doc",
+          keyIdea: "Con la DSU precompilata l'INPS inserisce da solo i dati che ha già lui o l'Agenzia delle Entrate: tu controlli, aggiungi il resto e confermi.",
+          commonMistake: "Usare l'anno di riferimento sbagliato (DSU 2026: redditi 2024) o indicare solo il saldo dei conti al 31 dicembre, dimenticando la giacenza media.",
+          todayAction: "Prepara documento d'identità, codici fiscali del nucleo familiare e giacenze medie dei conti, poi apri la scheda del Portale unico ISEE su inps.it.",
+          paragraphs: [
+            "L'ISEE si fa da soli, online e gratis, con la DSU precompilata dell'INPS: gran parte dei dati li inserisce già l'INPS insieme all'Agenzia delle Entrate. Servono l'identità digitale e i documenti del nucleo familiare.",
+            "La procedura è in 7 passi: si entra nel Portale unico ISEE con SPID, CIE o CNS, si compila il modello base, si fanno autorizzare la precompilazione agli altri maggiorenni del nucleo, si controllano i dati precompilati e si chiede l'attestazione.",
+            "L'attestazione arriva di norma subito dopo la conferma dei dati precompilati, e comunque entro 10 giorni lavorativi. L'ISEE ordinario vale fino al 31 dicembre dell'anno in cui hai presentato la DSU: dal 1° gennaio 2027 serve una nuova DSU, con i redditi 2025."
+          ]
+        },
         {
           id: "risparmiare-investire-inflazione",
           url: "risparmiare-o-investire.html",
@@ -3991,6 +4038,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     var box = document.getElementById("pdrSearchResults");
     if (!input || !box) return;
     var index = [
+      {t: "Come fare l'ISEE da soli", d: "DSU precompilata INPS online: documenti, passi, tempi e scadenza.", u: "isee-da-soli.html", k: "isee dsu precompilata inps documenti attestazione bonus spid cie cns scadenza"},
       {t: "Percorso da zero", d: "Le tappe in sequenza per mettere ordine alle tue finanze.", u: "percorso-da-zero.html", k: "iniziare partire da zero primi passi"},
       {t: "Budget semplice e debiti costosi", d: "Organizza le uscite e valuta il costo complessivo delle rate.", u: "budget-e-debiti-costosi.html", k: "budget stipendio spese 50 30 20 regola debiti rate mutuo"},
       {t: "Il fondo di emergenza", d: "Come costruire una riserva accessibile per gli imprevisti.", u: "fondo-emergenza.html", k: "fondo emergenza cuscinetto imprevisti riserva 3 6 mesi"},
