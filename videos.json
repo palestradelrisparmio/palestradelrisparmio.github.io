@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "8MtVRtZRZSE",
+      "title": "Fondo di emergenza: quanto serve davvero? (prima tappa 1.000 €) #educazionefinanziaria #risparmio",
+      "url": "https://www.youtube.com/watch?v=8MtVRtZRZSE",
+      "thumbnail": "/images/youtube/8MtVRtZRZSE.jpg",
+      "published": "20261214"
+    },
+    {
       "id": "7pwNwx-5vrw",
       "title": "Come fare l'ISEE da soli (gratis, in 7 passi) #educazionefinanziaria #inps #isee #dsu",
       "url": "https://www.youtube.com/watch?v=7pwNwx-5vrw",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=pGaRKorEoJY",
       "thumbnail": "/images/youtube/pGaRKorEoJY.jpg",
       "published": "20261208"
-    },
-    {
-      "id": "ueGDGklcJuQ",
-      "title": "Dove mettere il fondo di emergenza: conto corrente, conto deposito o ETF monetario?",
-      "url": "https://www.youtube.com/watch?v=ueGDGklcJuQ",
-      "thumbnail": "/images/youtube/ueGDGklcJuQ.jpg",
-      "published": "20261207"
     }
   ]
 }
