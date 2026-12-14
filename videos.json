@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "7pwNwx-5vrw",
+      "title": "Come fare l'ISEE da soli (gratis, in 7 passi) #educazionefinanziaria #inps #isee #dsu",
+      "url": "https://www.youtube.com/watch?v=7pwNwx-5vrw",
+      "thumbnail": "/images/youtube/7pwNwx-5vrw.jpg",
+      "published": "20261214"
+    },
+    {
       "id": "EWE2cXcOgnk",
       "title": "EURO DIGITALE: Cos'è, Come Funzionerà e Quando Arriva (Guida Semplice)",
       "url": "https://www.youtube.com/watch?v=EWE2cXcOgnk",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=ueGDGklcJuQ",
       "thumbnail": "/images/youtube/ueGDGklcJuQ.jpg",
       "published": "20261207"
-    },
-    {
-      "id": "dsPbwzdFTxo",
-      "title": "Come iniziare a investire quando hai paura di perdere i tuoi risparmi",
-      "url": "https://www.youtube.com/watch?v=dsPbwzdFTxo",
-      "thumbnail": "/images/youtube/dsPbwzdFTxo.jpg",
-      "published": "20261206"
     }
   ]
 }
