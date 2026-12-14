@@ -78,4 +78,10 @@
     <path d="M48 86v8m54-8v8" stroke="#fda4af" stroke-width="7" stroke-linecap="round"/>
     <circle cx="73" cy="15" r="9" fill="#fbbf24"/><path d="M73 10v10m3-8c0-3-6-3-6 0s6 2 6 5-6 3-7 0" fill="none" stroke="#78350f" stroke-width="1.7" stroke-linecap="round"/>
   </symbol>
+  <symbol id="isee" viewBox="0 0 160 110">
+    <path d="M49 18h43l22 22v53H49z" fill="#123d49" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M92 18v23h22M62 50h39m-39 14h39m-39 14h25" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="118" cy="84" r="16" fill="#123d49" stroke="#4ade80" stroke-width="4"/>
+    <path d="m111 84 5 5 10-12" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
 </svg>
