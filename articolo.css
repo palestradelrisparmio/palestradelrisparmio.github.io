@@ -265,7 +265,7 @@ body {
 }
 .reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; pointer-events: none; }
 .reading-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); }
-.arc-footer { padding-bottom: 120px; }
+.arc-footer { padding-bottom: 150px; }
 @media (prefers-reduced-motion: reduce) {
   .page-card { transition: none; }
 }
