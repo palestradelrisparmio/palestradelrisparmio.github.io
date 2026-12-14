@@ -877,11 +877,11 @@
     .youtube-player iframe { display: block; width: 100%; height: 100%; border: 0; }
     .youtube-dialog-fallback { margin: 10px 0 2px; color: var(--muted); font-size: .9rem; }
     .youtube-status { color: var(--muted); }
-    .home-clock { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 16px auto 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(6,20,38,.78); box-shadow: var(--shadow-3d); }
-    .home-clock::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #dc2626, #fbbf24, #22c55e, #fbbf24, #dc2626); }
-    .home-clock-xmas { display: flex; align-items: center; gap: 5px; color: var(--gold); font-size: .8rem; font-weight: 700; }
-    .xmas-flake { position: absolute; top: -14px; left: var(--x, 50%); color: #fbbf24; font-size: var(--s, .9rem); opacity: .75; pointer-events: none; animation: xmas-fall 8s linear infinite; animation-delay: var(--d, 0s); }
-    @keyframes xmas-fall { to { transform: translateY(170px) rotate(140deg); } }
+    .home-clock { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 16px auto 0; padding: 16px 18px 14px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(115deg, rgba(6,20,38,.85) 0%, rgba(13,46,28,.75) 50%, rgba(6,20,38,.85) 100%); box-shadow: var(--shadow-3d); }
+    .home-clock::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #dc2626, #fbbf24, #22c55e, #fbbf24, #dc2626); }
+    .home-clock-xmas { display: flex; align-items: center; gap: 7px; color: var(--gold); font-size: 1.05rem; font-weight: 800; white-space: nowrap; text-shadow: 0 0 14px rgba(251,191,36,.45); }
+    .xmas-flake { position: absolute; top: -14px; left: var(--x, 50%); color: #fbbf24; font-size: var(--s, .9rem); opacity: .8; pointer-events: none; animation: xmas-fall var(--t, 8s) linear infinite; animation-delay: var(--d, 0s); }
+    @keyframes xmas-fall { to { transform: translateY(170px) translateX(14px) rotate(140deg); } }
     @media (prefers-reduced-motion: reduce) { .xmas-flake { display: none; } }
     .home-clock-time { display: grid; gap: 2px; }
     .home-clock-date { color: var(--muted); font-size: .9rem; }
@@ -1917,19 +1917,22 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       <div class="home-clock-time">
         <span class="home-clock-date" id="homeDate"></span>
         <time id="homeTime" aria-label="Ora italiana"></time>
-        <span class="home-clock-xmas"><svg class="xmas-tree" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 1.5 16.5 9h-2.6l4 6.2h-3.2L18.5 20h-13l3.8-4.8H6.1l4-6.2H7.5z" fill="#22c55e"/><rect x="11" y="20" width="2" height="3" fill="#b45309"/><circle cx="12" cy="1.8" r="1" fill="#fbbf24"/></svg>Buone feste</span>
+        <span class="home-clock-xmas"><svg class="xmas-tree" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.5 16.5 9h-2.6l4 6.2h-3.2L18.5 20h-13l3.8-4.8H6.1l4-6.2H7.5z" fill="#22c55e"/><rect x="11" y="20" width="2" height="3" fill="#b45309"/><circle cx="12" cy="1.8" r="1" fill="#fbbf24"/></svg>Buone feste</span>
       </div>
       <div class="home-ticker" id="dailyTicker" aria-label="Prossimi eventi Istat">
         <span class="ticker-label">Agenda Istat</span>
         <div class="ticker-window" id="tickerWindow"><div class="ticker-track" id="dailyTickerTrack"><div class="ticker-group"><span class="ticker-item">Caricamento degli aggiornamenti della giornata…</span></div></div></div>
         <button class="ticker-toggle" id="tickerToggle" type="button" aria-pressed="false" aria-controls="tickerWindow">Pausa</button>
       </div>
-      <span class="xmas-flake" style="--x:6%;--d:0s;--s:.85rem" aria-hidden="true">❄</span>
-      <span class="xmas-flake" style="--x:22%;--d:1.5s;--s:1.05rem" aria-hidden="true">❄</span>
-      <span class="xmas-flake" style="--x:38%;--d:3s;--s:.8rem" aria-hidden="true">❄</span>
-      <span class="xmas-flake" style="--x:55%;--d:4.5s;--s:1.1rem" aria-hidden="true">❄</span>
-      <span class="xmas-flake" style="--x:72%;--d:2s;--s:.9rem" aria-hidden="true">❄</span>
-      <span class="xmas-flake" style="--x:88%;--d:5.5s;--s:1rem" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:4%;--d:0s;--s:.85rem;--t:8s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:14%;--d:1.2s;--s:1.15rem;--t:9s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:26%;--d:2.4s;--s:.9rem;--t:7.5s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:38%;--d:3.6s;--s:1.25rem;--t:9s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:50%;--d:4.8s;--s:.85rem;--t:8s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:61%;--d:.8s;--s:1.1rem;--t:7s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:72%;--d:2s;--s:.95rem;--t:8.5s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:83%;--d:5.5s;--s:1.2rem;--t:9s" aria-hidden="true">❄</span>
+      <span class="xmas-flake" style="--x:94%;--d:6.5s;--s:.8rem;--t:7.5s" aria-hidden="true">❄</span>
     </section>
   </div>
 
