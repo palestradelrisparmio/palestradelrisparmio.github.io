@@ -41,6 +41,44 @@ LIMIT = 6
 FETCH_LIMIT = 18
 THUMBNAIL_DIR = ROOT / "images" / "youtube"
 
+# Homepage curation (2026-12-14): the channel also publishes the odd
+# off-topic video and re-uploads the channel trailer. Keep the homepage
+# list on finance topics only, with at most one trailer.
+EXCLUDED_VIDEO_IDS = {
+    "GMr0cUFYZWs",  # off-topic: chatbot / legami con l'AI, non finanza
+}
+EXCLUDED_TITLE_KEYWORDS = ("chatbot",)
+
+
+def _normalise_title(title: str) -> str:
+    """Lower-case title without hashtags and collapsed whitespace, so
+    re-uploads of the same video (e.g. the channel trailer, with or
+    without hashtags) dedupe to the same key."""
+    title = re.sub(r"#\w+", "", title or "")
+    return re.sub(r"\s+", " ", title).strip().lower()
+
+
+def filter_homepage_videos(videos: list[dict]) -> list[dict]:
+    """Drop off-topic videos and keep only the newest upload of each
+    title. Runs before the LIMIT slice so the homepage still gets six
+    videos whenever the feed has enough finance videos."""
+    seen_titles: set[str] = set()
+    kept: list[dict] = []
+    for video in videos:
+        if video["id"] in EXCLUDED_VIDEO_IDS:
+            print(f"Skipping off-topic video {video['id']}: {video.get('title')}", file=sys.stderr)
+            continue
+        if any(word in (video.get("title") or "").lower() for word in EXCLUDED_TITLE_KEYWORDS):
+            print(f"Skipping off-topic video {video['id']}: {video.get('title')}", file=sys.stderr)
+            continue
+        key = _normalise_title(video.get("title") or "")
+        if key in seen_titles:
+            print(f"Skipping duplicate title {video['id']}: {video.get('title')}", file=sys.stderr)
+            continue
+        seen_titles.add(key)
+        kept.append(video)
+    return kept
+
 
 def thumbnail_dimensions(data: bytes) -> tuple[int, int] | None:
     """Read JPEG dimensions without adding an image library dependency."""
@@ -183,8 +221,10 @@ def main() -> int:
             return 0
 
     # Keep the homepage list in reverse chronological order when upload dates
-    # are available, then enforce the same six video limit as the page.
+    # are available, drop off-topic videos and duplicate titles, then
+    # enforce the same six video limit as the page.
     videos.sort(key=lambda video: video["published"], reverse=True)
+    videos = filter_homepage_videos(videos)
     videos = videos[:LIMIT]
 
     if not videos:
