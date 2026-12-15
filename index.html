@@ -148,6 +148,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Buoni fruttiferi postali: quanto rendono e come si comprano",
+      "url": "https://palestradelrisparmio.github.io/buoni-fruttiferi-postali.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/buoni-fruttiferi-postali.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Come fare l'ISEE da soli: la DSU precompilata dell'INPS passo passo",
       "url": "https://palestradelrisparmio.github.io/isee-da-soli.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/isee-da-soli.html",
@@ -2867,6 +2884,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a></h3><p>Quanto rendono le serie di dicembre 2026 e come si comprano.</p><a class="btn btn-primary btn-sm" href="buoni-fruttiferi-postali.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Guide pratiche</span></div><h3><a href="isee-da-soli.html">Come fare l'ISEE da soli</a></h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza.</p><a class="btn btn-primary btn-sm" href="isee-da-soli.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="budget-e-debiti-costosi.html">Budget semplice e debiti costosi</a></h3><p>Organizza le uscite e valuta il costo complessivo delle rate.</p><a class="btn btn-primary btn-sm" href="budget-e-debiti-costosi.html">Leggi la guida →</a></div></article>
@@ -3175,6 +3193,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "buoni-doc") {
+          /* Documento con moneta euro: simbolo originale da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buono fruttifero postale con moneta euro">
+              <circle cx="260" cy="105" r="88" fill="rgba(251,191,36,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#buoni" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="700">Premium 4% · fino al 29 dicembre 2026</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3222,6 +3252,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "buoni-fruttiferi-postali",
+          url: "buoni-fruttiferi-postali.html",
+          badge: "Risparmio",
+          readTime: "9 min di lettura",
+          title: "Buoni fruttiferi postali",
+          excerpt: "Quanto rendono le serie di dicembre 2026, il Premium 4% fino al 29 dicembre e come si comprano.",
+          animType: "buoni-doc",
+          keyIdea: "I buoni fruttiferi sono garantiti dallo Stato e si comprano da 50 € senza costi: il rendimento dipende dalla serie e dalla durata, e il Premium 4% richiede nuova liquidità e quattro anni di pazienza.",
+          commonMistake: "Pensare che il 4% del Premium sia pagato ogni anno o comprare il Premium senza nuova liquidità: rimborsato prima dei 4 anni restituisce solo il capitale.",
+          todayAction: "Controlla il saldo del libretto al 12 novembre 2026 e, se hai nuova liquidità, valuta il Premium prima del 29 dicembre.",
+          paragraphs: [
+            "I buoni fruttiferi postali sono emessi da Cassa Depositi e Prestiti e venduti da Poste Italiane: sono garantiti dallo Stato, si comprano da 50 € e non hanno costi di sottoscrizione o rimborso.",
+            "A dicembre 2026 le serie in collocamento vanno dal Buono 6 mesi all'1,75% lordo al Buono Premium 4 anni al 4% lordo, che si può sottoscrivere solo con nuova liquidità e solo fino al 29 dicembre 2026.",
+            "Sugli interessi si paga il 12,5% di tasse, come sui titoli di Stato. Il rimborso anticipato è sempre gratuito, ma il Premium rimborsato prima dei 4 anni restituisce solo il capitale, senza interessi."
+          ]
+        },
         {
           id: "isee-da-soli",
           url: "isee-da-soli.html",
@@ -4048,6 +4095,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     var box = document.getElementById("pdrSearchResults");
     if (!input || !box) return;
     var index = [
+      {t: "Buoni fruttiferi postali", d: "Quanto rendono le serie di dicembre 2026 e come si comprano.", u: "buoni-fruttiferi-postali.html", k: "buoni fruttiferi postali poste cdp premium 4% rendimento tasse rimborso"},
       {t: "Come fare l'ISEE da soli", d: "DSU precompilata INPS online: documenti, passi, tempi e scadenza.", u: "isee-da-soli.html", k: "isee dsu precompilata inps documenti attestazione bonus spid cie cns scadenza"},
       {t: "Percorso da zero", d: "Le tappe in sequenza per mettere ordine alle tue finanze.", u: "percorso-da-zero.html", k: "iniziare partire da zero primi passi"},
       {t: "Budget semplice e debiti costosi", d: "Organizza le uscite e valuta il costo complessivo delle rate.", u: "budget-e-debiti-costosi.html", k: "budget stipendio spese 50 30 20 regola debiti rate mutuo"},
