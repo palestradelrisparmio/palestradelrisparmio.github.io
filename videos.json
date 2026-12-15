@@ -1,6 +1,20 @@
 {
   "videos": [
     {
+      "id": "ga3Lqw-5rFU",
+      "title": "Buoni fruttiferi postali: quanto rendono davvero (Premium 4% fino al 29 dicembre)",
+      "url": "https://www.youtube.com/watch?v=ga3Lqw-5rFU",
+      "thumbnail": "/images/youtube/ga3Lqw-5rFU.jpg",
+      "published": "20261215"
+    },
+    {
+      "id": "jTvLptB32mQ",
+      "title": "Buoni fruttiferi postali: il 4% fino al 29 dicembre",
+      "url": "https://www.youtube.com/watch?v=jTvLptB32mQ",
+      "thumbnail": "/images/youtube/jTvLptB32mQ.jpg",
+      "published": "20261215"
+    },
+    {
       "id": "8MtVRtZRZSE",
       "title": "Fondo di emergenza: quanto serve davvero? (prima tappa 1.000 €) #educazionefinanziaria #risparmio",
       "url": "https://www.youtube.com/watch?v=8MtVRtZRZSE",
@@ -27,20 +41,6 @@
       "url": "https://www.youtube.com/watch?v=m2ny133IDRA",
       "thumbnail": "/images/youtube/m2ny133IDRA.jpg",
       "published": "20261209"
-    },
-    {
-      "id": "t0-d_saPXqQ",
-      "title": "Usare l'Intelligenza Artificiale negli Investimenti (Senza Farsi Illudere)",
-      "url": "https://www.youtube.com/watch?v=t0-d_saPXqQ",
-      "thumbnail": "/images/youtube/t0-d_saPXqQ.jpg",
-      "published": "20261208"
-    },
-    {
-      "id": "pGaRKorEoJY",
-      "title": "Allena i tuoi risparmi: il canale di finanza senza paroloni",
-      "url": "https://www.youtube.com/watch?v=pGaRKorEoJY",
-      "thumbnail": "/images/youtube/pGaRKorEoJY.jpg",
-      "published": "20261208"
     }
   ]
 }
