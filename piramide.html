@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>La piramide della crescita finanziaria | Palestra del Risparmio</title>
+  <meta name="description" content="Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/piramide.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="La piramide della crescita finanziaria | Palestra del Risparmio" />
+  <meta property="og:description" content="Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <meta property="og:image:alt" content="Palestra del Risparmio | Educazione finanziaria" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/piramide.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <meta name="twitter:title" content="La piramide della crescita finanziaria | Palestra del Risparmio" />
+  <meta name="twitter:description" content="Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti." />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "La piramide della crescita finanziaria",
+    "description": "Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti.",
+    "inLanguage": "it-IT",
+    "mainEntityOfPage": "https://palestradelrisparmio.github.io/piramide.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .pyramid-wrap { max-width: 620px; margin: 30px auto 6px; }
+    .pyramid-svg { width: 100%; height: auto; display: block; }
+    .pyr-level { cursor: pointer; opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+    .pyr-level polygon { transition: filter .2s ease; }
+    .pyramid-svg.in-view .pyr-level { opacity: 1; transform: translateY(0); }
+    .pyramid-svg.in-view .d1 { transition-delay: .05s; }
+    .pyramid-svg.in-view .d2 { transition-delay: .15s; }
+    .pyramid-svg.in-view .d3 { transition-delay: .25s; }
+    .pyramid-svg.in-view .d4 { transition-delay: .35s; }
+    .pyramid-svg.in-view .d5 { transition-delay: .45s; }
+    .pyramid-svg.in-view .d6 { transition-delay: .55s; }
+    .pyr-level:hover polygon, .pyr-level:focus-visible polygon { filter: brightness(1.14); }
+    .pyr-level:focus-visible { outline: none; }
+    .pyr-level.active polygon { stroke: #fbbf24; stroke-width: 3; }
+    .pyr-text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .pyramid-hint { text-align: center; color: var(--muted); font-size: .95rem; margin: 12px 0 0; }
+    .step-card { scroll-margin-top: 20px; }
+    .step-card.active { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #422006; font-weight: 800; margin-bottom: 10px; }
+    .step-card h3 { margin-top: 0; }
+    .advanced-guide { margin-top: 14px; }
+    .advanced-guide summary { cursor: pointer; font-weight: 700; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+    .advanced-guide p { margin: 10px 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .pyr-level { opacity: 1 !important; transform: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" href="index.html">Palestra del Risparmio</a>
+    <nav class="main-nav" aria-label="Menu principale">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="attrezzi.html">Attrezzi</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+    </nav>
+  </div></header>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">La tua progressione</p>
+      <h1>La piramide della crescita finanziaria</h1>
+      <p class="lead">Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti.</p>
+
+      <figure class="pyramid-wrap">
+        <svg class="pyramid-svg" viewBox="0 0 560 600" role="group" aria-label="Piramide interattiva con sei livelli, dalla base alla punta: 1 Inizia con una piccola cifra, 2 Metti ordine e automatizza, 3 Costruisci il fondo imprevisti, 4 Affronta i debiti più costosi, 5 Dai un orizzonte ai tuoi obiettivi, 6 Valuta gli investimenti con metodo">
+          <g class="pyr-level d1" data-step="1" tabindex="0" role="button" aria-label="Gradino 1: Inizia con una piccola cifra — vai al dettaglio">
+            <polygon points="53,500 507,500 540,600 20,600" fill="#075985" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="556" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">1 · Inizia con una piccola cifra</text>
+          </g>
+          <g class="pyr-level d2" data-step="2" tabindex="0" role="button" aria-label="Gradino 2: Metti ordine e automatizza — vai al dettaglio">
+            <polygon points="87,400 473,400 507,500 53,500" fill="#22c55e" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="456" fill="#052e16" font-size="19" font-weight="700" text-anchor="middle">2 · Metti ordine e automatizza</text>
+          </g>
+          <g class="pyr-level d3" data-step="3" tabindex="0" role="button" aria-label="Gradino 3: Costruisci il fondo imprevisti — vai al dettaglio">
+            <polygon points="120,300 440,300 473,400 87,400" fill="#4ade80" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="356" fill="#052e16" font-size="18" font-weight="700" text-anchor="middle">3 · Costruisci il fondo imprevisti</text>
+          </g>
+          <g class="pyr-level d4" data-step="4" tabindex="0" role="button" aria-label="Gradino 4: Affronta i debiti più costosi — vai al dettaglio">
+            <polygon points="153,200 407,200 440,300 120,300" fill="#a3e635" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="244" fill="#1a2e05" font-size="15" font-weight="700" text-anchor="middle"><tspan x="280" dy="0">4 · Affronta i debiti</tspan><tspan x="280" dy="20">più costosi</tspan></text>
+          </g>
+          <g class="pyr-level d5" data-step="5" tabindex="0" role="button" aria-label="Gradino 5: Dai un orizzonte ai tuoi obiettivi — vai al dettaglio">
+            <polygon points="187,100 373,100 407,200 153,200" fill="#facc15" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="144" fill="#422006" font-size="14" font-weight="700" text-anchor="middle"><tspan x="280" dy="0">5 · Dai un orizzonte</tspan><tspan x="280" dy="20">ai tuoi obiettivi</tspan></text>
+          </g>
+          <g class="pyr-level d6" data-step="6" tabindex="0" role="button" aria-label="Gradino 6: Valuta gli investimenti con metodo — vai al dettaglio">
+            <polygon points="220,0 340,0 373,100 187,100" fill="#fbbf24" stroke="rgba(2,12,36,.35)" stroke-width="1.5" />
+            <text class="pyr-text" x="280" y="34" fill="#422006" font-size="18" font-weight="800" text-anchor="middle"><tspan x="280" dy="0">6</tspan><tspan x="280" dy="20" font-size="12.5" font-weight="700">Valuta gli investimenti</tspan><tspan x="280" dy="18" font-size="12.5" font-weight="700">con metodo</tspan></text>
+          </g>
+        </svg>
+        <figcaption class="pyramid-hint">Tocca un livello per vedere il dettaglio del gradino.</figcaption>
+      </figure>
+
+      <h2>I sei gradini, in dettaglio</h2>
+      <div class="page-grid two">
+        <section class="page-card step-card" id="dettaglio-1" aria-labelledby="gradino-1">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3 id="gradino-1">Inizia con una piccola cifra</h3>
+          <p>Comincia con una cifra sostenibile, anche piccola. L'accantonamento non deve mettere in difficoltà le spese essenziali.</p>
+          <a class="button-link" href="fondo-emergenza.html">Scopri come costruire una riserva</a>
+        </section>
+        <section class="page-card step-card" id="dettaglio-2" aria-labelledby="gradino-2">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3 id="gradino-2">Metti ordine e automatizza</h3>
+          <p>Annota entrate e uscite. Se è adatto alla tua situazione, programma l'accantonamento e rivedilo quando cambia il budget.</p>
+          <a class="button-link" href="budget-e-debiti-costosi.html">Fai una fotografia del budget</a>
+        </section>
+        <section class="page-card step-card" id="dettaglio-3" aria-labelledby="gradino-3">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3 id="gradino-3">Costruisci il fondo imprevisti</h3>
+          <p>Costruisci gradualmente una riserva accessibile. Parti da un obiettivo raggiungibile e aumentalo in base alle spese essenziali.</p>
+          <a class="button-link" href="fondo-emergenza.html">Scopri il fondo di emergenza</a>
+        </section>
+        <section class="page-card step-card" id="dettaglio-4" aria-labelledby="gradino-4">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3 id="gradino-4">Affronta i debiti più costosi</h3>
+          <p>Confronta tassi e costi. Ridurre un debito oneroso può avere priorità rispetto ad assumere nuovo rischio.</p>
+          <a class="button-link" href="budget-e-debiti-costosi.html">Fai il punto sui debiti</a>
+        </section>
+        <section class="page-card step-card" id="dettaglio-5" aria-labelledby="gradino-5">
+          <span class="step-num" aria-hidden="true">5</span>
+          <h3 id="gradino-5">Dai un orizzonte ai tuoi obiettivi</h3>
+          <p>Definisci quando ti serviranno i soldi. Mantieni disponibili le somme destinate agli obiettivi vicini.</p>
+          <a class="button-link" href="interesse-composto.html">Capisci come cresce il capitale</a>
+        </section>
+        <section class="page-card step-card" id="dettaglio-6" aria-labelledby="gradino-6">
+          <span class="step-num" aria-hidden="true">6</span>
+          <h3 id="gradino-6">Valuta gli investimenti con metodo</h3>
+          <p>Valuta l'investimento solo dopo aver considerato orizzonte, rischi, costi e diversificazione. Il capitale può diminuire.</p>
+          <a class="button-link" href="rischio-e-diversificazione.html">Impara a valutare il rischio</a>
+          <details class="advanced-guide">
+            <summary>Approfondimento avanzato, fuori dal percorso base</summary>
+            <p>Analisi fondamentale e screener aiutano a esplorare i dati, ma non sono segnali d'acquisto. Prima vengono obiettivi, pianificazione, costi e capacità di sostenere il rischio.</p>
+            <a class="button-link" href="livello-avanzato.html">Leggi limiti e uso degli strumenti</a>
+          </details>
+        </section>
+      </div>
+
+      <div class="caution"><strong>Nota:</strong><p>Percorso educativo e indicativo: le priorità dipendono dalla tua situazione. Rivedi obiettivi e riserva una volta l'anno o quando cambia la tua vita. Non è necessario investire, e nessun rendimento è certo.</p></div>
+
+      <div class="action"><strong>Inizia dal Percorso da zero</strong><p>Il percorso guidato del sito, passo dopo passo: dal budget alla valutazione degli investimenti.</p><p><a class="button-link" href="percorso-da-zero.html">Inizia ora →</a></p></div>
+    </article>
+  </main>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      </div>
+      <div>
+        <h2>Chi siamo</h2>
+        <p>Palestra del Risparmio è un progetto di educazione finanziaria per chi vuole capire meglio budget, risparmio e investimenti. Usiamo guide ed esempi didattici, senza vendere prodotti finanziari né offrire raccomandazioni personalizzate.</p>
+        <p><a href="chi-siamo.html">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2>Link utili</h2>
+        <a href="index.html">Home</a>
+        <a href="glossario.html">Glossario essenziale</a>
+        <a href="note-legali.html">Note legali e copyright</a>
+        <a href="privacy-cookie.html">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="arc-disclaimer"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer">Aggiornato il 15 dicembre 2026. La piramide è un percorso educativo generale: le priorità dipendono dalla tua situazione, non è consulenza personalizzata.</p>
+    </div>
+  </footer>
+<script>
+(function () {
+  var svg = document.querySelector('.pyramid-svg');
+  if (!svg) return;
+  function show() { svg.classList.add('in-view'); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { show(); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(svg);
+  } else { show(); }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function activate(level) {
+    document.querySelectorAll('.pyr-level.active').forEach(function (el) { el.classList.remove('active'); });
+    level.classList.add('active');
+    var card = document.getElementById('dettaglio-' + level.getAttribute('data-step'));
+    if (card) {
+      card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      card.classList.add('active');
+      setTimeout(function () { card.classList.remove('active'); }, 2600);
+    }
+  }
+  document.querySelectorAll('.pyr-level').forEach(function (level) {
+    level.addEventListener('click', function () { activate(level); });
+    level.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activate(level); }
+    });
+  });
+})();
+</script>
+<script src="accessibilita.js"></script>
+<script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
+</body>
+</html>
