@@ -28,8 +28,9 @@ ISTAT_CALENDAR = "https://www.google.com/calendar/ical/4s57ih6d08n330qrm9ee575no
 ISTAT_CALENDAR_PAGE = "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/"
 AGENDA_TERMS = (
     "prezz", "inflaz", "pil", "prodotto interno", "produzione", "occup", "lavor", "salari",
-    "reddito", "consum", "fatturat", "commercio", "industri", "import", "export",
+    "reddito", "consum", "fatturat", "commercio", "industri", "import", "export", "esport",
     "conti nazionali", "condizioni economiche", "imprese", "famigl", "povert", "pension",
+    "popolazione",
 )
 
 
