@@ -1133,6 +1133,23 @@
     }
 
     .pyramid-teaser { padding-top: 40px; }
+      /* Anteprima allineamento: "Cosa cambia" a tutta larghezza come le altre sezioni */
+      #cosa-cambia .faq-list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-icon { display: block; margin: 0 auto 14px; width: 46px; height: 46px; }
+      /* Anteprima teaser: bottone a sinistra, piramide al centro */
+      .teaser-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-top: 10px; }
+      .teaser-row .btn { justify-self: start; }
+      .teaser-pyramid-link { justify-self: center; line-height: 0; border-radius: 12px; }
+      .teaser-pyramid-link:focus-visible { outline: 3px solid var(--green-light, #4ADE80); outline-offset: 4px; }
+      .teaser-pyramid { width: 190px; height: auto; animation: teaser-float 5s ease-in-out infinite; }
+      @keyframes teaser-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      @media (prefers-reduced-motion: reduce) { .teaser-pyramid { animation: none; } }
+      @media (max-width: 640px) {
+        #cosa-cambia .faq-list { grid-template-columns: 1fr; }
+        .teaser-row { grid-template-columns: 1fr; gap: 18px; }
+        .teaser-pyramid-link { order: -1; }
+        .teaser-pyramid { width: 160px; }
+      }
 
        9. SIMULATORE INTERATTIVO (SVG NATIVO)
        ========================================================================== */
@@ -2216,6 +2233,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     <section id="cosa-cambia" class="faq-section">
       <div class="container">
         <div class="section-head">
+          <svg class="section-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="7" width="38" height="34" rx="5" fill="#0B2237" stroke="#4ADE80" stroke-width="2"/><path d="M11 15h13M11 21h26M11 27h26M11 33h17" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="14.5" r="3.2" fill="#FBBF24"/></svg>
           <span class="section-eyebrow">La notizia di oggi, tradotta</span>
           <h2 class="section-title">Cosa cambia per te</h2>
           <p class="section-desc">Una notizia al giorno, con i numeri della fonte e cosa significa in pratica per chi ha uno stipendio, un mutuo, un PAC o un fondo di emergenza. Contenuto originale, non un elenco di titoli altrui.</p>
@@ -2374,7 +2392,10 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <h2 id="pyramid-teaser-title" class="section-title">La piramide della crescita finanziaria</h2>
           <p class="section-desc">Sei passi per dare ordine alle priorità: dal budget e la riserva, fino alla valutazione consapevole degli investimenti.</p>
         </div>
-        <a href="piramide.html" class="btn btn-primary">Vedi la piramide →</a>
+        <div class="teaser-row">
+          <a href="piramide.html" class="btn btn-primary">Vedi la piramide →</a>
+          <a href="piramide.html" class="teaser-pyramid-link" aria-label="Vedi la piramide della crescita finanziaria"><svg class="teaser-pyramid" viewBox="0 0 200 152" aria-hidden="true" focusable="false"><g stroke="#020c24" stroke-width="2" stroke-linejoin="round"><polygon points="98,2 102,2 117,27 83,27" fill="#FBBF24"/><polygon points="83,27 117,27 133,52 67,52" fill="#FACC15"/><polygon points="67,52 133,52 149,77 51,77" fill="#A3E635"/><polygon points="51,77 149,77 165,102 35,102" fill="#4ADE80"/><polygon points="35,102 165,102 180,127 20,127" fill="#22C55E"/><polygon points="20,127 180,127 195,150 5,150" fill="#075985"/></g></svg></a>
+        </div>
       </div>
     </section>
 
