@@ -51,6 +51,27 @@
     .table-scroll td.col-it, .table-scroll th.col-it { background: rgba(74,222,128,.10); }
     .table-scroll td.col-it strong { color: #4ADE80; }
     .table-scroll td strong { color: #fff; }
+
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
     .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
     .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
     .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
@@ -111,7 +132,7 @@
       <h2>Cosa prevede la legge oggi</h2>
       <p>La prima cosa da chiarire è lo stato attuale, perché su questo punto girano molte imprecisioni. L'educazione finanziaria <strong>non è una materia scolastica</strong>: è un ambito trasversale dentro l'educazione civica. L'educazione civica è obbligatoria, con almeno <strong>33 ore l'anno</strong> (legge 92/2019) e una sua valutazione, ma la parte finanziaria è solo uno dei suoi tanti temi e non ha ore dedicate né un voto separato. Quanto tempo le venga dato davvero lo decide ogni scuola: in pratica varia moltissimo.</p>
       <p>Il percorso legislativo è comunque reale e recente. Ecco le tappe:</p>
-      <div class="table-scroll" role="region" aria-label="Tappe dell'educazione finanziaria a scuola" tabindex="0"><table class="t-timeline">
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Tappe dell'educazione finanziaria a scuola" tabindex="0"><table class="t-timeline">
         <caption>Come siamo arrivati a oggi</caption>
         <thead><tr><th>Quando</th><th>Cosa è successo</th></tr></thead>
         <tbody>
@@ -122,14 +143,14 @@
           <tr><td><strong>Ottobre 2026</strong></td><td>Protocollo d'intesa triennale Ministero–CONSOB: formazione dei docenti con attestato, materiali didattici, iniziative per gli studenti</td></tr>
           <tr><td><strong>1–30 novembre 2026</strong></td><td>Mese dell'Educazione Finanziaria 2026: un mese di iniziative in tutta Italia</td></tr>
         </tbody>
-      </table></div>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
       <p>La legge 21/2024 ha modificato la legge 92/2019 in due punti precisi: all'articolo 1 ha aggiunto la parola <strong>"economica"</strong> tra le dimensioni della cittadinanza, e all'articolo 3 ha introdotto la lettera h-bis, che parla di <strong>"educazione finanziaria e assicurativa e pianificazione previdenziale, anche con riferimento all'utilizzo delle nuove tecnologie digitali di gestione del denaro e alle nuove forme di economia e finanza sostenibile"</strong>. I contenuti li determina il Ministero dell'Istruzione e del Merito d'intesa con <strong>Banca d'Italia, CONSOB, IVASS e COVIP</strong>, sentito il Comitato per la programmazione e il coordinamento delle attività di educazione finanziaria.</p>
       <p>È un passo avanti vero, ma resta un passo a metà: la finanza è entrata a scuola dalla porta dell'educazione civica, e lì dentro condivide le ore con Costituzione, ambiente, cittadinanza digitale e tutto il resto. È come mettere la matematica dentro l'ora di storia: qualcosa si impara, ma non è la stessa cosa che avere la matematica.</p>
       <div class="caution"><strong>Attenzione a non confondersi:</strong><p>quando si dice che "l'educazione finanziaria è obbligatoria a scuola", è vero solo in questo senso: è obbligatorio parlarne dentro l'educazione civica. Non esiste un'ora di educazione finanziaria in orario, non esiste un voto di educazione finanziaria in pagella, non esiste un docente di educazione finanziaria. Questa è la differenza tra lo stato attuale e la proposta di questo articolo.</p></div>
 
       <h2>I dati: cosa sanno (e cosa non sanno) i ragazzi italiani</h2>
       <p>Il test internazionale di riferimento è <strong>PISA Financial Literacy dell'OCSE</strong>: misura quanto i quindicenni sanno usare i soldi nella vita reale — leggere un estratto conto, capire un prestito, riconoscere una truffa, pianificare una spesa. L'ultima edizione è del 2022, con i risultati pubblicati nel 2024; in Italia hanno partecipato circa <strong>6.200 studenti in 343 scuole</strong>.</p>
-      <div class="table-scroll" role="region" aria-label="Risultati PISA 2022 Financial Literacy, Italia e media OCSE" tabindex="0"><table class="t-pisa">
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Risultati PISA 2022 Financial Literacy, Italia e media OCSE" tabindex="0"><table class="t-pisa">
         <caption>PISA 2022, alfabetizzazione finanziaria (studenti di 15 anni)</caption>
         <thead><tr><th></th><th class="col-it">Italia</th><th>Media OCSE</th></tr></thead>
         <tbody>
@@ -138,7 +159,7 @@
           <tr><td><strong>Al livello più alto (Livello 5)</strong></td><td class="col-it">5%</td><td>11%</td></tr>
           <tr><td><strong>Variazione rispetto a PISA 2012</strong></td><td class="col-it">+17 punti</td><td>—</td></tr>
         </tbody>
-      </table></div>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
       <figure class="fig-viz" role="img" aria-label="Grafico a barre: PISA 2022, punteggio medio in alfabetizzazione finanziaria. Italia 484 punti, media OCSE 498 punti.">
         <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
           <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">PISA 2022 — punteggio medio</text>
@@ -173,7 +194,7 @@
 
       <h2>Cosa si dovrebbe imparare, e a che età</h2>
       <p>Una materia obbligatoria avrebbe un vantaggio che oggi manca: un <strong>programma per età</strong>, dove ogni anno si costruisce su quello prima, come succede per la matematica. Ecco come potrebbe essere, in pratica:</p>
-      <div class="table-scroll" role="region" aria-label="Cosa insegnare per fascia d'età" tabindex="0"><table class="t-eta">
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Cosa insegnare per fascia d'età" tabindex="0"><table class="t-eta">
         <caption>Un percorso possibile, dalla primaria alle superiori</caption>
         <thead><tr><th>Età</th><th>Cosa imparare</th><th>Un esempio concreto</th></tr></thead>
         <tbody>
@@ -181,7 +202,7 @@
           <tr><td><strong>Medie (11–13 anni)</strong></td><td>Il budget, i pagamenti digitali, la pubblicità, le prime truffe online</td><td>Un budget settimanale con la paghetta: decidere prima come spenderla, e vedere dove finisce</td></tr>
           <tr><td><strong>Superiori (14–18 anni)</strong></td><td>Conto corrente, busta paga e tasse, ISEE, mutuo e interessi, pensione e previdenza, investimenti e rischi, criptovalute</td><td>Leggere una vera busta paga e calcolare quanto costa un mutuo: la rata, gli interessi, gli anni</td></tr>
         </tbody>
-      </table></div>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
       <figure class="fig-viz" aria-hidden="true">
         <svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
           <line x1="80" y1="48" x2="560" y2="48" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
@@ -266,5 +287,25 @@
 <script src="accessibilita.js"></script>
 <script src="/pwa.js"></script>
   <script src="/privacy.js"></script>
+
+<script>
+(function () {
+  var wraps = document.querySelectorAll('.table-wrap');
+  if (!wraps.length) return;
+  function update(wrap) {
+    var sc = wrap.querySelector('.table-scroll');
+    if (!sc) return;
+    wrap.classList.toggle('can-scroll', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 4);
+  }
+  function updateAll() { wraps.forEach(update); }
+  wraps.forEach(function (wrap) {
+    var sc = wrap.querySelector('.table-scroll');
+    sc.addEventListener('scroll', function () { update(wrap); }, { passive: true });
+  });
+  window.addEventListener('resize', updateAll);
+  window.addEventListener('load', updateAll);
+  updateAll();
+})();
+</script>
 </body>
 </html>
