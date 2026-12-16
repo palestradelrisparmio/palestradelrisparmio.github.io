@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "8xixdktgXEo",
+      "title": "A scuola non insegnano i soldi (PISA 2022: Italia 484, OCSE 498)",
+      "url": "https://www.youtube.com/watch?v=8xixdktgXEo",
+      "thumbnail": "/images/youtube/8xixdktgXEo.jpg",
+      "published": "20261216"
+    },
+    {
       "id": "ga3Lqw-5rFU",
       "title": "Buoni fruttiferi postali: quanto rendono davvero (Premium 4% fino al 29 dicembre)",
       "url": "https://www.youtube.com/watch?v=ga3Lqw-5rFU",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=EWE2cXcOgnk",
       "thumbnail": "/images/youtube/EWE2cXcOgnk.jpg",
       "published": "20261210"
-    },
-    {
-      "id": "m2ny133IDRA",
-      "title": "Lascia il portafoglio a casa: i documenti legali sull'App IO (IT-Wallet)",
-      "url": "https://www.youtube.com/watch?v=m2ny133IDRA",
-      "thumbnail": "/images/youtube/m2ny133IDRA.jpg",
-      "published": "20261209"
     }
   ]
 }
