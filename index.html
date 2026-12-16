@@ -148,6 +148,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Educazione finanziaria a scuola: perché dovrebbe essere una materia obbligatoria",
+      "url": "https://palestradelrisparmio.github.io/educazione-finanziaria-scuola.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/educazione-finanziaria-scuola.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Buoni fruttiferi postali: quanto rendono e come si comprano",
       "url": "https://palestradelrisparmio.github.io/buoni-fruttiferi-postali.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/buoni-fruttiferi-postali.html",
@@ -2639,6 +2656,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Scuola</span></div><h3><a href="educazione-finanziaria-scuola.html">Educazione finanziaria a scuola</a></h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA e la legge.</p><a class="btn btn-primary btn-sm" href="educazione-finanziaria-scuola.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a></h3><p>Quanto rendono le serie di dicembre 2026 e come si comprano.</p><a class="btn btn-primary btn-sm" href="buoni-fruttiferi-postali.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Guide pratiche</span></div><h3><a href="isee-da-soli.html">Come fare l'ISEE da soli</a></h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza.</p><a class="btn btn-primary btn-sm" href="isee-da-soli.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
@@ -2960,6 +2978,19 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+
+        if (type === "scuola-doc") {
+          /* Scuola con bandiera: simbolo originale da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scuola: educazione finanziaria a scuola">
+              <circle cx="260" cy="105" r="88" fill="rgba(251,191,36,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#scuola" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="700">Materia obbligatoria · come l'educazione civica</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3007,6 +3038,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "educazione-finanziaria-scuola",
+          url: "educazione-finanziaria-scuola.html",
+          badge: "Scuola",
+          readTime: "9 min di lettura",
+          title: "Educazione finanziaria a scuola",
+          excerpt: "Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA, la legge e cosa imparare per età.",
+          animType: "scuola-doc",
+          keyIdea: "Oggi la finanza è solo un tema dentro l'educazione civica, senza ore dedicate né voto proprio: una materia obbligatoria autonoma darebbe a tutti gli studenti le stesse basi.",
+          commonMistake: "Pensare che l'educazione finanziaria sia già una materia a sé, o che basti parlarne in famiglia: senza ore proprie, quanto se ne fa dipende dalla singola scuola.",
+          todayAction: "Leggi il percorso per età e prova una delle abitudini per le famiglie: una paghetta con regole chiare o un piccolo budget per un obiettivo.",
+          paragraphs: [
+            "Oggi l'educazione finanziaria non è una materia a sé: dal 2024 la legge 21/2024 l'ha inserita dentro l'educazione civica, senza ore dedicate né voto proprio. Quanto tempo le venga dato davvero lo decide ogni scuola.",
+            "I dati dicono che serve di più: nel test OCSE PISA 2022 l'Italia ha 484 punti contro i 498 della media OCSE, quasi uno studente su cinque è sotto il livello minimo e solo il 5% arriva al livello più alto, contro l'11% dell'OCSE.",
+            "La proposta è farne una materia obbligatoria autonoma, con ore proprie e un programma per età — e intanto le famiglie possono fare molto, dalla paghetta con regole chiare a un piccolo budget per un obiettivo."
+          ]
+        },
         {
           id: "buoni-fruttiferi-postali",
           url: "buoni-fruttiferi-postali.html",
