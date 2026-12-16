@@ -915,6 +915,9 @@
     .video-card:hover { transform: translateY(-3px); border-color: var(--green-light); }
     .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #020c24; }
     .video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-thumb-bg { position: absolute; inset: 0; display: none; background-position: center; background-size: cover; filter: blur(24px) brightness(1.45) saturate(1.3); transform: scale(1.15); }
+    .video-thumb--short .video-thumb-bg { display: block; }
+    .video-thumb--short img { position: relative; width: 31.64%; height: 100%; margin: 0 auto; object-fit: cover; object-position: center; box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 10px 28px rgba(0,0,0,.45); }
     .video-play { position: absolute; inset: 50% auto auto 50%; display: grid; width: 64px; height: 46px; place-items: center; transform: translate(-50%, -50%); border-radius: 14px; background: rgba(220,38,38,.94); color: #fff; transition: transform .18s ease, background .18s ease; }
     .video-card:hover .video-play { transform: translate(-50%, -50%) scale(1.08); background: #ef4444; }
     .video-play svg { width: 22px; height: 22px; margin-left: 3px; }
@@ -3819,6 +3822,32 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         if (activeCard) activeCard.focus();
       });
 
+      function detectShortThumb(image, thumbnail, backdrop) {
+        try {
+          if (!image.currentSrc || image.currentSrc.indexOf("/images/youtube/") === -1) return;
+          var canvas = document.createElement("canvas");
+          canvas.width = 96; canvas.height = 54;
+          var ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return;
+          ctx.drawImage(image, 0, 0, 96, 54);
+          var data = ctx.getImageData(0, 0, 96, 54).data;
+          var edgeSum = 0, edgeCount = 0, centerSum = 0, centerCount = 0;
+          for (var y = 0; y < 54; y++) {
+            for (var x = 0; x < 96; x++) {
+              var i = (y * 96 + x) * 4;
+              var lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
+              if (x < 12 || x >= 84) { edgeSum += lum; edgeCount++; }
+              else if (x >= 33 && x < 63) { centerSum += lum; centerCount++; }
+            }
+          }
+          var edge = edgeSum / edgeCount, center = centerSum / centerCount;
+          if (edge < 30 && center > edge * 1.5) {
+            thumbnail.classList.add("video-thumb--short");
+            backdrop.style.backgroundImage = "url(\"" + image.currentSrc + "\")";
+          }
+        } catch (err) { /* lascia la card com'è */ }
+      }
+
       var videosLoaded = false;
       function loadVideos() {
         if (videosLoaded) return;
@@ -3848,24 +3877,29 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
 
             var thumbnail = document.createElement("span");
             thumbnail.className = "video-thumb";
+            var backdrop = document.createElement("span");
+            backdrop.className = "video-thumb-bg";
+            backdrop.setAttribute("aria-hidden", "true");
             var image = document.createElement("img");
             image.dataset.localSrc = "/images/youtube/" + video.id + ".jpg";
             image.dataset.externalSrc = "https://i.ytimg.com/vi/" + video.id + "/hqdefault.jpg";
-            image.src = image.dataset.localSrc;
             image.addEventListener("error", function () {
               if (document.documentElement.dataset.externalContent === "allowed") {
                 image.src = image.dataset.externalSrc;
               }
             }, { once: true });
+            image.addEventListener("load", function () { detectShortThumb(image, thumbnail, backdrop); });
             image.alt = "Anteprima del video: " + button.dataset.videoTitle;
             image.loading = "lazy";
             image.decoding = "async";
+            image.src = image.dataset.localSrc;
+            if (image.complete && image.naturalWidth > 0) { detectShortThumb(image, thumbnail, backdrop); }
 
             var play = document.createElement("span");
             play.className = "video-play";
             play.setAttribute("aria-hidden", "true");
             play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>';
-            thumbnail.append(image, play);
+            thumbnail.append(backdrop, image, play);
 
             var cardTitle = document.createElement("span");
             cardTitle.className = "video-card-title";
