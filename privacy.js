@@ -50,7 +50,7 @@
       document.getElementById("privacyAnalytics").checked = stored.analytics;
       document.getElementById("privacyExternal").checked = stored.external;
     }
-    document.getElementById("privacyAccept").focus();
+    document.getElementById("privacyAccept").focus({ preventScroll: true });
   }
 
   var style = document.createElement("link");
@@ -84,7 +84,7 @@
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-load-tradingview]");
     if (!button) return;
-    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus(); return; }
+    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus({ preventScroll: true }); return; }
     if (window.__pdrTradingViewLoaded || window.__pdrTradingViewLoading) return;
     var container = document.querySelector("[data-tradingview-container]");
     var status = container.querySelector("[data-tradingview-status]");
@@ -143,7 +143,7 @@
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-load-steady]");
     if (!button) return;
-    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus(); return; }
+    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus({ preventScroll: true }); return; }
     if (window.__pdrSteadyLoaded || window.__pdrSteadyLoading) return;
     var container = document.querySelector("[data-steady-container]");
     var status = container.querySelector("[data-steady-status]");
