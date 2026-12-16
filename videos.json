@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "m2ZP0MSrx5k",
+      "title": "Educazione finanziaria a scuola: perché dovrebbe essere una materia obbligatoria",
+      "url": "https://www.youtube.com/watch?v=m2ZP0MSrx5k",
+      "thumbnail": "/images/youtube/m2ZP0MSrx5k.jpg",
+      "published": "20261216"
+    },
+    {
       "id": "8xixdktgXEo",
       "title": "A scuola non insegnano i soldi (PISA 2022: Italia 484, OCSE 498)",
       "url": "https://www.youtube.com/watch?v=8xixdktgXEo",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=7pwNwx-5vrw",
       "thumbnail": "/images/youtube/7pwNwx-5vrw.jpg",
       "published": "20261214"
-    },
-    {
-      "id": "EWE2cXcOgnk",
-      "title": "EURO DIGITALE: Cos'è, Come Funzionerà e Quando Arriva (Guida Semplice)",
-      "url": "https://www.youtube.com/watch?v=EWE2cXcOgnk",
-      "thumbnail": "/images/youtube/EWE2cXcOgnk.jpg",
-      "published": "20261210"
     }
   ]
 }
