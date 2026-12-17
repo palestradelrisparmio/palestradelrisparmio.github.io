@@ -23,4 +23,16 @@
   /* Quando il menu mobile è aperto, il banner si nasconde così non copre
      le voci di menu né la CTA "Inizia ora"; riappare appena il menu si chiude. */
   body:has(.mobile-menu.open) .privacy-banner { display: none; }
+  /* Su mobile i pulsanti flottanti stanno chiusi dietro un unico toggle
+     (creato da accessibilita.js): "Privacy e cookie" compare solo quando il
+     pannello è aperto, impilato sopra il toggle. */
+  html.has-floating-toggle .privacy-manage { display: none; }
+  html.has-floating-toggle body.floating-open .privacy-manage {
+    display: block;
+    left: 8px;
+    right: auto;
+    bottom: 64px;
+  }
+  /* Con il menu mobile aperto il pulsante si nasconde come il banner. */
+  html.has-floating-toggle body:has(.mobile-menu.open) .privacy-manage { display: none; }
 }
