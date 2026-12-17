@@ -1,22 +1,6 @@
 {
-  "updated": "2026-12-16T01:33:49.639956+00:00",
+  "updated": "2026-12-17T01:26:07.381014+00:00",
   "events": [
-    {
-      "title": "Prezzi al consumo | Novembre 2026",
-      "starts": "2026-12-16T10:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
-    {
-      "title": "Commercio estero e prezzi all’import | Ottobre 2026",
-      "starts": "2026-12-16T11:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
     {
       "title": "Popolazione residente e dinamica demografica | Anno 2025",
       "starts": "2026-12-17T10:00:00+01:00",

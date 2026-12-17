@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T20:59:25.441955+00:00",
+  "updated": "2026-12-17T01:26:07.381014+00:00",
   "entries": [
     {
       "date": "2026-12-11",
@@ -19,6 +19,16 @@
     {
       "date": "2026-12-16",
       "title": "Prezzi al consumo | Novembre 2026",
+      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Popolazione residente e dinamica demografica | Anno 2025",
+      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Prezzi delle abitazioni | III Trimestre 2026",
       "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/"
     }
   ]
