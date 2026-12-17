@@ -76,7 +76,10 @@
   if (stored) applyChoice(stored); else showBanner(false);
   document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true, false); });
   document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false, false); });
-  document.getElementById("privacyCustomize").addEventListener("click", function () { showBanner(true); });
+  document.getElementById("privacyCustomize").addEventListener("click", function () {
+    var panel = document.getElementById("privacySettings");
+    showBanner(panel.hidden);
+  });
   document.getElementById("privacySave").addEventListener("click", function () {
     saveChoice(document.getElementById("privacyAnalytics").checked, document.getElementById("privacyExternal").checked);
   });
