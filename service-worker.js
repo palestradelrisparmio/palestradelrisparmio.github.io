@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v46";
+var CACHE_NAME = "palestra-risparmio-v47";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -13,6 +13,7 @@ var APP_SHELL = [
   "/educazione-finanziaria-scuola.html",
   "/interesse-composto.html",
   "/livello-avanzato.html",
+  "/modello-730-2027.html",
   "/pac-piano-accumulo.html",
   "/percorso-da-zero.html",
   "/piramide.html",

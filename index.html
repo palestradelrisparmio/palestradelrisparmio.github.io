@@ -148,6 +148,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Modello 730 2027: la guida per farlo da soli (redditi 2026)",
+      "url": "https://palestradelrisparmio.github.io/modello-730-2027.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/modello-730-2027.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Educazione finanziaria a scuola: perché dovrebbe essere una materia obbligatoria",
       "url": "https://palestradelrisparmio.github.io/educazione-finanziaria-scuola.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/educazione-finanziaria-scuola.html",
@@ -2666,12 +2683,13 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Tasse</span></div><h3><a href="modello-730-2027.html">Modello 730 2027</a></h3><p>Scadenze, precompilata, aliquote IRPEF 2026 e detrazioni al 19%: la guida per farlo da soli.</p><a class="btn btn-primary btn-sm" href="modello-730-2027.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Scuola</span></div><h3><a href="educazione-finanziaria-scuola.html">Educazione finanziaria a scuola</a></h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA e la legge.</p><a class="btn btn-primary btn-sm" href="educazione-finanziaria-scuola.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a></h3><p>Quanto rendono le serie di dicembre 2026 e come si comprano.</p><a class="btn btn-primary btn-sm" href="buoni-fruttiferi-postali.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Guide pratiche</span></div><h3><a href="isee-da-soli.html">Come fare l'ISEE da soli</a></h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza.</p><a class="btn btn-primary btn-sm" href="isee-da-soli.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="budget-e-debiti-costosi.html">Budget semplice e debiti costosi</a></h3><p>Organizza le uscite e valuta il costo complessivo delle rate.</p><a class="btn btn-primary btn-sm" href="budget-e-debiti-costosi.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Sicurezza</span></div><h3><a href="fondo-emergenza.html">Il fondo di emergenza</a></h3><p>Come costruire una riserva accessibile per gli imprevisti.</p><a class="btn btn-primary btn-sm" href="fondo-emergenza.html">Leggi la guida →</a></div></article>
+            
           </div>
         </noscript>
       </div>
@@ -2994,6 +3012,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "730-doc") {
+          /* 730: documento fiscale con lente, simbolo da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modello 730 2027: la guida per farlo da soli">
+              <circle cx="260" cy="105" r="88" fill="rgba(56,189,248,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(56,189,248,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#730" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="700">Scadenze, precompilata e detrazioni al 19%</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3041,6 +3071,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "modello-730-2027",
+          url: "modello-730-2027.html",
+          badge: "Tasse",
+          readTime: "10 min di lettura",
+          title: "Modello 730 2027",
+          excerpt: "Scadenze, precompilata, aliquote IRPEF 2026 (23%, 33%, 43%) e detrazioni al 19%: la guida per farlo da soli.",
+          animType: "730-doc",
+          keyIdea: "Il 730/2027 dichiara i redditi del 2026: la precompilata è online entro il 30 aprile 2027, l'invio scade il 30 settembre e il rimborso arriva in busta paga o sulla pensione.",
+          commonMistake: "Inviare la precompilata senza controllarla o dimenticare le spese detraibili: i dati dell'Agenzia possono essere incompleti e le detrazioni non richieste sono soldi persi.",
+          todayAction: "Segna le scadenze del 2027 e raccogli da ora ricevute e fatture delle spese detraibili: sanitarie, mutuo, istruzione.",
+          paragraphs: [
+            "Il 730 è il modo più semplice per dichiarare i redditi se sei un lavoratore dipendente o un pensionato: gran parte dei dati è già pronta nella dichiarazione precompilata dell'Agenzia delle Entrate.",
+            "Per i redditi 2026 l'IRPEF ha tre aliquote: 23% fino a 28.000 €, 33% da 28.000 a 50.000 € e 43% oltre 50.000 €. Il secondo scaglione è sceso dal 35% al 33% dal 2026.",
+            "Le detrazioni più usate sono al 19%: spese sanitarie oltre la franchigia di 129,11 €, interessi del mutuo prima casa fino a 4.000 € e spese di istruzione fino a 1.000 € per figlio."
+          ]
+        },
         {
           id: "educazione-finanziaria-scuola",
           url: "educazione-finanziaria-scuola.html",
