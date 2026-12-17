@@ -1688,8 +1688,9 @@
       .hero-badge { margin-bottom: 16px; font-size: 0.76rem; }
       .hero h1 { font-size: clamp(1.85rem, 10vw, 2.35rem); line-height: 1.08; }
       .hero-sub { font-size: 0.98rem; line-height: 1.65; margin-bottom: 22px; }
-      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
-      .hero-actions .btn { width: 100%; min-height: 48px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+      .hero-actions .btn-primary { grid-column: 1 / -1; width: 100%; min-height: 50px; font-size: 1rem; }
+      .hero-actions .btn-youtube, .hero-actions .btn-install { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.25; }
       .hero-actions .btn svg { flex: 0 0 auto; }
       .install-instructions { width: 100%; font-size: 0.86rem; }
       .hero-trust { display: grid; grid-template-columns: 1fr; gap: 7px; }
