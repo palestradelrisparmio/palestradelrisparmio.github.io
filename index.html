@@ -946,12 +946,13 @@
     .ticker-track { display: flex; width: max-content; animation: dailyTickerScroll 32s linear infinite; }
     .ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 18px; padding-right: 18px; }
     .home-ticker.is-paused .ticker-track { animation-play-state: paused; }
-    .ticker-item { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ticker-window:hover .ticker-track, .ticker-window:active .ticker-track, .ticker-track:focus-within { animation-play-state: paused; }
+    .ticker-item { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--text); font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
     .ticker-item:hover { color: var(--green-light); text-decoration: underline; }
     .ticker-kind { color: var(--gold); font-size: .78rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
     .ticker-separator { color: var(--muted); }
-    .ticker-license { flex: 0 0 auto; color: var(--muted); font-size: .67rem; white-space: nowrap; }
-    .ticker-toggle { flex: 0 0 auto; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--muted); font: inherit; font-size: .85rem; cursor: pointer; }
+    .ticker-license { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: 44px; color: var(--muted); font-size: .67rem; white-space: nowrap; }
+    .ticker-toggle { flex: 0 0 auto; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--muted); font: inherit; font-size: .85rem; cursor: pointer; }
     .ticker-toggle:hover { color: var(--text); border-color: var(--green-light); }
     @keyframes dailyTickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } .ticker-window { overflow-x: auto; mask-image: none; } }
@@ -4026,6 +4027,26 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         if (err) { err.textContent = "Inserisci un indirizzo email valido e spunta il consenso alla privacy."; err.hidden = false; }
       }
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    // Ticker Istat: al tocco lo scorrimento si ferma e resta fermo finche
+    // l'utente non preme "Riprendi", cosi il link si puo prendere con calma.
+    // Stesso stato del pulsante "Pausa" (home-widgets.js): classe is-paused
+    // + testo/aria-pressed del toggle, cosi i due restano sincronizzati.
+    var ticker = document.getElementById("dailyTicker");
+    var win = document.getElementById("tickerWindow");
+    var toggle = document.getElementById("tickerToggle");
+    if (!ticker || !win || !toggle) return;
+    win.addEventListener("touchstart", function () {
+      if (toggle.disabled) return; // movimento ridotto: gia fermo
+      if (ticker.classList.contains("is-paused")) return;
+      ticker.classList.add("is-paused");
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.textContent = "Riprendi";
+    }, { passive: true });
   })();
   </script>
 </body>
