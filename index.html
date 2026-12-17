@@ -1778,6 +1778,11 @@
     .pdr-share-btn:hover{border-color:#4ADE80;color:#4ADE80}
 
   
+    .newsletter-cookie-note{display:flex;gap:12px;align-items:flex-start;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+    .newsletter-cookie-note[hidden]{display:none}
+    .newsletter-cookie-note p{margin:0;font-size:.95rem;line-height:1.5}
+    .newsletter-cookie-note a{color:#FBBF24;font-weight:700}
+    .newsletter-cookie-note-close{flex:0 0 auto;background:none;border:0;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer;padding:2px 6px}
     .pdr-newsletter{display:grid;gap:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px}
     .pdr-newsletter label{font-weight:700;color:#fff}
     .pdr-newsletter input[type="email"],.pdr-newsletter input[type="text"]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(2,12,36,.55);color:#fff;font-size:1rem;outline:none}
@@ -2672,17 +2677,6 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       </div>
     </section>
 
-    <section id="newsletter-cta" class="faq-section" aria-labelledby="newsletter-cta-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Newsletter gratuita</span>
-          <h2 class="section-title" id="newsletter-cta-title">Ricevi la guida con i 7 errori</h2>
-          <p class="section-desc">Un consiglio pratico alla settimana, gratis, in 2-3 minuti. Iscriviti e ricevi subito il PDF <strong>I 7 errori che ti fanno perdere soldi</strong>. Quando pubblichiamo una nuova guida, te la segnaliamo via email. Niente spam.</p>
-          <p><a class="btn btn-primary" href="#newsletter">Iscriviti gratis &rarr;</a></p>
-        </div>
-      </div>
-    </section>
-
     <section id="glossario" class="glossary-section">
       <div class="container">
         <div class="section-head">
@@ -2761,7 +2755,11 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         <div class="section-head">
           <span class="section-eyebrow">Newsletter gratuita</span>
           <h2 class="section-title">Un consiglio alla settimana, gratis</h2>
-          <p class="section-desc">Iscriviti e ricevi subito la guida <strong>I 7 errori che ti fanno perdere soldi</strong> in PDF. Quando pubblichiamo una nuova guida, te la segnaliamo via email. Niente spam.</p>
+          <p class="section-desc">Un consiglio pratico alla settimana, gratis, in 2-3 minuti. Iscriviti e ricevi subito la guida <strong>I 7 errori che ti fanno perdere soldi</strong> in PDF. Quando pubblichiamo una nuova guida, te la segnaliamo via email. Niente spam.</p>
+        </div>
+        <div class="newsletter-cookie-note" id="newsletterCookieNote" hidden role="note">
+          <p>Il modulo di iscrizione richiede i cookie di terze parti. Li hai rifiutati: puoi comunque <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer">iscriverti direttamente da qui &rarr;</a></p>
+          <button type="button" class="newsletter-cookie-note-close" id="newsletterCookieNoteClose" aria-label="Chiudi questo avviso">&times;</button>
         </div>
         <div class="faq-list">
           <div data-steady-container>
@@ -4047,6 +4045,59 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       toggle.setAttribute("aria-pressed", "true");
       toggle.textContent = "Riprendi";
     }, { passive: true });
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    // Banner newsletter: visibile solo se i cookie di terze parti (servizi
+    // esterni) sono stati esplicitamente rifiutati. Se il consenso non e
+    // stato dato, o e stato dato, resta nascosto: in quel caso ci sono gia
+    // il banner privacy e il pulsante "Mostra il modulo di iscrizione".
+    var KEY = "pdr-privacy-choice-v1";
+    var DISMISSED_KEY = "pdr-newsletter-note-dismissed";
+    var note = document.getElementById("newsletterCookieNote");
+    var closeBtn = document.getElementById("newsletterCookieNoteClose");
+    if (!note) return;
+    function readChoice() {
+      try {
+        var value = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (value && value.expires > Date.now()) return value;
+      } catch (ignore) {}
+      return null;
+    }
+    function isDismissed() {
+      try { return localStorage.getItem(DISMISSED_KEY) === "1"; } catch (ignore) { return false; }
+    }
+    function update() {
+      var choice = readChoice();
+      if (choice && choice.external === false && !isDismissed()) {
+        note.hidden = false;
+      } else {
+        note.hidden = true;
+      }
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        try { localStorage.setItem(DISMISSED_KEY, "1"); } catch (ignore) {}
+        note.hidden = true;
+      });
+    }
+    // privacy.js imposta data-external-content su <html> quando applica la
+    // scelta, anche se l'utente cambia idea dalle impostazioni senza
+    // ricaricare la pagina: se i servizi esterni tornano consentiti il
+    // banner sparisce e la chiusura viene azzerata, cosi un futuro rifiuto
+    // lo mostra di nuovo.
+    var observer = new MutationObserver(function () {
+      if (document.documentElement.dataset.externalContent === "allowed") {
+        try { localStorage.removeItem(DISMISSED_KEY); } catch (ignore) {}
+        note.hidden = true;
+      } else {
+        update();
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-external-content"] });
+    update();
   })();
   </script>
 </body>
