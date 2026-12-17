@@ -60,3 +60,47 @@ html { font-size: var(--reader-text-scale, 100%); }
 @media (prefers-reduced-motion: reduce) {
   .topic-illustration svg { animation: none; }
 }
+
+/* Pulsante unico che apre/chiude i controlli flottanti su mobile.
+   Creato da accessibilita.js: su telefono i controlli di lettura e il
+   pulsante "Privacy e cookie" stanno chiusi dietro questo solo pulsante
+   "Aa" in basso a sinistra, così non coprono hero, ricerca e titoli.
+   Sta a sinistra perché il pulsante "Cerca" è allineato a destra: a destra
+   il toggle coprirebbe il suo centro quando la ricerca è in fondo allo
+   schermo (verificato a 360px). Su desktop il pulsante è nascosto e i
+   controlli restano come ora. */
+.floating-toggle {
+  display: none;
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 1002;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+  background: #0b1c34;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  color: #f8fafc;
+  font: 700 1rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.floating-toggle:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+
+@media (max-width: 540px) {
+  /* Il toggle esiste solo se accessibilita.js è riuscito a crearlo: senza
+     JS i pulsanti restano visibili come oggi. */
+  html.has-floating-toggle .floating-toggle { display: block; }
+  html.has-floating-toggle .reading-controls { display: none; }
+  /* Pannello aperto: i controlli si impilano sopra il toggle, a sinistra. */
+  html.has-floating-toggle body.floating-open .reading-controls {
+    display: flex;
+    left: 8px;
+    right: auto;
+    bottom: 118px;
+  }
+  /* Con il menu mobile aperto (homepage) i pulsanti flottanti si nascondono,
+     come già fa il banner privacy, così non coprono le voci di menu. */
+  html.has-floating-toggle body:has(.mobile-menu.open) .floating-toggle,
+  html.has-floating-toggle body:has(.mobile-menu.open) .reading-controls { display: none; }
+}
