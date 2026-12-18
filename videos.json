@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "AcuTeTijAsE",
+      "title": "Conto deposito 2027: dove mettere i soldi fermi (e quanto ti costa lasciarli sul conto)",
+      "url": "https://www.youtube.com/watch?v=AcuTeTijAsE",
+      "thumbnail": "/images/youtube/AcuTeTijAsE.jpg",
+      "published": "20261218"
+    },
+    {
       "id": "Qr3bENpQYZY",
       "title": "Inflazione 2026: il conto corrente ti fa perdere soldi (10.000 € → 8.200 €)",
       "url": "https://www.youtube.com/watch?v=Qr3bENpQYZY",
@@ -33,13 +40,6 @@
       "title": "Buoni fruttiferi postali: quanto rendono davvero (Premium 4% fino al 29 dicembre)",
       "url": "https://www.youtube.com/watch?v=ga3Lqw-5rFU",
       "thumbnail": "/images/youtube/ga3Lqw-5rFU.jpg",
-      "published": "20261215"
-    },
-    {
-      "id": "jTvLptB32mQ",
-      "title": "Buoni fruttiferi postali: il 4% fino al 29 dicembre",
-      "url": "https://www.youtube.com/watch?v=jTvLptB32mQ",
-      "thumbnail": "/images/youtube/jTvLptB32mQ.jpg",
       "published": "20261215"
     }
   ]
