@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Conto deposito 2027: la guida per far fruttare i soldi fermi</title>
+  <meta name="description" content="Conto deposito libero o vincolato: come funziona, quanto rende oggi (tasso medio 2,72% lordo sui nuovi vincolati, ABI ottobre 2026), le tasse (26% e bollo 0,2%), la garanzia FITD fino a 100.000 € e gli errori da evitare." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/conto-deposito-2027.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Conto deposito 2027: la guida per far fruttare i soldi fermi" />
+  <meta property="og:description" content="I soldi fermi sul conto corrente perdono valore: a novembre 2026 l'inflazione è al 5,4%. Il conto deposito è il primo passo per difenderli: cos'è, quanto rende, le tasse e la garanzia fino a 100.000 €." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/conto-deposito-2027.png" />
+  <meta property="og:image:alt" content="Conto deposito 2027: la guida per far fruttare i soldi fermi" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/conto-deposito-2027.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/conto-deposito-2027.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Conto deposito 2027: la guida per far fruttare i soldi fermi",
+    "description": "Conto deposito libero o vincolato: come funziona, quanto rende oggi (tasso medio 2,72% lordo sui nuovi vincolati, ABI ottobre 2026), le tasse (26% e bollo 0,2%), la garanzia FITD fino a 100.000 € e gli errori da evitare.",
+    "inLanguage": "it-IT",
+    "mainEntityOfPage": "https://palestradelrisparmio.github.io/conto-deposito-2027.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .table-scroll table { min-width: 0; }
+    .table-scroll table.t-libero { min-width: 560px; }
+    .table-scroll table.t-tassi { min-width: 480px; }
+    .table-scroll table.t-tasse { min-width: 520px; }
+    .table-scroll table.t-confronto { min-width: 640px; }
+    .table-scroll table.t-scala { min-width: 600px; }
+    .table-scroll table.t-fisco { min-width: 480px; }
+    .table-scroll table.t-fitd { min-width: 520px; }
+    .table-scroll thead th { background: #0e2a4a; color: #fff; font-weight: 800; border-bottom: 2px solid #4ADE80; }
+    .table-scroll tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    .table-scroll td strong { color: #fff; }
+    .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Il conto deposito è sicuro?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Sì, entro un limite preciso: i depositi presso una banca italiana sono garantiti dal Fondo Interbancario di Tutela dei Depositi (FITD) fino a 100.000 euro per depositante e per banca, in caso di liquidazione coatta amministrativa della banca. Il rimborso avviene entro sette giorni lavorativi. Oltre i 100.000 euro la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca, gestioni patrimoniali)."}
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto rende un conto deposito oggi?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Secondo l'ABI, a ottobre 2026 il tasso medio dei nuovi depositi vincolati era del 2,72% lordo. Su 10.000 euro vincolati un anno a quel tasso, dopo la ritenuta del 26% e l'imposta di bollo dello 0,20%, restano 181,28 euro netti, cioè l'1,81% effettivo. Le singole offerte variano molto: a dicembre 2026 alcuni conti vincolati a 12 mesi arrivavano al 4,00% lordo, ma spesso con condizioni (nuova liquidità, importi minimi, promozioni in scadenza)."}
+      },
+      {
+        "@type": "Question",
+        "name": "Posso ritirare i soldi prima della scadenza del vincolo?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal contratto. Dal conto deposito libero puoi ritirare in qualsiasi momento senza penali. Dal vincolato svincolabile puoi uscire prima della scadenza, di solito con un preavviso (per esempio 32 giorni) e perdendo in tutto o in parte gli interessi maturati. Dal vincolato non svincolabile non puoi uscire prima della scadenza: i soldi restano bloccati fino a quella data. Prima di firmare, controlla sempre questa clausola nel foglio informativo."}
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto si paga di tasse sul conto deposito?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Due imposte. Sugli interessi maturati la banca trattiene una ritenuta del 26% e la versa direttamente al fisco: non devi indicare nulla in dichiarazione. Sul capitale depositato si paga l'imposta di bollo dello 0,20% annuo, senza franchigie: su 10.000 euro sono 20 euro l'anno. Alcune banche, in promozione, si fanno carico del bollo: controlla se è previsto e per quanto tempo."}
+      },
+      {
+        "@type": "Question",
+        "name": "Serve un conto corrente per aprire un conto deposito?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Spesso sì: molti conti deposito funzionano con un conto corrente di appoggio, da cui i soldi entrano ed escono con bonifico. Alcune banche permettono di aprire il deposito senza un loro conto corrente, usando il conto che hai già in un'altra banca. Il conto deposito da solo non serve per pagare: non ha carte, non permette bonifici in uscita verso chiunque e non consente di andare in rosso."}
+      },
+      {
+        "@type": "Question",
+        "name": "Il fondo di emergenza va messo in un conto deposito vincolato?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Il fondo di emergenza deve essere disponibile subito, in qualsiasi momento: va tenuto sul conto corrente o, al massimo, su un conto deposito libero. Vincolare i soldi che ti servono per un imprevisto significa rischiare di non poterli usare quando servono, o di perderne gli interessi con lo svincolo anticipato. Il vincolato è per i soldi che sai già di non dover toccare fino a una certa data."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="site-header"><div class="site-header-inner">
+    <a class="brand" href="index.html">Palestra del Risparmio</a>
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Conto deposito 2027</span></nav>
+  </div></header>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Risparmio · 10 minuti</p>
+      <h1>Conto deposito 2027: la guida per far fruttare i soldi fermi</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"></use></svg></figure>
+      <p class="lead">Diecimila euro fermi sul conto corrente, tra dieci anni, comprano come 8.200 € di oggi. È l'inflazione: con gli stessi soldi, ogni anno compri un po' meno. E il conto corrente rende quasi zero: in media lo 0,40% lordo. Il conto deposito è il primo passo per difendersi, il più semplice dopo il conto corrente: presti i soldi alla banca per un periodo, la banca ti paga un interesse e te li restituisce. Questa guida spiega come funziona, quanto rende davvero dopo le tasse, che garanzia hai e quali errori evitare — senza dare nulla per scontato.</p>
+      <div class="answer"><strong>In breve</strong><p>Il conto deposito è un conto in cui versi dei risparmi e la banca ti paga un interesse: <strong>libero</strong> se puoi ritirare quando vuoi, <strong>vincolato</strong> se li blocchi per un periodo (in genere da 1 mese a 4 anni) in cambio di un tasso più alto. A ottobre 2026 il tasso medio dei nuovi depositi vincolati era del <strong>2,72% lordo</strong> (ABI): su 10.000 € vincolati un anno restano <strong>181,28 € netti</strong> dopo la ritenuta del 26% e il bollo dello 0,20%, contro i <strong>−4,60 €</strong> del conto corrente allo 0,40% (che dopo le tasse e il bollo fisso di 34,20 € perde soldi). I depositi sono garantiti dal FITD fino a <strong>100.000 €</strong> per depositante e per banca. Attenzione però: con l'inflazione di novembre 2026 al <strong>5,4%</strong>, anche il conto deposito perde potere d'acquisto in termini reali — ne perde solo meno del conto corrente.</p></div>
+      <div class="caution"><strong>Prima di iniziare, due avvertenze:</strong><p>questa guida è aggiornata al <strong>17 dicembre 2026</strong>. I tassi dei conti deposito cambiano spesso e variano molto da banca a banca: le medie di questa pagina sono fotografie di ottobre 2026, e le singole offerte vanno verificate sul foglio informativo della banca prima di firmare. Inoltre, il <strong>17 dicembre 2026 la BCE ha alzato i tassi</strong> di 25 punti base (il tasso sui depositi sale al 2,75% dal 23 dicembre): i tassi dei conti deposito potrebbero salire nei prossimi mesi, ma non è automatico — vedi il paragrafo dedicato.</p></div>
+
+      <h2>1. Cos'è il conto deposito, in parole semplici</h2>
+      <p>Il conto deposito — la Banca d'Italia lo chiama anche <strong>deposito a risparmio</strong> — è un contratto simile al conto corrente, ma con uno scopo diverso. Tu versi una somma in banca: in pratica <strong>presti i tuoi soldi alla banca</strong>, che si impegna a pagarti degli interessi e a restituirteli quando li chiedi, oppure alla scadenza concordata. La banca, intanto, quei soldi li usa: li presta a chi chiede un mutuo, per esempio. La differenza tra quello che ti paga e quello che incassa è il suo guadagno.</p>
+      <p>È uno strumento pensato per <strong>far fruttare i risparmi che non ti servono subito</strong>, non per gestire la vita di tutti i giorni. Rispetto al conto corrente, infatti, puoi fare pochissime operazioni: in genere solo <strong>versare e prelevare</strong>, spesso passando da un conto corrente di appoggio. Non ha carte di pagamento, non puoi usarlo per pagare le bollette o ricevere lo stipendio, e non puoi andare in rosso: <strong>non esiste il fido</strong> sul conto deposito.</p>
+      <p>Tre cose da sapere subito:</p>
+      <p><strong>Il tasso è fisso per la durata del vincolo.</strong> Se vincoli a 12 mesi al 3%, per un anno quel tasso non cambia, qualunque cosa facciano i tassi di mercato. È un vantaggio quando i tassi scendono, uno svantaggio quando salgono: i soldi restano fermi a quel tasso fino alla scadenza.</p>
+      <p><strong>Il capitale non oscilla.</strong> A differenza di un investimento in Borsa, il valore di quello che hai depositato non sale e non scende con i mercati: alla scadenza ti torna la somma versata, più gli interessi. Il rischio che corri è un altro: che la banca fallisca (vedi la garanzia FITD) e che l'inflazione eroda il valore reale di quei soldi.</p>
+      <p><strong>Non è un investimento, è un parcheggio remunerato.</strong> Il conto deposito serve per i soldi che devono restare al sicuro e con una scadenza precisa — la caparra della casa tra sei mesi, le tasse di dicembre, il fondo per il cambio dell'auto. Per far crescere il capitale nel lungo periodo servono altri strumenti, con altri rischi.</p>
+
+      <h2>2. Libero o vincolato: le differenze</h2>
+      <p>Esistono due tipi di conto deposito, e la scelta dipende da una sola domanda: <strong>quando potresti aver bisogno di quei soldi?</strong></p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Conto deposito libero e vincolato a confronto" tabindex="0"><table class="t-libero">
+        <caption>Libero o vincolato: quale fa per te</caption>
+        <thead><tr><th></th><th>Conto deposito libero</th><th>Conto deposito vincolato</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Quando riprendi i soldi</strong></td><td>Quando vuoi, senza penali</td><td>Solo alla scadenza del vincolo</td></tr>
+          <tr><td><strong>Durata</strong></td><td>Nessuna scadenza prestabilita</td><td>In genere da 1 mese a 4 anni (alcune banche arrivano a 5 anni)</td></tr>
+          <tr><td><strong>Tasso</strong></td><td>Più basso, e la banca può cambiarlo</td><td>Più alto, fisso per tutta la durata</td></tr>
+          <tr><td><strong>Se ti servono prima</strong></td><td>Li prelevi e non perdi nulla</td><td>Dipende dal contratto: vedi il paragrafo 6</td></tr>
+          <tr><td><strong>A cosa serve</strong></td><td>Risparmi in attesa di una destinazione, liquidità da tenere pronta</td><td>Somme che sai già di non dover toccare fino a una certa data</td></tr>
+          <tr><td><strong>Attenzione</strong></td><td>Il tasso può scendere: la banca deve avvisarti con 2 mesi di anticipo</td><td>I soldi sono bloccati: vincola solo quello che non ti serve</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>C'è anche una via di mezzo, il <strong>vincolato svincolabile</strong>: vincoli per un periodo, ma puoi uscire prima della scadenza — di solito con un preavviso (per esempio 32 giorni) e perdendo in tutto o in parte gli interessi maturati. Il tasso è un po' più basso del vincolato non svincolabile, ma hai un'uscita di emergenza. È la scelta di chi vuole un tasso migliore del libero senza chiudere del tutto la porta.</p>
+      <p>Un'ultima distinzione che trovi nei fogli informativi: alcuni conti deposito pagano gli interessi <strong>alla scadenza</strong>, altri <strong>ogni mese o ogni tre mesi</strong> (le cosiddette cedole), altri ancora <strong>in anticipo</strong>, quando apri il vincolo. A parità di tasso, riceverli prima è un piccolo vantaggio: puoi riutilizzarli subito. E controlla cosa succede alla scadenza: alcuni conti <strong>rinnovano il vincolo in automatico</strong> allo stesso tasso (o a quello del momento), altri riportano la somma sul conto libero, a un tasso più basso.</p>
+
+      <h2>3. Quanto rende oggi: i tassi medi</h2>
+      <p>Per capire quanto rende un conto deposito, il punto di riferimento sono i dati dell'ABI, l'Associazione bancaria italiana, che ogni mese pubblica i tassi medi delle banche. L'ultimo rapporto disponibile, quello di novembre 2026 (dati di ottobre), dice:</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Tassi medi dei depositi a ottobre 2026 secondo l'ABI" tabindex="0"><table class="t-tassi">
+        <caption>Tassi medi lordi — ottobre 2026 (ABI, Rapporto mensile novembre 2026)</caption>
+        <thead><tr><th>Dove sono i soldi</th><th>Tasso medio lordo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conto corrente</strong></td><td><strong>0,40%</strong></td></tr>
+          <tr><td><strong>Tutti i depositi</strong> (conti correnti, depositi a risparmio, certificati)</td><td><strong>0,76%</strong></td></tr>
+          <tr><td><strong>Nuovi depositi vincolati</strong> e certificati di deposito</td><td><strong>2,72%</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Il confronto è netto: chi vincola prende in media quasi <strong>sette volte</strong> il tasso del conto corrente. Eppure gli italiani tengono fermi sui conti correnti oltre <strong>1.500 miliardi di euro</strong> (1.527,3 miliardi a ottobre 2026, secondo la Banca d'Italia): soldi che rendono lo 0,40% lordo mentre i prezzi salgono del 5,4% l'anno.</p>
+      <p>Attenzione a cosa significa quel 2,72%: è la <strong>media di tutti i nuovi depositi vincolati</strong> di tutte le banche e di tutte le scadenze, non il tasso di un conto preciso. Le singole offerte variano molto: a dicembre 2026 i migliori conti vincolati a 12 mesi arrivavano al <strong>4,00% lordo</strong> (per esempio Banca Ifis, Banca Sistema, Banca AideXa e Tyche Bank), ma spesso con condizioni — solo su nuova liquidità, con un importo minimo, o con promozioni in scadenza a fine dicembre. Altre banche, anche grandi, offrono molto meno. La media ABI ti dice dove sta il mercato; il tasso che prendi tu dipende dall'offerta che scegli.</p>
+      <div class="example"><strong>Esempio concreto — 10.000 € per un anno:</strong> sul conto corrente allo 0,40% lordo maturano 40 € di interessi lordi. Vincolati a 12 mesi al 2,72% lordo (la media ABI), gli interessi lordi sono 272 €. La differenza, prima delle tasse, è di 232 € l'anno. Dopo le tasse — che vediamo nel prossimo paragrafo — il conto deposito lascia 181,28 € netti, il conto corrente perde 4,60 €.</div>
+      <figure class="fig-viz" role="img" aria-label="Grafico a barre: guadagno netto in un anno su 10.000 euro. Per tenere il passo dell'inflazione del 5,4 per cento servirebbero 540 euro. Il conto deposito vincolato al 2,72 per cento lordo lascia 181,28 euro netti. Il conto corrente allo 0,40 per cento lordo perde 4,60 euro dopo tasse e bollo.">
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">10.000 € per un anno: cosa resta in tasca (netto)</text>
+          <text x="20" y="46" fill="#94A3B8" font-size="12">Dopo la ritenuta del 26% e l'imposta di bollo — vedi il paragrafo 4</text>
+          <text x="20" y="84" fill="#ffffff" font-size="13" font-weight="700">Per tenere il passo dell'inflazione (+5,4%)</text>
+          <rect x="20" y="92" width="430" height="26" rx="6" fill="#94A3B8" opacity="0.7"/>
+          <text x="460" y="111" fill="#94A3B8" font-size="17" font-weight="800">+540 €</text>
+          <text x="20" y="134" fill="#ffffff" font-size="13" font-weight="700">Conto deposito vincolato (2,72% lordo)</text>
+          <rect x="20" y="142" width="144" height="26" rx="6" fill="#4ADE80"/>
+          <text x="174" y="161" fill="#4ADE80" font-size="17" font-weight="800">+181,28 €</text>
+          <text x="20" y="184" fill="#ffffff" font-size="13" font-weight="700">Conto corrente (0,40% lordo)</text>
+          <rect x="20" y="192" width="6" height="26" rx="3" fill="#F87171"/>
+          <text x="36" y="211" fill="#F87171" font-size="17" font-weight="800">−4,60 €</text>
+          <text x="20" y="240" fill="#94A3B8" font-size="12">Il conto deposito vince sul conto corrente, ma con l'inflazione al 5,4% neanche lui basta.</text>
+        </svg>
+        <figcaption>Il conto deposito rende molto più del conto corrente, ma non basta a tenere il passo dei prezzi: con l'inflazione di novembre 2026 (+5,4%) servirebbero 540 € netti in un anno per non perdere potere d'acquisto, e il deposito vincolato ne lascia 181,28 €. Il rendimento reale — rendimento netto meno inflazione — è circa −3,6% per il deposito e −5,5% per il conto corrente. Il deposito limita il danno, non lo annulla.</figcaption>
+      </figure>
+      <p>Il punto onesto è questo: <strong>il conto deposito non ti fa guadagnare, ti fa perdere meno</strong>. Con l'inflazione al 5,4%, i 10.000 € vincolati diventano 10.181,28 €, ma tra un anno quei 10.181,28 € comprano come 9.659,66 € di oggi. Sul conto corrente, invece, tra un anno hai 9.995,40 € che comprano come 9.483,31 € di oggi. La differenza tra le due scelte è di circa 176 € di potere d'acquisto in un anno: non è poco, ma nessuna delle due ti protegge davvero dall'inflazione. Per questo il conto deposito è il primo passo, non l'arrivo.</p>
+
+      <h2>4. Dal lordo al netto: le tasse</h2>
+      <p>Il tasso che vedi scritto in grande è <strong>lordo</strong>. Quello che ti arriva davvero passa da due imposte, e la banca le trattiene da sola: tu non devi fare nulla, né indicare gli interessi in dichiarazione.</p>
+      <p><strong>La ritenuta del 26% sugli interessi.</strong> Sugli interessi maturati la banca applica una ritenuta fiscale del 26% e la versa direttamente all'Agenzia delle Entrate. In pratica, del tasso lordo ti resta il 74%: un tasso del 2,72% lordo diventa il 2,01% netto di ritenuta (2,72 × 0,74 = 2,0128). È la stessa aliquota che si applica agli interessi di conti correnti e conti deposito, e ai redditi di capitale in generale.</p>
+      <p><strong>L'imposta di bollo dello 0,20% annuo sul capitale.</strong> Sui prodotti finanziari, conti deposito compresi, si paga un'imposta di bollo pari allo 0,20% annuo del valore depositato. A differenza del conto corrente — dove il bollo è fisso a 34,20 € l'anno e solo se la giacenza media supera i 5.000 € — sul conto deposito il bollo è <strong>proporzionale e senza franchigie</strong>: si paga anche su 1.000 €, ed è sempre lo 0,20% del capitale. Su 10.000 € sono 20 € l'anno; su 50.000 € sono 100 €. Alcune banche, in promozione, si fanno carico del bollo: controlla se è previsto e per quanto tempo, perché quando la promozione finisce il bollo torna a carico tuo.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Dal lordo al netto: il calcolo su 10.000 euro vincolati un anno al 2,72 per cento" tabindex="0"><table class="t-tasse">
+        <caption>Dal lordo al netto: 10.000 € vincolati 12 mesi al 2,72% lordo</caption>
+        <thead><tr><th>Voce</th><th>Conto deposito vincolato</th><th>Conto corrente</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Interessi lordi</strong></td><td>272,00 € (2,72%)</td><td>40,00 € (0,40%)</td></tr>
+          <tr><td><strong>Ritenuta 26%</strong></td><td>−70,72 €</td><td>−10,40 €</td></tr>
+          <tr><td><strong>Interessi netti</strong></td><td><strong>201,28 €</strong> (2,01%)</td><td><strong>29,60 €</strong> (0,30%)</td></tr>
+          <tr><td><strong>Imposta di bollo</strong></td><td>−20,00 € (0,20% di 10.000 €)</td><td>−34,20 € (fisso, giacenza media oltre 5.000 €)</td></tr>
+          <tr><td><strong>Guadagno netto in un anno</strong></td><td><strong>+181,28 €</strong> (1,81% effettivo)</td><td><strong>−4,60 €</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Il risultato sorprende: sul conto corrente, con 10.000 € fermi un anno, <strong>ci rimetti 4,60 €</strong>. Gli interessi netti (29,60 €) non bastano a coprire il bollo fisso di 34,20 €. È la fotografia di quanto il conto corrente non sia fatto per far fruttare i soldi: è fatto per pagarci e prelevare, e il bollo è il costo di tenerceli fermi.</p>
+      <div class="example"><strong>La regola pratica:</strong> per confrontare due offerte, non guardare il tasso lordo: calcola il netto con la formula <strong>tasso lordo × 0,74 − 0,20%</strong>. Un conto al 4,00% lordo lascia il 2,76% netto (4,00 × 0,74 = 2,96 − 0,20 = 2,76); uno al 3,00% lordo lascia il 2,02% netto. La differenza tra due offerte si misura sul netto, non sul lordo — e il bollo pesa di più quando il tasso è basso: su un conto all'1% lordo, il netto effettivo è solo lo 0,54%.</div>
+      <p>Un confronto fiscale utile: i <strong>buoni fruttiferi postali</strong> e i <strong>titoli di Stato</strong> pagano sugli interessi una ritenuta del 12,5%, non del 26%: a parità di tasso lordo, rendono di più al netto. Ma hanno il bollo dello 0,20% anche loro (sui buoni solo se il valore è di almeno 5.000 €) e regole diverse, che vediamo nel paragrafo 8. Ecco quanto resta, di ogni 100 € di interessi:</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Di 100 euro di interessi, quanto resta: ritenuta del 26 per cento contro ritenuta del 12,5 per cento" tabindex="0"><table class="t-fisco">
+        <caption>Di 100 € di interessi, quanto resta davvero</caption>
+        <thead><tr><th>Prodotto</th><th>Ritenuta</th><th>Restano di 100 €</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conto deposito / conto corrente</strong></td><td>26%</td><td><strong>74,00 €</strong></td></tr>
+          <tr><td><strong>Buoni fruttiferi postali / titoli di Stato</strong></td><td>12,5%</td><td><strong>87,50 €</strong></td></tr>
+          <tr><td><strong>Differenza</strong></td><td>−13,5 punti</td><td><strong>13,50 € in più</strong> ogni 100 €</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Su 272 € di interessi lordi — quelli di 10.000 € vincolati un anno al 2,72% — al 26% restano 201,28 €, mentre al 12,5% resterebbero 238,00 €: 36,72 € di differenza. È un confronto a parità di interessi lordi: buoni e titoli di Stato hanno regole e scadenze diverse, e il tasso lordo non è lo stesso. Ma spiega perché, a parità di rendimento lordo, la tassa conta: il 12,5% lascia in tasca quasi un quinto in più del 26%.</p>
+
+      <h2>5. I 100.000 € di garanzia: il FITD</h2>
+      <p>La domanda che conta più del tasso è: <strong>e se la banca fallisce?</strong> La risposta, in Italia, è il <strong>Fondo Interbancario di Tutela dei Depositi (FITD)</strong>: un consorzio tra banche, riconosciuto dalla Banca d'Italia, che garantisce i depositi dei clienti delle banche aderenti — e l'adesione è obbligatoria per tutte le banche italiane. Per le banche di credito cooperativo c'è un fondo analogo, il Fondo di Garanzia dei Depositanti del Credito Cooperativo.</p>
+      <p><strong>Il limite è di 100.000 € per depositante e per banca.</strong> Se hai un conto corrente e un conto deposito nella stessa banca, i saldi si sommano e la garanzia copre fino a 100.000 € complessivi: aprire due conti nella stessa banca non raddoppia la protezione. Se invece hai depositi in due banche diverse, il limite vale per ciascuna: 100.000 € in una e 100.000 € nell'altra. Per i conti cointestati, il saldo si divide in parti uguali tra gli intestatari e il limite di 100.000 € si applica a ciascuno: un conto cointestato da due persone è coperto fino a 200.000 €. Nel limite rientrano anche gli <strong>interessi maturati</strong> fino alla data della liquidazione.</p>
+      <p><strong>Cosa copre:</strong> i conti correnti, i conti di deposito (liberi e vincolati), i libretti di risparmio, i certificati di deposito, gli assegni circolari e le carte prepagate con IBAN. <strong>Cosa non copre:</strong> le azioni e le obbligazioni emesse dalla banca stessa, i pronti contro termine e i soldi affidati alla banca per investirli (gestioni patrimoniali, fondi). Le obbligazioni bancarie, anche se le ha vendute la tua banca, non sono depositi: se la banca fallisce, non c'è il FITD a rimborsartele.</p>
+      <p><strong>Quando scatta e in quanto tempo:</strong> il rimborso avviene solo in caso di <strong>liquidazione coatta amministrativa</strong> della banca, ed è effettuato <strong>entro sette giorni lavorativi</strong> dalla data in cui si producono gli effetti del provvedimento. Non serve fare domanda: il Fondo interviene in automatico, e il rimborso arriva tramite un'altra banca. I depositi presso le Poste, invece, non sono coperti dal FITD ma godono della <strong>garanzia dello Stato</strong>.</p>
+      <p>In sintesi, cosa è coperto e cosa no:</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="La garanzia FITD: cosa copre e cosa non copre" tabindex="0"><table class="t-fitd">
+        <caption>La garanzia FITD: cosa copre e cosa no</caption>
+        <thead><tr><th>Prodotto</th><th>Coperto dal FITD?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Conto corrente</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Conto deposito libero</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Conto deposito vincolato</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Libretti di risparmio</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Certificati di deposito</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Assegni circolari</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Carte prepagate con IBAN</strong></td><td>✓ Sì</td></tr>
+          <tr><td><strong>Azioni emesse dalla banca</strong></td><td>✗ No</td></tr>
+          <tr><td><strong>Obbligazioni emesse dalla banca</strong></td><td>✗ No</td></tr>
+          <tr><td><strong>Pronti contro termine</strong></td><td>✗ No</td></tr>
+          <tr><td><strong>Gestioni patrimoniali e fondi</strong></td><td>✗ No</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <figure class="fig-viz" role="img" aria-label="Scudo: il FITD garantisce i depositi fino a 100.000 euro per depositante e per banca, con rimborso entro sette giorni lavorativi.">
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M320 16 L372 34 V84 C372 112 350 130 320 140 C290 130 268 112 268 84 V34 Z" fill="rgba(74,222,128,.12)" stroke="#4ADE80" stroke-width="3"/>
+          <polyline points="300,80 313,94 342,62" fill="none" stroke="#4ADE80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="320" y="172" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="700" letter-spacing="3">FINO A</text>
+          <text x="320" y="210" text-anchor="middle" fill="#4ADE80" font-size="42" font-weight="900">100.000 €</text>
+        </svg>
+        <figcaption>Il FITD garantisce i depositi fino a 100.000 € per depositante e per banca, in caso di liquidazione coatta amministrativa. Il rimborso arriva entro sette giorni lavorativi — e nel limite rientrano anche gli interessi maturati.</figcaption>
+      </figure>
+      <div class="caution"><strong>Attenzione al limite:</strong><p>se hai più di 100.000 € in una sola banca, la parte eccedente non è coperta: in caso di liquidazione viene iscritta nello stato passivo della banca e può essere recuperata solo in parte, con i riparti della liquidazione. Chi ha somme importanti farebbe bene a dividerle tra banche diverse — e a controllare che siano davvero banche diverse, non due marchi della stessa banca: la garanzia si calcola sul soggetto giuridico, non sul nome commerciale.</p></div>
+
+      <h2>6. Vincolo e svincolo anticipato: cosa succede se ti servono i soldi</h2>
+      <p>Il vincolo è il cuore del conto deposito, ed è anche il suo rischio principale: <strong>i soldi vincolati non sono disponibili fino alla scadenza</strong>. Prima di vincolare, la domanda da farsi non è "quanto rende?" ma "sono sicuro di non averne bisogno prima?".</p>
+      <p><strong>Se il vincolo è svincolabile.</strong> Molti conti vincolati permettono di ritirare prima della scadenza, ma a un prezzo: di solito si <strong>perdono gli interessi maturati</strong> sulla somma ritirata, in tutto o in parte. Alcune banche chiedono anche un <strong>preavviso</strong> (per esempio 32 giorni) prima di restituire i soldi, e alcune applicano un tasso ridotto invece del tasso pieno. Le condizioni cambiano da banca a banca e sono scritte nel foglio informativo: leggilo prima di firmare, perché è lì che si capisce quanto costa davvero uscire.</p>
+      <p><strong>Se il vincolo non è svincolabile.</strong> Alcuni conti — spesso quelli con i tassi più alti — non permettono proprio di uscire prima: i soldi restano bloccati fino alla scadenza, senza eccezioni. È il prezzo del tasso migliore. Vincola in un conto non svincolabile solo soldi che sei certo di non dover toccare: un imprevisto, in quel caso, non si risolve con quei soldi.</p>
+      <p><strong>Cosa succede alla scadenza.</strong> Tre possibilità, e dipendono dal contratto: il vincolo si <strong>rinnova in automatico</strong> per un altro periodo (spesso al tasso in vigore in quel momento, che può essere più basso); la somma torna sul <strong>conto libero o sul conto corrente</strong> di appoggio, a un tasso più basso; oppure la banca ti chiede cosa vuoi fare. Se il rinnovo è automatico, segna la data: è facile dimenticarsene e ritrovarsi con i soldi vincolati per un altro anno a un tasso che non hai scelto.</p>
+      <p><strong>Un caso particolare: il decesso.</strong> In caso di morte del titolare, gli eredi possono svincolare il deposito: è una delle poche situazioni in cui lo svincolo anticipato è sempre possibile, con la documentazione successoria. Le condizioni precise sono nel contratto.</p>
+      <div class="example"><strong>La regola pratica:</strong> vincola solo i soldi con una <strong>scadenza certa</strong> — quelli che sai già quando ti serviranno. Per esempio: 5.000 € per le tasse di dicembre, vincolati a 6 mesi; 10.000 € per la caparra della casa tra un anno, vincolati a 12 mesi. E tieni sempre da parte, fuori dal vincolo, una riserva per gli imprevisti: è il fondo di emergenza, che non si vincola mai (vedi il paragrafo 8).</div>
+
+      <h2>7. Come confrontare le offerte: la checklist</h2>
+      <p>I tassi cambiano di mese in mese e le offerte sono decine. Per confrontarle serve un metodo, non la pubblicità. Ecco le sette cose da controllare, in ordine, prima di aprire un conto deposito:</p>
+      <p><strong>1. Il tasso netto, non il lordo.</strong> Calcola il netto con la formula del paragrafo 4 (lordo × 0,74 − 0,20%). Un 4,00% lordo è un 2,76% netto; un 3,00% lordo è un 2,02% netto. Confronta i netti.</p>
+      <p><strong>2. La durata del vincolo.</strong> Un tasso alto a 3 mesi non è paragonabile a un tasso più basso a 24 mesi: il primo ti lascia libero tra tre mesi, il secondo ti blocca per due anni. Confronta offerte con la stessa durata — e ricorda che vincolare a lungo fissa il tasso di oggi: se i tassi salgono, resti al tasso vecchio.</p>
+      <p><strong>3. Lo svincolo: si può uscire? A che prezzo?</strong> È la clausola che conta più di qualche decimale di tasso. Svincolabile con preavviso e perdita degli interessi? Non svincolabile? La risposta è nel foglio informativo, non nella pubblicità.</p>
+      <p><strong>4. Chi paga il bollo.</strong> Alcune banche, in promozione, si fanno carico dell'imposta di bollo dello 0,20%: su 10.000 € sono 20 € l'anno in più in tasca. Ma controlla per quanto tempo vale la promozione e cosa succede dopo.</p>
+      <p><strong>5. L'importo minimo e massimo.</strong> Non c'è un minimo di legge: ogni banca fissa il suo. Molte banche chiedono almeno <strong>1.000 €</strong> per vincolo (per esempio Banca Sistema, Banca Sella, Banca AideXa, Banca Ifis); alcune promozioni ne chiedono 10.000 o 20.000. Controlla anche il massimo: alcuni conti hanno un tetto per singolo vincolo o per cliente.</p>
+      <p><strong>6. Il conto di appoggio e i costi.</strong> Serve un conto corrente presso la stessa banca, o basta quello che hai già? Ci sono costi di apertura, di gestione o di chiusura? In genere sono nulli o irrisori, ma il foglio informativo lo dice: se c'è un canone, va sottratto dal rendimento.</p>
+      <p><strong>7. La scadenza della promozione.</strong> Molte offerte sono promozioni a tempo: a dicembre 2026 diverse scadevano il 31 dicembre. Un tasso alto che scade tra due settimane non è lo stesso di un tasso valido per chiunque, in qualsiasi momento. E diffida delle offerte che richiedono di investire metà dei soldi in altri prodotti (fondi, polizze): il tasso del deposito, in quel caso, è il prezzo per farti comprare qualcos'altro.</p>
+
+      <h2>8. Conto deposito, conto corrente e buoni: quale per cosa</h2>
+      <p>Il conto deposito non è l'unico posto dove mettere i risparmi, e non è sempre la scelta migliore. Dipende da quando ti servono i soldi e da cosa vuoi da loro:</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Confronto tra conto corrente, conto deposito e buoni fruttiferi postali" tabindex="0"><table class="t-confronto">
+        <caption>Conto corrente, conto deposito, buoni fruttiferi: a confronto</caption>
+        <thead><tr><th></th><th>Conto corrente</th><th>Conto deposito vincolato</th><th>Buoni fruttiferi postali</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A cosa serve</strong></td><td>Pagare, prelevare, ricevere lo stipendio</td><td>Far fruttare risparmi con scadenza nota</td><td>Risparmio a medio-lungo termine, capitale garantito</td></tr>
+          <tr><td><strong>Tasso / rendimento</strong></td><td>0,40% lordo medio (ott. 2026)</td><td>2,72% lordo medio sui nuovi vincolati (ott. 2026); fino al 4,00% le migliori offerte a 12 mesi</td><td>Fisso, diverso per serie; le serie cambiano nel tempo</td></tr>
+          <tr><td><strong>Disponibilità</strong></td><td>Sempre, subito</td><td>Solo a scadenza (o con penale)</td><td>Capitale rimborsabile in ogni momento</td></tr>
+          <tr><td><strong>Tasse sugli interessi</strong></td><td>26%</td><td>26%</td><td>12,5%</td></tr>
+          <tr><td><strong>Imposta di bollo</strong></td><td>34,20 €/anno se giacenza media oltre 5.000 €</td><td>0,20% annuo sul capitale, senza franchigie</td><td>0,20% annuo solo se il valore è di almeno 5.000 €</td></tr>
+          <tr><td><strong>Garanzia</strong></td><td>FITD fino a 100.000 €</td><td>FITD fino a 100.000 €</td><td>Garanzia dello Stato</td></tr>
+          <tr><td><strong>ISEE</strong></td><td>Conta nel patrimonio</td><td>Conta nel patrimonio</td><td>Escluso fino a 50.000 €</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>I buoni fruttiferi hanno due vantaggi fiscali: la ritenuta sugli interessi è del <strong>12,5%</strong> invece del 26%, e sono <strong>esclusi dall'ISEE fino a 50.000 €</strong>. E il capitale si può riavere in qualsiasi momento. Per contro, il tasso è fisso per serie e le serie cambiano: la serie Premium 4 anni, al 4,00% lordo (3,52% netto), era sottoscrivibile solo con nuova liquidità e solo fino al <strong>29 dicembre 2026</strong>. Chi legge questa guida dopo quella data troverà altre serie, con altri tassi: vanno verificate di volta in volta sul sito di Poste o di Cassa Depositi e Prestiti. La guida ai buoni è <a href="buoni-fruttiferi-postali.html">qui</a>.</p>
+      <p><strong>E il fondo di emergenza?</strong> È il punto che conta di più, e va detto chiaro: <strong>il fondo di emergenza non si vincola</strong>. Il fondo di emergenza — da 3 a 6 mesi di spese, secondo la <a href="fondo-emergenza.html">guida dedicata</a> — serve per gli imprevisti: la lavatrice che si rompe, un mese senza stipendio, una spesa medica improvvisa. Deve essere disponibile <strong>subito</strong>, in qualsiasi momento. Va tenuto sul conto corrente, o al massimo su un conto deposito <strong>libero</strong>. Vincolarlo significa rischiare di non averlo quando serve, o di perderne gli interessi per svincolarlo in fretta. Il conto deposito vincolato è per i soldi <em>oltre</em> il fondo di emergenza, quelli con una scadenza che conosci già.</p>
+
+      <h2>9. La BCE ha alzato i tassi oggi: cosa cambia</h2>
+      <p>Il 17 dicembre 2026 la Banca Centrale Europea ha alzato i tre tassi di riferimento di 25 punti base: il tasso sui depositi — quello che la BCE paga alle banche per i soldi parcheggiati presso di lei — sale dal 2,50% al <strong>2,75%</strong>, con effetto dal 23 dicembre 2026. Il tasso sulle operazioni di rifinanziamento principali sale al 2,90% e quello sui prestiti marginali al 3,15%. È il terzo rialzo del 2026. La prossima riunione è il 4 febbraio 2027.</p>
+      <figure class="fig-viz" role="img" aria-label="Linea del tempo: il tasso sui depositi della BCE passa dal 2,50 per cento del 16 settembre 2026 al 2,75 per cento dal 23 dicembre 2026, un rialzo di 25 punti base.">
+        <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="110" y="34" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="700" letter-spacing="2">PRIMA</text>
+          <text x="530" y="34" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="700" letter-spacing="2">ORA</text>
+          <text x="320" y="34" text-anchor="middle" fill="#FBBF24" font-size="14" font-weight="800">+25 punti base</text>
+          <line x1="60" y1="80" x2="580" y2="80" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+          <line x1="145" y1="80" x2="480" y2="80" stroke="#FBBF24" stroke-width="3"/>
+          <polygon points="480,72 480,88 498,80" fill="#FBBF24"/>
+          <circle cx="110" cy="80" r="28" fill="#64748B" stroke="#020c24" stroke-width="2"/>
+          <circle cx="530" cy="80" r="28" fill="#4ADE80" stroke="#020c24" stroke-width="2"/>
+          <text x="110" y="85" text-anchor="middle" fill="#020c24" font-size="13" font-weight="800">2,50%</text>
+          <text x="530" y="85" text-anchor="middle" fill="#020c24" font-size="13" font-weight="800">2,75%</text>
+          <text x="110" y="132" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">16 settembre 2026</text>
+          <text x="530" y="132" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">23 dicembre 2026</text>
+          <text x="320" y="158" text-anchor="middle" fill="#94A3B8" font-size="13">Terzo rialzo del 2026 · prossima riunione: 4 febbraio 2027</text>
+        </svg>
+        <figcaption>Il 17 dicembre 2026 la BCE ha alzato i tassi di 25 punti base: il tasso sui depositi passa dal 2,50% al 2,75% dal 23 dicembre. I conti deposito potrebbero migliorare nei prossimi mesi, ma non è automatico.</figcaption>
+      </figure>
+      <p>Cosa significa per chi ha un conto deposito? <strong>Che i tassi dei depositi potrebbero salire, ma non è automatico.</strong> Il tasso della BCE è il riferimento di quanto costa il denaro per le banche, ma ogni banca decide da sé che tasso offrire sui suoi conti deposito, in base a quanto ha bisogno di raccogliere soldi e a quanto è disposta a pagarli. Dopo un rialzo della BCE, in genere le offerte migliori migliorano — ma ci vogliono settimane, e non tutte le banche si muovono allo stesso modo. E i vincoli già aperti non cambiano: chi ha vincolato ieri al 3% resta al 3% fino alla scadenza, anche se domani le offerte salgono al 3,50%.</p>
+      <p>Se stai per vincolare, il rialzo di oggi suggerisce due cose. Primo: <strong>non avere fretta di vincolare a lungo</strong> — se i tassi salgono, tra qualche settimana potresti trovare offerte migliori, e un vincolo a 3 o 5 anni ti legherebbe al tasso di oggi. Secondo: <strong>controlla le nuove offerte a gennaio</strong>, quando le banche avranno aggiornato i tassi dopo la decisione della BCE e dopo la scadenza delle promozioni di fine anno. Questa guida sarà aggiornata quando usciranno i nuovi dati ABI.</p>
+
+      <h2>10. Gli errori più comuni</h2>
+      <p><strong>Vincolare il fondo di emergenza.</strong> È l'errore più grave: i soldi per gli imprevisti devono essere disponibili subito. Se li vincoli e ti servono, o non li hai, o perdi gli interessi per svincolarli. Fondo di emergenza sul conto corrente o sul libero, mai sul vincolato.</p>
+      <p><strong>Guardare solo il tasso lordo.</strong> Il 4,00% lordo è il 2,76% netto; il 3,00% lordo è il 2,02% netto. E il bollo dello 0,20% pesa in proporzione di più sui tassi bassi. Confronta sempre i netti, con la formula del paragrafo 4.</p>
+      <p><strong>Dimenticare il bollo.</strong> Lo 0,20% annuo sul capitale si paga sempre, anche se il conto rende poco, e non c'è franchigia come sul conto corrente. Su 50.000 € sono 100 € l'anno: vanno sottratti dal rendimento prima di decidere.</p>
+      <p><strong>Non controllare lo svincolo.</strong> Il tasso più alto del mercato, su un vincolo non svincolabile, è una trappola se poi ti servono i soldi. Prima di firmare, leggi la clausola di svincolo nel foglio informativo: si può uscire? Con che preavviso? Cosa si perde?</p>
+      <p><strong>Vincolare tutto in un'unica scadenza.</strong> Se vincoli 20.000 € a 24 mesi e tra un anno ti servono 5.000 €, devi svincolare tutto (o non puoi svincolare nulla). Meglio dividere in più vincoli con scadenze diverse — per esempio 5.000 € a 6 mesi, 5.000 € a 12, 10.000 € a 24: così, se ti serve una parte, svincoli solo quella. Ecco come potrebbe funzionare, con un esempio al tasso medio del 2,72% lordo:</p>
+      <figure class="fig-viz" role="img" aria-label="Scala delle scadenze: tre vincoli da 5.000 euro a 6 mesi, 5.000 euro a 12 mesi e 10.000 euro a 24 mesi. Interessi netti dopo la ritenuta del 26 per cento: 50,32 euro, 100,64 euro e 402,56 euro.">
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">Scagliona le scadenze: i soldi tornano a ondate</text>
+          <text x="115" y="138" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="800">+50,32 € netti</text>
+          <text x="330" y="93" text-anchor="middle" fill="#4ADE80" font-size="14" font-weight="800">+100,64 € netti</text>
+          <text x="535" y="48" text-anchor="middle" fill="#FBBF24" font-size="14" font-weight="800">+402,56 € netti</text>
+          <rect x="20" y="150" width="190" height="56" rx="8" fill="#38BDF8"/>
+          <rect x="235" y="105" width="190" height="101" rx="8" fill="#4ADE80"/>
+          <rect x="450" y="60" width="170" height="146" rx="8" fill="#FBBF24"/>
+          <text x="115" y="176" text-anchor="middle" fill="#020c24" font-size="16" font-weight="800">5.000 €</text>
+          <text x="115" y="196" text-anchor="middle" fill="#020c24" font-size="13" font-weight="700">6 mesi</text>
+          <text x="330" y="140" text-anchor="middle" fill="#020c24" font-size="16" font-weight="800">5.000 €</text>
+          <text x="330" y="160" text-anchor="middle" fill="#020c24" font-size="13" font-weight="700">12 mesi</text>
+          <text x="535" y="118" text-anchor="middle" fill="#020c24" font-size="16" font-weight="800">10.000 €</text>
+          <text x="535" y="140" text-anchor="middle" fill="#020c24" font-size="13" font-weight="700">24 mesi</text>
+          <line x1="20" y1="206" x2="620" y2="206" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+        </svg>
+        <figcaption>Tre vincoli invece di uno: ogni 6-12 mesi una parte dei soldi torna disponibile. Esempio al tasso medio del 2,72% lordo (ABI, ottobre 2026): interessi netti dopo la ritenuta del 26%, prima del bollo dello 0,20% annuo.</figcaption>
+      </figure>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Scala delle scadenze: tre vincoli da 5.000, 5.000 e 10.000 euro a 6, 12 e 24 mesi" tabindex="0"><table class="t-scala">
+        <caption>La scala delle scadenze: un esempio con 20.000 €</caption>
+        <thead><tr><th>Vincolo</th><th>Importo</th><th>Scadenza</th><th>Interessi lordi</th><th>Interessi netti (dopo ritenuta 26%)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1° vincolo</strong></td><td>5.000 €</td><td>6 mesi</td><td>68,00 €</td><td><strong>50,32 €</strong></td></tr>
+          <tr><td><strong>2° vincolo</strong></td><td>5.000 €</td><td>12 mesi</td><td>136,00 €</td><td><strong>100,64 €</strong></td></tr>
+          <tr><td><strong>3° vincolo</strong></td><td>10.000 €</td><td>24 mesi</td><td>544,00 €</td><td><strong>402,56 €</strong></td></tr>
+          <tr><td><strong>Totale</strong></td><td><strong>20.000 €</strong></td><td>—</td><td><strong>748,00 €</strong></td><td><strong>553,52 €</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Totale: 20.000 € vincolati, 553,52 € di interessi netti dopo la ritenuta del 26% — prima del bollo dello 0,20% annuo sul capitale. È un esempio didattico allo stesso tasso medio del 2,72% lordo per tutte le durate: nella realtà i tassi crescono con la durata e variano da banca a banca, quindi i conti veri vanno fatti sull'offerta che scegli.</p>
+      <p><strong>Superare i 100.000 € in una sola banca.</strong> Oltre il limite FITD, la parte eccedente non è garantita. Chi ha somme importanti le divida tra banche diverse — verificando che siano davvero soggetti giuridici diversi, non due marchi della stessa banca.</p>
+      <p><strong>Farsi abbagliare dalla promozione.</strong> Un tasso alto per i primi 3 mesi e poi basso, un tasso alto solo sulla nuova liquidità, un tasso alto solo se investi metà in un fondo: le promozioni hanno condizioni, e il tasso che conta è quello che prendi davvero, per tutta la durata, sulle somme che hai davvero.</p>
+      <p><strong>Dimenticare il rinnovo automatico.</strong> Se il vincolo si rinnova da solo, rischi di ritrovarti con i soldi bloccati per un altro periodo a un tasso che non hai scelto. Segna la scadenza e decidi per tempo se rinnovare, cambiare o riprendere i soldi.</p>
+
+      <h2>11. Come si apre, passo passo</h2>
+      <p><strong>1. Decidi quanto vincolare e per quanto.</strong> Prima i conti: fondo di emergenza a parte (sul conto corrente), spese dei prossimi mesi a parte. Vincola solo la somma che sai di non dover toccare, per il periodo dopo il quale ti servirà.</p>
+      <p><strong>2. Confronta le offerte a parità di durata.</strong> Prendi 3 o 4 offerte con la stessa scadenza (per esempio 12 mesi), calcola il tasso netto di ciascuna e leggi le clausole di svincolo. Il foglio informativo di ogni banca è il documento che conta: è standardizzato dalla Banca d'Italia proprio per facilitare il confronto.</p>
+      <p><strong>3. Controlla la banca e la garanzia.</strong> La banca aderisce al FITD? (Tutte le banche italiane devono farlo, ma se la banca è estera con succursale in Italia, verifica quale sistema di garanzia la copre.) E quanto hai già depositato in quella banca, sommando conto corrente e altri depositi? Resta sotto i 100.000 € complessivi.</p>
+      <p><strong>4. Apri il conto.</strong> In genere si fa online, con SPID o con l'identificazione video, oppure in filiale. Servono documento d'identità, codice fiscale e, spesso, un conto corrente di appoggio. La banca fa le verifiche antiriciclaggio previste dalla legge.</p>
+      <p><strong>5. Versa con bonifico dal conto di appoggio.</strong> I soldi entrano nel conto deposito solo dal conto collegato, e ne escono solo verso quello. Il versamento è in genere unico, all'apertura del vincolo.</p>
+      <p><strong>6. Leggi il contratto prima di firmare.</strong> Tasso, durata, svincolo, bollo, rinnovo automatico, costi: se qualcosa non è chiaro, chiedi alla banca per iscritto. Se la banca vuole cambiare le condizioni in corso di rapporto, deve avvisarti per iscritto con almeno due mesi di anticipo: se non sei d'accordo, puoi chiudere il rapporto senza penali né spese.</p>
+      <p><strong>7. Segna la scadenza.</strong> Annota quando scade il vincolo e cosa succede a quella data (rinnovo automatico o rientro dei soldi). Decidi per tempo: è il modo più semplice per non ritrovarti con i soldi bloccati un anno in più senza averlo scelto.</p>
+
+      <h2>Domande frequenti</h2>
+      <h3>Il conto deposito è sicuro?</h3>
+      <p>Sì, entro un limite preciso: i depositi presso una banca italiana sono garantiti dal Fondo Interbancario di Tutela dei Depositi (FITD) fino a 100.000 € per depositante e per banca, in caso di liquidazione coatta amministrativa della banca. Il rimborso avviene entro sette giorni lavorativi. Oltre i 100.000 € la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca, gestioni patrimoniali).</p>
+      <h3>Quanto rende un conto deposito oggi?</h3>
+      <p>Secondo l'ABI, a ottobre 2026 il tasso medio dei nuovi depositi vincolati era del 2,72% lordo. Su 10.000 € vincolati un anno a quel tasso, dopo la ritenuta del 26% e l'imposta di bollo dello 0,20%, restano 181,28 € netti, cioè l'1,81% effettivo. Le singole offerte variano molto: a dicembre 2026 alcuni conti vincolati a 12 mesi arrivavano al 4,00% lordo, ma spesso con condizioni (nuova liquidità, importi minimi, promozioni in scadenza).</p>
+      <h3>Posso ritirare i soldi prima della scadenza del vincolo?</h3>
+      <p>Dipende dal contratto. Dal conto deposito libero puoi ritirare in qualsiasi momento senza penali. Dal vincolato svincolabile puoi uscire prima della scadenza, di solito con un preavviso (per esempio 32 giorni) e perdendo in tutto o in parte gli interessi maturati. Dal vincolato non svincolabile non puoi uscire prima della scadenza: i soldi restano bloccati fino a quella data. Prima di firmare, controlla sempre questa clausola nel foglio informativo.</p>
+      <h3>Quanto si paga di tasse sul conto deposito?</h3>
+      <p>Due imposte. Sugli interessi maturati la banca trattiene una ritenuta del 26% e la versa direttamente al fisco: non devi indicare nulla in dichiarazione. Sul capitale depositato si paga l'imposta di bollo dello 0,20% annuo, senza franchigie: su 10.000 € sono 20 € l'anno. Alcune banche, in promozione, si fanno carico del bollo: controlla se è previsto e per quanto tempo.</p>
+      <h3>Serve un conto corrente per aprire un conto deposito?</h3>
+      <p>Spesso sì: molti conti deposito funzionano con un conto corrente di appoggio, da cui i soldi entrano ed escono con bonifico. Alcune banche permettono di aprire il deposito senza un loro conto corrente, usando il conto che hai già in un'altra banca. Il conto deposito da solo non serve per pagare: non ha carte, non permette bonifici in uscita verso chiunque e non consente di andare in rosso.</p>
+      <h3>Il fondo di emergenza va messo in un conto deposito vincolato?</h3>
+      <p>No. Il fondo di emergenza deve essere disponibile subito, in qualsiasi momento: va tenuto sul conto corrente o, al massimo, su un conto deposito libero. Vincolare i soldi che ti servono per un imprevisto significa rischiare di non poterli usare quando servono, o di perderne gli interessi con lo svincolo anticipato. Il vincolato è per i soldi che sai già di non dover toccare fino a una certa data.</p>
+      <nav class="related" aria-label="Guide correlate"><h2>Continua il percorso</h2><ul>
+        <li><a href="fondo-emergenza.html">Fondo di emergenza: quanto serve davvero</a></li>
+        <li><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali: la guida</a></li>
+        <li><a href="percorso-da-zero.html">Il percorso da zero: le basi in ordine</a></li>
+      </ul></nav>
+    </article>
+  </main>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      </div>
+      <div>
+        <h2>Chi siamo</h2>
+        <p>Palestra del Risparmio è un progetto di educazione finanziaria per chi vuole capire meglio budget, risparmio e investimenti. Usiamo guide ed esempi didattici, senza vendere prodotti finanziari né offrire raccomandazioni personalizzate.</p>
+        <p><a href="chi-siamo.html">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2>Link utili</h2>
+        <a href="index.html">Home</a>
+        <a href="glossario.html">Glossario essenziale</a>
+        <a href="note-legali.html">Note legali e copyright</a>
+        <a href="privacy-cookie.html">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="arc-disclaimer"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato. Per casi complessi (partita IVA, redditi esteri, successioni) rivolgiti a un CAF o a un commercialista.</p>
+      <p class="arc-disclaimer">Fonti verificate il 17 dicembre 2026: Banca d'Italia, "L'economia per tutti" — pagina "Il conto di deposito" (libero e vincolato, durata dei vincoli in genere da 1 mese a 4 anni, svincolo anticipato con penale, preavviso di 2 mesi per le modifiche unilaterali) e pagina "Il Fondo interbancario di tutela dei depositi" (limite 100.000 € per depositante e per banca, rimborso entro 7 giorni lavorativi, interessi maturati inclusi nel limite, conti cointestati divisi in parti uguali, esclusioni: obbligazioni e azioni della banca, pronti contro termine, gestioni patrimoniali); ABI, Rapporto mensile novembre 2026 (dati ottobre 2026: nuovi depositi vincolati 2,72% lordo, conti correnti 0,40%, totale depositi 0,76%, depositi 1.892,8 miliardi, +2,9% annuo); Banca d'Italia, "Banche e moneta" ottobre 2026 (1.527,3 miliardi di euro nei conti correnti); ISTAT, "Prezzi al consumo — novembre 2026", dati definitivi del 16 dicembre 2026 (NIC +5,4% annuo, inflazione di fondo +1,7%, inflazione acquisita 2026 +3,3%); BCE, decisione di politica monetaria del 17 dicembre 2026 (tasso sui depositi al 2,75% dal 23 dicembre 2026, dal 2,50%; rifinanziamento principale 2,90%; prestiti marginali 3,15%); Agenzia delle Entrate e D.L. 66/2014 (ritenuta 26% sugli interessi bancari); D.P.R. 642/1972, art. 13 della Tariffa (imposta di bollo 0,20% annuo sui prodotti finanziari; 34,20 € annui fissi sul conto corrente con giacenza media oltre 5.000 €); D.Lgs. 385/1993 (TUB), artt. 96 e seguenti, e Direttiva 2014/49/UE (sistemi di garanzia dei depositi). Esempi di offerte di mercato (minimo 1.000 €, durate 3–60 mesi, migliori tassi a 12 mesi fino al 4,00% lordo): pagine dei prodotti di Banca Sistema, Banca Sella, Banca AideXa e Banca Ifis e confronti di dicembre 2026, letti il 17 dicembre 2026 — le offerte cambiano spesso e vanno verificate sul foglio informativo prima di sottoscrivere. Buoni fruttiferi postali: avviso CDP 17 novembre 2026 e articolo del sito (serie Premium 4 anni 4,00% lordo / 3,52% netto, solo nuova liquidità, sottoscrizione fino al 29 dicembre 2026; tassa 12,5%; bollo 0,20% solo sopra 5.000 €; esclusione ISEE fino a 50.000 €). Contenuto educativo, non consulenza finanziaria personalizzata.</p>
+    </div>
+  </footer>
+<script src="accessibilita.js"></script>
+<script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
+
+<script>
+(function () {
+  var wraps = document.querySelectorAll('.table-wrap');
+  if (!wraps.length) return;
+  function update(wrap) {
+    var sc = wrap.querySelector('.table-scroll');
+    if (!sc) return;
+    wrap.classList.toggle('can-scroll', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 4);
+  }
+  function updateAll() { wraps.forEach(update); }
+  wraps.forEach(function (wrap) {
+    var sc = wrap.querySelector('.table-scroll');
+    sc.addEventListener('scroll', function () { update(wrap); }, { passive: true });
+  });
+  window.addEventListener('resize', updateAll);
+  window.addEventListener('load', updateAll);
+  updateAll();
+})();
+</script>
+</body>
+</html>

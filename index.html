@@ -148,6 +148,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Conto deposito 2027: la guida per far fruttare i soldi fermi",
+      "url": "https://palestradelrisparmio.github.io/conto-deposito-2027.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/conto-deposito-2027.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Modello 730 2027: la guida per farlo da soli (redditi 2026)",
       "url": "https://palestradelrisparmio.github.io/modello-730-2027.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/modello-730-2027.html",
@@ -2683,6 +2700,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="conto-deposito-2027.html">Conto deposito 2027</a></h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><a class="btn btn-primary btn-sm" href="conto-deposito-2027.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Tasse</span></div><h3><a href="modello-730-2027.html">Modello 730 2027</a></h3><p>Scadenze, precompilata, aliquote IRPEF 2026 e detrazioni al 19%: la guida per farlo da soli.</p><a class="btn btn-primary btn-sm" href="modello-730-2027.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Scuola</span></div><h3><a href="educazione-finanziaria-scuola.html">Educazione finanziaria a scuola</a></h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA e la legge.</p><a class="btn btn-primary btn-sm" href="educazione-finanziaria-scuola.html">Leggi la guida →</a></div></article>
             <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a></h3><p>Quanto rendono le serie di dicembre 2026 e come si comprano.</p><a class="btn btn-primary btn-sm" href="buoni-fruttiferi-postali.html">Leggi la guida →</a></div></article>
@@ -3012,6 +3030,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "conto-deposito") {
+          /* Conto deposito: banca con moneta, simbolo da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conto deposito 2027: la guida per far fruttare i soldi fermi">
+              <circle cx="260" cy="105" r="88" fill="rgba(74,222,128,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(74,222,128,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#conto-deposito" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#4ADE80" font-size="11" font-weight="700">Tassi, tasse e garanzia fino a 100.000 €</text>
+            </svg>
+          `;
+        }
+
         if (type === "730-doc") {
           /* 730: documento fiscale con lente, simbolo da illustrazioni.svg */
           return `
@@ -3071,6 +3101,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "conto-deposito-2027",
+          url: "conto-deposito-2027.html",
+          badge: "Risparmio",
+          readTime: "10 min di lettura",
+          title: "Conto deposito 2027",
+          excerpt: "Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.",
+          animType: "conto-deposito",
+          keyIdea: "A ottobre 2026 il tasso medio dei nuovi depositi vincolati era del 2,72% lordo: su 10.000 € vincolati un anno restano 181,28 € netti, contro i −4,60 € del conto corrente allo 0,40%.",
+          commonMistake: "Vincolare i soldi che potrebbero servire prima della scadenza, o scegliere solo in base al tasso senza controllare svincolo anticipato, bollo e garanzia FITD.",
+          todayAction: "Decidi quando ti serviranno i soldi e confronta le offerte sul foglio informativo: tasso, durata, svincolo anticipato e chi paga il bollo.",
+          paragraphs: [
+            "Il conto deposito è il primo passo per difendere i soldi fermi: presti i soldi alla banca per un periodo, la banca ti paga un interesse e te li restituisce.",
+            "A ottobre 2026 il tasso medio dei nuovi depositi vincolati era del 2,72% lordo (ABI). Su 10.000 € vincolati un anno restano 181,28 € netti dopo la ritenuta del 26% e il bollo dello 0,20%.",
+            "I depositi sono garantiti dal FITD fino a 100.000 € per depositante e per banca. Attenzione però: con l'inflazione al 5,4% anche il conto deposito perde potere d'acquisto in termini reali — ne perde solo meno del conto corrente."
+          ]
+        },
         {
           id: "modello-730-2027",
           url: "modello-730-2027.html",
