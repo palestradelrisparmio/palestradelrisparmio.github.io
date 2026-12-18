@@ -1430,6 +1430,40 @@
       flex-grow: 1;
     }
 
+    /* --- Sommario compatto "Articoli della Redazione" (anteprima) --- */
+    #articoli .section-head { margin-bottom: 30px; }
+    .articles-summary { display: flex; flex-direction: column; }
+    .art-feature { display: grid; grid-template-columns: 300px 1fr; overflow: hidden; }
+    .art-feature .article-thumb { border-bottom: none; border-right: 1px solid var(--border); display: flex; align-items: center; padding: 16px; }
+    .art-feature .article-thumb svg { max-height: 190px; }
+    .art-feature .article-body { padding: 22px 24px; }
+    .art-feature h3 { font-size: 1.35rem; }
+    .art-feature p { font-size: 0.95rem; }
+    .art-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin-top: 18px; }
+    .art-row { display: flex; align-items: center; gap: 14px; padding: 13px 6px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; min-width: 0; }
+    .art-list > * { min-width: 0; }
+    .art-row:hover { background: rgba(255, 255, 255, 0.03); }
+    .art-row-icon { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 12px; background: rgba(2, 12, 36, 0.6); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .art-row-icon svg { width: 30px; height: 21px; }
+    .art-row-text { flex: 1 1 auto; min-width: 0; }
+    .art-row-text h3 { font-size: 0.98rem; font-weight: 800; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .art-row-text p { font-size: 0.86rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .art-row-meta { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .art-row-meta .article-cat { padding: 2px 9px; font-size: 0.72rem; }
+    .art-row-go { flex: 0 0 auto; color: var(--gold); font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+    .art-row:hover .art-row-go { text-decoration: underline; text-underline-offset: 3px; }
+    .art-row:focus-visible, .art-feature h3 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 980px) {
+      .art-list { grid-template-columns: 1fr; }
+      .art-feature { grid-template-columns: 1fr; }
+      .art-feature .article-thumb { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 520px) {
+      .art-row-icon { flex-basis: 40px; width: 40px; height: 40px; }
+      .art-row-icon svg { width: 26px; height: 18px; }
+      .art-row-go { font-size: 0.85rem; }
+    }
+
     /* ==========================================================================
        11. RISORSE GRATUITE & FOOTER
        ========================================================================== */
@@ -2689,7 +2723,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <p class="section-desc">Guide approfondite con esempi numerici, errori da evitare e animazioni SVG per capire davvero come far lavorare i tuoi risparmi.</p>
         </div>
 
-        <div class="articles-grid" id="articlesGrid"></div>
+        <div class="articles-summary" id="articlesSummary"></div>
         <div class="pdr-share-row">
           <span>Ti è utile? Condividilo:</span>
           <a class="pdr-share-btn" href="https://wa.me/?text=Palestra%20del%20Risparmio%20%E2%80%94%20educazione%20finanziaria%20senza%20paroloni%20https%3A%2F%2Fpalestradelrisparmio.github.io%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -2699,15 +2733,20 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <button type="button" class="pdr-share-btn" id="pdrCopyLink">Copia link</button>
         </div>
         <noscript>
-          <div class="articles-grid">
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="conto-deposito-2027.html">Conto deposito 2027</a></h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><a class="btn btn-primary btn-sm" href="conto-deposito-2027.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Tasse</span></div><h3><a href="modello-730-2027.html">Modello 730 2027</a></h3><p>Scadenze, precompilata, aliquote IRPEF 2026 e detrazioni al 19%: la guida per farlo da soli.</p><a class="btn btn-primary btn-sm" href="modello-730-2027.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Scuola</span></div><h3><a href="educazione-finanziaria-scuola.html">Educazione finanziaria a scuola</a></h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA e la legge.</p><a class="btn btn-primary btn-sm" href="educazione-finanziaria-scuola.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span></div><h3><a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a></h3><p>Quanto rendono le serie di dicembre 2026 e come si comprano.</p><a class="btn btn-primary btn-sm" href="buoni-fruttiferi-postali.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Guide pratiche</span></div><h3><a href="isee-da-soli.html">Come fare l'ISEE da soli</a></h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza.</p><a class="btn btn-primary btn-sm" href="isee-da-soli.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
-            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="budget-e-debiti-costosi.html">Budget semplice e debiti costosi</a></h3><p>Organizza le uscite e valuta il costo complessivo delle rate.</p><a class="btn btn-primary btn-sm" href="budget-e-debiti-costosi.html">Leggi la guida →</a></div></article>
-            
+          <div class="articles-summary">
+            <article class="glass-card art-feature"><div class="article-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#conto-deposito"></use></svg></div><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span><span>10 min di lettura</span></div><h3><a href="conto-deposito-2027.html">Conto deposito 2027</a></h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><div><a class="btn btn-primary btn-sm" href="conto-deposito-2027.html">Leggi la guida completa →</a></div></div></article>
+            <div class="art-list">
+              <a class="art-row" href="modello-730-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#730"></use></svg></span><span class="art-row-text"><h3>Modello 730 2027</h3><p>Scadenze, precompilata, aliquote IRPEF 2026 (23%, 33%, 43%) e detrazioni al 19%: la guida per farlo da soli.</p><span class="art-row-meta"><span class="article-cat">Tasse</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="educazione-finanziaria-scuola.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#scuola"></use></svg></span><span class="art-row-text"><h3>Educazione finanziaria a scuola</h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA, la legge e cosa imparare per età.</p><span class="art-row-meta"><span class="article-cat">Scuola</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="buoni-fruttiferi-postali.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#buoni"></use></svg></span><span class="art-row-text"><h3>Buoni fruttiferi postali</h3><p>Quanto rendono le serie di dicembre 2026, il Premium 4% fino al 29 dicembre e come si comprano.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="isee-da-soli.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#isee"></use></svg></span><span class="art-row-text"><h3>Come fare l'ISEE da soli</h3><p>DSU precompilata INPS online: documenti, passi, tempi e scadenza. Gratis, senza CAF.</p><span class="art-row-meta"><span class="article-cat">Guide pratiche</span><span>8 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="risparmiare-o-investire.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#saving"></use></svg></span><span class="art-row-text"><h3>Risparmiare e investire non sono la stessa cosa</h3><p>Mettere da parte protegge il presente; investire può aiutare a perseguire obiettivi lontani, accettando oscillazioni e possibili perdite.</p><span class="art-row-meta"><span class="article-cat">Fondamenta</span><span>5 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="budget-e-debiti-costosi.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#budget"></use></svg></span><span class="art-row-text"><h3>Budget semplice e debiti costosi</h3><p>Un modo pratico per vedere entrate e uscite, riconoscere le spese dimenticate e capire quanto incidono le rate.</p><span class="art-row-meta"><span class="article-cat">Fondamenta</span><span>6 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="rischio-e-diversificazione.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#risk"></use></svg></span><span class="art-row-text"><h3>Rischio e diversificazione, senza promesse</h3><p>Rischio non significa solo vedere il valore oscillare: conta anche la possibilità di perdere capitale e il tempo in cui potresti averne bisogno.</p><span class="art-row-meta"><span class="article-cat">Prima di investire</span><span>6 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="pac-piano-accumulo.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#pac"></use></svg></span><span class="art-row-text"><h3>Cos'è un PAC spiegato semplice</h3><p>Scopri vantaggi e limiti dei versamenti periodici, i costi da verificare e quando un PAC potrebbe non essere adatto.</p><span class="art-row-meta"><span class="article-cat">Basi &amp; PAC</span><span>8 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="interesse-composto.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#compound"></use></svg></span><span class="art-row-text"><h3>Il PAC e la magia dell'interesse composto</h3><p>Come il tempo può aiutare i risparmi a crescere: un esempio ipotetico con 100 € al mese e l'effetto palla di neve.</p><span class="art-row-meta"><span class="article-cat">Crescita &amp; Futuro</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+              <a class="art-row" href="fondo-emergenza.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"></use></svg></span><span class="art-row-text"><h3>Il fondo di emergenza: il tuo scudo anti-imprevisti</h3><p>Perché mettere da parte 3–6 mesi di spese essenziali viene prima di qualsiasi investimento e ti protegge da debiti e decisioni affrettate.</p><span class="art-row-meta"><span class="article-cat">Sicurezza</span><span>8 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
+            </div>
           </div>
         </noscript>
       </div>
@@ -3291,9 +3330,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       ];
 
       /* ----------------------------------------------------------------------
-         5. RENDER GRIGLIA ARTICOLI & MODALE DI LETTURA
+         5. RENDER SOMMARIO ARTICOLI & MODALE DI LETTURA
          ---------------------------------------------------------------------- */
-      const articlesGrid = document.getElementById("articlesGrid");
+      const articlesSummary = document.getElementById("articlesSummary");
       const readModal = document.getElementById("readModal");
       const readModalCat = document.getElementById("readModalCat");
       const readModalTime = document.getElementById("readModalTime");
@@ -3409,30 +3448,58 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       }
 
       function renderArticles() {
-        articlesGrid.innerHTML = "";
-        ARTICOLI_REDAZIONE.forEach(function (art, index) {
-          const card = document.createElement("article");
-          card.className = "glass-card tilt-card article-card";
-          card.innerHTML = `
-            <div class="article-thumb">${renderArticleAnim(art.animType)}</div>
-            <div class="article-body">
-              <div class="article-meta">
-                <span class="article-cat">${art.badge}</span>
-                <span>${art.readTime || "3 min di lettura"}</span>
-              </div>
-              <h3><a href="${art.url}">${art.title}</a></h3>
-              <p>${art.excerpt}</p>
-              <div>
-                <a class="btn btn-primary btn-sm" href="${art.url}">Leggi la guida completa →</a>
-                <button class="btn btn-outline btn-sm" data-read-idx="${index}">Anteprima</button>
-              </div>
+        articlesSummary.innerHTML = "";
+        const ICONS = {
+          "modello-730-2027": "730",
+          "educazione-finanziaria-scuola": "scuola",
+          "buoni-fruttiferi-postali": "buoni",
+          "isee-da-soli": "isee",
+          "risparmiare-investire-inflazione": "saving",
+          "budget-debiti-costosi": "budget",
+          "rischio-rendimento-diversificazione": "risk",
+          "pac-spiegato-semplice": "pac",
+          "pac-interesse-composto": "compound",
+          "fondo-emergenza-scudo": "emergency"
+        };
+        const featured = ARTICOLI_REDAZIONE[0];
+        const feat = document.createElement("article");
+        feat.className = "glass-card tilt-card art-feature";
+        feat.innerHTML = `
+          <div class="article-thumb">${renderArticleAnim(featured.animType)}</div>
+          <div class="article-body">
+            <div class="article-meta">
+              <span class="article-cat">${featured.badge}</span>
+              <span>${featured.readTime || "3 min di lettura"}</span>
             </div>
+            <h3><a href="${featured.url}">${featured.title}</a></h3>
+            <p>${featured.excerpt}</p>
+            <div>
+              <a class="btn btn-primary btn-sm" href="${featured.url}">Leggi la guida completa →</a>
+              <button class="btn btn-outline btn-sm" data-read-idx="0">Anteprima</button>
+            </div>
+          </div>
+        `;
+        articlesSummary.appendChild(feat);
+        attachTilt(feat);
+        const list = document.createElement("div");
+        list.className = "art-list";
+        ARTICOLI_REDAZIONE.slice(1).forEach(function (art) {
+          const row = document.createElement("a");
+          row.className = "art-row";
+          row.href = art.url;
+          row.innerHTML = `
+            <span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#${ICONS[art.id] || "articles"}"></use></svg></span>
+            <span class="art-row-text">
+              <h3>${art.title}</h3>
+              <p>${art.excerpt}</p>
+              <span class="art-row-meta"><span class="article-cat">${art.badge}</span><span>${art.readTime || "3 min di lettura"}</span></span>
+            </span>
+            <span class="art-row-go">Leggi →</span>
           `;
-          articlesGrid.appendChild(card);
-          attachTilt(card);
+          list.appendChild(row);
         });
-
-        articlesGrid.querySelectorAll("[data-read-idx]").forEach(function (btn) {
+        articlesSummary.appendChild(list);
+        articlesSummary.querySelectorAll("[data-read-idx]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const art = ARTICOLI_REDAZIONE[Number(btn.getAttribute("data-read-idx"))];
             openArticle(art);
