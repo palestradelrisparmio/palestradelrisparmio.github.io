@@ -193,6 +193,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Fondo pensione 2027: la guida per costruire la pensione integrativa",
+      "url": "https://palestradelrisparmio.github.io/fondo-pensione-2027.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/fondo-pensione-2027.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Mutuo prima casa under 36: garanzia Consap, tassi e come chiederlo",
       "url": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
@@ -2796,8 +2813,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-summary">
-            <article class="glass-card art-feature"><div class="article-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#casa"></use></svg></div><div class="article-body"><div class="article-meta"><span class="article-cat">Casa</span><span>10 min di lettura</span></div><h3><a href="mutuo-prima-casa-under-36.html">Mutuo prima casa under 36</a></h3><p>Garanzia Consap fino all'80%, requisiti e ISEE, tassi di dicembre 2026 e esempio di rata.</p><div><a class="btn btn-primary btn-sm" href="mutuo-prima-casa-under-36.html">Leggi la guida completa →</a></div></div></article>
+            <article class="glass-card art-feature"><div class="article-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#pensione"></use></svg></div><div class="article-body"><div class="article-meta"><span class="article-cat">Pensione</span><span>10 min di lettura</span></div><h3><a href="fondo-pensione-2027.html">Fondo pensione 2027</a></h3><p>TFR, deduzione fino a 5.300 € all'anno, tassazione agevolata e costi da confrontare: la guida con cifre verificate.</p><div><a class="btn btn-primary btn-sm" href="fondo-pensione-2027.html">Leggi la guida completa →</a></div></div></article>
             <div class="art-list">
+              <a class="art-row" href="mutuo-prima-casa-under-36.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#casa"></use></svg></span><span class="art-row-text"><h3>Mutuo prima casa under 36</h3><p>Garanzia Consap fino all'80%, requisiti e ISEE, tassi di dicembre 2026 e esempio di rata.</p><span class="art-row-meta"><span class="article-cat">Casa</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="conto-deposito-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"></use></svg></span><span class="art-row-text"><h3>Conto deposito 2027</h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="modello-730-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#730"></use></svg></span><span class="art-row-text"><h3>Modello 730 2027</h3><p>Scadenze, precompilata, aliquote IRPEF 2026 (23%, 33%, 43%) e detrazioni al 19%: la guida per farlo da soli.</p><span class="art-row-meta"><span class="article-cat">Tasse</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="educazione-finanziaria-scuola.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#scuola"></use></svg></span><span class="art-row-text"><h3>Educazione finanziaria a scuola</h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA, la legge e cosa imparare per età.</p><span class="art-row-meta"><span class="article-cat">Scuola</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
@@ -3168,6 +3186,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "pensione-doc") {
+          /* Fondo pensione 2027: barre + freccia + moneta €, simbolo da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fondo pensione 2027: la guida per costruire la pensione integrativa">
+              <circle cx="260" cy="105" r="88" fill="rgba(251,191,36,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#pensione" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="700">Deduzione fino a 5.300 € · tassazione dal 15% al 9%</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3215,6 +3245,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "fondo-pensione-2027",
+          url: "fondo-pensione-2027.html",
+          badge: "Pensione",
+          readTime: "10 min di lettura",
+          title: "Fondo pensione 2027",
+          excerpt: "TFR, deduzione fino a 5.300 € all'anno, tassazione agevolata e costi da confrontare: la guida con cifre verificate.",
+          animType: "pensione-doc",
+          keyIdea: "Chi andrà in pensione nel 2050, con 38 anni di contributi da dipendente privato, riceverà una pensione pubblica pari a circa due terzi dell'ultimo stipendio netto: il 66,4%. Il fondo pensione è il secondo pilastro: TFR, contributo del datore di lavoro, deduzione fino a 5.300 € all'anno e tassazione all'uscita dal 15% che scende al 9%.",
+          commonMistake: "Non controllare i costi: un PIP con ISC del 2,17% contro un negoziale dello 0,47% significa, su 35 anni, lasciare sul tavolo circa un quinto della prestazione. L'ISC è il primo numero da guardare, non il rendimento dell'ultimo anno.",
+          todayAction: "Verifica se il tuo contratto ha un fondo negoziale di categoria e confronta l'ISC dei fondi sul Comparatore dei costi COVIP prima di scegliere.",
+          paragraphs: [
+            "La pensione pubblica cala: per un dipendente privato con 38 anni di contributi il tasso di sostituzione netto passa dal 77,5% del 2030 al 64,4% del 2070; con la previdenza complementare risale al 74,8%. Su 2.000 € netti al mese significa 1.288 € nel 2070, 1.496 € con il fondo pensione: 208 € in più al mese.",
+            "I tre vantaggi fiscali sono concreti: i contributi si deducono fino a 5.300 € all'anno (su 2.400 € versati il risparmio IRPEF è di 552 € al 23%, 792 € al 33%, 1.032 € al 43%), i rendimenti pagano il 20% invece del 26% e le prestazioni sono tassate dal 15% che scende al 9% con gli anni di partecipazione.",
+            "I costi decidono quanto resta: a 10 anni l'ISC medio è dello 0,47% per i negoziali, dell'1,36% per gli aperti e del 2,17% per i PIP. E la Manovra 2027 non tocca deduzione, TFR né tassazione dei fondi pensione: Quota 64 e Fondo 'Valore nuovi nati' sono proposte in discussione, non legge."
+          ]
+        },
         {
           id: "mutuo-prima-casa-under-36",
           url: "mutuo-prima-casa-under-36.html",
@@ -3553,7 +3600,8 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           "pac-interesse-composto": "compound",
           "fondo-emergenza-scudo": "emergency",
           "conto-deposito-2027": "conto-deposito",
-          "mutuo-prima-casa-under-36": "casa"
+          "mutuo-prima-casa-under-36": "casa",
+          "fondo-pensione-2027": "pensione"
         };
         const featured = ARTICOLI_REDAZIONE[0];
         const feat = document.createElement("article");

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Fondo pensione 2027: la guida per costruire la pensione integrativa</title>
+  <meta name="description" content="Fondo pensione: cos'è la previdenza complementare, come funziona il TFR, la deduzione fino a 5.300 € all'anno, la tassazione agevolata (15% che scende al 9%), anticipazioni, RITA e costi (ISC). Dati COVIP e tasso di sostituzione della pensione pubblica." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/fondo-pensione-2027.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Fondo pensione 2027: la guida per costruire la pensione integrativa" />
+  <meta property="og:description" content="La pensione pubblica da sola coprirà circa due terzi dell'ultimo stipendio. Il fondo pensione è il secondo pilastro: TFR, deduzione fino a 5.300 €, tassazione agevolata e costi da confrontare. La guida, con cifre verificate." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/fondo-pensione-2027.png" />
+  <meta property="og:image:alt" content="Fondo pensione 2027: la guida per costruire la pensione integrativa" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/fondo-pensione-2027.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/fondo-pensione-2027.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Fondo pensione 2027: la guida per costruire la pensione integrativa",
+    "description": "Fondo pensione: cos'è la previdenza complementare, come funziona il TFR, la deduzione fino a 5.300 € all'anno, la tassazione agevolata (15% che scende al 9%), anticipazioni, RITA e costi (ISC). Dati COVIP e tasso di sostituzione della pensione pubblica.",
+    "inLanguage": "it-IT",
+    "mainEntityOfPage": "https://palestradelrisparmio.github.io/fondo-pensione-2027.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .table-scroll table { min-width: 0; }
+    .table-scroll table.t-forme { min-width: 620px; }
+    .table-scroll table.t-sostituzione { min-width: 460px; }
+    .table-scroll table.t-tfr { min-width: 560px; }
+    .table-scroll table.t-deduzione { min-width: 540px; }
+    .table-scroll table.t-fisco { min-width: 560px; }
+    .table-scroll table.t-anticipi { min-width: 600px; }
+    .table-scroll table.t-isc { min-width: 520px; }
+    .table-scroll thead th { background: #0e2a4a; color: #fff; font-weight: 800; border-bottom: 2px solid #4ADE80; }
+    .table-scroll tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    .table-scroll td strong { color: #fff; }
+    .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Il fondo pensione è obbligatorio?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No, la previdenza complementare è volontaria. Dal 1° luglio 2026 però i lavoratori dipendenti privati di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo, con il TFR e i contributi: se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione."}
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto posso dedurre dalle tasse con il fondo pensione?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Dal periodo d'imposta 2026 puoi dedurre dal reddito imponibile IRPEF i contributi versati al fondo pensione fino a 5.300 euro all'anno, escluso il TFR. Chi ha iniziato a lavorare dopo il 1° gennaio 2007 può arrivare fino a 7.950 euro all'anno per 20 anni dopo i primi 5 anni di partecipazione, recuperando il plafond non usato."}
+      },
+      {
+        "@type": "Question",
+        "name": "Posso riprendere i soldi del fondo pensione prima della pensione?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Solo nei casi previsti dalla legge: anticipazioni (75% per spese sanitarie in qualsiasi momento; 75% per la prima casa e 30% per altre esigenze dopo 8 anni di iscrizione), riscatti in caso di perdita del lavoro o invalidità, e RITA se mancano pochi anni alla pensione di vecchiaia. Al di fuori di questi casi i soldi restano vincolati fino alla pensione."}
+      },
+      {
+        "@type": "Question",
+        "name": "Cosa succede al fondo pensione se cambio lavoro?",
+        "acceptedAnswer": {"@type": "Answer", "text": "La posizione resta tua: puoi mantenerla nel fondo, trasferirla a un'altra forma pensionistica (portabilità dopo 2 anni di partecipazione) oppure riscattarla nei casi previsti. Attenzione: il riscatto totale azzera gli anni di partecipazione, che ricominciano da zero in caso di nuova iscrizione."}
+      },
+      {
+        "@type": "Question",
+        "name": "I rendimenti del fondo pensione sono garantiti?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No: i rendimenti dipendono dai mercati e dai costi, e i rendimenti passati non dicono nulla di quelli futuri. Fa eccezione il comparto garantito, che di solito garantisce almeno il capitale versato alla scadenza o in determinati eventi previsti dal regolamento: le condizioni vanno lette nel documento del fondo, perché la garanzia non copre tutti i casi."}
+      },
+      {
+        "@type": "Question",
+        "name": "Meglio un fondo negoziale, un fondo aperto o un PIP?",
+        "acceptedAnswer": {"@type": "Answer", "text": "In media i fondi negoziali costano meno (ISC medio 0,47% a 10 anni contro 1,36% dei fondi aperti e 2,17% dei PIP, dati COVIP al 31 dicembre 2025) e spesso aggiungono il contributo del datore di lavoro. Fondi aperti e PIP si possono scegliere liberamente e vanno bene per chi non ha un negoziale di categoria. Confronta sempre l'ISC e il comparto, non il nome del fondo."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+        <a href="articoli.html" aria-current="page">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html">Attrezzi da Palestra</a>
+      <a href="articoli.html" aria-current="page">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Fondo pensione 2027</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Previdenza · 10 minuti</p>
+      <h1>Fondo pensione 2027: la guida per costruire la pensione integrativa</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#pensione"></use></svg></figure>
+      <p class="lead">Chi andrà in pensione nel 2050, con 38 anni di contributi da dipendente privato, riceverà una pensione pubblica pari a circa due terzi dell'ultimo stipendio netto: il 66,4%, secondo le previsioni della Ragioneria Generale dello Stato. Nel 2030 sarà ancora il 77,5%. La differenza, anno dopo anno, è la ragione per cui esiste il fondo pensione: il cosiddetto secondo pilastro, un risparmio a lungo termine con tre vantaggi concreti — il contributo del datore di lavoro, la deduzione fiscale fino a 5.300 € all'anno e una tassazione all'uscita molto più bassa dell'IRPEF. Questa guida spiega come funziona, quanto si risparmia davvero, quando si possono riprendere i soldi e quanto contano i costi — senza dare nulla per scontato e senza promettere rendimenti.</p>
+      <div class="answer"><strong>In breve</strong><p>Il fondo pensione è una forma di risparmio a lungo termine che integra la pensione pubblica (INPS): versi contributi durante la vita lavorativa — anche solo con il TFR — e alla pensione ricevi una rendita, oppure fino al 50% in capitale e il resto in rendita. I contributi versati si <strong>deducono dal reddito fino a 5.300 € all'anno</strong> (il TFR non rientra nel limite); i rendimenti pagano il <strong>20%</strong> (12,5% sulla quota in titoli di Stato) e la prestazione paga solo il <strong>15%, che scende fino al 9%</strong> dopo 35 anni di partecipazione. Dal 1° luglio 2026 i neoassunti privati di prima assunzione sono <strong>iscritti automaticamente</strong> al fondo del contratto collettivo e hanno 60 giorni per rinunciare. I soldi sono vincolati fino alla pensione, con eccezioni: anticipazioni, riscatti e RITA. I costi contano molto: a 10 anni l'ISC medio è dello <strong>0,47%</strong> per i fondi negoziali, <strong>1,36%</strong> per i fondi aperti e <strong>2,17%</strong> per i PIP (COVIP, 31 dicembre 2025). E i rendimenti passati non garantiscono quelli futuri: nel decennio fino a fine 2025 le linee azionarie hanno reso in media circa il 5% all'anno, contro il 2,5% della rivalutazione del TFR.</p></div>
+      <div class="caution"><strong>Prima di iniziare, due avvertenze:</strong><p>questa guida è aggiornata al <strong>19 dicembre 2026</strong>. Nel 2026 le regole sono cambiate molto: la Legge di Bilancio 2026 ha alzato il limite di deducibilità da 5.164,57 € a <strong>5.300 €</strong>, ha introdotto l'adesione automatica per i neoassunti e ha riportato al 50% il capitale massimo alla pensione. Se hai letto guide più vecchie, i numeri che ricordi potrebbero essere quelli di prima. Inoltre, la <strong>Manovra 2027 è ancora in Parlamento</strong> (il voto finale alla Camera è atteso il 22 dicembre, il Senato deve approvare entro il 31 dicembre) e, allo stato attuale, <strong>non tocca deducibilità, TFR o tassazione dei fondi pensione</strong> — vedi l'ultimo paragrafo.</p></div>
+
+      <h2>1. Cos'è la previdenza complementare, in parole semplici</h2>
+      <p>La pensione che pagano INPS e le altre casse è il <strong>primo pilastro</strong>: obbligatoria, pagata con i contributi di chi lavora oggi. La previdenza complementare è il <strong>secondo pilastro</strong>: volontaria, individuale, vigilata dalla COVIP (la Commissione di vigilanza sui fondi pensione) e disciplinata dal D.Lgs. 5 dicembre 2005, n. 252. In pratica apri una posizione in un fondo pensione, versi contributi — tuoi, del datore di lavoro, e il TFR se decidi di destinarlo lì — e il fondo li investe in comparti che scegli tu (garantito, obbligazionario, bilanciato, azionario). Quando maturi i requisiti per la pensione pubblica e hai almeno 5 anni di partecipazione al fondo, il montante accumulato diventa una rendita, oppure in parte capitale e in parte rendita.</p>
+      <p>Ci sono tre forme principali, più una quarta storica. Chiunque può aderire a un fondo pensione, anche chi non lavora: disoccupati, inoccupati, familiari a carico, lavoratori domestici. Non può aderire chi è già titolare di pensione di vecchiaia, salvo che continui a lavorare come dipendente.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Le forme di previdenza complementare a confronto" tabindex="0"><table class="t-forme">
+        <caption>Le tre forme di previdenza complementare (più i fondi preesistenti)</caption>
+        <thead><tr><th>Forma</th><th>Chi può aderire</th><th>TFR</th><th>Contributo del datore</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fondo negoziale (chiuso)</strong></td><td>Solo i lavoratori del settore o della categoria del contratto collettivo che lo ha istituito</td><td>Sì, anche con adesione automatica dal 1° luglio 2026</td><td>Sì, in genere se versi almeno la quota minima del contratto</td></tr>
+          <tr><td><strong>Fondo aperto</strong></td><td>Tutti, anche chi non lavora; adesione individuale o collettiva</td><td>Sì (adesione collettiva)</td><td>Sì, se l'adesione è collettiva</td></tr>
+          <tr><td><strong>PIP (piano individuale pensionistico)</strong></td><td>Tutti, solo adesione individuale</td><td>No: niente TFR tacito o automatico, né TFR dei dipendenti pubblici</td><td>No</td></tr>
+          <tr><td><strong>Fondo preesistente</strong></td><td>Solo i dipendenti delle imprese o degli enti che lo hanno costituito (prima del 1993)</td><td>Sì, secondo le regole del fondo</td><td>Secondo le regole del fondo</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>A fine 2025 in Italia operavano 273 forme pensionistiche: 33 fondi negoziali, 38 fondi aperti, 71 PIP e 131 fondi preesistenti (COVIP, Relazione per l'anno 2025). I fondi negoziali sono associazioni senza scopo di lucro nate da accordi tra sindacati e associazioni datoriali; i fondi aperti sono istituiti da banche, SGR e assicurazioni; i PIP sono contratti di assicurazione sulla vita con finalità previdenziale. La differenza che conta di più, per chi sceglie, è nei costi: la vediamo nel paragrafo 8.</p>
+      <div class="example"><strong>La regola pratica:</strong> se il tuo contratto collettivo prevede un fondo negoziale, quello è quasi sempre il punto di partenza: costa meno degli altri in media e aggiunge il contributo del datore di lavoro, che è denaro in più rispetto a quello che versi tu. Se non hai un negoziale di categoria — perché sei autonomo, disoccupato o il tuo contratto non ne prevede uno — il confronto si fa tra fondi aperti e PIP, guardando l'ISC e non il nome.</div>
+
+      <h2>2. Perché serve: la pensione pubblica cala</h2>
+      <p>Il motivo per cui il fondo pensione esiste sta in un numero, il <strong>tasso di sostituzione</strong>: la prima rata di pensione divisa per l'ultimo stipendio. Più è alto, meno si sente il passaggio dal lavoro alla pensione. Secondo la Ragioneria Generale dello Stato (Rapporto n. 27, luglio 2026), per un lavoratore dipendente privato con 38 anni di contributi il tasso di sostituzione <strong>netto</strong> — cioè calcolato su importi al netto delle tasse — scende dal 77,5% del 2030 al 67,9% del 2040 e al 66,4% del 2050. In termini lordi, nel 2050, è il 60,5%. Detto in soldi: con un ultimo stipendio netto di 2.000 € al mese, la pensione netta sarebbe di circa 1.550 € nel 2030, 1.358 € nel 2040 e 1.328 € nel 2050.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Tasso di sostituzione della pensione pubblica per un dipendente privato con 38 anni di contributi" tabindex="0"><table class="t-sostituzione">
+        <caption>Tasso di sostituzione, dipendente privato con 38 anni di contributi (RGS, Rapporto n. 27/2026)</caption>
+        <thead><tr><th>Anno di pensionamento</th><th>Lordo</th><th>Netto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2030</strong></td><td>72,3%</td><td><strong>77,5%</strong></td></tr>
+          <tr><td><strong>2040</strong></td><td>62,1%</td><td><strong>67,9%</strong></td></tr>
+          <tr><td><strong>2050</strong></td><td>60,5%</td><td><strong>66,4%</strong></td></tr>
+          <tr><td><strong>2070</strong></td><td>58,4%</td><td><strong>64,4%</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <figure class="fig-viz">
+        <svg viewBox="0 0 640 362" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">Tasso di sostituzione netto: quanto resta dello stipendio</text>
+          <text x="20" y="46" fill="#94A3B8" font-size="12">Dipendente privato, 38 anni di contributi — RGS, Rapporto n. 27/2026</text>
+          <text x="20" y="84" fill="#ffffff" font-size="13" font-weight="700">2030 — solo pensione pubblica</text>
+          <rect x="20" y="92" width="333" height="26" rx="6" fill="#94A3B8" opacity="0.7"/>
+          <text x="363" y="111" fill="#94A3B8" font-size="17" font-weight="800">77,5%</text>
+          <text x="20" y="134" fill="#ffffff" font-size="13" font-weight="700">2040 — solo pensione pubblica</text>
+          <rect x="20" y="142" width="292" height="26" rx="6" fill="#94A3B8" opacity="0.7"/>
+          <text x="322" y="161" fill="#94A3B8" font-size="17" font-weight="800">67,9%</text>
+          <text x="20" y="184" fill="#ffffff" font-size="13" font-weight="700">2050 — solo pensione pubblica</text>
+          <rect x="20" y="192" width="286" height="26" rx="6" fill="#94A3B8" opacity="0.7"/>
+          <text x="316" y="211" fill="#94A3B8" font-size="17" font-weight="800">66,4%</text>
+          <text x="20" y="234" fill="#ffffff" font-size="13" font-weight="700">2070 — solo pensione pubblica</text>
+          <rect x="20" y="242" width="277" height="26" rx="6" fill="#94A3B8" opacity="0.7"/>
+          <text x="307" y="261" fill="#94A3B8" font-size="17" font-weight="800">64,4%</text>
+          <text x="20" y="284" fill="#ffffff" font-size="13" font-weight="700">2070 — con la previdenza complementare</text>
+          <rect x="20" y="292" width="322" height="26" rx="6" fill="#4ADE80"/>
+          <text x="352" y="311" fill="#4ADE80" font-size="17" font-weight="800">74,8%</text>
+          <text x="20" y="332" fill="#94A3B8" font-size="12">A fine periodo la complementare alza il tasso netto dal 64,4% al 74,8%.</text>
+          <text x="20" y="350" fill="#94A3B8" font-size="12">Su 2.000 € netti sono 1.496 € invece di 1.288 € al mese.</text>
+        </svg>
+        <figcaption>Il tasso di sostituzione netto scende con gli anni: chi va in pensione nel 2050 riceverà circa due terzi dell'ultimo stipendio netto. La previdenza complementare, a fine periodo di previsione (2070), lo riporta al 74,8% contro il 64,4% della sola pensione pubblica. Per gli autonomi il calo è ancora più marcato: lordo del 47,9% nel 2050. Fonte: MEF — Ragioneria Generale dello Stato, Rapporto n. 27, luglio 2026, Tabella C e capitolo 6.</figcaption>
+      </figure>
+      <p>La complementare non è quindi un extra per chi ha soldi da parte: è il secondo pilastro del sistema, pensato per colmare proprio quel calo. Con un ultimo stipendio netto di 2.000 € al mese, la differenza a fine periodo è di circa 208 € al mese (1.496 € contro 1.288 €). Il punto onesto è che <strong>il fondo pensione non risolve il calo da solo</strong>: lo attenua, e lo fa tanto più quanto prima si inizia e quanto più costano poco i fondi scelti.</p>
+
+      <h2>3. Il TFR: in azienda o nel fondo pensione</h2>
+      <p>Il TFR (trattamento di fine rapporto) è la prima scelta che si incontra. Ogni anno il datore accantona per il lavoratore dipendente privato una quota pari alla retribuzione annua divisa per 13,5 — circa il 7,4% della retribuzione lorda. Quel denaro può restare in azienda oppure essere destinato a un fondo pensione. La scelta, per chi è assunto dal 1° luglio 2026, non è più "se non scelgo, resta in azienda": è l'opposto.</p>
+      <p><strong>TFR in azienda.</strong> Il montante viene rivalutato ogni 31 dicembre dell'1,5% fisso più il 75% dell'aumento dell'indice ISTAT dei prezzi al consumo per le famiglie di operai e impiegati (FOI) rispetto al dicembre precedente; sulla rivalutazione si paga un'imposta sostitutiva del 17% (art. 2120 del codice civile; Agenzia delle Entrate). Quando il rapporto finisce, il TFR viene liquidato con la tassazione separata, non con le aliquote IRPEF ordinarie. Nelle aziende con almeno 50 dipendenti il TFR non destinato alla previdenza complementare va versato al Fondo di Tesoreria INPS; dal 2026 la legge ha esteso l'obbligo anche ad aziende più piccole, con soglie che scendono negli anni.</p>
+      <p><strong>TFR nel fondo pensione.</strong> Il TFR maturando viene versato al fondo e investito nel comparto scelto. Nel decennio fino a fine 2025 le linee azionarie dei fondi pensione hanno reso in media circa il 5% all'anno, contro una rivalutazione media del TFR del 2,5% annuo nello stesso periodo (COVIP, Relazione per l'anno 2025). Il TFR conferito al fondo non è deducibile dal reddito — non rientra nel limite di 5.300 € — perché non concorre al reddito quando viene versato: viene tassato solo all'uscita, con le aliquote agevolate del paragrafo 5.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="TFR in azienda o nel fondo pensione a confronto" tabindex="0"><table class="t-tfr">
+        <caption>TFR in azienda o nel fondo pensione: le differenze</caption>
+        <thead><tr><th>Voce</th><th>TFR in azienda</th><th>TFR nel fondo pensione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Quanto si accantona</strong></td><td>Retribuzione annua divisa per 13,5</td><td>La stessa quota, versata al fondo</td></tr>
+          <tr><td><strong>Rivalutazione / rendimento</strong></td><td>1,5% + 75% dell'inflazione FOI, ogni 31 dicembre</td><td>Dipende dal comparto scelto (storico: azionari ~5% all'anno nel decennio a fine 2025, TFR 2,5%)</td></tr>
+          <tr><td><strong>Tassazione dei rendimenti</strong></td><td>Imposta sostitutiva del 17% sulla rivalutazione</td><td>20% sui rendimenti (12,5% sulla quota in titoli di Stato)</td></tr>
+          <tr><td><strong>Tassazione all'uscita</strong></td><td>Tassazione separata</td><td>15% che scende fino al 9% dopo 35 anni di partecipazione</td></tr>
+          <tr><td><strong>Quando riprendi i soldi</strong></td><td>Alla fine del rapporto di lavoro</td><td>Alla pensione, o nei casi previsti (anticipazioni, riscatti, RITA)</td></tr>
+          <tr><td><strong>Contributo del datore</strong></td><td>No</td><td>Sì, se previsto dal contratto (fondi negoziali)</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p><strong>L'adesione automatica dal 1° luglio 2026.</strong> Per i lavoratori dipendenti privati di <strong>prima assunzione</strong> assunti dal 1° luglio 2026, l'iscrizione al fondo pensione previsto dal contratto collettivo è automatica fin dalla data di assunzione, con contribuzione piena (TFR maturando più i contributi del datore e del lavoratore previsti dagli accordi) e decorrenza economica retroattiva. Il lavoratore ha <strong>60 giorni</strong> per rinunciare per iscritto e lasciare il TFR in azienda (oppure per indicare un fondo diverso): la rinuncia opera in via retroattiva, come se l'iscrizione non fosse mai avvenuta. Passati i 60 giorni senza rinuncia, l'adesione si consolida e non è più revocabile. Le adesioni automatiche sono investite secondo un percorso <strong>life-cycle</strong> basato sull'età (istruzioni COVIP del 23 giugno 2026). Chi è già iscritto a un fondo e cambia lavoro non può più lasciare il TFR in azienda: entro 60 giorni indica solo a quale fondo destinarlo. I rapporti già in corso al 30 giugno 2026 non sono toccati, e i lavoratori domestici sono esclusi dal meccanismo.</p>
+      <div class="example"><strong>Esempio — quanto vale la differenza in 30 anni:</strong> versa 2.000 € all'anno di TFR per 30 anni. Con la rivalutazione storica media del TFR (2,5% all'anno nel decennio a fine 2025) il montante finale sarebbe di circa <strong>87.805 €</strong>. Con il rendimento medio storico delle linee azionarie (5% all'anno nello stesso decennio) sarebbe di circa <strong>132.878 €</strong>: 45.072 € in più. È un'illustrazione con le medie del passato, non una promessa: i rendimenti futuri possono essere più alti o più bassi, e il comparto azionario oscilla molto di anno in anno. Il punto è che su orizzonti di 30 anni la differenza tra il 2,5% e il 5% è enorme, perché gli interessi si accumulano sugli interessi.</div>
+      <div class="caution"><strong>Attenzione:</strong><p>il TFR destinato al fondo pensione non torna indietro. Una volta scelto il fondo (o scaduti i 60 giorni senza rinuncia), il TFR maturando va al fondo fino alla pensione, salvo le anticipazioni, i riscatti e la RITA dei paragrafi 6 e 7. Prima di rinunciare all'adesione automatica, vale la pena fare due conti: rinunciare significa anche rinunciare al contributo del datore di lavoro, dove previsto.</p></div>
+
+      <h2>4. Quanto si risparmia di tasse: la deduzione fino a 5.300 €</h2>
+      <p>Il vantaggio fiscale più immediato del fondo pensione è la <strong>deduzione</strong>: i contributi che versi al fondo — tuoi e del datore di lavoro, anche quelli versati per i familiari fiscalmente a carico — si sottraggono dal reddito imponibile IRPEF, fino a <strong>5.300 € all'anno</strong> dal periodo d'imposta 2026 (Legge di Bilancio 2026, L. 199/2025). Fino al 2025 il limite era di 5.164,57 €: se leggi guide più vecchie, è il numero che trovi. Il TFR conferito non rientra nel limite e non è deducibile, perché non concorre al reddito quando viene versato. I contributi versati oltre il limite (contributi non dedotti) vanno comunicati al fondo entro il 31 dicembre dell'anno successivo al versamento: su di essi non si paga imposta all'uscita.</p>
+      <p>Quanto vale la deduzione dipende dall'aliquota IRPEF marginale, cioè dall'aliquota che paghi sull'ultimo euro di reddito (23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre, per i redditi 2026). Ecco il risparmio con un contributo di 2.400 € all'anno (200 € al mese):</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Risparmio IRPEF dalla deduzione dei contributi al fondo pensione" tabindex="0"><table class="t-deduzione">
+        <caption>Quanto si risparmia di IRPEF: contributo di 2.400 € all'anno</caption>
+        <thead><tr><th>Reddito imponibile</th><th>Aliquota marginale</th><th>Risparmio con 2.400 €/anno</th><th>Risparmio con il massimo (5.300 €/anno)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>25.000 €</strong></td><td>23%</td><td><strong>552 €</strong> all'anno</td><td><strong>1.219 €</strong> all'anno</td></tr>
+          <tr><td><strong>35.000 €</strong></td><td>33%</td><td><strong>792 €</strong> all'anno</td><td><strong>1.749 €</strong> all'anno</td></tr>
+          <tr><td><strong>60.000 €</strong></td><td>43%</td><td><strong>1.032 €</strong> all'anno</td><td><strong>2.279 €</strong> all'anno</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <figure class="fig-viz">
+        <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">Risparmio IRPEF in un anno: contributo di 2.400 €</text>
+          <text x="20" y="46" fill="#94A3B8" font-size="12">Dipende dall'aliquota marginale: più alto è il reddito, più vale la deduzione</text>
+          <text x="20" y="84" fill="#ffffff" font-size="13" font-weight="700">Reddito 25.000 € (aliquota 23%)</text>
+          <rect x="20" y="92" width="230" height="26" rx="6" fill="#4ADE80"/>
+          <text x="260" y="111" fill="#4ADE80" font-size="17" font-weight="800">552 €</text>
+          <text x="20" y="134" fill="#ffffff" font-size="13" font-weight="700">Reddito 35.000 € (aliquota 33%)</text>
+          <rect x="20" y="142" width="330" height="26" rx="6" fill="#4ADE80"/>
+          <text x="360" y="161" fill="#4ADE80" font-size="17" font-weight="800">792 €</text>
+          <text x="20" y="184" fill="#ffffff" font-size="13" font-weight="700">Reddito 60.000 € (aliquota 43%)</text>
+          <rect x="20" y="192" width="430" height="26" rx="6" fill="#4ADE80"/>
+          <text x="460" y="211" fill="#4ADE80" font-size="17" font-weight="800">1.032 €</text>
+          <text x="20" y="232" fill="#94A3B8" font-size="12">Sono soldi che non paghi di IRPEF ogni anno, a parità di contributo versato.</text>
+        </svg>
+        <figcaption>Con 200 € al mese versati al fondo, il risparmio IRPEF è di 552 € all'anno con un reddito di 25.000 €, 792 € con 35.000 € e 1.032 € con 60.000 €. Con il contributo massimo deducibile (5.300 € all'anno) il risparmio arriva a 1.219 €, 1.749 € e 2.279 €. Aliquote IRPEF 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre.</figcaption>
+      </figure>
+      <p><strong>Chi ha iniziato a lavorare dopo il 1° gennaio 2007</strong> ha un vantaggio in più: se nei primi 5 anni di partecipazione ha versato meno del plafond massimo, può recuperare la differenza non utilizzata nei 20 anni successivi (dal 6° al 25° anno), fino a 2.650 € all'anno in più — metà del nuovo limite — per un totale massimo di <strong>7.950 € all'anno</strong> deducibili. Con un reddito di 35.000 €, dedurre 7.950 € vale 2.623,50 € di IRPEF in meno in un anno. Le cifre 2.650 € e 7.950 € derivano direttamente dalla lettera della norma (art. 8, comma 6, D.Lgs. 252/2005, che fissa il recupero in misura "non superiore alla metà del predetto limite annuo") e sono confermate dall'analisi di Assonime (circolare n. 22 del 5 ottobre 2026); il meccanismo e le vecchie cifre sono confermati dall'Agenzia delle Entrate (risposta a interpello n. 30 del 7 febbraio 2024).</p>
+      <div class="example"><strong>La regola pratica:</strong> la deduzione vale l'aliquota marginale, quindi vale di più per chi ha un reddito alto — ma vale per tutti, perché anche al 23% un contributo di 2.400 € all'anno restituisce 552 € di IRPEF. Il modo più semplice per usarla è versare i contributi con regolarità (per esempio una quota mensile in busta paga) invece di un unico versamento a dicembre: l'effetto fiscale è lo stesso, ma i soldi lavorano per più mesi.</div>
+
+      <h2>5. La tassazione: quanto si paga quando si ritirano i soldi</h2>
+      <p>Il fondo pensione ha tre momenti di tassazione: durante l'accumulo, quando si ritirano i soldi e quando si riceve la rendita. Le aliquote sono più basse di quelle IRPEF e, soprattutto, scendono con gli anni di partecipazione: è il modo con cui la legge premia chi resta iscritto a lungo. Attenzione a una distinzione: la tassazione agevolata del 15% che scende fino al 9% si applica al montante maturato <strong>dopo il 1° gennaio 2007</strong>. Il montante maturato fino al 31 dicembre 2006 segue regole diverse (tassazione separata con le aliquote e le regole dell'epoca, art. 11 D.Lgs. 252/2005 e art. 11, comma 6, D.Lgs. 47/2000): se hai una posizione vecchia, l'estratto conto del fondo distingue le due quote.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Tassazione del fondo pensione a confronto" tabindex="0"><table class="t-fisco">
+        <caption>La tassazione del fondo pensione (montante maturato dopo il 1° gennaio 2007)</caption>
+        <thead><tr><th>Voce</th><th>Aliquota</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rendimenti del fondo</strong></td><td><strong>20%</strong></td><td>12,5% sulla quota investita in titoli di Stato e obbligazioni di paesi in white list (base imponibile 62,5%)</td></tr>
+          <tr><td><strong>Prestazione (capitale o rendita)</strong></td><td><strong>15% &rarr; 9%</strong></td><td>−0,30 punti all'anno per ogni anno oltre il 15°: 15% a 15 anni, 13,5% a 20, 12% a 25, 10,5% a 30, 9% a 35 anni di partecipazione</td></tr>
+          <tr><td><strong>Erogazione frazionata (dal 31 ottobre 2026)</strong></td><td><strong>20% &rarr; 15%</strong></td><td>−0,25 punti all'anno oltre il 15°: 18,75% a 20 anni, 17,50% a 25, 15% a 35 anni</td></tr>
+          <tr><td><strong>Altre liquidazioni (es. riscatto per altre cause)</strong></td><td><strong>23%</strong></td><td>Aliquota fissa, senza riduzione per anzianità</td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Il confronto con l'IRPEF rende l'idea: un lavoratore con reddito di 35.000 € paga il 33% sull'ultimo scaglione, ma sulla prestazione del fondo paga il 15% (o il 9% dopo 35 anni di partecipazione). Dalla Legge di Bilancio 2026 le nuove forme pensionistiche possono prevedere anche una <strong>rendita a durata definita</strong>, i <strong>prelievi liberi</strong> nel tempo e l'<strong>erogazione frazionata</strong> (una o più tranche entro almeno 5 anni, con la tassazione del 20% che scende fino al 15%): sono novità, e i fondi stanno aggiornando i regolamenti — prima di contarci, verifica che il tuo fondo le preveda.</p>
+      <div class="example"><strong>Esempio — la rendita o il capitale alla pensione:</strong> dopo 35 anni di partecipazione la prestazione paga il <strong>9%</strong> invece del 15%: su un montante di 100.000 € la differenza è di 6.000 € (9.000 € contro 15.000 € di imposta). È il motivo per cui la lunga partecipazione conta due volte: più anni di accumulo e meno tasse all'uscita.</div>
+
+      <h2>6. Anticipazioni: quando puoi riprendere i soldi prima</h2>
+      <p>I soldi del fondo pensione sono vincolati fino alla pensione, ma la legge prevede eccezioni. Le <strong>anticipazioni</strong> sono prelievi parziali dal montante accumulato, senza chiudere la posizione: gli anni di partecipazione non si azzerano.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Anticipazioni dal fondo pensione" tabindex="0"><table class="t-anticipi">
+        <caption>Le anticipazioni: quanto, quando, con che tassazione</caption>
+        <thead><tr><th>Causa</th><th>Quando</th><th>Quanto</th><th>Tassazione</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Spese sanitarie</strong> (gravissime situazioni, per sé, coniuge o figli)</td><td>In qualsiasi momento</td><td>Fino al <strong>75%</strong> del montante</td><td><strong>15% &rarr; 9%</strong> in base agli anni di partecipazione</td></tr>
+          <tr><td><strong>Acquisto della prima casa</strong> (per sé o per i figli)</td><td>Dopo 8 anni di iscrizione</td><td>Fino al <strong>75%</strong> del montante</td><td><strong>23%</strong></td></tr>
+          <tr><td><strong>Ristrutturazione della prima casa</strong></td><td>Dopo 8 anni di iscrizione</td><td>Fino al <strong>75%</strong> del montante</td><td><strong>23%</strong></td></tr>
+          <tr><td><strong>Altre esigenze personali</strong></td><td>Dopo 8 anni di iscrizione</td><td>Fino al <strong>30%</strong> del montante</td><td><strong>23%</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <p>Con una posizione di 40.000 €, l'anticipazione per la prima casa può arrivare a 30.000 € e quella per altre esigenze a 12.000 €. Gli 8 anni si contano dall'iscrizione al fondo, e l'anticipazione si può chiedere una sola volta per ciascuna causale, salvo che il fondo lo preveda diversamente. Il dettaglio che molti scoprono tardi: l'anticipazione per la casa e per le altre esigenze paga il <strong>23%</strong>, cioè più dell'aliquota agevolata della prestazione (15% che scende al 9%). Anticipare i soldi per comprare casa costa più tasse che aspettare la pensione — ed è una ragione in più per non svuotare il fondo prima del tempo.</p>
+      <div class="caution"><strong>Attenzione:</strong><p>l'anticipazione riduce il montante su cui matura la pensione integrativa. Prelevare 30.000 € a 40 anni significa togliere al fondo 30.000 € che avrebbero continuato a maturare rendimenti per 25 anni: a un rendimento medio del 4% annuo, quei 30.000 € sarebbero diventati circa 80.000 € alla pensione. Prima di anticipare, conviene confrontare il costo dell'anticipazione con quello di un finanziamento alternativo.</p></div>
+
+      <h2>7. Riscatti e RITA: se perdi il lavoro o ti avvicini alla pensione</h2>
+      <p>Se perdi i requisiti di partecipazione — per esempio perché perdi il lavoro e non sei più nella categoria del fondo negoziale — puoi chiedere il <strong>riscatto</strong> della posizione. Le regole distinguono due casi:</p>
+      <ul>
+        <li><strong>Riscatto parziale (50%):</strong> se sei in stato di inoccupazione, in cassa integrazione guadagni (CIG) o in mobilità da almeno 12 mesi e non più di 48. Tassazione agevolata del 15% che scende fino al 9% in base agli anni di partecipazione.</li>
+        <li><strong>Riscatto totale (100%):</strong> se l'inoccupazione dura oltre 48 mesi, in caso di invalidità permanente che riduce la capacità lavorativa a meno di un terzo, oppure in caso di morte (agli eredi o ai beneficiari indicati). Tassazione agevolata del 15% che scende fino al 9%.</li>
+        <li><strong>Riscatto per altre cause</strong> (per esempio dimissioni volontarie senza perdita dei requisiti): tassazione al 23%. E il <strong>riscatto totale azzera l'anzianità di partecipazione</strong>: se in futuro ti iscrivi di nuovo a un fondo, gli anni ricominciano da zero — e con essi la riduzione dell'aliquota dal 15% al 9% e il diritto all'erogazione frazionata agevolata.</li>
+      </ul>
+      <p>La <strong>RITA (Rendita Integrativa Temporanea Anticipata)</strong> è un ponte verso la pensione: se hai smesso di lavorare e ti mancano pochi anni alla pensione di vecchiaia, puoi chiedere di ricevere il montante — in tutto o in parte — in rate mensili fino al raggiungimento della pensione. I requisiti sono due, alternativi:</p>
+      <ul>
+        <li><strong>Caso A — massimo 5 anni di RITA:</strong> cessazione dell'attività lavorativa, maturazione della pensione di vecchiaia entro 5 anni, almeno 20 anni di contributi nel regime obbligatorio e almeno 5 anni di partecipazione al fondo.</li>
+        <li><strong>Caso B — massimo 10 anni di RITA:</strong> cessazione dell'attività lavorativa, inoccupazione successiva superiore a 24 mesi, maturazione della pensione di vecchiaia entro 10 anni e almeno 5 anni di partecipazione al fondo.</li>
+      </ul>
+      <p>La RITA paga la stessa aliquota agevolata del 15% che scende fino al 9%, ed è possibile scegliere la tassazione ordinaria (cioè le aliquote IRPEF) in alternativa. La RITA non interrompe la partecipazione: se la si richiede solo su una parte del montante, il resto continua ad accumularsi e a maturare anzianità.</p>
+      <div class="example"><strong>Esempio — la RITA in pratica:</strong> hai 62 anni, hai smesso di lavorare e la pensione di vecchiaia la maturi tra 5 anni, con 25 anni di partecipazione al fondo e 30.000 € di montante. Chiedi la RITA sull'intero montante in 5 anni: ricevi <strong>6.000 € lordi all'anno</strong>, cioè 500 € al mese, e con 25 anni di partecipazione l'aliquota è del 12%: <strong>5.280 € netti all'anno, 440 € al mese</strong>. Se la pensione di vecchiaia arrivasse tra 10 anni (caso B, dopo più di 24 mesi di inoccupazione), gli stessi 30.000 € in 10 anni sarebbero 3.000 € lordi all'anno, 2.640 € netti (220 € al mese).</div>
+
+      <h2>8. I costi: l'ISC e perché conta più di quanto sembri</h2>
+      <p>Il costo di un fondo pensione si misura con l'<strong>ISC, Indicatore sintetico dei costi</strong>: è la percentuale del montante che il fondo trattiene ogni anno per spese di gestione, amministrative e di funzionamento, calcolata su un aderente-tipo che versa 2.500 € all'anno e ottiene un rendimento ipotizzato del 4% annuo. L'ISC si legge nel documento "La mia pensione complementare" di ogni fondo e sul Comparatore dei costi della COVIP: è il numero più importante da confrontare prima di scegliere, perché i costi si pagano ogni anno e si mangiano il rendimento.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="ISC medio per forma pensionistica" tabindex="0"><table class="t-isc">
+        <caption>ISC medio per forma pensionistica (COVIP, 31 dicembre 2025)</caption>
+        <thead><tr><th>Forma</th><th>ISC a 10 anni</th><th>ISC a 35 anni</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fondi negoziali</strong></td><td><strong>0,47%</strong></td><td><strong>0,35%</strong></td></tr>
+          <tr><td><strong>Fondi aperti</strong></td><td><strong>1,36%</strong></td><td><strong>1,23%</strong></td></tr>
+          <tr><td><strong>PIP</strong></td><td><strong>2,17%</strong></td><td><strong>1,83%</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+      <figure class="fig-viz">
+        <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <text x="20" y="26" fill="#ffffff" font-size="15" font-weight="800">Quanto costa un fondo pensione: ISC medio a 10 anni</text>
+          <text x="20" y="46" fill="#94A3B8" font-size="12">Percentuale del montante trattenuta ogni anno — COVIP, 31 dicembre 2025</text>
+          <text x="20" y="84" fill="#ffffff" font-size="13" font-weight="700">Fondi negoziali</text>
+          <rect x="20" y="92" width="93" height="26" rx="6" fill="#4ADE80"/>
+          <text x="123" y="111" fill="#4ADE80" font-size="17" font-weight="800">0,47%</text>
+          <text x="20" y="134" fill="#ffffff" font-size="13" font-weight="700">Fondi aperti</text>
+          <rect x="20" y="142" width="270" height="26" rx="6" fill="#FBBF24"/>
+          <text x="300" y="161" fill="#FBBF24" font-size="17" font-weight="800">1,36%</text>
+          <text x="20" y="184" fill="#ffffff" font-size="13" font-weight="700">PIP</text>
+          <rect x="20" y="192" width="430" height="26" rx="6" fill="#FB923C"/>
+          <text x="460" y="211" fill="#FB923C" font-size="17" font-weight="800">2,17%</text>
+          <text x="20" y="232" fill="#94A3B8" font-size="12">A parità di rendimento, un PIP costa quasi cinque volte un fondo negoziale.</text>
+        </svg>
+        <figcaption>L'ISC medio a 10 anni è dello 0,47% per i fondi negoziali, dell'1,36% per i fondi aperti e del 2,17% per i PIP. A 35 anni scende a 0,35%, 1,23% e 1,83%. La differenza non è un dettaglio: su un montante di 100.000 € versato per 35 anni, un ISC del 2% invece dell'1% lascia circa 82.000 € invece di 100.000 €. Fonte: COVIP, Relazione per l'anno 2025 e Schede statistiche al 31 dicembre 2025.</figcaption>
+      </figure>
+      <p>La COVIP lo dice con un esempio concreto: a parità di contributi versati, una differenza dell'1% all'anno nei costi per 35 anni fa crescere la prestazione finale del 18–20%. E nel caso estremo del suo esempio — un montante di 100.000 € con un ISC del 2% invece dell'1% — restano circa 82.000 € invece di 100.000 €. Per questo l'ISC va confrontato prima del rendimento passato: il rendimento è incerto, il costo è certo.</p>
+      <p><strong>Quanti sono gli iscritti e come vanno i rendimenti.</strong> A fine 2025 i fondi pensione italiani contavano circa 10,5 milioni di iscritti — il 39,9% delle forze di lavoro — con 262 miliardi di euro di risorse e 22,4 miliardi di contributi versati nell'anno (COVIP, Relazione per l'anno 2025). A settembre 2026 le posizioni erano salite a 12,5 milioni e gli iscritti a 11,2 milioni, con 276,4 miliardi di risorse e contributi per 13,4 miliardi nei primi nove mesi dell'anno (+15% rispetto allo stesso periodo del 2025) (COVIP, <a href="https://www.mefop.it/cms/doc/30666/agg-stat-set26.pdf" target="_blank" rel="noopener noreferrer">Principali dati statistici, settembre 2026</a>, documento ospitato su mefop.it). I rendimenti del 2025 sono stati positivi: le linee azionarie tra il +7,5% e il +10%, le bilanciate tra il +3,5% e il +5,5%; nei primi nove mesi del 2026 le linee azionarie hanno reso il +6,2% (negoziali), il +6,9% (aperti) e il +8,8% (PIP ramo III). Sono numeri a consuntivo, non promesse: nel decennio fino a fine 2025 le linee azionarie hanno reso in media circa il 5% all'anno, ma ci sono stati anche anni in perdita, e i rendimenti passati non dicono nulla di quelli futuri.</p>
+
+      <h2>9. Come scegliere: per chi conviene e per chi no</h2>
+      <p>Il fondo pensione conviene soprattutto a chi ha tre condizioni insieme: un orizzonte lungo (almeno 15–20 anni prima della pensione, così da sfruttare la deduzione ogni anno e la riduzione dell'aliquota dal 15% al 9%), un reddito su cui pagare IRPEF (altrimenti la deduzione vale poco o niente) e la possibilità di versare con regolarità. Conviene in modo particolare a chi ha un fondo negoziale di categoria: il contributo del datore di lavoro è un rendimento immediato che nessun investimento sul mercato offre, e l'ISC medio dei negoziali è il più basso del sistema.</p>
+      <p>Conviene meno, o richiede più attenzione, in tre casi. <strong>Se sei vicino alla pensione</strong>: con pochi anni di partecipazione non sfrutti la riduzione dell'aliquota (che premia chi resta iscritto a lungo) e il vantaggio della deduzione si accumula per pochi anni. <strong>Se hai un reddito basso</strong> e paghi poca IRPEF: la deduzione vale l'aliquota marginale, quindi con il 23% — o con un reddito sotto la no-tax area — il risparmio è modesto, e resta il vincolo dei soldi. <strong>Se potresti aver bisogno dei soldi</strong>: il fondo pensione non è un fondo di emergenza (per quello c'è la <a href="fondo-emergenza.html">guida al fondo di emergenza</a>). I soldi restano vincolati fino alla pensione, salvo anticipazioni, riscatti e RITA: se l'emergenza arriva prima, i soldi non ci sono.</p>
+      <p>Per scegliere il <strong>comparto</strong> la regola è l'età: più anni mancano alla pensione, più si può sopportare l'oscillazione dei comparti azionari e bilanciati; avvicinandosi alla pensione, si spostano i soldi verso comparti obbligazionari o garantiti, che oscillano meno. Dal 1° luglio 2026 i neoassunti iscritti automaticamente seguono già un percorso <strong>life-cycle</strong> che fa questo spostamento da solo, in base all'età. Il comparto garantito, in genere, garantisce la restituzione del capitale versato alla scadenza o in determinati eventi previsti dal regolamento — non un rendimento: le condizioni vanno lette nel documento del fondo.</p>
+      <div class="example"><strong>La regola pratica per scegliere:</strong> 1) verifica se hai un fondo negoziale di categoria; 2) confronta l'ISC sul Comparatore dei costi COVIP; 3) scegli il comparto in base agli anni che mancano alla pensione; 4) versa con regolarità, anche poco, e controlla una volta l'anno l'estratto conto e l'ISC. E ricorda: cambiare fondo è possibile (portabilità dopo 2 anni di partecipazione) e dal 31 ottobre 2026 il trasferimento porta con sé anche il contributo datoriale maturato.</div>
+
+      <h2>10. Cosa cambia con la Manovra 2027 (e cosa no)</h2>
+      <p>Al 19 dicembre 2026 la Manovra 2027 (Disegno di legge di bilancio 2027, A.C. 3174-bis) è ancora in Parlamento: la Camera voterà il testo il 22 dicembre, il Senato deve approvare entro il 31 dicembre. <strong>La Manovra non tocca la deducibilità dei contributi, il TFR né la tassazione dei fondi pensione</strong>: su questi tre punti le regole spiegate in questa guida restano quelle della Legge di Bilancio 2026. Due novità collegate alla previdenza sono invece in discussione, e vanno lette come proposte, non come legge:</p>
+      <ul>
+        <li><strong>Fondo "Valore nuovi nati" (art. 58 del disegno di legge):</strong> 100 € all'anno di denaro pubblico per ogni figlio nato dal 1° gennaio 2027, fino ai 18 anni, gestiti da CDP; i versamenti dei familiari sarebbero detraibili al 19% fino a 1.000 € all'anno, e a 18 anni il capitale confluirebbe in un fondo pensione a scelta del giovane.</li>
+        <li><strong>Quota 64 (emendamento approvato in Commissione Bilancio della Camera):</strong> pensionamento anticipato a 64 anni con 39 anni di contributi (38 per le donne), domanda entro aprile 2027 e uscita da maggio 2027, con ricalcolo interamente contributivo della pensione.</li>
+      </ul>
+      <p>Per la pensione pubblica, le regole 2026 restano: pensione di vecchiaia a 67 anni con 20 anni di contributi, pensione anticipata a 42 anni e 10 mesi per gli uomini e 41 anni e 10 mesi per le donne; dal 1° gennaio 2027 la vecchiaia sale a 67 anni e 1 mese. Se la Manovra 2027 sarà approvata con il Fondo "Valore nuovi nati", questa guida verrà aggiornata con il testo definitivo della Gazzetta Ufficiale.</p>
+
+      <h2>11. Come si aderisce, passo per passo</h2>
+      <p>Aderire a un fondo pensione è più semplice di quanto sembri, ma ogni passaggio ha un dettaglio da non sbagliare:</p>
+      <ol>
+        <li><strong>Verifica il fondo negoziale di categoria.</strong> Chiedi al datore di lavoro o controlla il contratto collettivo: se c'è un fondo negoziale, è quasi sempre la scelta di partenza (costa meno e aggiunge il contributo del datore).</li>
+        <li><strong>Confronta i costi.</strong> Sul sito COVIP usa il Comparatore dei costi e leggi l'ISC dei fondi che stai valutando, oltre al documento "La mia pensione complementare" di ciascun fondo.</li>
+        <li><strong>Scegli forma e comparto.</strong> In base all'età e agli anni che mancano alla pensione: più sei giovane, più puoi puntare su comparti azionari o bilanciati; più ti avvicini alla pensione, più conviene spostarsi verso obbligazionario o garantito.</li>
+        <li><strong>Firma l'adesione e indica la destinazione del TFR.</strong> Per i neoassunti dal 1° luglio 2026 l'adesione al fondo del contratto è automatica: se non vuoi aderire, devi rinunciare per iscritto entro 60 giorni. Chi è già iscritto e cambia lavoro indica entro 60 giorni a quale fondo destinare il TFR.</li>
+        <li><strong>Versa i contributi.</strong> Con la busta paga (TFR e quota del lavoratore) oppure con bonifico, per i versamenti volontari: ricorda che la deduzione fino a 5.300 € all'anno vale solo per i contributi, non per il TFR.</li>
+        <li><strong>Controlla ogni anno.</strong> Leggi l'estratto conto annuale e verifica l'ISC e il comparto. Se cambi lavoro o fondo, la portabilità è possibile dopo 2 anni di partecipazione.</li>
+      </ol>
+
+      <h2>12. I 6 errori più comuni (e come evitarli)</h2>
+      <ol>
+        <li><strong>Non controllare i costi.</strong> Un PIP con ISC del 2,17% contro un negoziale dello 0,47% significa, su 35 anni, lasciare sul tavolo circa un quinto della prestazione. L'ISC è il primo numero da guardare, non il rendimento dell'ultimo anno.</li>
+        <li><strong>Scegliere il comparto sbagliato per l'età.</strong> Tutto nel garantito a 30 anni rinuncia a decenni di crescita; tutto in azionario a 60 anni espone il montante a un crollo proprio quando servono i soldi. Il life-cycle esiste per questo.</li>
+        <li><strong>Dimenticare la deduzione in dichiarazione.</strong> I contributi versati vanno indicati in dichiarazione dei redditi; quelli versati oltre il limite di 5.300 € vanno comunicati al fondo entro il 31 dicembre dell'anno successivo, altrimenti all'uscita pagheresti imposte su soldi già tassati.</li>
+        <li><strong>Contare sul fondo pensione come fondo di emergenza.</strong> I soldi sono vincolati: l'anticipazione per altre esigenze è solo del 30% dopo 8 anni e paga il 23%. Prima il fondo di emergenza, poi il fondo pensione.</li>
+        <li><strong>Riscattare tutto quando si cambia lavoro.</strong> Il riscatto totale azzera gli anni di partecipazione: si ricomincia da zero con l'aliquota del 15% e si perde la riduzione fino al 9%. Meglio mantenere la posizione o trasferirla (portabilità dopo 2 anni).</li>
+        <li><strong>Versare solo il TFR.</strong> Il TFR da solo è circa il 7,4% della retribuzione lorda (retribuzione divisa per 13,5): da solo può non bastare a colmare il calo della pensione pubblica. Il contributo del lavoratore — e quello del datore, dove previsto — fanno la differenza sull'accumulo finale.</li>
+      </ol>
+
+      <h2>Domande frequenti</h2>
+      <h3>Il fondo pensione è obbligatorio?</h3>
+      <p>No, la previdenza complementare è volontaria. Dal 1° luglio 2026 però i lavoratori dipendenti privati di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo, con il TFR e i contributi: se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione.</p>
+      <h3>Quanto posso dedurre dalle tasse con il fondo pensione?</h3>
+      <p>Dal periodo d'imposta 2026 puoi dedurre dal reddito imponibile IRPEF i contributi versati al fondo pensione fino a 5.300 € all'anno, escluso il TFR. Chi ha iniziato a lavorare dopo il 1° gennaio 2007 può arrivare fino a 7.950 € all'anno per 20 anni dopo i primi 5 anni di partecipazione, recuperando il plafond non usato.</p>
+      <h3>Posso riprendere i soldi del fondo pensione prima della pensione?</h3>
+      <p>Solo nei casi previsti dalla legge: anticipazioni (75% per spese sanitarie in qualsiasi momento; 75% per la prima casa e 30% per altre esigenze dopo 8 anni di iscrizione), riscatti in caso di perdita del lavoro o invalidità, e RITA se mancano pochi anni alla pensione di vecchiaia. Al di fuori di questi casi i soldi restano vincolati fino alla pensione.</p>
+      <h3>Cosa succede al fondo pensione se cambio lavoro?</h3>
+      <p>La posizione resta tua: puoi mantenerla nel fondo, trasferirla a un'altra forma pensionistica (portabilità dopo 2 anni di partecipazione) oppure riscattarla nei casi previsti. Attenzione: il riscatto totale azzera gli anni di partecipazione, che ricominciano da zero in caso di nuova iscrizione.</p>
+      <h3>I rendimenti del fondo pensione sono garantiti?</h3>
+      <p>No: i rendimenti dipendono dai mercati e dai costi, e i rendimenti passati non dicono nulla di quelli futuri. Fa eccezione il comparto garantito, che di solito garantisce almeno il capitale versato alla scadenza o in determinati eventi previsti dal regolamento: le condizioni vanno lette nel documento del fondo, perché la garanzia non copre tutti i casi.</p>
+      <h3>Meglio un fondo negoziale, un fondo aperto o un PIP?</h3>
+      <p>In media i fondi negoziali costano meno (ISC medio 0,47% a 10 anni contro 1,36% dei fondi aperti e 2,17% dei PIP, dati COVIP al 31 dicembre 2025) e spesso aggiungono il contributo del datore di lavoro. Fondi aperti e PIP si possono scegliere liberamente e vanno bene per chi non ha un negoziale di categoria. Confronta sempre l'ISC e il comparto, non il nome del fondo.</p>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="fondo-emergenza.html">Fondo di emergenza</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="conto-deposito-2027.html">Conto deposito 2027</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa guida è informazione educativa, non consulenza fiscale, previdenziale o di investimento. Le regole fiscali e previdenziali cambiano: prima di scegliere, verifica la normativa vigente e le condizioni del fondo che stai valutando, e se serve rivolgiti a un professionista. I rendimenti passati non sono indicativi di quelli futuri e i calcoli di questa pagina sono illustrazioni, non previsioni.</p>
+        <p class="article-meta">Ultimo aggiornamento: 19 dicembre 2026 · Fonti: COVIP, Ministero dell'Economia e delle Finanze — Ragioneria Generale dello Stato, Agenzia delle Entrate, INPS, Ministero del Lavoro e delle Politiche Sociali, Camera dei Deputati, Normattiva.</p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var scroll = wrap.querySelector('.table-scroll');
+      function update() { wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1); }
+      scroll.addEventListener('scroll', function () { wrap.classList.remove('can-scroll'); }, { passive: true });
+      update();
+      window.addEventListener('resize', update);
+    });
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>
