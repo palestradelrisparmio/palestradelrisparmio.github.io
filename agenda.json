@@ -1,22 +1,6 @@
 {
-  "updated": "2026-12-18T01:26:22.036507+00:00",
+  "updated": "2026-12-19T01:25:31.051493+00:00",
   "events": [
-    {
-      "title": "Fatturato dell’industria e dei servizi | Ottobre 2026",
-      "starts": "2026-12-18T10:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
-    {
-      "title": "Produzione nelle costruzioni | Ottobre 2026",
-      "starts": "2026-12-18T11:00:00+01:00",
-      "allDay": false,
-      "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/",
-      "source": "Istat",
-      "license": "CC BY 4.0"
-    },
     {
       "title": "Prezzi alla produzione dell’industria e delle costruzioni | Novembre 2026",
       "starts": "2026-12-22T10:00:00+01:00",
