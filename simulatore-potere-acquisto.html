@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Simulatore potere d'acquisto: quanto varranno i tuoi soldi tra 10 anni</title>
+  <meta name="description" content="10.000 € fermi oggi valgono 8.203 € tra 10 anni con l'inflazione al 2%. Simulatore gratuito: inserisci importo e inflazione, vedi il risultato." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Simulatore potere d'acquisto: quanto varranno i tuoi soldi tra 10 anni" />
+  <meta property="og:description" content="10.000 € fermi oggi valgono 8.203 € tra 10 anni con l'inflazione al 2%. Simulatore gratuito: inserisci importo e inflazione, vedi il risultato." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/simulatore-potere-acquisto.png" />
+  <meta property="og:image:alt" content="Simulatore potere d'acquisto: quanto varranno i tuoi soldi tra 10 anni" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/simulatore-potere-acquisto.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Simulatore potere d'acquisto: quanto varranno i tuoi soldi tra 10 anni",
+    "description": "10.000 € fermi oggi valgono 8.203 € tra 10 anni con l'inflazione al 2%. Simulatore gratuito: inserisci importo e inflazione, vedi il risultato.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .table-scroll table { min-width: 0; }
+    .table-scroll table.t-anni { min-width: 460px; }
+    .table-scroll thead th { background: #0e2a4a; color: #fff; font-weight: 800; border-bottom: 2px solid #4ADE80; }
+    .table-scroll tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    .table-scroll td strong { color: #fff; }
+    .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
+    /* --- Simulatore --- */
+    .sim-box { margin: 24px 0; padding: 20px 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
+    .sim-field { margin-bottom: 18px; }
+    .sim-field > label { display: block; font-weight: 800; margin-bottom: 8px; }
+    .sim-field .hint { font-weight: 400; color: var(--muted); font-size: .88rem; }
+    .sim-input { display: flex; align-items: center; gap: 8px; max-width: 320px; }
+    .sim-input input[type="number"] {
+      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #020c24; color: #fff;
+      font-size: 1.05rem; font-weight: 700;
+    }
+    .sim-input input[type="number"]:focus { outline: 2px solid #4ADE80; outline-offset: 1px; }
+    .sim-input .unit { font-weight: 800; color: var(--muted); }
+    .sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .sim-preset {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .92rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-preset:hover { border-color: #4ADE80; }
+    .sim-preset[aria-pressed="true"] { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-slider-row { display: flex; align-items: center; gap: 14px; max-width: 420px; }
+    .sim-slider-row input[type="range"] { flex: 1; min-width: 0; accent-color: #4ADE80; }
+    .sim-slider-row output { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+    .sim-result {
+      margin-top: 6px; padding: 18px; border-radius: 12px;
+      background: #0e2a4a; border: 1px solid #4ADE80; text-align: center;
+    }
+    .sim-result .sim-result-label { color: var(--muted); font-size: .92rem; }
+    .sim-result .sim-result-value { display: block; margin: 6px 0 2px; font-size: 2.1rem; font-weight: 800; line-height: 1.15; color: #fff; }
+    .sim-result .sim-result-sub { font-size: 1rem; line-height: 1.5; }
+    .sim-result .sim-result-sub strong { color: #FBBF24; }
+    .sim-cc { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border); font-size: .95rem; line-height: 1.55; }
+    .sim-cc strong { color: #fff; }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .sim-btn {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-btn:hover { border-color: #4ADE80; }
+    .sim-btn.primary { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-status { margin-top: 10px; font-size: .9rem; color: #4ADE80; min-height: 1.3em; }
+    .sim-chart { margin-top: 20px; }
+    .sim-chart svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .sim-chart figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    @media print {
+      .reading-controls, .sim-actions, .site-header { display: none !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Cos'è il potere d'acquisto?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Il potere d'acquisto è la quantità di beni e servizi che puoi comprare con una certa somma. Se i prezzi salgono del 2% in un anno, con gli stessi 100 € compri il 2% in meno di prima: i soldi sono gli stessi, ma valgono meno. Il simulatore di questa pagina calcola proprio questo: quanto comprano, tra qualche anno, i soldi che hai oggi."}
+      },
+      {
+        "@type": "Question",
+        "name": "Perché il 2% è l'obiettivo della BCE?",
+        "acceptedAnswer": {"@type": "Answer", "text": "La Banca Centrale Europea ha come obiettivo un'inflazione del 2% nel medio periodo nell'area euro: è il livello ritenuto compatibile con la stabilità dei prezzi. Non è una promessa che l'inflazione sarà sempre al 2%: è il bersaglio della politica monetaria. Nel simulatore il 2% è il preset di riferimento, da confrontare con l'inflazione reale misurata dall'ISTAT."}
+      },
+      {
+        "@type": "Question",
+        "name": "Cosa succede se l'inflazione è allo 0%?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Con inflazione allo 0% i prezzi non salgono e il potere d'acquisto non cambia: 10.000 € tra 10 anni comprano esattamente come 10.000 € di oggi. È un caso limite, utile per capire la formula: più l'inflazione è alta, più il valore reale scende in fretta, perché l'effetto si compone anno dopo anno."}
+      },
+      {
+        "@type": "Question",
+        "name": "I soldi sul conto corrente sono al sicuro dall'inflazione?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Il conto corrente è sicuro nel senso che il capitale non oscilla e i depositi sono garantiti fino a 100.000 € dal FITD, ma rende in media solo lo 0,40% lordo (ABI, ottobre 2026), molto meno dell'inflazione: con i prezzi al 5,4% annuo (ISTAT, novembre 2026) i soldi fermi sul conto perdono valore reale ogni anno. Il conto corrente serve per pagare e prelevare, non per conservare il valore dei risparmi nel tempo."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Simulatore potere d'acquisto</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>Simulatore potere d'acquisto: quanto varranno i tuoi soldi tra 10 anni</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"></use></svg></figure>
+      <p class="lead">Diecimila euro fermi sul conto corrente, tra dieci anni, comprano come 8.203 € di oggi. Non è un errore di calcolo: è l'inflazione. Con gli stessi soldi, ogni anno compri un po' meno — e il conto corrente, che rende in media lo 0,40% lordo, non basta a compensare. Questo simulatore ti mostra, anno per anno, quanto varranno davvero i tuoi soldi con diversi livelli di inflazione. Sono scenari, non previsioni: l'inflazione di domani non la conosce nessuno, ma capire l'ordine di grandezza è il primo passo per decidere cosa fare dei soldi fermi.</p>
+      <div class="answer"><strong>In breve</strong><p>Con l'inflazione al <strong>2%</strong> — l'obiettivo della Banca Centrale Europea — <strong>10.000 € tra 10 anni comprano come 8.203 € di oggi</strong>: perdi quasi un quinto del valore. Con l'inflazione di novembre 2026, il <strong>5,4%</strong> misurato dall'ISTAT, restano solo <strong>5.910 €</strong> di potere d'acquisto. Sul conto corrente allo <strong>0,40%</strong> lordo (media ABI, ottobre 2026) la perdita è un po' più piccola, ma resta una perdita: l'interesse nominale compensa solo una piccola parte dell'inflazione. La formula è semplice: valore reale = importo ÷ (1 + inflazione)<sup>anni</sup>.</p></div>
+
+      <h2>Il simulatore</h2>
+      <p>Imposta l'importo, l'inflazione annua e l'orizzonte: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
+      <div class="sim-box" id="simulatore">
+        <div class="sim-field">
+          <label for="sim-importo">Quanto hai da parte?</label>
+          <div class="sim-input">
+            <input type="number" id="sim-importo" min="0" max="10000000" step="100" value="10000" inputmode="decimal" aria-describedby="sim-importo-hint" />
+            <span class="unit" aria-hidden="true">€</span>
+          </div>
+          <span class="hint" id="sim-importo-hint">L'importo di cui vuoi misurare il potere d'acquisto nel tempo.</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-inflazione">Inflazione annua</label>
+          <div class="sim-input">
+            <input type="number" id="sim-inflazione" min="0" max="30" step="0.1" value="2" inputmode="decimal" aria-describedby="sim-inflazione-hint" />
+            <span class="unit" aria-hidden="true">%</span>
+          </div>
+          <span class="hint" id="sim-inflazione-hint">L'aumento medio dei prezzi ogni anno, ipotizzato costante per tutto l'orizzonte.</span>
+          <div class="sim-presets" role="group" aria-label="Scenari di inflazione pronti">
+            <button type="button" class="sim-preset" data-inflazione="2" aria-pressed="true">2% · obiettivo BCE</button>
+            <button type="button" class="sim-preset" data-inflazione="5.4" aria-pressed="false">5,4% · ISTAT nov 2026</button>
+            <button type="button" class="sim-preset" data-inflazione="0" aria-pressed="false">0% · prezzi fermi</button>
+          </div>
+        </div>
+        <div class="sim-field">
+          <label for="sim-anni">Orizzonte</label>
+          <div class="sim-slider-row">
+            <input type="range" id="sim-anni" min="1" max="10" step="1" value="10" aria-describedby="sim-anni-hint" />
+            <output id="sim-anni-out" for="sim-anni">10 anni</output>
+          </div>
+          <span class="hint" id="sim-anni-hint">Da 1 a 10 anni.</span>
+        </div>
+        <div class="sim-result" role="status" aria-live="polite">
+          <span class="sim-result-label" id="sim-risultato-label">Tra 10 anni i tuoi 10.000 € compreranno come</span>
+          <span class="sim-result-value" id="sim-risultato-valore">8.203,48 €</span>
+          <span class="sim-result-sub" id="sim-risultato-sub">cioè l'<strong>82,0%</strong> del valore di oggi · perdita di <strong>1.796,52 €</strong></span>
+        </div>
+        <div class="sim-cc" id="sim-confronto-cc">
+          <strong>Sul conto corrente allo 0,40% lordo</strong> (media ABI, ottobre 2026) gli stessi 10.000 €, tra 10 anni, comprerebbero come <strong>8.537,59 €</strong> di oggi: l'interesse nominale recupera 334,11 € di potere d'acquisto rispetto ai soldi fermi in contanti, ma la perdita resta di 1.462,41 €. Scenario semplificato: tasso costante, al lordo di tasse e bollo.
+        </div>
+        <div class="sim-actions">
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+        </div>
+        <p class="sim-status" id="sim-status" aria-live="polite"></p>
+      </div>
+
+      <h2>Anno per anno</h2>
+      <p>La perdita non arriva tutta insieme: si accumula un po' alla volta, e ogni anno erode anche quello che resta. Con l'inflazione al 2%, dopo il primo anno i 10.000 € comprano già come 9.803,92 €; dopo cinque anni come 9.057,31 €; dopo dieci come 8.203,48 €.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Potere d'acquisto anno per anno" tabindex="0"><table class="t-anni">
+        <caption>Potere d'acquisto anno per anno (importo iniziale 10.000 €, inflazione 2% annua)</caption>
+        <thead><tr><th>Anno</th><th>Valore reale</th><th>Perdita cumulata</th></tr></thead>
+        <tbody id="sim-tabella-corpo">
+          <tr><td><strong>1</strong></td><td>9.803,92 €</td><td>196,08 €</td></tr>
+          <tr><td><strong>2</strong></td><td>9.611,69 €</td><td>388,31 €</td></tr>
+          <tr><td><strong>3</strong></td><td>9.423,22 €</td><td>576,78 €</td></tr>
+          <tr><td><strong>4</strong></td><td>9.238,45 €</td><td>761,55 €</td></tr>
+          <tr><td><strong>5</strong></td><td>9.057,31 €</td><td>942,69 €</td></tr>
+          <tr><td><strong>6</strong></td><td>8.879,71 €</td><td>1.120,29 €</td></tr>
+          <tr><td><strong>7</strong></td><td>8.705,60 €</td><td>1.294,40 €</td></tr>
+          <tr><td><strong>8</strong></td><td>8.534,90 €</td><td>1.465,10 €</td></tr>
+          <tr><td><strong>9</strong></td><td>8.367,55 €</td><td>1.632,45 €</td></tr>
+          <tr><td><strong>10</strong></td><td><strong>8.203,48 €</strong></td><td><strong>1.796,52 €</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+
+      <figure class="fig-viz sim-chart">
+        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il potere d'acquisto di 10.000 euro scende anno dopo anno con l'inflazione al 2 per cento, da 9.803,92 euro dopo un anno a 8.203,48 euro dopo dieci anni."></svg>
+        <figcaption id="sim-grafico-didascalia">Il potere d'acquisto di 10.000 € con inflazione al 2% annuo: da 9.803,92 € dopo un anno a 8.203,48 € dopo dieci anni. La linea tratteggiata segna l'importo iniziale.</figcaption>
+      </figure>
+
+      <h2>Come si calcola (la formula)</h2>
+      <p>Il valore reale di una somma dopo <em>n</em> anni con inflazione annua <em>i</em> è:</p>
+      <div class="example"><strong>Valore reale = importo ÷ (1 + inflazione)<sup>anni</sup></strong><br />Esempio: 10.000 € ÷ (1 + 0,02)<sup>10</sup> = 10.000 € ÷ 1,2190 = <strong>8.203,48 €</strong>.</div>
+      <p>L'inflazione si compone: non è il 2% per dieci anni uguale al 20% in tutto, ma al 21,9% — perché ogni anno l'aumento si applica a prezzi già aumentati. È lo stesso meccanismo dell'interesse composto, ma al contrario: invece di far crescere i soldi, fa crescere i prezzi. Per il confronto con il conto corrente la formula aggiunge il rendimento nominale: valore reale = importo × (1 + 0,004)<sup>anni</sup> ÷ (1 + inflazione)<sup>anni</sup>, con lo 0,40% che è il tasso medio dei conti correnti secondo l'ABI (ottobre 2026).</p>
+      <div class="caution"><strong>Attenzione:</strong><p>il simulatore ipotizza un'inflazione costante per tutto l'orizzonte. Nella realtà l'inflazione cambia di anno in anno — a novembre 2026 era al 5,4%, ma l'obiettivo della BCE è il 2% — e nessuno sa quanto sarà tra cinque o dieci anni. Usa i preset per confrontare gli scenari, non per prevedere il futuro.</p></div>
+
+      <h2>Perché i soldi fermi perdono valore</h2>
+      <p>L'inflazione è l'aumento generale dei prezzi: l'ISTAT la misura ogni mese con l'indice dei prezzi al consumo. A <strong>novembre 2026</strong> era al <strong>+5,4% annuo</strong> (+1,7% l'inflazione di fondo, quella che esclude energia e alimentari freschi). Con prezzi che salgono del 5,4% all'anno, 10.000 € tra dieci anni comprano come 5.910,09 € di oggi: quasi la metà del valore sparisce. Anche con l'inflazione all'obiettivo della BCE, il <strong>2%</strong>, la perdita in dieci anni è di quasi un quinto.</p>
+      <p>Il conto corrente non risolve il problema: rende in media lo <strong>0,40% lordo</strong> (ABI, ottobre 2026), e dopo la ritenuta del 26% e il bollo fisso di 34,20 €, con 10.000 € fermi un anno ci si rimette pure 4,60 € in termini nominali. Il <a href="conto-deposito-2027.html">conto deposito</a> fa meglio — in media il 2,72% lordo sui nuovi vincolati — ma con l'inflazione al 5,4% neanche quello basta a tenere il passo dei prezzi: limita il danno, non lo annulla. La difesa vera dal potere d'acquisto che cala è far lavorare i soldi a un rendimento almeno pari all'inflazione, accettando però i rischi che ogni investimento comporta: è il tema del <a href="percorso-da-zero.html">percorso da zero</a> e della <a href="fondo-emergenza.html">guida al fondo di emergenza</a>, da costruire prima di investire.</p>
+      <div class="example"><strong>La regola pratica:</strong> prima tieni da parte il fondo di emergenza (3–6 mesi di spese) sul conto corrente, dove serve per pagarci e prelevare. I soldi che non ti servono nel breve periodo, invece, non lasciarli fermi: confronta le opzioni — conto deposito, buoni fruttiferi, fondo pensione — in base a quando ti serviranno e a quanto rischio puoi sopportare. E rifai il conto con questo simulatore ogni volta che l'inflazione cambia: un punto in più o in meno, su dieci anni, fa una differenza di centinaia di euro.</div>
+
+      <h2>Domande frequenti</h2>
+      <h3>Cos'è il potere d'acquisto?</h3>
+      <p>Il potere d'acquisto è la quantità di beni e servizi che puoi comprare con una certa somma. Se i prezzi salgono del 2% in un anno, con gli stessi 100 € compri il 2% in meno di prima: i soldi sono gli stessi, ma valgono meno. Il simulatore di questa pagina calcola proprio questo: quanto comprano, tra qualche anno, i soldi che hai oggi.</p>
+      <h3>Perché il 2% è l'obiettivo della BCE?</h3>
+      <p>La Banca Centrale Europea ha come obiettivo un'inflazione del 2% nel medio periodo nell'area euro: è il livello ritenuto compatibile con la stabilità dei prezzi. Non è una promessa che l'inflazione sarà sempre al 2%: è il bersaglio della politica monetaria. Nel simulatore il 2% è il preset di riferimento, da confrontare con l'inflazione reale misurata dall'ISTAT.</p>
+      <h3>Cosa succede se l'inflazione è allo 0%?</h3>
+      <p>Con inflazione allo 0% i prezzi non salgono e il potere d'acquisto non cambia: 10.000 € tra 10 anni comprano esattamente come 10.000 € di oggi. È un caso limite, utile per capire la formula: più l'inflazione è alta, più il valore reale scende in fretta, perché l'effetto si compone anno dopo anno.</p>
+      <h3>I soldi sul conto corrente sono al sicuro dall'inflazione?</h3>
+      <p>No. Il conto corrente è sicuro nel senso che il capitale non oscilla e i depositi sono garantiti fino a 100.000 € dal FITD, ma rende in media solo lo 0,40% lordo (ABI, ottobre 2026), molto meno dell'inflazione: con i prezzi al 5,4% annuo (ISTAT, novembre 2026) i soldi fermi sul conto perdono valore reale ogni anno. Il conto corrente serve per pagare e prelevare, non per conservare il valore dei risparmi nel tempo.</p>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="conto-deposito-2027.html">Conto deposito 2027</a>
+        <a href="fondo-emergenza.html">Fondo di emergenza</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. I calcoli sono scenari basati su un'inflazione ipotizzata costante, non previsioni: l'inflazione futura è sconosciuta e i rendimenti non sono garantiti. Prima di scegliere come impiegare i risparmi, verifica i dati aggiornati e, se serve, rivolgiti a un professionista. I calcoli di questa pagina sono illustrazioni, non previsioni.</p>
+        <p class="article-meta">Ultimo aggiornamento: 19 dicembre 2026 · Fonti: ISTAT (inflazione novembre 2026), Banca Centrale Europea (obiettivo di inflazione del 2%), ABI — Rapporto mensile novembre 2026 (tassi medi ottobre 2026), Banca d'Italia.</p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var scroll = wrap.querySelector('.table-scroll');
+      function update() { wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1); }
+      scroll.addEventListener('scroll', function () { wrap.classList.remove('can-scroll'); }, { passive: true });
+      update();
+      window.addEventListener('resize', update);
+    });
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var TASSO_CC = 0.004; // conto corrente medio ABI, ottobre 2026: 0,40% lordo
+      var $ = function (id) { return document.getElementById(id); };
+      var importoEl = $('sim-importo'), inflEl = $('sim-inflazione'), anniEl = $('sim-anni'),
+          anniOut = $('sim-anni-out'), tabellaCorpo = $('sim-tabella-corpo'),
+          grafico = $('sim-grafico'), graficoDidascalia = $('sim-grafico-didascalia'),
+          risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
+          risultatoSub = $('sim-risultato-sub'), confrontoCc = $('sim-confronto-cc'),
+          statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+
+      function fmtEuro(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
+      }
+      function fmtPct(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+      }
+      function valoreReale(importo, infl, anni) {
+        return importo / Math.pow(1 + infl, anni);
+      }
+      function valoreRealeCc(importo, infl, anni) {
+        return importo * Math.pow(1 + TASSO_CC, anni) / Math.pow(1 + infl, anni);
+      }
+      function leggi() {
+        var importo = parseFloat(importoEl.value);
+        if (!isFinite(importo) || importo < 0) importo = 0;
+        var infl = parseFloat(inflEl.value);
+        if (!isFinite(infl) || infl < 0) infl = 0;
+        var anni = parseInt(anniEl.value, 10);
+        if (!isFinite(anni) || anni < 1) anni = 1;
+        if (anni > 10) anni = 10;
+        return { importo: importo, infl: infl / 100, inflPct: infl, anni: anni };
+      }
+      function aggiornaPreset(inflPct) {
+        presets.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-inflazione')) === inflPct));
+        });
+      }
+      function disegnaGrafico(importo, infl, anni) {
+        var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
+            plotH = baseY - padT, barW = Math.min(44, (W - padL * 2) / anni * 0.62),
+            step = (W - padL * 2) / anni, svg = '';
+        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Potere d\u2019acquisto anno per anno</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">importo iniziale: ' + fmtEuro(importo) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + (W - padL) + '" y2="' + padT + '" stroke="#4ADE80" stroke-width="2" stroke-dasharray="6 4"/>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        for (var a = 1; a <= anni; a++) {
+          var v = valoreReale(importo, infl, a);
+          var h = importo > 0 ? (v / importo) * plotH * 0.88 : 0;
+          var x = padL + step * (a - 1) + (step - barW) / 2;
+          var y = baseY - h;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="5" fill="#4ADE80"/>';
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(v) + '</text>';
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + a + '</text>';
+        }
+        grafico.innerHTML = svg;
+        var finale = valoreReale(importo, infl, anni);
+        var primo = valoreReale(importo, infl, 1);
+        grafico.setAttribute('aria-label', 'Grafico a barre: il potere d\u2019acquisto di ' + fmtEuro(importo) + ' scende anno dopo anno con l\u2019inflazione al ' + fmtPct(leggi().inflPct) + ', da ' + fmtEuro(primo) + ' dopo un anno a ' + fmtEuro(finale) + ' dopo ' + anni + (anni === 1 ? ' anno.' : ' anni.'));
+        graficoDidascalia.textContent = 'Il potere d\u2019acquisto di ' + fmtEuro(importo) + ' con inflazione al ' + fmtPct(leggi().inflPct) + ' annuo: da ' + fmtEuro(primo) + ' dopo un anno a ' + fmtEuro(finale) + ' dopo ' + anni + (anni === 1 ? ' anno.' : ' anni.') + ' La linea tratteggiata segna l\u2019importo iniziale.';
+      }
+      function aggiorna() {
+        var s = leggi();
+        anniOut.textContent = s.anni + (s.anni === 1 ? ' anno' : ' anni');
+        var finale = valoreReale(s.importo, s.infl, s.anni);
+        var perdita = s.importo - finale;
+        var pct = s.importo > 0 ? (finale / s.importo) * 100 : 0;
+        risultatoLabel.textContent = 'Tra ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' i tuoi ' + fmtEuro(s.importo) + ' compreranno come';
+        risultatoValore.textContent = fmtEuro(finale);
+        risultatoSub.innerHTML = 'cio\u00E8 l\u2019<strong>' + fmtPct(pct) + '</strong> del valore di oggi \u00B7 perdita di <strong>' + fmtEuro(perdita) + '</strong>';
+        var ccFinale = valoreRealeCc(s.importo, s.infl, s.anni);
+        var ccRecupero = ccFinale - finale;
+        var ccPerdita = s.importo - ccFinale;
+        confrontoCc.innerHTML = '<strong>Sul conto corrente allo 0,40% lordo</strong> (media ABI, ottobre 2026) gli stessi ' + fmtEuro(s.importo) + ', tra ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ', comprerebbero come <strong>' + fmtEuro(ccFinale) + '</strong> di oggi: l\u2019interesse nominale recupera ' + fmtEuro(ccRecupero) + ' di potere d\u2019acquisto rispetto ai soldi fermi in contanti, ma la perdita resta di ' + fmtEuro(ccPerdita) + '. Scenario semplificato: tasso costante, al lordo di tasse e bollo.';
+        var righe = '';
+        for (var a = 1; a <= s.anni; a++) {
+          var v = valoreReale(s.importo, s.infl, a);
+          var p = s.importo - v;
+          var last = a === s.anni;
+          righe += '<tr><td><strong>' + a + '</strong></td><td>' + (last ? '<strong>' + fmtEuro(v) + '</strong>' : fmtEuro(v)) + '</td><td>' + (last ? '<strong>' + fmtEuro(p) + '</strong>' : fmtEuro(p)) + '</td></tr>';
+        }
+        tabellaCorpo.innerHTML = righe;
+        caption.textContent = 'Potere d\u2019acquisto anno per anno (importo iniziale ' + fmtEuro(s.importo) + ', inflazione ' + fmtPct(s.inflPct) + ' annua)';
+        disegnaGrafico(s.importo, s.infl, s.anni);
+        aggiornaPreset(s.inflPct);
+      }
+      function testoRisultato() {
+        var s = leggi();
+        var finale = valoreReale(s.importo, s.infl, s.anni);
+        var perdita = s.importo - finale;
+        var pct = s.importo > 0 ? (finale / s.importo) * 100 : 0;
+        var ccFinale = valoreRealeCc(s.importo, s.infl, s.anni);
+        return 'Simulatore potere d\u2019acquisto \u2014 Palestra del Risparmio: ' + fmtEuro(s.importo) + ' oggi, con inflazione al ' + fmtPct(s.inflPct) + ' annuo, tra ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' comprano come ' + fmtEuro(finale) + ' di oggi (' + fmtPct(pct) + ' del valore iniziale, perdita di ' + fmtEuro(perdita) + '). Sul conto corrente allo 0,40%: ' + fmtEuro(ccFinale) + '. Scenari, non previsioni. https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html';
+      }
+      importoEl.addEventListener('input', aggiorna);
+      inflEl.addEventListener('input', aggiorna);
+      anniEl.addEventListener('input', aggiorna);
+      presets.forEach(function (b) {
+        b.addEventListener('click', function () {
+          inflEl.value = b.getAttribute('data-inflazione');
+          aggiorna();
+          inflEl.focus();
+        });
+      });
+      $('sim-copia').addEventListener('click', function () {
+        var testo = testoRisultato();
+        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(testo).then(ok, ko);
+        } else { ko(); }
+      });
+      $('sim-condividi').addEventListener('click', function () {
+        var dati = { title: 'Simulatore potere d\u2019acquisto', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html' };
+        if (navigator.share) {
+          navigator.share(dati).then(function () { statusEl.textContent = 'Condivisione aperta.'; }, function () { statusEl.textContent = ''; });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dati.url).then(function () { statusEl.textContent = 'Link copiato negli appunti.'; }, function () { statusEl.textContent = 'Copia non riuscita.'; });
+        } else {
+          statusEl.textContent = 'Copia il link dalla barra degli indirizzi.';
+        }
+      });
+      $('sim-stampa').addEventListener('click', function () { window.print(); });
+      aggiorna();
+    })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>

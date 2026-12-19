@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Checklist fondo di emergenza: costruiscilo passo passo</title>
+  <meta name="description" content="Checklist fondo di emergenza: con 1.200 € di spese al mese l'obiettivo è 3.600–7.200 €. Spunta i 12 passi e costruisci la riserva con 100–200 € al mese." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/checklist-fondo-emergenza.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Checklist fondo di emergenza: costruiscilo passo passo" />
+  <meta property="og:description" content="Checklist gratuita: calcola la tua riserva per 3–6 mesi di spese, spunta i 12 passi e costruisci il fondo di emergenza con 100–200 € al mese." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/checklist-fondo-emergenza.png" />
+  <meta property="og:image:alt" content="Checklist fondo di emergenza: costruiscilo passo passo" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/checklist-fondo-emergenza.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/checklist-fondo-emergenza.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Checklist fondo di emergenza: costruiscilo passo passo",
+    "description": "Checklist fondo di emergenza: con 1.200 € di spese al mese l'obiettivo è 3.600–7.200 €. Spunta i 12 passi e costruisci la riserva con 100–200 € al mese.",
+    "inLanguage": "it-IT",
+    "mainEntityOfPage": "https://palestradelrisparmio.github.io/checklist-fondo-emergenza.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .checklist { list-style: none; margin: 0 0 24px; padding: 0; }
+    .checklist li { margin-bottom: 12px; }
+    .checklist label {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+      background: rgba(255,255,255,.04); cursor: pointer;
+    }
+    .checklist label:hover { border-color: #4ADE80; }
+    .checklist input[type="checkbox"] {
+      flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px;
+      accent-color: #4ADE80; cursor: pointer;
+    }
+    .checklist .step-title { display: block; font-weight: 800; color: #fff; line-height: 1.4; }
+    .checklist .step-text { display: block; margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .checklist li.done label { border-color: #4ADE80; background: rgba(74,222,128,.08); }
+    .checklist li.done .step-title { color: #4ADE80; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .progress-box {
+      margin: 18px 0 24px; padding: 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,.04);
+    }
+    .progress-box p { margin: 0 0 10px; font-weight: 800; color: #fff; }
+    .progress-track { height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width .3s ease; }
+    .progress-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+    .calc-box {
+      margin: 20px 0; padding: 18px 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,.04);
+    }
+    .calc-box label { display: block; font-weight: 800; color: #fff; margin: 12px 0 6px; }
+    .calc-box label:first-of-type { margin-top: 0; }
+    .calc-box input[type="number"] {
+      width: 100%; max-width: 260px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #020c24; color: #fff; font-size: 1rem;
+    }
+    .calc-box input[type="number"]:focus { outline: 2px solid #4ADE80; outline-offset: 2px; }
+    .calc-results { margin: 16px 0 0; padding: 0; list-style: none; }
+    .calc-results li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); line-height: 1.5; }
+    .calc-results li:last-child { border-bottom: 0; }
+    .calc-results strong { color: #fff; white-space: nowrap; }
+    .calc-example { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .tool-buttons button {
+      padding: 11px 18px; border-radius: 999px; border: 1px solid #4ADE80;
+      background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer;
+    }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:hover { opacity: .9; }
+    .tool-buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .tool-feedback { min-height: 1.4em; margin: 0 0 8px; color: #4ADE80; font-weight: 700; }
+    .print-summary { display: none; }
+    @media (max-width: 480px) {
+      .checklist label { padding: 12px; }
+      .calc-results li { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .reading-controls, .site-header, .calc-box, .tool-buttons, .tool-feedback,
+      .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
+      .lead, .progress-note { display: none !important; }
+      main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      h1, h2, p, .checklist .step-title, .checklist .step-text, .progress-box p { color: #000 !important; }
+      .checklist label, .progress-box { border: 1px solid #999 !important; background: #fff !important; break-inside: avoid; }
+      .checklist input[type="checkbox"] { accent-color: #000; }
+      .progress-track { border: 1px solid #999; background: #eee; }
+      .progress-fill { background: #000; }
+      .print-summary { display: block; margin-top: 16px; font-size: .9rem; }
+      .print-summary p { margin: 4px 0; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quanto deve essere il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Da 3 a 6 mesi di spese essenziali. Prima tappa: 1.000 euro. Con 1.200 euro di spese essenziali, l'obiettivo è 3.600-7.200 euro."}
+      },
+      {
+        "@type": "Question",
+        "name": "Dove conviene tenere il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "In un posto accessibile e a bassa volatilità, separato dal conto delle spese quotidiane: conto corrente dedicato, conto deposito svincolabile o ETF monetario. I dettagli sono nella scheda sulla liquidità del sito."}
+      },
+      {
+        "@type": "Question",
+        "name": "Posso investire il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No: se perde valore o non è disponibile quando serve, non è più una riserva. Gli investimenti sono per gli obiettivi di lungo periodo, dopo aver costruito il fondo."}
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto mettere da parte ogni mese?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Una cifra sostenibile nel tempo, anche 100-200 euro al mese. Con 200 euro al mese la prima tappa di 1.000 euro arriva in 5 mesi."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Checklist fondo di emergenza</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>Checklist fondo di emergenza: costruiscilo passo passo</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"></use></svg></figure>
+      <p class="lead">Il fondo di emergenza è la riserva che ti permette di affrontare un imprevisto — la lavatrice che si rompe, un mese senza entrate — senza ricorrere a debiti. Questa checklist ti guida passo passo a costruirlo: calcola il tuo obiettivo, spunta i passi man mano che li completi e stampa il riepilogo. Per la spiegazione completa, con esempi e errori comuni, leggi la <a href="fondo-emergenza.html">guida al fondo di emergenza</a>.</p>
+      <div class="answer"><strong>In breve</strong><p>L'obiettivo è coprire da <strong>3 a 6 mesi di spese essenziali</strong>, con una prima tappa di <strong>1.000&nbsp;€</strong>. Con 1.200&nbsp;€ di spese essenziali al mese, l'obiettivo è <strong>3.600–7.200&nbsp;€</strong>. La riserva va tenuta separata dal conto delle spese quotidiane, in un posto accessibile e a bassa volatilità, e <strong>non va investita</strong>: se perde valore o non è disponibile quando serve, non è più una riserva.</p></div>
+
+      <h2>La checklist: 12 passi</h2>
+      <p>Spunta ogni passo quando lo hai completato. La barra di avanzamento si aggiorna da sola. I progressi valgono solo in questa pagina: se chiudi la scheda si azzerano, quindi usa "Copia riepilogo" o "Stampa la checklist" per tenere traccia dei passi fatti.</p>
+
+      <div class="progress-box" role="status" aria-live="polite">
+        <p id="progressText">0 di 12 passi completati · 0%</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-labelledby="progressText" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-note" id="progressNote">Inizia dal passo 1: calcola le tue spese essenziali mensili.</p>
+      </div>
+
+      <ol class="checklist" id="checklist">
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">1. Calcola le spese essenziali mensili</span>
+            <span class="step-text">Somma solo ciò che ti serve per vivere: casa, bollette, alimentari, trasporti, assicurazioni e rate indispensabili. Niente svaghi né spese rimandabili: l'obiettivo si calcola su queste.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">2. Fissa l'obiettivo: 3–6 mesi di spese</span>
+            <span class="step-text">Moltiplica le spese essenziali per 3 e per 6: il primo numero è l'obiettivo minimo, il secondo quello completo. Con 1.200&nbsp;€ al mese, l'obiettivo è 3.600–7.200&nbsp;€. Usa il calcolatore qui sotto per i tuoi numeri.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">3. Punta alla prima tappa: 1.000&nbsp;€</span>
+            <span class="step-text">Se l'obiettivo completo sembra lontano, non partire da lì: la prima tappa è 1.000&nbsp;€. Un obiettivo vicino si raggiunge e dà fiducia per continuare.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">4. Apri un conto dedicato, separato da quello delle spese</span>
+            <span class="step-text">La riserva non deve confondersi con i soldi da spendere: su un conto separato non la usi senza accorgertene e sai sempre a che punto sei.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">5. Scegli dove tenere la riserva</span>
+            <span class="step-text">Conto corrente dedicato, conto deposito svincolabile o ETF monetario: l'importante è che il denaro sia accessibile quando serve e non esposto a oscillazioni di mercato. Prima di scegliere, leggi condizioni, tempi di svincolo, costi e tutele del prodotto.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">6. Non investire la riserva</span>
+            <span class="step-text">Il fondo di emergenza non è un investimento: se perde valore o non è disponibile nel momento del bisogno, non è più una riserva. Gli investimenti sono per gli obiettivi di lungo periodo, dopo aver costruito il fondo.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">7. Fissa il versamento mensile: una cifra sostenibile</span>
+            <span class="step-text">Anche 100–200&nbsp;€ al mese vanno bene: conta la costanza, non l'importo. Con 200&nbsp;€ al mese la prima tappa di 1.000&nbsp;€ arriva in 5 mesi; con 100&nbsp;€ in 10 mesi.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">8. Automatizza il versamento</span>
+            <span class="step-text">Imposta un bonifico ricorrente o un trasferimento automatico verso il conto dedicato, meglio subito dopo lo stipendio: così il versamento avviene anche nei mesi in cui te ne dimenticheresti.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">9. Usa il fondo solo per vere emergenze</span>
+            <span class="step-text">Il fondo serve per gli imprevisti essenziali — salute, casa, lavoro — non per le offerte, le vacanze o gli acquisti rimandabili. Se non è un'emergenza, non è il momento di toccarlo.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">10. Controlla l'obiettivo ogni 3 mesi</span>
+            <span class="step-text">Ogni trimestre verifica quanto hai accumulato e se l'obiettivo è ancora giusto: le spese cambiano, e con esse la riserva che ti serve.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">11. Ricostituisci il fondo dopo averlo usato</span>
+            <span class="step-text">Se hai dovuto attingere alla riserva, riprendi i versamenti appena possibile finché non torni all'obiettivo: un fondo usato e non ricostituito è un fondo che non c'è più.</span></span>
+          </label>
+        </li>
+        <li>
+          <label><input type="checkbox" />
+            <span><span class="step-title">12. Rivedi l'obiettivo quando cambiano spese o reddito</span>
+            <span class="step-text">Un trasloco, un figlio, un cambio di lavoro o un reddito variabile (per esempio da autonomo) cambiano le spese essenziali — e quindi l'obiettivo. Con un reddito variabile è prudente puntare verso i 6 mesi.</span></span>
+          </label>
+        </li>
+      </ol>
+
+      <div class="print-summary" id="printSummary" aria-hidden="true">
+        <p><strong>Riepilogo — Checklist fondo di emergenza</strong></p>
+        <p id="printSummaryText"></p>
+      </div>
+
+      <h2>Calcola il tuo obiettivo</h2>
+      <p>Inserisci le tue spese essenziali mensili e il versamento che puoi sostenere ogni mese: il calcolatore mostra la prima tappa, l'obiettivo minimo e quello completo, e in quanti mesi li raggiungi. I calcoli non tengono conto di eventuali interessi.</p>
+      <div class="calc-box">
+        <label for="speseInput">Spese essenziali mensili (€)</label>
+        <input type="number" id="speseInput" inputmode="decimal" min="0" step="10" placeholder="Esempio: 1200" aria-describedby="calcExample" />
+        <label for="versamentoInput">Versamento mensile che puoi sostenere (€)</label>
+        <input type="number" id="versamentoInput" inputmode="decimal" min="0" step="10" value="200" aria-describedby="calcExample" />
+        <ul class="calc-results" aria-live="polite">
+          <li><span>Prima tappa</span><strong id="risTappa">1.000 €</strong></li>
+          <li><span>Obiettivo minimo (3 mesi)</span><strong id="risMin">3.600 €</strong></li>
+          <li><span>Obiettivo completo (6 mesi)</span><strong id="risMax">7.200 €</strong></li>
+          <li><span>Mesi per la prima tappa</span><strong id="risMesiTappa">5 mesi</strong></li>
+          <li><span>Mesi per l'obiettivo minimo</span><strong id="risMesiMin">18 mesi</strong></li>
+          <li><span>Mesi per l'obiettivo completo</span><strong id="risMesiMax">36 mesi</strong></li>
+        </ul>
+        <p class="calc-example" id="calcExample">Esempio: con 1.200 € di spese essenziali al mese l'obiettivo è 3.600–7.200 €. Con 200 € al mese la prima tappa di 1.000 € arriva in 5 mesi, l'obiettivo minimo in 18 mesi e quello completo in 36 mesi.</p>
+      </div>
+
+      <div class="tool-buttons">
+        <button type="button" id="btnPrint">Stampa la checklist</button>
+        <button type="button" class="secondary" id="btnCopy">Copia riepilogo</button>
+        <button type="button" class="secondary" id="btnShare">Condividi</button>
+      </div>
+      <p class="tool-feedback" id="toolFeedback" role="status" aria-live="polite"></p>
+
+      <div class="caution"><strong>Errore comune:</strong><p>tenere la riserva sul conto delle spese quotidiane. Si confonde con i soldi da spendere e si usa senza accorgersene. Meglio un conto separato, dedicato solo alla riserva.</p></div>
+      <div class="example"><strong>Esempio — quanto serve davvero:</strong> con 1.200&nbsp;€ di spese essenziali l'obiettivo è 3.600–7.200&nbsp;€; con 2.000&nbsp;€ è 6.000–12.000&nbsp;€; con 1.500&nbsp;€ è 4.500–9.000&nbsp;€. Per chi ha un reddito variabile è prudente puntare verso i 6 mesi.</div>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Domande frequenti</h2>
+        <h3>Quanto deve essere il fondo di emergenza?</h3>
+        <p>Da 3 a 6 mesi di spese essenziali. Prima tappa: 1.000&nbsp;€. Con 1.200&nbsp;€ di spese essenziali, l'obiettivo è 3.600–7.200&nbsp;€.</p>
+        <h3>Dove conviene tenere il fondo di emergenza?</h3>
+        <p>In un posto accessibile e a bassa volatilità, separato dal conto delle spese quotidiane: conto corrente dedicato, conto deposito svincolabile o ETF monetario. I dettagli sono nella <a href="scheda-liquidita.html">scheda sulla liquidità</a>.</p>
+        <h3>Posso investire il fondo di emergenza?</h3>
+        <p>No: se perde valore o non è disponibile quando serve, non è più una riserva. Gli investimenti sono per gli obiettivi di lungo periodo, dopo aver costruito il fondo.</p>
+        <h3>Quanto mettere da parte ogni mese?</h3>
+        <p>Una cifra sostenibile nel tempo, anche 100–200&nbsp;€ al mese. Con 200&nbsp;€ al mese la prima tappa di 1.000&nbsp;€ arriva in 5 mesi.</p>
+      </section>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="fondo-emergenza.html">Guida al fondo di emergenza</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="budget-e-debiti-costosi.html">Organizzare il budget e capire i debiti</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Le cifre sono esempi illustrativi basati sulla regola orientativa dei 3–6 mesi di spese essenziali: calibra la riserva sulla tua situazione personale — reddito, spese, persone a carico e coperture — e se serve rivolgiti a un professionista. I calcoli di questa pagina non tengono conto di eventuali interessi e non sono previsioni.</p>
+        <p class="article-meta">Ultimo aggiornamento: 19 dicembre 2026 · Fonte: guida al fondo di emergenza di Palestra del Risparmio.</p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var TOTAL = 12;
+    var FIRST_STEP = 1000;
+    var EXAMPLE_EXPENSES = 1200;
+
+    function fmt(n) {
+      var s = String(Math.round(n));
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+    }
+    function monthsFor(target, monthly) {
+      if (!monthly || monthly <= 0) return null;
+      return Math.ceil(target / monthly);
+    }
+    function monthsText(m) {
+      if (m === null) return "—";
+      return m + (m === 1 ? " mese" : " mesi");
+    }
+
+    /* --- Checklist e barra di avanzamento --- */
+    var checklist = document.getElementById("checklist");
+    var boxes = checklist.querySelectorAll('input[type="checkbox"]');
+    var progressText = document.getElementById("progressText");
+    var progressBar = document.getElementById("progressBar");
+    var progressFill = document.getElementById("progressFill");
+    var progressNote = document.getElementById("progressNote");
+    var printSummaryText = document.getElementById("printSummaryText");
+
+    function stepTitles(checkedOnly) {
+      var out = [];
+      boxes.forEach(function (b) {
+        if (checkedOnly === b.checked) {
+          out.push(b.closest("label").querySelector(".step-title").textContent.replace(/^\d+\.\s*/, ""));
+        }
+      });
+      return out;
+    }
+
+    function updateProgress() {
+      var done = 0;
+      boxes.forEach(function (b) {
+        b.closest("li").classList.toggle("done", b.checked);
+        if (b.checked) done++;
+      });
+      var pct = Math.round((done / TOTAL) * 100);
+      progressText.textContent = done + " di " + TOTAL + " passi completati · " + pct + "%";
+      progressBar.setAttribute("aria-valuenow", String(done));
+      progressFill.style.width = pct + "%";
+      if (done === 0) {
+        progressNote.textContent = "Inizia dal passo 1: calcola le tue spese essenziali mensili.";
+      } else if (done === TOTAL) {
+        progressNote.textContent = "Checklist completata: fondo di emergenza costruito. Ricorda di controllarlo ogni 3 mesi.";
+      } else {
+        progressNote.textContent = "Ottimo: mancano " + (TOTAL - done) + " passi. Il prossimo è il passo " + nextTodo() + ".";
+      }
+      printSummaryText.textContent = "Completati " + done + " di " + TOTAL + " passi (" + pct + "%). " +
+        (done === TOTAL ? "Checklist completata." : "Passi mancanti: " + stepTitles(false).join("; ") + ".");
+    }
+    function nextTodo() {
+      for (var i = 0; i < boxes.length; i++) {
+        if (!boxes[i].checked) return i + 1;
+      }
+      return TOTAL;
+    }
+    boxes.forEach(function (b) { b.addEventListener("change", updateProgress); });
+    updateProgress();
+
+    /* --- Calcolatore --- */
+    var speseInput = document.getElementById("speseInput");
+    var versamentoInput = document.getElementById("versamentoInput");
+    var risTappa = document.getElementById("risTappa");
+    var risMin = document.getElementById("risMin");
+    var risMax = document.getElementById("risMax");
+    var risMesiTappa = document.getElementById("risMesiTappa");
+    var risMesiMin = document.getElementById("risMesiMin");
+    var risMesiMax = document.getElementById("risMesiMax");
+    var calcExample = document.getElementById("calcExample");
+
+    function updateCalc() {
+      var spese = parseFloat(speseInput.value);
+      var versamento = parseFloat(versamentoInput.value);
+      var isExample = !spese || spese <= 0;
+      if (isExample) spese = EXAMPLE_EXPENSES;
+      var min = spese * 3;
+      var max = spese * 6;
+      risTappa.textContent = fmt(FIRST_STEP);
+      risMin.textContent = fmt(min);
+      risMax.textContent = fmt(max);
+      risMesiTappa.textContent = monthsText(monthsFor(FIRST_STEP, versamento));
+      risMesiMin.textContent = monthsText(monthsFor(min, versamento));
+      risMesiMax.textContent = monthsText(monthsFor(max, versamento));
+      var mesiTxt = versamento > 0
+        ? "Con " + fmt(versamento) + " al mese la prima tappa di 1.000 € arriva in " + monthsText(monthsFor(FIRST_STEP, versamento)) +
+          ", l'obiettivo minimo in " + monthsText(monthsFor(min, versamento)) +
+          " e quello completo in " + monthsText(monthsFor(max, versamento)) + "."
+        : "Inserisci anche il versamento mensile per sapere in quanti mesi raggiungi gli obiettivi.";
+      calcExample.textContent = isExample
+        ? "Esempio: con 1.200 € di spese essenziali al mese l'obiettivo è 3.600–7.200 €. " + mesiTxt
+        : "Con " + fmt(spese) + " di spese essenziali al mese l'obiettivo è " + fmt(min) + "–" + fmt(max) + ". " + mesiTxt;
+    }
+    speseInput.addEventListener("input", updateCalc);
+    versamentoInput.addEventListener("input", updateCalc);
+    updateCalc();
+
+    /* --- Riepilogo, stampa e condivisione --- */
+    var feedback = document.getElementById("toolFeedback");
+    function showFeedback(msg) { feedback.textContent = msg; }
+
+    function buildSummary() {
+      var done = 0;
+      boxes.forEach(function (b) { if (b.checked) done++; });
+      var spese = parseFloat(speseInput.value);
+      var isExample = !spese || spese <= 0;
+      if (isExample) spese = EXAMPLE_EXPENSES;
+      var lines = [
+        "Fondo di emergenza — il mio riepilogo (Palestra del Risparmio)",
+        "Spese essenziali mensili: " + fmt(spese) + (isExample ? " (esempio)" : ""),
+        "Prima tappa: 1.000 € · Obiettivo minimo (3 mesi): " + fmt(spese * 3) +
+          " · Obiettivo completo (6 mesi): " + fmt(spese * 6),
+        "Checklist: " + done + " di " + TOTAL + " passi completati (" + Math.round((done / TOTAL) * 100) + "%)"
+      ];
+      var missing = stepTitles(false);
+      if (missing.length) {
+        lines.push("Passi mancanti:");
+        missing.forEach(function (t, i) { lines.push("  - " + t); });
+      } else {
+        lines.push("Checklist completata!");
+      }
+      lines.push("Guida completa: https://palestradelrisparmio.github.io/fondo-emergenza.html");
+      return lines.join("\n");
+    }
+
+    function copyText(text, okMsg, failMsg) {
+      function done() { showFeedback(okMsg); }
+      function fail() { showFeedback(failMsg); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done, fail); });
+      } else {
+        fallbackCopy(text, done, fail);
+      }
+    }
+    function fallbackCopy(text, done, fail) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("btnPrint").addEventListener("click", function () {
+      updateProgress();
+      window.print();
+    });
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      copyText(buildSummary(), "Riepilogo copiato negli appunti.", "Copia non riuscita: seleziona il testo manualmente.");
+    });
+    document.getElementById("btnShare").addEventListener("click", function () {
+      var data = {
+        title: "Checklist fondo di emergenza",
+        text: buildSummary(),
+        url: "https://palestradelrisparmio.github.io/checklist-fondo-emergenza.html"
+      };
+      if (navigator.share) {
+        navigator.share(data).then(function () {
+          showFeedback("Condivisione completata.");
+        }, function () { /* utente ha annullato: nessun messaggio */ });
+      } else {
+        copyText(data.url, "Condivisione non disponibile: link copiato negli appunti.", "Copia non riuscita: copia il link dalla barra degli indirizzi.");
+      }
+    });
+  })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>
