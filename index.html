@@ -193,6 +193,23 @@
     },
     {
       "@type": "Article",
+      "headline": "Mutuo prima casa under 36: garanzia Consap, tassi e come chiederlo",
+      "url": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
+      "mainEntityOfPage": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
+      "inLanguage": "it-IT",
+      "author": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Palestra del Risparmio",
+        "url": "https://palestradelrisparmio.github.io/"
+      }
+    },
+    {
+      "@type": "Article",
       "headline": "Conto deposito 2027: la guida per far fruttare i soldi fermi",
       "url": "https://palestradelrisparmio.github.io/conto-deposito-2027.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/conto-deposito-2027.html",
@@ -2779,8 +2796,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
         <noscript>
           <div class="articles-summary">
-            <article class="glass-card art-feature"><div class="article-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#conto-deposito"></use></svg></div><div class="article-body"><div class="article-meta"><span class="article-cat">Risparmio</span><span>10 min di lettura</span></div><h3><a href="conto-deposito-2027.html">Conto deposito 2027</a></h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><div><a class="btn btn-primary btn-sm" href="conto-deposito-2027.html">Leggi la guida completa →</a></div></div></article>
+            <article class="glass-card art-feature"><div class="article-thumb"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#casa"></use></svg></div><div class="article-body"><div class="article-meta"><span class="article-cat">Casa</span><span>10 min di lettura</span></div><h3><a href="mutuo-prima-casa-under-36.html">Mutuo prima casa under 36</a></h3><p>Garanzia Consap fino all'80%, requisiti e ISEE, tassi di dicembre 2026 e esempio di rata.</p><div><a class="btn btn-primary btn-sm" href="mutuo-prima-casa-under-36.html">Leggi la guida completa →</a></div></div></article>
             <div class="art-list">
+              <a class="art-row" href="conto-deposito-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"></use></svg></span><span class="art-row-text"><h3>Conto deposito 2027</h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="modello-730-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#730"></use></svg></span><span class="art-row-text"><h3>Modello 730 2027</h3><p>Scadenze, precompilata, aliquote IRPEF 2026 (23%, 33%, 43%) e detrazioni al 19%: la guida per farlo da soli.</p><span class="art-row-meta"><span class="article-cat">Tasse</span><span>10 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="educazione-finanziaria-scuola.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#scuola"></use></svg></span><span class="art-row-text"><h3>Educazione finanziaria a scuola</h3><p>Perché dovrebbe essere una materia obbligatoria, come l'educazione civica: i dati PISA, la legge e cosa imparare per età.</p><span class="art-row-meta"><span class="article-cat">Scuola</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
               <a class="art-row" href="buoni-fruttiferi-postali.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#buoni"></use></svg></span><span class="art-row-text"><h3>Buoni fruttiferi postali</h3><p>Quanto rendono le serie di dicembre 2026, il Premium 4% fino al 29 dicembre e come si comprano.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span>9 min di lettura</span></span></span><span class="art-row-go">Leggi →</span></a>
@@ -3138,6 +3156,18 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           `;
         }
 
+        if (type === "casa-doc") {
+          /* Mutuo prima casa: casa con tetto dorato, simbolo da illustrazioni.svg */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mutuo prima casa under 36: garanzia Consap, tassi e come chiederlo">
+              <circle cx="260" cy="105" r="88" fill="rgba(251,191,36,0.10)"/>
+              <circle cx="260" cy="105" r="88" stroke="rgba(251,191,36,0.35)" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <use href="illustrazioni.svg#casa" x="180" y="47" width="160" height="110"/>
+              <text x="260" y="196" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="700">Garanzia Consap fino all'80% · tassi di dicembre 2026</text>
+            </svg>
+          `;
+        }
+
         /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
         return `
           <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
@@ -3185,6 +3215,23 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
          ---------------------------------------------------------------------- */
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
+        {
+          id: "mutuo-prima-casa-under-36",
+          url: "mutuo-prima-casa-under-36.html",
+          badge: "Casa",
+          readTime: "10 min di lettura",
+          title: "Mutuo prima casa under 36",
+          excerpt: "Garanzia Consap fino all'80%, requisiti e ISEE, tassi di dicembre 2026 e esempio di rata.",
+          animType: "casa-doc",
+          keyIdea: "Se hai meno di 36 anni e compri la prima casa, il Fondo di garanzia Consap può coprire fino all'80% del mutuo (con ISEE fino a 40.000 €) e la banca può finanziarti fino al 100% del valore, con un mutuo massimo di 250.000 €. A ottobre 2026 il TAN medio dei nuovi mutui era del 3,70%.",
+          commonMistake: "Cercare casa senza prequalifica: senza sapere quanto la banca ti presta, rischi di innamorarti di una casa che non puoi comprare, o di scoprire troppo tardi che la rata non è sostenibile.",
+          todayAction: "Fai il budget e chiedi la prequalifica in una o più banche prima di cercare casa: non è un impegno, ma ti dice quanto puoi ottenere e a quali condizioni.",
+          paragraphs: [
+            "Il Fondo di garanzia prima casa è gestito da Consap per conto del Ministero dell'Economia: non è uno sconto sul mutuo, ma una garanzia pubblica che copre la banca se il mutuatario smette di pagare. Per gli under 36 con ISEE fino a 40.000 € copre fino all'80% della quota capitale e permette alla banca di finanziare fino al 100% del valore dell'immobile, con un mutuo massimo di 250.000 €.",
+            "I tassi sono risaliti nel 2026: la BCE ha alzato i tassi tre volte e dal 23 dicembre 2026 il tasso sui depositi è al 2,75%. A ottobre 2026 il TAN medio dei nuovi mutui casa era del 3,70% e il TAEG medio del 4,16%. Su 150.000 € in 25 anni la rata è di 771,20 € al fisso del 3,75% e di 750,94 € al variabile del 3,50% — ma se il tasso salisse al 5,50% diventerebbe 921,13 €.",
+            "Le agevolazioni fiscali under 36 sono scadute il 31 dicembre 2023 e non sono state prorogate: dal 2025 paghi le stesse imposte di tutti. La proroga della garanzia al 2029 è solo una proposta della Manovra 2027, non ancora approvata: la scadenza certa delle garanzie rafforzate resta il 31 dicembre 2027."
+          ]
+        },
         {
           id: "conto-deposito-2027",
           url: "conto-deposito-2027.html",
@@ -3504,7 +3551,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           "rischio-rendimento-diversificazione": "risk",
           "pac-spiegato-semplice": "pac",
           "pac-interesse-composto": "compound",
-          "fondo-emergenza-scudo": "emergency"
+          "fondo-emergenza-scudo": "emergency",
+          "conto-deposito-2027": "conto-deposito",
+          "mutuo-prima-casa-under-36": "casa"
         };
         const featured = ARTICOLI_REDAZIONE[0];
         const feat = document.createElement("article");
