@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "HrOx-S4Rnas",
+      "title": "Fondo pensione 2027: la pensione pubblica calerà (64,4% nel 2070)",
+      "url": "https://www.youtube.com/watch?v=HrOx-S4Rnas",
+      "thumbnail": "/images/youtube/HrOx-S4Rnas.jpg",
+      "published": "20261219"
+    },
+    {
       "id": "AcuTeTijAsE",
       "title": "Conto deposito 2027: dove mettere i soldi fermi (e quanto ti costa lasciarli sul conto)",
       "url": "https://www.youtube.com/watch?v=AcuTeTijAsE",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=8xixdktgXEo",
       "thumbnail": "/images/youtube/8xixdktgXEo.jpg",
       "published": "20261216"
-    },
-    {
-      "id": "ga3Lqw-5rFU",
-      "title": "Buoni fruttiferi postali: quanto rendono davvero (Premium 4% fino al 29 dicembre)",
-      "url": "https://www.youtube.com/watch?v=ga3Lqw-5rFU",
-      "thumbnail": "/images/youtube/ga3Lqw-5rFU.jpg",
-      "published": "20261215"
     }
   ]
 }
