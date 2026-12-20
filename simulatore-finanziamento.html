@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Simulatore del finanziamento: rata, interessi e TAEG</title>
+  <meta name="description" content="Mutuo da 150.000 € in 25 anni al TAN 3,70%: rata 767,12 € e 80.136 € di interessi. Simulatore gratuito con piano di ammortamento anno per anno e TAEG." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/simulatore-finanziamento.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Simulatore del finanziamento: rata, interessi e TAEG" />
+  <meta property="og:description" content="Mutuo da 150.000 € in 25 anni al TAN 3,70%: rata 767,12 € e 80.136 € di interessi. Simulatore gratuito con piano di ammortamento anno per anno e TAEG." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/simulatore-finanziamento.png" />
+  <meta property="og:image:alt" content="Simulatore del finanziamento: rata, interessi e TAEG" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/simulatore-finanziamento.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/simulatore-finanziamento.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Simulatore del finanziamento: rata, interessi e TAEG",
+    "description": "Mutuo da 150.000 € in 25 anni al TAN 3,70%: rata 767,12 € e 80.136 € di interessi. Simulatore gratuito con piano di ammortamento anno per anno e TAEG.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/simulatore-finanziamento.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .table-scroll table { min-width: 0; }
+    .table-scroll table.t-anni { min-width: 460px; }
+    .table-scroll thead th { background: #0e2a4a; color: #fff; font-weight: 800; border-bottom: 2px solid #4ADE80; }
+    .table-scroll tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    .table-scroll td strong { color: #fff; }
+    .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
+    /* --- Simulatore --- */
+    .sim-box { margin: 24px 0; padding: 20px 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
+    .sim-field { margin-bottom: 18px; }
+    .sim-field > label { display: block; font-weight: 800; margin-bottom: 8px; }
+    .sim-field .hint { font-weight: 400; color: var(--muted); font-size: .88rem; }
+    .sim-input { display: flex; align-items: center; gap: 8px; max-width: 320px; }
+    .sim-input input[type="number"] {
+      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #020c24; color: #fff;
+      font-size: 1.05rem; font-weight: 700;
+    }
+    .sim-input input[type="number"]:focus { outline: 2px solid #4ADE80; outline-offset: 1px; }
+    .sim-input .unit { font-weight: 800; color: var(--muted); }
+    .sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .sim-preset {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .92rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-preset:hover { border-color: #4ADE80; }
+    .sim-preset[aria-pressed="true"] { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-slider-row { display: flex; align-items: center; gap: 14px; max-width: 420px; }
+    .sim-slider-row input[type="range"] { flex: 1; min-width: 0; accent-color: #4ADE80; }
+    .sim-slider-row output { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+    .sim-result {
+      margin-top: 6px; padding: 18px; border-radius: 12px;
+      background: #0e2a4a; border: 1px solid #4ADE80; text-align: center;
+    }
+    .sim-result .sim-result-label { color: var(--muted); font-size: .92rem; }
+    .sim-result .sim-result-value { display: block; margin: 6px 0 2px; font-size: 2.1rem; font-weight: 800; line-height: 1.15; color: #fff; }
+    .sim-result .sim-result-sub { font-size: 1rem; line-height: 1.5; }
+    .sim-result .sim-result-sub strong { color: #FBBF24; }
+    .sim-cc { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border); font-size: .95rem; line-height: 1.55; }
+    .sim-cc strong { color: #fff; }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .sim-btn {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-btn:hover { border-color: #4ADE80; }
+    .sim-btn.primary { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-status { margin-top: 10px; font-size: .9rem; color: #4ADE80; min-height: 1.3em; }
+    .sim-chart { margin-top: 20px; }
+    .sim-chart svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .sim-chart figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    @media print {
+      .reading-controls, .sim-actions, .site-header, .table-hint { display: none !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Cos'è il TAN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il TAN (tasso annuo nominale) è il tasso d'interesse del finanziamento, espresso su base annua. Da solo non dice quanto costa davvero il prestito: descrive solo gli interessi, senza le spese. La rata si calcola dal TAN con la formula dell'ammortamento alla francese, dividendo il TAN per 12 per ottenere il tasso mensile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cos'è il TAEG e perché è più alto del TAN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il TAEG (tasso annuo effettivo globale) è il costo complessivo del finanziamento in un anno: comprende il TAN e tutte le spese obbligatorie (istruttoria, incasso rata e altri costi fissi). È quasi sempre più alto del TAN: nell'esempio di questa pagina, senza spese, il TAN è 3,70% e il TAEG 3,76% (solo per la capitalizzazione mensile); con 200 € di istruttoria e 3 € al mese su un prestito da 15.000 € in 5 anni al 7,5%, il TAEG sale all'8,83%. Per confrontare due offerte, guarda il TAEG, non il TAN."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Perché all'inizio pago quasi solo interessi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Perché con l'ammortamento alla francese gli interessi di ogni mese si calcolano sul debito residuo, che all'inizio è ancora intero. Con 150.000 € al 3,70%, il primo anno paghi 5.487,37 € di interessi e solo 3.718,08 € di capitale; dopo dieci anni gli interessi annui sono 4.020,84 € e il capitale 5.184,61 €; l'ultimo anno gli interessi sono 181,87 € e il capitale 9.023,58 €. La rata non cambia mai: cambia solo cosa c'è dentro."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "La rata può cambiare nel tempo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con un tasso fisso no: la rata resta quella del contratto per tutta la durata (salvo condizioni particolari). Con un tasso variabile sì: se il tasso di riferimento sale, la rata sale. Nell'articolo sul mutuo, al variabile del 3,50% la rata iniziale è 750,94 €, ma se il tasso arrivasse al 5,50% diventerebbe 921,13 €. Questo simulatore mostra la rata di partenza con il TAN che inserisci: se il tasso è variabile, rifai il conto con il TAN più alto per vedere il caso peggiore."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Simulatore potere d'acquisto</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>Simulatore del finanziamento: rata, interessi e totale da restituire</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#loan"></use></svg></figure>
+      <p class="lead">Un mutuo da 150.000 € in 25 anni al TAN 3,70% — la media di ottobre 2026 secondo la Banca d'Italia — costa 767,12 € al mese e 80.136,19 € di interessi in tutto: alla fine restituisci 230.136,19 €. Questo simulatore ti mostra rata, interessi e totale da restituire per qualsiasi importo, tasso e durata, con il piano di ammortamento anno per anno e una stima del TAEG. Sono calcoli, non un'offerta: le condizioni reali dipendono dalla banca e dal contratto.</p>
+      <div class="answer"><strong>In breve</strong><p><strong>150.000 €, TAN 3,70%, 25 anni (300 rate)</strong>: rata <strong>767,12 € al mese</strong>, interessi totali <strong>80.136,19 €</strong>, totale da restituire <strong>230.136,19 €</strong>, TAEG stimato <strong>3,76%</strong>. Nell'esempio a tasso fisso dell'articolo sul <a href="mutuo-prima-casa-under-36.html">mutuo</a> (TAN 3,75%) la rata è 771,20 € e gli interessi 81.359,04 €. La formula è quella dell'ammortamento alla francese: rata costante, interessi calcolati sul debito residuo.</p></div>
+
+      <h2>Il simulatore</h2>
+      <p>Imposta l'importo, il TAN, la durata e le spese: rata, interessi, totale e TAEG si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
+      <div class="sim-box" id="simulatore">
+        <div class="sim-field">
+          <label for="sim-importo">Importo richiesto</label>
+          <div class="sim-input">
+            <input type="number" id="sim-importo" min="500" max="1000000" step="500" value="150000" inputmode="decimal" aria-describedby="sim-importo-hint" />
+            <span class="unit" aria-hidden="true">€</span>
+          </div>
+          <span class="hint" id="sim-importo-hint">La somma che chiedi in prestito, al netto di eventuali spese trattenute.</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-tan">Tasso annuo nominale (TAN)</label>
+          <div class="sim-input">
+            <input type="number" id="sim-tan" min="0" max="40" step="0.05" value="3.7" inputmode="decimal" aria-describedby="sim-tan-hint" />
+            <span class="unit" aria-hidden="true">%</span>
+          </div>
+          <span class="hint" id="sim-tan-hint">Il tasso d'interesse annuo del finanziamento, prima delle spese.</span>
+          <div class="sim-presets" role="group" aria-label="Scenari di TAN pronti">
+            <button type="button" class="sim-preset" data-tan="3.7" aria-pressed="true">3,70% · media Banca d'Italia ott 2026</button>
+            <button type="button" class="sim-preset" data-tan="5" aria-pressed="false">5% · prestito personale</button>
+            <button type="button" class="sim-preset" data-tan="7.5" aria-pressed="false">7,5% · esempio inline</button>
+          </div>
+        </div>
+        <div class="sim-field">
+          <label for="sim-anni">Durata</label>
+          <div class="sim-slider-row">
+            <input type="range" id="sim-anni" min="1" max="30" step="1" value="25" aria-describedby="sim-anni-hint" />
+            <output id="sim-anni-out" for="sim-anni">25 anni · 300 rate</output>
+          </div>
+          <span class="hint" id="sim-anni-hint">Da 1 a 30 anni (12–360 rate mensili).</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-istruttoria">Spese di istruttoria (una tantum)</label>
+          <div class="sim-input">
+            <input type="number" id="sim-istruttoria" min="0" max="100000" step="10" value="0" inputmode="decimal" aria-describedby="sim-istruttoria-hint" />
+            <span class="unit" aria-hidden="true">€</span>
+          </div>
+          <span class="hint" id="sim-istruttoria-hint">Le spese iniziali del finanziamento, se previste dal contratto.</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-accessorio">Costo mensile accessorio</label>
+          <div class="sim-input">
+            <input type="number" id="sim-accessorio" min="0" max="500" step="0.5" value="0" inputmode="decimal" aria-describedby="sim-accessorio-hint" />
+            <span class="unit" aria-hidden="true">€ / mese</span>
+          </div>
+          <span class="hint" id="sim-accessorio-hint">Costi fissi mensili, per esempio l'incasso rata. Si sommano alla rata.</span>
+        </div>
+        <div class="sim-result" role="status" aria-live="polite">
+          <span class="sim-result-label" id="sim-risultato-label">Rata mensile</span>
+          <span class="sim-result-value" id="sim-risultato-valore">767,12 €</span>
+          <span class="sim-result-sub" id="sim-risultato-sub">interessi totali <strong>80.136,19 €</strong> · totale da restituire <strong>230.136,19 €</strong></span>
+        </div>
+        <div class="sim-cc" id="sim-confronto-taeg">
+          <strong>TAEG stimato: 3,76%.</strong> Il TAEG è il costo complessivo annuo del finanziamento: comprende il TAN e le spese (istruttoria e costi mensili). È l'indicatore da confrontare tra offerte diverse, più del TAN da solo. Senza spese, la differenza tra TAN (3,70%) e TAEG (3,76%) è solo l'effetto della capitalizzazione mensile. Esempio dell'articolo sul mutuo: al TAN fisso del 3,75% la rata è 771,20 €, gli interessi totali 81.359,04 € e il TAEG 3,82%.
+        </div>
+        <div class="sim-actions">
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+        </div>
+        <p class="sim-status" id="sim-status" aria-live="polite"></p>
+      </div>
+
+      <h2>Il piano di ammortamento, anno per anno</h2>
+      <p>Con l'ammortamento alla francese la rata resta uguale, ma la sua composizione cambia: all'inizio quasi tutta la rata sono interessi, perché il debito è ancora intero; man mano che il debito scende, la quota di capitale cresce. Il primo anno paghi 5.487,37 € di interessi e solo 3.718,08 € di capitale; l'ultimo anno 181,87 € di interessi e 9.023,58 € di capitale.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Piano di ammortamento anno per anno" tabindex="0"><table class="t-anni">
+        <caption>Piano di ammortamento anno per anno (150.000 €, TAN 3,70%, 25 anni)</caption>
+        <thead><tr><th>Anno</th><th>Rata annua</th><th>Interessi</th><th>Capitale</th><th>Debito residuo</th></tr></thead>
+        <tbody id="sim-tabella-corpo">
+          <tr><td><strong>1</strong></td><td>9.205,45 €</td><td>5.487,37 €</td><td>3.718,08 €</td><td>146.281,92 €</td></tr>
+          <tr><td><strong>2</strong></td><td>9.205,45 €</td><td>5.347,44 €</td><td>3.858,01 €</td><td>142.423,91 €</td></tr>
+          <tr><td><strong>3</strong></td><td>9.205,45 €</td><td>5.202,25 €</td><td>4.003,20 €</td><td>138.420,72 €</td></tr>
+          <tr><td><strong>4</strong></td><td>9.205,45 €</td><td>5.051,59 €</td><td>4.153,85 €</td><td>134.266,86 €</td></tr>
+          <tr><td><strong>5</strong></td><td>9.205,45 €</td><td>4.895,27 €</td><td>4.310,18 €</td><td>129.956,68 €</td></tr>
+          <tr><td><strong>6</strong></td><td>9.205,45 €</td><td>4.733,06 €</td><td>4.472,39 €</td><td>125.484,30 €</td></tr>
+          <tr><td><strong>7</strong></td><td>9.205,45 €</td><td>4.564,75 €</td><td>4.640,70 €</td><td>120.843,59 €</td></tr>
+          <tr><td><strong>8</strong></td><td>9.205,45 €</td><td>4.390,10 €</td><td>4.815,35 €</td><td>116.028,24 €</td></tr>
+          <tr><td><strong>9</strong></td><td>9.205,45 €</td><td>4.208,88 €</td><td>4.996,57 €</td><td>111.031,67 €</td></tr>
+          <tr><td><strong>10</strong></td><td>9.205,45 €</td><td>4.020,84 €</td><td>5.184,61 €</td><td>105.847,06 €</td></tr>
+          <tr><td><strong>11</strong></td><td>9.205,45 €</td><td>3.825,72 €</td><td>5.379,73 €</td><td>100.467,33 €</td></tr>
+          <tr><td><strong>12</strong></td><td>9.205,45 €</td><td>3.623,26 €</td><td>5.582,19 €</td><td>94.885,14 €</td></tr>
+          <tr><td><strong>13</strong></td><td>9.205,45 €</td><td>3.413,18 €</td><td>5.792,27 €</td><td>89.092,87 €</td></tr>
+          <tr><td><strong>14</strong></td><td>9.205,45 €</td><td>3.195,19 €</td><td>6.010,26 €</td><td>83.082,62 €</td></tr>
+          <tr><td><strong>15</strong></td><td>9.205,45 €</td><td>2.969,00 €</td><td>6.236,45 €</td><td>76.846,17 €</td></tr>
+          <tr><td><strong>16</strong></td><td>9.205,45 €</td><td>2.734,30 €</td><td>6.471,15 €</td><td>70.375,02 €</td></tr>
+          <tr><td><strong>17</strong></td><td>9.205,45 €</td><td>2.490,77 €</td><td>6.714,68 €</td><td>63.660,34 €</td></tr>
+          <tr><td><strong>18</strong></td><td>9.205,45 €</td><td>2.238,07 €</td><td>6.967,38 €</td><td>56.692,96 €</td></tr>
+          <tr><td><strong>19</strong></td><td>9.205,45 €</td><td>1.975,86 €</td><td>7.229,59 €</td><td>49.463,37 €</td></tr>
+          <tr><td><strong>20</strong></td><td>9.205,45 €</td><td>1.703,78 €</td><td>7.501,67 €</td><td>41.961,70 €</td></tr>
+          <tr><td><strong>21</strong></td><td>9.205,45 €</td><td>1.421,46 €</td><td>7.783,99 €</td><td>34.177,71 €</td></tr>
+          <tr><td><strong>22</strong></td><td>9.205,45 €</td><td>1.128,52 €</td><td>8.076,93 €</td><td>26.100,78 €</td></tr>
+          <tr><td><strong>23</strong></td><td>9.205,45 €</td><td>824,55 €</td><td>8.380,90 €</td><td>17.719,88 €</td></tr>
+          <tr><td><strong>24</strong></td><td>9.205,45 €</td><td>509,14 €</td><td>8.696,30 €</td><td>9.023,58 €</td></tr>
+          <tr><td><strong>25</strong></td><td>9.205,45 €</td><td>181,87 €</td><td>9.023,58 €</td><td><strong>0,00 €</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+
+      <figure class="fig-viz sim-chart">
+        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: ogni anno la rata si divide tra interessi e capitale; gli interessi calano da 5.487,37 euro del primo anno a 181,87 euro dell'ultimo."></svg>
+        <figcaption id="sim-grafico-didascalia">La rata annua di 9.205,44 € divisa tra interessi (oro) e capitale rimborsato (verde): gli interessi calano da 5.487,37 € del primo anno a 181,87 € dell'ultimo.</figcaption>
+      </figure>
+
+      <h2>Come si calcola (la formula)</h2>
+      <p>La rata dell'ammortamento alla francese, con tasso mensile <em>i</em> = TAN ÷ 12 e <em>n</em> rate mensili, è:</p>
+      <div class="example"><strong>Rata = importo × i ÷ (1 − (1 + i)<sup>−n</sup>)</strong><br />Esempio: 150.000 €, TAN 3,70%, 300 rate: i = 0,037 ÷ 12 = 0,3083% al mese → rata = <strong>767,12 €</strong>.</div>
+      <p>Gli interessi di ogni mese si calcolano sul debito residuo: rata × i. Il resto della rata rimborsa capitale e il debito scende. Il <strong>TAN</strong> è il tasso nominale annuo: descrive solo gli interessi. Il <strong>TAEG</strong> (tasso annuo effettivo globale) è il costo complessivo: comprende TAN, spese di istruttoria e costi accessori, e si calcola cercando il tasso mensile che eguaglia il valore attuale di tutte le rate all'importo netto ricevuto. Per questo il TAEG è l'indicatore da confrontare tra offerte: due finanziamenti con lo stesso TAN possono avere TAEG molto diversi se le spese sono diverse.</p>
+      <div class="caution"><strong>Attenzione:</strong><p>la simulazione esclude assicurazioni e condizioni contrattuali non inserite (per esempio polizze abbinate o spese di estinzione). Con un tasso variabile la rata cambia quando cambia il tasso: la simulazione mostra la rata di partenza, non quelle future. Prima di firmare, leggi il contratto e il documento con le informazioni europee di base sul credito.</p></div>
+
+      <h2>Quanto costa allungare la durata</h2>
+      <p>A parità di importo (150.000 €) e di TAN (3,70%), la durata cambia molto più della rata: in 20 anni la rata è 885,43 € al mese e gli interessi totali 62.504,21 €; in 25 anni la rata scende a 767,12 € ma gli interessi salgono a 80.136,19 €; in 30 anni la rata è 690,42 € e gli interessi 98.552,81 €. Allungare da 20 a 30 anni abbassa la rata di 195,01 € al mese, ma costa 36.048,60 € di interessi in più. La durata più corta costa meno in tutto, se la rata è sostenibile: è il confronto da fare con il <a href="budget-e-debiti-costosi.html">budget</a>, prima di guardare la rata da sola. Le voci TAN e TAEG sono spiegate anche nel <a href="glossario.html">glossario</a>.</p>
+      <div class="example"><strong>La regola pratica:</strong> scegli la durata più corta con una rata che il tuo budget regge. Una rata più bassa sembra un vantaggio, ma quasi sempre significa pagare molti più interessi in tutto.</div>
+
+      <h2>Domande frequenti</h2>
+      <h3>Cos'è il TAN?</h3>
+      <p>Il TAN (tasso annuo nominale) è il tasso d'interesse del finanziamento, espresso su base annua. Da solo non dice quanto costa davvero il prestito: descrive solo gli interessi, senza le spese. La rata si calcola dal TAN con la formula dell'ammortamento alla francese, dividendo il TAN per 12 per ottenere il tasso mensile.</p>
+      <h3>Cos'è il TAEG e perché è più alto del TAN?</h3>
+      <p>Il TAEG (tasso annuo effettivo globale) è il costo complessivo del finanziamento in un anno: comprende il TAN e tutte le spese obbligatorie (istruttoria, incasso rata e altri costi fissi). È quasi sempre più alto del TAN: nell'esempio di questa pagina, senza spese, il TAN è 3,70% e il TAEG 3,76% (solo per la capitalizzazione mensile); con 200 € di istruttoria e 3 € al mese su un prestito da 15.000 € in 5 anni al 7,5%, il TAEG sale all'8,83%. Per confrontare due offerte, guarda il TAEG, non il TAN.</p>
+      <h3>Perché all'inizio pago quasi solo interessi?</h3>
+      <p>Perché con l'ammortamento alla francese gli interessi di ogni mese si calcolano sul debito residuo, che all'inizio è ancora intero. Con 150.000 € al 3,70%, il primo anno paghi 5.487,37 € di interessi e solo 3.718,08 € di capitale; dopo dieci anni gli interessi annui sono 4.020,84 € e il capitale 5.184,61 €; l'ultimo anno gli interessi sono 181,87 € e il capitale 9.023,58 €. La rata non cambia mai: cambia solo cosa c'è dentro.</p>
+      <h3>La rata può cambiare nel tempo?</h3>
+      <p>Con un tasso fisso no: la rata resta quella del contratto per tutta la durata (salvo condizioni particolari). Con un tasso variabile sì: se il tasso di riferimento sale, la rata sale. Nell'articolo sul mutuo, al variabile del 3,50% la rata iniziale è 750,94 €, ma se il tasso arrivasse al 5,50% diventerebbe 921,13 €. Questo simulatore mostra la rata di partenza con il TAN che inserisci: se il tasso è variabile, rifai il conto con il TAN più alto per vedere il caso peggiore.</p>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="mutuo-prima-casa-under-36.html">Mutuo prima casa under 36</a>
+        <a href="budget-e-debiti-costosi.html">Budget e debiti costosi</a>
+        <a href="glossario.html">Glossario essenziale</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria. I calcoli sono scenari basati sul TAN e sulle spese che inserisci, non un'offerta: le condizioni reali dipendono dalla banca, dal contratto e dalla tua situazione. La simulazione esclude assicurazioni o condizioni contrattuali non inserite. Prima di firmare un finanziamento, leggi il contratto e, se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Ultimo aggiornamento: 20 dicembre 2026 · Fonti: articolo "Mutuo prima casa under 36" (Banca d'Italia, TAN medio ottobre 2026: 3,70%; esempio a tasso fisso 3,75%: rata 771,20 €, interessi 81.359,04 €); formula dell'ammortamento alla francese; TAEG calcolato per bisezione sul costo complessivo.</p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var scroll = wrap.querySelector('.table-scroll');
+      function update() { wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1); }
+      scroll.addEventListener('scroll', function () { wrap.classList.remove('can-scroll'); }, { passive: true });
+      update();
+      window.addEventListener('resize', update);
+    });
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var importoEl = $('sim-importo'), tanEl = $('sim-tan'), anniEl = $('sim-anni'),
+          istruttoriaEl = $('sim-istruttoria'), accessorioEl = $('sim-accessorio'),
+          anniOut = $('sim-anni-out'), tabellaCorpo = $('sim-tabella-corpo'),
+          grafico = $('sim-grafico'), graficoDidascalia = $('sim-grafico-didascalia'),
+          risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
+          risultatoSub = $('sim-risultato-sub'), confrontoTaeg = $('sim-confronto-taeg'),
+          statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+
+      function fmtEuro(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
+      }
+      function fmtPct(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+      }
+      function rataMensile(importo, tan, mesi) {
+        var i = tan / 12;
+        if (i === 0) return importo / mesi;
+        return importo * i / (1 - Math.pow(1 + i, -mesi));
+      }
+      function stimaTaeg(importo, tan, mesi, istruttoria, accessorio) {
+        // TAEG per bisezione: tasso mensile x tale che il valore attuale di
+        // (rata + accessorio) per n rate eguagli l'importo netto ricevuto.
+        var pay = rataMensile(importo, tan, mesi), cf = pay + accessorio, net = importo - istruttoria;
+        if (cf <= 0 || net <= 0) return 0;
+        var lo = 0, hi = 1;
+        for (var k = 0; k < 80; k++) {
+          var x = (lo + hi) / 2;
+          if (cf * (1 - Math.pow(1 + x, -mesi)) / x > net) lo = x; else hi = x;
+        }
+        return (Math.pow(1 + lo, 12) - 1) * 100;
+      }
+      function pianoAnnuo(importo, tan, mesi) {
+        var i = tan / 12, pay = rataMensile(importo, tan, mesi), residuo = importo, anni = [];
+        for (var m = 1; m <= mesi; m++) {
+          var inter = residuo * i, cap = pay - inter;
+          residuo -= cap;
+          var y = Math.ceil(m / 12) - 1;
+          var Y = anni[y] || (anni[y] = { anno: y + 1, rata: 0, inter: 0, cap: 0, residuo: 0 });
+          Y.rata += pay; Y.inter += inter; Y.cap += cap; Y.residuo = Math.max(0, residuo);
+        }
+        return anni;
+      }
+      function leggi() {
+        var importo = parseFloat(importoEl.value);
+        if (!isFinite(importo) || importo < 0) importo = 0;
+        var tan = parseFloat(tanEl.value);
+        if (!isFinite(tan) || tan < 0) tan = 0;
+        var anni = parseInt(anniEl.value, 10);
+        if (!isFinite(anni) || anni < 1) anni = 1;
+        if (anni > 30) anni = 30;
+        var istruttoria = parseFloat(istruttoriaEl.value);
+        if (!isFinite(istruttoria) || istruttoria < 0) istruttoria = 0;
+        var accessorio = parseFloat(accessorioEl.value);
+        if (!isFinite(accessorio) || accessorio < 0) accessorio = 0;
+        return { importo: importo, tan: tan / 100, tanPct: tan, mesi: anni * 12, anni: anni, istruttoria: istruttoria, accessorio: accessorio };
+      }
+      function aggiornaPreset(tanPct) {
+        presets.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-tan')) === tanPct));
+        });
+      }
+      function disegnaGrafico(s, anni, rataAnnua) {
+        var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
+            plotH = baseY - padT, barW = Math.min(34, (W - padL * 2) / s.anni * 0.62),
+            step = (W - padL * 2) / s.anni, svg = '';
+        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Rata annua: interessi e capitale</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">rata annua: ' + fmtEuro(rataAnnua) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        for (var a = 0; a < anni.length; a++) {
+          var Y = anni[a];
+          var hCap = (Y.cap / rataAnnua) * plotH * 0.88;
+          var hInt = (Y.inter / rataAnnua) * plotH * 0.88;
+          var x = padL + step * a + (step - barW) / 2;
+          var yCap = baseY - hCap, yInt = yCap - hInt;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + yCap.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hCap, 1).toFixed(1) + '" rx="3" fill="#4ADE80"/>';
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + yInt.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hInt, 1).toFixed(1) + '" rx="3" fill="#FBBF24"/>';
+          if (s.anni <= 15 || a % 2 === 0) {
+            svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (yInt - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(Y.inter) + '</text>';
+          }
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + Y.anno + '</text>';
+        }
+        grafico.innerHTML = svg;
+        var primo = anni[0], ultimo = anni[anni.length - 1];
+        grafico.setAttribute('aria-label', 'Grafico a barre: ogni anno la rata si divide tra interessi e capitale; gli interessi calano da ' + fmtEuro(primo.inter) + ' del primo anno a ' + fmtEuro(ultimo.inter) + ' dell\u2019ultimo.');
+        graficoDidascalia.textContent = 'La rata annua di ' + fmtEuro(rataAnnua) + ' divisa tra interessi (oro) e capitale rimborsato (verde): gli interessi calano da ' + fmtEuro(primo.inter) + ' del primo anno a ' + fmtEuro(ultimo.inter) + ' dell\u2019ultimo.';
+      }
+      function aggiorna() {
+        var s = leggi();
+        anniOut.textContent = s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' \u00B7 ' + s.mesi + ' rate';
+        var pay = rataMensile(s.importo, s.tan, s.mesi);
+        var interessiTotali = pay * s.mesi - s.importo;
+        var speseTotali = s.istruttoria + s.accessorio * s.mesi;
+        var totale = s.importo + interessiTotali + speseTotali;
+        var taeg = stimaTaeg(s.importo, s.tan, s.mesi, s.istruttoria, s.accessorio);
+        var rataComplessiva = pay + s.accessorio;
+        risultatoLabel.textContent = 'Rata mensile' + (s.accessorio > 0 ? ' (pi\u00F9 ' + fmtEuro(s.accessorio) + ' di costi: ' + fmtEuro(rataComplessiva) + ' al mese)' : '');
+        risultatoValore.textContent = fmtEuro(pay);
+        risultatoSub.innerHTML = 'interessi totali <strong>' + fmtEuro(interessiTotali) + '</strong> \u00B7 totale da restituire <strong>' + fmtEuro(totale) + '</strong>';
+        confrontoTaeg.innerHTML = '<strong>TAEG stimato: ' + fmtPct(taeg) + '.</strong> Il TAEG \u00E8 il costo complessivo annuo del finanziamento: comprende il TAN (' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%) e le spese (istruttoria ' + fmtEuro(s.istruttoria) + (s.accessorio > 0 ? ' e ' + fmtEuro(s.accessorio) + ' al mese' : ' e nessun costo mensile') + '). \u00C8 l\u2019indicatore da confrontare tra offerte diverse, pi\u00F9 del TAN da solo. Esempio dell\u2019articolo sul mutuo: al TAN fisso del 3,75% su 150.000 \u20AC in 25 anni la rata \u00E8 771,20 \u20AC, gli interessi totali 81.359,04 \u20AC e il TAEG 3,82%.';
+        var anni = pianoAnnuo(s.importo, s.tan, s.mesi);
+        var righe = '';
+        for (var a = 0; a < anni.length; a++) {
+          var Y = anni[a], last = a === anni.length - 1;
+          righe += '<tr><td><strong>' + Y.anno + '</strong></td><td>' + fmtEuro(Y.rata) + '</td><td>' + fmtEuro(Y.inter) + '</td><td>' + fmtEuro(Y.cap) + '</td><td>' + (last ? '<strong>' + fmtEuro(Y.residuo) + '</strong>' : fmtEuro(Y.residuo)) + '</td></tr>';
+        }
+        tabellaCorpo.innerHTML = righe;
+        caption.textContent = 'Piano di ammortamento anno per anno (' + fmtEuro(s.importo) + ', TAN ' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%, ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ')';
+        disegnaGrafico(s, anni, pay * 12);
+        aggiornaPreset(s.tanPct);
+      }
+      function testoRisultato() {
+        var s = leggi();
+        var pay = rataMensile(s.importo, s.tan, s.mesi);
+        var interessiTotali = pay * s.mesi - s.importo;
+        var speseTotali = s.istruttoria + s.accessorio * s.mesi;
+        var totale = s.importo + interessiTotali + speseTotali;
+        var taeg = stimaTaeg(s.importo, s.tan, s.mesi, s.istruttoria, s.accessorio);
+        return 'Simulatore del finanziamento \u2014 Palestra del Risparmio: ' + fmtEuro(s.importo) + ' al TAN ' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '% in ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' (' + s.mesi + ' rate): rata ' + fmtEuro(pay) + ' al mese, interessi totali ' + fmtEuro(interessiTotali) + ', totale da restituire ' + fmtEuro(totale) + ', TAEG stimato ' + fmtPct(taeg) + '. Calcolo didattico, non un\u2019offerta. https://palestradelrisparmio.github.io/simulatore-finanziamento.html';
+      }
+      importoEl.addEventListener('input', aggiorna);
+      tanEl.addEventListener('input', aggiorna);
+      anniEl.addEventListener('input', aggiorna);
+      istruttoriaEl.addEventListener('input', aggiorna);
+      accessorioEl.addEventListener('input', aggiorna);
+      presets.forEach(function (b) {
+        b.addEventListener('click', function () {
+          tanEl.value = b.getAttribute('data-tan');
+          aggiorna();
+          tanEl.focus();
+        });
+      });
+      $('sim-copia').addEventListener('click', function () {
+        var testo = testoRisultato();
+        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(testo).then(ok, ko);
+        } else { ko(); }
+      });
+      $('sim-condividi').addEventListener('click', function () {
+        var dati = { title: 'Simulatore del finanziamento', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-finanziamento.html' };
+        if (navigator.share) {
+          navigator.share(dati).then(function () { statusEl.textContent = 'Condivisione aperta.'; }, function () { statusEl.textContent = ''; });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dati.url).then(function () { statusEl.textContent = 'Link copiato negli appunti.'; }, function () { statusEl.textContent = 'Copia non riuscita.'; });
+        } else {
+          statusEl.textContent = 'Copia il link dalla barra degli indirizzi.';
+        }
+      });
+      $('sim-stampa').addEventListener('click', function () { window.print(); });
+      aggiorna();
+    })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Simulatore di piccoli investimenti: 100 € al mese per 20 anni</title>
+  <meta name="description" content="100 € al mese per 20 anni al 4% diventano 36.384 € lordi, 33.164 € netti dopo il 26%. Simulatore gratuito con tabella anno per anno e grafico." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Simulatore di piccoli investimenti: 100 € al mese per 20 anni" />
+  <meta property="og:description" content="100 € al mese per 20 anni al 4% diventano 36.384 € lordi, 33.164 € netti dopo il 26%. Simulatore gratuito con tabella anno per anno e grafico." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/simulatore-piccoli-investimenti.png" />
+  <meta property="og:image:alt" content="Simulatore di piccoli investimenti: 100 € al mese per 20 anni" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/simulatore-piccoli-investimenti.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Simulatore di piccoli investimenti: 100 € al mese per 20 anni",
+    "description": "100 € al mese per 20 anni al 4% diventano 36.384 € lordi, 33.164 € netti dopo il 26%. Simulatore gratuito con tabella anno per anno e grafico.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <style>
+    .table-scroll table { min-width: 0; }
+    .table-scroll table.t-anni { min-width: 460px; }
+    .table-scroll thead th { background: #0e2a4a; color: #fff; font-weight: 800; border-bottom: 2px solid #4ADE80; }
+    .table-scroll tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    .table-scroll td strong { color: #fff; }
+    .fig-viz { margin: 22px 0; padding: 18px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .fig-viz svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .fig-viz figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    .table-wrap { position: relative; margin-block: 20px; }
+    .table-wrap > .table-scroll { margin-block: 0; }
+    .table-wrap::after {
+      content: "";
+      position: absolute; top: 0; right: 0; bottom: 0; width: 64px;
+      background: linear-gradient(to right, rgba(2,12,36,0), rgba(2,12,36,.88));
+      border-radius: 0 12px 12px 0;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FBBF24; color: #020c24;
+      font-size: .8rem; font-weight: 800; line-height: 1.3; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    }
+    .table-wrap.can-scroll::after, .table-wrap.can-scroll .table-hint { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .table-wrap::after, .table-hint { transition: none; }
+    }
+    /* --- Simulatore --- */
+    .sim-box { margin: 24px 0; padding: 20px 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
+    .sim-field { margin-bottom: 18px; }
+    .sim-field > label { display: block; font-weight: 800; margin-bottom: 8px; }
+    .sim-field .hint { font-weight: 400; color: var(--muted); font-size: .88rem; }
+    .sim-input { display: flex; align-items: center; gap: 8px; max-width: 320px; }
+    .sim-input input[type="number"] {
+      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #020c24; color: #fff;
+      font-size: 1.05rem; font-weight: 700;
+    }
+    .sim-input input[type="number"]:focus { outline: 2px solid #4ADE80; outline-offset: 1px; }
+    .sim-input .unit { font-weight: 800; color: var(--muted); }
+    .sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .sim-preset {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .92rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-preset:hover { border-color: #4ADE80; }
+    .sim-preset[aria-pressed="true"] { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-slider-row { display: flex; align-items: center; gap: 14px; max-width: 420px; }
+    .sim-slider-row input[type="range"] { flex: 1; min-width: 0; accent-color: #4ADE80; }
+    .sim-slider-row output { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
+    .sim-result {
+      margin-top: 6px; padding: 18px; border-radius: 12px;
+      background: #0e2a4a; border: 1px solid #4ADE80; text-align: center;
+    }
+    .sim-result .sim-result-label { color: var(--muted); font-size: .92rem; }
+    .sim-result .sim-result-value { display: block; margin: 6px 0 2px; font-size: 2.1rem; font-weight: 800; line-height: 1.15; color: #fff; }
+    .sim-result .sim-result-sub { font-size: 1rem; line-height: 1.5; }
+    .sim-result .sim-result-sub strong { color: #FBBF24; }
+    .sim-cc { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border); font-size: .95rem; line-height: 1.55; }
+    .sim-cc strong { color: #fff; }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .sim-btn {
+      padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer;
+    }
+    .sim-btn:hover { border-color: #4ADE80; }
+    .sim-btn.primary { background: #4ADE80; border-color: #4ADE80; color: #020c24; }
+    .sim-status { margin-top: 10px; font-size: .9rem; color: #4ADE80; min-height: 1.3em; }
+    .sim-chart { margin-top: 20px; }
+    .sim-chart svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+    .sim-chart figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+    @media print {
+      .reading-controls, .sim-actions, .site-header, .table-hint { display: none !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Cos'è l'interesse composto?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "È il meccanismo per cui i rendimenti maturati generano a loro volta rendimenti. Se versi 100 € al mese al 4% annuo, il primo anno maturi pochi euro di crescita; dopo vent'anni la crescita è di 12.384,17 €, più della metà di quanto versi in un anno. Senza interesse composto — con i soldi fermi — dopo vent'anni avresti solo i 24.000 € versati."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Perché il rendimento è solo un'ipotesi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Perché nessuno conosce i rendimenti futuri. Il 4% è un'ipotesi di lavoro, non una promessa: i mercati oscillano e possono anche perdere. L'MSCI World in euro ha reso in media il 7,85% annuo dal 1998, ma con un calo massimo del 57,71% e un 2022 a −12,34% (dati MSCI, novembre 2026). Usa i preset 2%, 4% e 6% per confrontare scenari, non per prevedere quanto avrai davvero."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cosa cambia se verso a inizio mese invece che a fine mese?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il risultato è leggermente superiore: ogni versamento rende un mese in più. Con 100 € al mese per 20 anni al 4%, versando a inizio mese arriveresti a circa 36.503,29 € invece di 36.384,17 €: circa 119 € in più. La differenza è piccola rispetto al totale, ma conferma che versare presto, quando puoi, non fa mai male."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Le tasse sono già tolte dal risultato?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: il capitale finale è lordo, prima di tasse e costi. Il riquadro sotto il risultato mostra il netto dopo l'imposta del 26% sui guadagni: con 12.384,17 € di crescita l'imposta è di 3.219,88 € e restano 33.164,29 €. I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati al 26% al momento del rimborso o della vendita. L'imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto (TER, commissioni) non sono inclusi."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="index.html">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Simulatore potere d'acquisto</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>Simulatore di piccoli investimenti: quanto diventano i tuoi versamenti</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#growth"></use></svg></figure>
+      <p class="lead">Cento euro al mese, versati con costanza per vent'anni, a un'ipotesi del 4% annuo diventano 36.384 € lordi: 12.384 € in più dei 24.000 € versati. Non è magia, è l'interesse composto: anche i rendimenti già maturati producono rendimento. Questo simulatore ti mostra, anno per anno, cosa succede ai tuoi versamenti con diversi rendimenti ipotetici. Sono scenari, non previsioni: i mercati reali non rendono mai lo stesso ogni anno, ma capire l'ordine di grandezza è il primo passo per decidere quanto mettere da parte.</p>
+      <div class="answer"><strong>In breve</strong><p>Con <strong>100 € al mese per 20 anni al 4% annuo effettivo</strong> hai <strong>36.384,17 € lordi</strong> (24.000 € versati): <strong>12.384,17 € di crescita</strong>. Dopo l'imposta del <strong>26%</strong> sui guadagni restano <strong>33.164,29 €</strong>. Al 2% sarebbero 29.423,16 €, al 6% 45.343,86 €. La formula usa il tasso mensile effettivo: tasso mensile = (1 + rendimento annuo)<sup>1/12</sup> − 1, con versamenti a fine mese.</p></div>
+
+      <h2>Il simulatore</h2>
+      <p>Imposta l'importo iniziale, il versamento mensile, il rendimento annuo ipotetico e la durata: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
+      <div class="sim-box" id="simulatore">
+        <div class="sim-field">
+          <label for="sim-iniziale">Importo iniziale</label>
+          <div class="sim-input">
+            <input type="number" id="sim-iniziale" min="0" max="10000000" step="100" value="0" inputmode="decimal" aria-describedby="sim-iniziale-hint" />
+            <span class="unit" aria-hidden="true">€</span>
+          </div>
+          <span class="hint" id="sim-iniziale-hint">I soldi che hai già da parte e investi subito. Può essere anche zero.</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-versamento">Versamento mensile</label>
+          <div class="sim-input">
+            <input type="number" id="sim-versamento" min="0" max="10000" step="10" value="100" inputmode="decimal" aria-describedby="sim-versamento-hint" />
+            <span class="unit" aria-hidden="true">€</span>
+          </div>
+          <span class="hint" id="sim-versamento-hint">Quanto metti da parte ogni mese, a fine mese, senza interruzioni.</span>
+        </div>
+        <div class="sim-field">
+          <label for="sim-rendimento">Rendimento annuo ipotetico</label>
+          <div class="sim-input">
+            <input type="number" id="sim-rendimento" min="0" max="20" step="0.1" value="4" inputmode="decimal" aria-describedby="sim-rendimento-hint" />
+            <span class="unit" aria-hidden="true">%</span>
+          </div>
+          <span class="hint" id="sim-rendimento-hint">Un'ipotesi di lavoro costante per tutto l'orizzonte, non una previsione.</span>
+          <div class="sim-presets" role="group" aria-label="Scenari di rendimento pronti">
+            <button type="button" class="sim-preset" data-rendimento="2" aria-pressed="false">2% · prudente</button>
+            <button type="button" class="sim-preset" data-rendimento="4" aria-pressed="true">4% · intermedio</button>
+            <button type="button" class="sim-preset" data-rendimento="6" aria-pressed="false">6% · ottimista</button>
+          </div>
+        </div>
+        <div class="sim-field">
+          <label for="sim-anni">Durata</label>
+          <div class="sim-slider-row">
+            <input type="range" id="sim-anni" min="1" max="30" step="1" value="20" aria-describedby="sim-anni-hint" />
+            <output id="sim-anni-out" for="sim-anni">20 anni</output>
+          </div>
+          <span class="hint" id="sim-anni-hint">Da 1 a 30 anni.</span>
+        </div>
+        <div class="sim-result" role="status" aria-live="polite">
+          <span class="sim-result-label" id="sim-risultato-label">Dopo 20 anni avrai</span>
+          <span class="sim-result-value" id="sim-risultato-valore">36.384,17 €</span>
+          <span class="sim-result-sub" id="sim-risultato-sub">versati <strong>24.000,00 €</strong> · crescita <strong>+12.384,17 €</strong></span>
+        </div>
+        <div class="sim-cc" id="sim-confronto-tasse">
+          <strong>Dopo le tasse: 33.164,29 € netti.</strong> I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati con un'imposta sostitutiva del 26% al momento del rimborso o della vendita: su 12.384,17 € di crescita l'imposta è di 3.219,88 €. L'imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto non sono inclusi in questa simulazione.
+        </div>
+        <div class="sim-actions">
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+        </div>
+        <p class="sim-status" id="sim-status" aria-live="polite"></p>
+      </div>
+
+      <h2>Anno per anno</h2>
+      <p>La crescita non arriva tutta insieme: all'inizio quasi tutto quello che hai sono i tuoi versamenti, poi i rendimenti cominciano a pesare. Con 100 € al mese al 4%, dopo 5 anni hai 6.617,90 € (di cui 617,90 € di crescita); dopo 10 anni 14.669,59 €; dopo 20 anni 36.384,17 €, con 12.384,17 € di crescita — più della metà di quanto versato in un anno intero di risparmi.</p>
+      <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Capitale anno per anno" tabindex="0"><table class="t-anni">
+        <caption>Capitale anno per anno (100 € al mese, rendimento 4% annuo, importo iniziale 0 €)</caption>
+        <thead><tr><th>Anno</th><th>Versato</th><th>Capitale</th><th>Crescita</th></tr></thead>
+        <tbody id="sim-tabella-corpo">
+          <tr><td><strong>1</strong></td><td>1.200,00 €</td><td>1.221,84 €</td><td>21,84 €</td></tr>
+          <tr><td><strong>2</strong></td><td>2.400,00 €</td><td>2.492,56 €</td><td>92,56 €</td></tr>
+          <tr><td><strong>3</strong></td><td>3.600,00 €</td><td>3.814,11 €</td><td>214,11 €</td></tr>
+          <tr><td><strong>4</strong></td><td>4.800,00 €</td><td>5.188,52 €</td><td>388,52 €</td></tr>
+          <tr><td><strong>5</strong></td><td>6.000,00 €</td><td>6.617,90 €</td><td>617,90 €</td></tr>
+          <tr><td><strong>6</strong></td><td>7.200,00 €</td><td>8.104,46 €</td><td>904,46 €</td></tr>
+          <tr><td><strong>7</strong></td><td>8.400,00 €</td><td>9.650,49 €</td><td>1.250,49 €</td></tr>
+          <tr><td><strong>8</strong></td><td>9.600,00 €</td><td>11.258,35 €</td><td>1.658,35 €</td></tr>
+          <tr><td><strong>9</strong></td><td>10.800,00 €</td><td>12.930,53 €</td><td>2.130,53 €</td></tr>
+          <tr><td><strong>10</strong></td><td>12.000,00 €</td><td>14.669,59 €</td><td>2.669,59 €</td></tr>
+          <tr><td><strong>11</strong></td><td>13.200,00 €</td><td>16.478,22 €</td><td>3.278,22 €</td></tr>
+          <tr><td><strong>12</strong></td><td>14.400,00 €</td><td>18.359,19 €</td><td>3.959,19 €</td></tr>
+          <tr><td><strong>13</strong></td><td>15.600,00 €</td><td>20.315,41 €</td><td>4.715,41 €</td></tr>
+          <tr><td><strong>14</strong></td><td>16.800,00 €</td><td>22.349,87 €</td><td>5.549,87 €</td></tr>
+          <tr><td><strong>15</strong></td><td>18.000,00 €</td><td>24.465,70 €</td><td>6.465,70 €</td></tr>
+          <tr><td><strong>16</strong></td><td>19.200,00 €</td><td>26.666,18 €</td><td>7.466,18 €</td></tr>
+          <tr><td><strong>17</strong></td><td>20.400,00 €</td><td>28.954,67 €</td><td>8.554,67 €</td></tr>
+          <tr><td><strong>18</strong></td><td>21.600,00 €</td><td>31.334,70 €</td><td>9.734,70 €</td></tr>
+          <tr><td><strong>19</strong></td><td>22.800,00 €</td><td>33.809,93 €</td><td>11.009,93 €</td></tr>
+          <tr><td><strong>20</strong></td><td>24.000,00 €</td><td><strong>36.384,17 €</strong></td><td><strong>12.384,17 €</strong></td></tr>
+        </tbody>
+      </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+
+      <figure class="fig-viz sim-chart">
+        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il capitale di 100 euro al mese al 4 per cento cresce anno dopo anno, da 1.221,84 euro dopo un anno a 36.384,17 euro dopo venti anni."></svg>
+        <figcaption id="sim-grafico-didascalia">Il capitale con 100 € al mese al 4% annuo: da 1.221,84 € dopo un anno a 36.384,17 € dopo venti anni. La linea tratteggiata segna il totale versato (24.000 €).</figcaption>
+      </figure>
+
+      <h2>Come si calcola (la formula)</h2>
+      <p>Il capitale dopo <em>n</em> anni con rendimento annuo <em>r</em>, versamento mensile <em>v</em> e importo iniziale <em>C</em> è:</p>
+      <div class="example"><strong>Tasso mensile = (1 + r)<sup>1/12</sup> − 1</strong><br /><strong>Capitale = C × (1 + r)<sup>anni</sup> + v × ((1 + tasso mensile)<sup>anni × 12</sup> − 1) ÷ tasso mensile</strong><br />Esempio: 100 € al mese per 20 anni al 4%: tasso mensile 0,3274%, 240 versamenti → <strong>36.384,17 €</strong>.</div>
+      <p>Il tasso mensile è quello <em>effettivo</em>: (1 + 0,04)<sup>1/12</sup> − 1 = 0,3274% al mese, non 0,04 ÷ 12 = 0,3333%. La differenza sembra piccola, ma su vent'anni vale quasi 300 €: con il tasso mensile nominale il risultato sarebbe 36.677,46 € invece di 36.384,17 €. I versamenti sono a <em>fine mese</em>: se versassi a inizio mese, ogni versamento renderebbe un mese in più e il risultato sarebbe di circa 36.503,29 €.</p>
+      <div class="caution"><strong>Attenzione:</strong><p>il simulatore ipotizza un rendimento costante per tutto l'orizzonte. Nella realtà i mercati oscillano: l'indice MSCI World in euro ha reso in media il 7,85% annuo dal 1998 (dati MSCI, novembre 2026), ma con un calo massimo del 57,71% e anni come il 2022 a −12,34%. Il rendimento può anche essere negativo e il capitale può scendere sotto quanto versato. Usa gli scenari per confrontare gli ordini di grandezza, non per prevedere il futuro.</p></div>
+
+      <h2>Perché il tempo conta più del rendimento</h2>
+      <p>A parità di versamento (100 € al mese) e di rendimento (4% annuo), la durata cambia tutto: dopo 5 anni hai 6.617,90 €, dopo 10 anni 14.669,59 €, dopo 20 anni 36.384,17 €. Negli ultimi dieci anni il capitale cresce di 21.714,58 €, più di quanto cresce nei primi dieci (14.669,59 €): è l'interesse composto che accelera, perché i rendimenti maturati generano a loro volta rendimenti.</p>
+      <p>Il rendimento conta, ma meno di quanto si pensi: dopo 20 anni, con gli stessi 24.000 € versati, al 2% hai 29.423,16 €, al 4% 36.384,17 €, al 6% 45.343,86 €. E prima di investire, la tappa che viene prima è il <a href="fondo-emergenza.html">fondo di emergenza</a>: 1.000 € in 10 mesi con 100 € al mese, poi 3–6 mesi di spese. Solo dopo ha senso pensare al lungo periodo, con un <a href="pac-piano-accumulo.html">piano di accumulo</a> e la logica dell'<a href="interesse-composto.html">interesse composto</a>: la scheda sugli <a href="etf-all-world-pac/">ETF All World</a> spiega strumenti e costi.</p>
+      <div class="example"><strong>La regola pratica:</strong> prima il fondo di emergenza, poi i versamenti regolari. Non serve indovinare il momento giusto: versare la stessa cifra ogni mese, con un orizzonte lungo, conta più del rendimento esatto che sceglierai — che nessuno può conoscere in anticipo.</div>
+
+      <h2>Domande frequenti</h2>
+      <h3>Cos'è l'interesse composto?</h3>
+      <p>È il meccanismo per cui i rendimenti maturati generano a loro volta rendimenti. Se versi 100 € al mese al 4% annuo, il primo anno maturi pochi euro di crescita; dopo vent'anni la crescita è di 12.384,17 €, più della metà di quanto versi in un anno. Senza interesse composto — con i soldi fermi — dopo vent'anni avresti solo i 24.000 € versati.</p>
+      <h3>Perché il rendimento è solo un'ipotesi?</h3>
+      <p>Perché nessuno conosce i rendimenti futuri. Il 4% è un'ipotesi di lavoro, non una promessa: i mercati oscillano e possono anche perdere. L'MSCI World in euro ha reso in media il 7,85% annuo dal 1998, ma con un calo massimo del 57,71% e un 2022 a −12,34% (dati MSCI, novembre 2026). Usa i preset 2%, 4% e 6% per confrontare scenari, non per prevedere quanto avrai davvero.</p>
+      <h3>Cosa cambia se verso a inizio mese invece che a fine mese?</h3>
+      <p>Il risultato è leggermente superiore: ogni versamento rende un mese in più. Con 100 € al mese per 20 anni al 4%, versando a inizio mese arriveresti a circa 36.503,29 € invece di 36.384,17 €: circa 119 € in più. La differenza è piccola rispetto al totale, ma conferma che versare presto, quando puoi, non fa mai male.</p>
+      <h3>Le tasse sono già tolte dal risultato?</h3>
+      <p>No: il capitale finale è lordo, prima di tasse e costi. Il riquadro sotto il risultato mostra il netto dopo l'imposta del 26% sui guadagni: con 12.384,17 € di crescita l'imposta è di 3.219,88 € e restano 33.164,29 €. I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati al 26% al momento del rimborso o della vendita. L'imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto (TER, commissioni) non sono inclusi.</p>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="pac-piano-accumulo.html">Piano di accumulo</a>
+        <a href="interesse-composto.html">Interesse composto</a>
+        <a href="etf-all-world-pac/">ETF All World</a>
+        <a href="fondo-emergenza.html">Fondo di emergenza</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. I calcoli sono scenari basati su un rendimento ipotizzato costante, non previsioni: i rendimenti futuri sono sconosciuti, possono essere negativi e il capitale può scendere sotto quanto versato. Prima di scegliere come impiegare i risparmi, verifica i dati aggiornati e, se serve, rivolgiti a un professionista. I calcoli di questa pagina sono illustrazioni, non previsioni.</p>
+        <p class="article-meta">Ultimo aggiornamento: 20 dicembre 2026 · Fonti: Consob e Comitato Edufin, Rapporto sulle scelte finanziarie della popolazione italiana (dicembre 2026); MSCI World Index, scheda 30 novembre 2026; D.Lgs. 461/1997 (imposta del 26% sui redditi di capitale).</p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+    document.querySelectorAll('.table-wrap').forEach(function (wrap) {
+      var scroll = wrap.querySelector('.table-scroll');
+      function update() { wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1); }
+      scroll.addEventListener('scroll', function () { wrap.classList.remove('can-scroll'); }, { passive: true });
+      update();
+      window.addEventListener('resize', update);
+    });
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      var ALIQUOTA = 0.26; // imposta sostitutiva sui redditi di capitale (ETF armonizzati UCITS)
+      var $ = function (id) { return document.getElementById(id); };
+      var inizialeEl = $('sim-iniziale'), versamentoEl = $('sim-versamento'),
+          rendimentoEl = $('sim-rendimento'), anniEl = $('sim-anni'),
+          anniOut = $('sim-anni-out'), tabellaCorpo = $('sim-tabella-corpo'),
+          grafico = $('sim-grafico'), graficoDidascalia = $('sim-grafico-didascalia'),
+          risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
+          risultatoSub = $('sim-risultato-sub'), confrontoTasse = $('sim-confronto-tasse'),
+          statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+
+      function fmtEuro(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
+      }
+      function fmtPct(v) {
+        return v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+      }
+      function tassoMensile(rAnn) {
+        return Math.pow(1 + rAnn, 1 / 12) - 1;
+      }
+      function capitale(iniziale, versamento, rAnn, anni) {
+        var im = tassoMensile(rAnn), n = anni * 12;
+        var daIniziale = iniziale * Math.pow(1 + rAnn, anni);
+        var daVersamenti = im === 0 ? versamento * n : versamento * ((Math.pow(1 + im, n) - 1) / im);
+        return daIniziale + daVersamenti;
+      }
+      function leggi() {
+        var iniziale = parseFloat(inizialeEl.value);
+        if (!isFinite(iniziale) || iniziale < 0) iniziale = 0;
+        var versamento = parseFloat(versamentoEl.value);
+        if (!isFinite(versamento) || versamento < 0) versamento = 0;
+        var rend = parseFloat(rendimentoEl.value);
+        if (!isFinite(rend) || rend < 0) rend = 0;
+        var anni = parseInt(anniEl.value, 10);
+        if (!isFinite(anni) || anni < 1) anni = 1;
+        if (anni > 30) anni = 30;
+        return { iniziale: iniziale, versamento: versamento, rend: rend / 100, rendPct: rend, anni: anni };
+      }
+      function aggiornaPreset(rendPct) {
+        presets.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-rendimento')) === rendPct));
+        });
+      }
+      function disegnaGrafico(s, finale, versatoTotale) {
+        var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
+            plotH = baseY - padT, barW = Math.min(44, (W - padL * 2) / s.anni * 0.62),
+            step = (W - padL * 2) / s.anni, svg = '',
+            maxV = Math.max(finale, versatoTotale, 1),
+            yLinea = baseY - (versatoTotale / maxV) * plotH * 0.88;
+        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Capitale anno per anno</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">versato totale: ' + fmtEuro(versatoTotale) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + yLinea.toFixed(1) + '" x2="' + (W - padL) + '" y2="' + yLinea.toFixed(1) + '" stroke="#4ADE80" stroke-width="2" stroke-dasharray="6 4"/>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        for (var a = 1; a <= s.anni; a++) {
+          var v = capitale(s.iniziale, s.versamento, s.rend, a);
+          var h = (v / maxV) * plotH * 0.88;
+          var x = padL + step * (a - 1) + (step - barW) / 2;
+          var y = baseY - h;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="5" fill="#4ADE80"/>';
+          if (s.anni <= 20 || a % 2 === 1) {
+            svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(v) + '</text>';
+          }
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + a + '</text>';
+        }
+        grafico.innerHTML = svg;
+        var primo = capitale(s.iniziale, s.versamento, s.rend, 1);
+        grafico.setAttribute('aria-label', 'Grafico a barre: il capitale di ' + fmtEuro(s.versamento) + ' al mese al ' + fmtPct(s.rendPct) + ' cresce anno dopo anno, da ' + fmtEuro(primo) + ' dopo un anno a ' + fmtEuro(finale) + ' dopo ' + s.anni + (s.anni === 1 ? ' anno.' : ' anni.'));
+        graficoDidascalia.textContent = 'Il capitale con ' + fmtEuro(s.versamento) + ' al mese al ' + fmtPct(s.rendPct) + ' annuo: da ' + fmtEuro(primo) + ' dopo un anno a ' + fmtEuro(finale) + ' dopo ' + s.anni + (s.anni === 1 ? ' anno.' : ' anni.') + ' La linea tratteggiata segna il totale versato (' + fmtEuro(versatoTotale) + ').';
+      }
+      function aggiorna() {
+        var s = leggi();
+        anniOut.textContent = s.anni + (s.anni === 1 ? ' anno' : ' anni');
+        var finale = capitale(s.iniziale, s.versamento, s.rend, s.anni);
+        var versatoTotale = s.iniziale + s.versamento * s.anni * 12;
+        var crescita = finale - versatoTotale;
+        var imposta = crescita > 0 ? crescita * ALIQUOTA : 0;
+        var netto = finale - imposta;
+        risultatoLabel.textContent = 'Dopo ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' avrai';
+        risultatoValore.textContent = fmtEuro(finale);
+        risultatoSub.innerHTML = 'versati <strong>' + fmtEuro(versatoTotale) + '</strong> \u00B7 crescita <strong>+' + fmtEuro(crescita) + '</strong>';
+        confrontoTasse.innerHTML = '<strong>Dopo le tasse: ' + fmtEuro(netto) + ' netti.</strong> I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati con un\u2019imposta sostitutiva del 26% al momento del rimborso o della vendita: su ' + fmtEuro(crescita) + ' di crescita l\u2019imposta \u00E8 di ' + fmtEuro(imposta) + '. L\u2019imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto non sono inclusi in questa simulazione.';
+        var righe = '';
+        for (var a = 1; a <= s.anni; a++) {
+          var v = capitale(s.iniziale, s.versamento, s.rend, a);
+          var vers = s.iniziale + s.versamento * a * 12;
+          var cresc = v - vers;
+          var last = a === s.anni;
+          righe += '<tr><td><strong>' + a + '</strong></td><td>' + fmtEuro(vers) + '</td><td>' + (last ? '<strong>' + fmtEuro(v) + '</strong>' : fmtEuro(v)) + '</td><td>' + (last ? '<strong>' + fmtEuro(cresc) + '</strong>' : fmtEuro(cresc)) + '</td></tr>';
+        }
+        tabellaCorpo.innerHTML = righe;
+        caption.textContent = 'Capitale anno per anno (' + fmtEuro(s.versamento) + ' al mese, rendimento ' + fmtPct(s.rendPct) + ' annuo, importo iniziale ' + fmtEuro(s.iniziale) + ')';
+        disegnaGrafico(s, finale, versatoTotale);
+        aggiornaPreset(s.rendPct);
+      }
+      function testoRisultato() {
+        var s = leggi();
+        var finale = capitale(s.iniziale, s.versamento, s.rend, s.anni);
+        var versatoTotale = s.iniziale + s.versamento * s.anni * 12;
+        var crescita = finale - versatoTotale;
+        var netto = finale - (crescita > 0 ? crescita * ALIQUOTA : 0);
+        return 'Simulatore di piccoli investimenti \u2014 Palestra del Risparmio: ' + fmtEuro(s.versamento) + ' al mese' + (s.iniziale > 0 ? ' pi\u00F9 ' + fmtEuro(s.iniziale) + ' iniziali' : '') + ', al ' + fmtPct(s.rendPct) + ' annuo, dopo ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' diventano ' + fmtEuro(finale) + ' lordi (' + fmtEuro(versatoTotale) + ' versati, crescita di ' + fmtEuro(crescita) + ', ' + fmtEuro(netto) + ' netti dopo il 26%). Scenario ipotetico, non una previsione. https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html';
+      }
+      inizialeEl.addEventListener('input', aggiorna);
+      versamentoEl.addEventListener('input', aggiorna);
+      rendimentoEl.addEventListener('input', aggiorna);
+      anniEl.addEventListener('input', aggiorna);
+      presets.forEach(function (b) {
+        b.addEventListener('click', function () {
+          rendimentoEl.value = b.getAttribute('data-rendimento');
+          aggiorna();
+          rendimentoEl.focus();
+        });
+      });
+      $('sim-copia').addEventListener('click', function () {
+        var testo = testoRisultato();
+        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(testo).then(ok, ko);
+        } else { ko(); }
+      });
+      $('sim-condividi').addEventListener('click', function () {
+        var dati = { title: 'Simulatore di piccoli investimenti', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html' };
+        if (navigator.share) {
+          navigator.share(dati).then(function () { statusEl.textContent = 'Condivisione aperta.'; }, function () { statusEl.textContent = ''; });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dati.url).then(function () { statusEl.textContent = 'Link copiato negli appunti.'; }, function () { statusEl.textContent = 'Copia non riuscita.'; });
+        } else {
+          statusEl.textContent = 'Copia il link dalla barra degli indirizzi.';
+        }
+      });
+      $('sim-stampa').addEventListener('click', function () { window.print(); });
+      aggiorna();
+    })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>
