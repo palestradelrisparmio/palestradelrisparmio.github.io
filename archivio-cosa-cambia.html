@@ -1676,9 +1676,15 @@
         <div class="section-head">
           <span class="section-eyebrow">La notizia di oggi, tradotta</span>
           <h1 class="section-title">Archivio “Cosa cambia per te”</h1>
-          <p class="section-desc">Tutte le voci pubblicate, dalla più recente. Una notizia Istat al giorno, con i numeri della fonte e il significato pratico per chi ha un mutuo, un PAC o un fondo di emergenza. Contenuto originale, nessuna previsione, nessuna raccomandazione.</p>
+          <p class="section-desc">Tutte le voci pubblicate, dalla più recente. In cima trovi l’edizione mensile con le scadenze datate; sotto, una notizia Istat al giorno, con i numeri della fonte e il significato pratico per chi ha un mutuo, un PAC o un fondo di emergenza. Contenuto originale, nessuna previsione, nessuna raccomandazione.</p>
           <p><a href="index.html#cosa-cambia" style="color:#4ADE80">← Torna alla home</a></p>
         </div>
+        <div class="section-head" style="margin-top:8px">
+          <span class="section-eyebrow">Edizione mensile</span>
+          <h2 class="section-title">Edizione di dicembre 2026</h2>
+          <p class="section-desc">Cinque scadenze e cambiamenti datati, con il significato pratico per chi ha un mutuo, un PAC o un fondo di emergenza. Aggiornata ogni mese: la prossima edizione a gennaio 2027.</p>
+        </div>
+        <div class="faq-list" id="edizioneList"></div>
         <div class="faq-list" id="archivioList">
           <article class="glass-card" style="padding:20px 22px">
             <p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>11 dicembre 2026</time> · Fonte: <a href="https://www.istat.it/comunicato-stampa/il-mercato-del-lavoro-iii-trimestre-2026/" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">Il mercato del lavoro | III Trimestre 2026</a></p>
@@ -1730,6 +1736,17 @@
     { keys: ["produzione", "industr"], title: "Produzione: l'economia accelera o frena?", body: "Oggi Istat pubblica i dati sulla produzione. Se la produzione cresce piano o cala, l'economia non accelera: non è un motivo per scommettere su aumenti o bonus, né per cambiare un PAC in corso. Un piano di accumulo regolare ha più senso di una scommessa sul momento giusto, proprio quando i dati sono deboli e incerti.", link: "pac-piano-accumulo.html", linkText: "Vedi la guida al PAC →" },
     { keys: ["pil", "conti nazionali"], title: "PIL: cosa dice della tua situazione", body: "Oggi Istat pubblica i dati sul PIL. Il PIL descrive l'economia nel suo insieme, non il tuo stipendio: può crescere mentre il tuo potere d'acquisto resta fermo. Usalo come contesto, non come segnale per investire. Quello che conta per te resta il budget mensile e la riserva per gli imprevisti.", link: "budget-e-debiti-costosi.html", linkText: "Vedi la guida al budget →" }
   ];
+    // Edizione mensile "Cosa cambia" — voci datate (scadenze e cambiamenti),
+    // NON legate all'agenda Istat: cosa-cambia.json viene riscritto dal flusso
+    // automatico ogni 4 ore, quindi l'edizione vive qui, identica in
+    // home-widgets.js e in archivio-cosa-cambia.html. Aggiornare in entrambi.
+    var EDIZIONE = [
+    { date: "2026-12-29", title: "Buoni fruttiferi postali Premium: la sottoscrizione chiude il 29 dicembre", body: "Il Buono Premium 4 anni rende il 4,00% lordo (3,52% netto) ma si può sottoscrivere solo con nuova liquidità e solo fino al 29 dicembre 2026: dopo quella data la serie non sarà più sottoscrivibile. Se stavi valutando di portarci nuova liquidità, la finestra sta per chiudersi. Prima di decidere, confronta il rendimento netto con un conto deposito: tra lordo e netto la differenza è grande.", link: "buoni-fruttiferi-postali.html", linkText: "Leggi la guida ai buoni fruttiferi postali →" },
+    { date: "2026-12-23", title: "BCE: dal 23 dicembre il tasso sui depositi è al 2,75%", body: "Dopo il rialzo di 25 punti base del 17 dicembre — il terzo del 2026 — dal 23 dicembre il tasso BCE sui depositi sale al 2,75% (rifinanziamento principale 2,90%, marginale 3,15%). La rata in corso non cambia da sola, ma è il riferimento da cui partono i tassi di mutui e depositi: se stai valutando un mutuo, il TAN medio di ottobre (3,70%) resta il punto di confronto, non il tasso BCE.", link: "mutuo-prima-casa-under-36.html", linkText: "Leggi la guida al mutuo prima casa →" },
+    { date: "2026-12-22", title: "Manovra 2027: il voto finale alla Camera è atteso il 22 dicembre", body: "Il voto finale alla Camera è atteso la sera del 22 dicembre; il Senato deve approvare entro il 31 dicembre. Attenzione a cosa è proposta e cosa è legge: la proroga della garanzia Consap al 2029, Quota 64 e il Fondo “Valore nuovi nati” sono proposte nella Manovra, non ancora approvate. Finché non c'è la pubblicazione in Gazzetta Ufficiale, la scadenza certa delle garanzie Consap rafforzate resta il 31 dicembre 2027 e la Manovra non tocca deducibilità, TFR o tassazione dei fondi pensione.", link: "mutuo-prima-casa-under-36.html", linkText: "Leggi la guida al mutuo prima casa →" },
+    { date: "2026-12-21", title: "Conti deposito: in arrivo le medie ABI di novembre", body: "Le medie ABI di novembre sono attese intorno al 21 dicembre. Le ultime medie note sono quelle di ottobre 2026: depositi vincolati al 2,72% lordo. Su 10.000 euro vincolati un anno a quel tasso, dopo la ritenuta del 26% e il bollo dello 0,20%, restano 181,28 euro netti (1,81% effettivo). Quando escono le medie di novembre questa guida verrà aggiornata: il numero che conta è il netto, non il lordo.", link: "conto-deposito-2027.html", linkText: "Leggi la guida al conto deposito →" },
+    { date: "2026-12-20", title: "Modello 730/2027: il modello ufficiale arriva in primavera", body: "Il modello e le istruzioni ufficiali del 730/2027 saranno pubblicati dall'Agenzia delle Entrate nella primavera 2027: fino ad allora le date di dettaglio non sono note. Intanto le regole per i redditi 2026 sono già in vigore: il secondo scaglione IRPEF è sceso dal 35% al 33% (da 28.000 a 50.000 euro), con il 23% fino a 28.000 euro e il 43% oltre 50.000 euro.", link: "modello-730-2027.html", linkText: "Leggi la guida al Modello 730 2027 →" }
+  ];
     function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
     function commentFor(title) {
       var low = (title || "").toLowerCase();
@@ -1744,6 +1761,23 @@
       try {
         return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
       } catch (e) { return isoDate; }
+    }
+    // Edizione mensile: le 5 voci datate, in cima all'archivio, sopra le
+    // voci giornaliere Istat (che arrivano da cosa-cambia.json). Gira anche
+    // se il fetch dell'archivio fallisce.
+    var edizioneList = document.getElementById("edizioneList");
+    if (edizioneList) {
+      var eHtml = "";
+      for (var ei = 0; ei < EDIZIONE.length; ei++) {
+        var ed = EDIZIONE[ei];
+        eHtml += '<article class="glass-card" style="padding:20px 22px">'
+          + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(formatItalianDate(ed.date)) + '</time></p>'
+          + '<h3 style="font-size:1.2rem;margin-bottom:10px">' + escapeHtml(ed.title) + '</h3>'
+          + '<p style="color:var(--muted);line-height:1.6">' + escapeHtml(ed.body) + '</p>'
+          + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="' + escapeHtml(ed.link) + '" style="color:#4ADE80">' + escapeHtml(ed.linkText) + '</a></p>'
+          + '</article>';
+      }
+      edizioneList.innerHTML = eHtml;
     }
     fetch("/cosa-cambia.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
       var entries = Array.isArray(data.entries) ? data.entries.slice() : [];

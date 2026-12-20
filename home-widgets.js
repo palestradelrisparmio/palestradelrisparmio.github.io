@@ -117,6 +117,17 @@
     { keys: ["produzione", "industr"], title: "Produzione: l'economia accelera o frena?", body: "Oggi Istat pubblica i dati sulla produzione. Se la produzione cresce piano o cala, l'economia non accelera: non è un motivo per scommettere su aumenti o bonus, né per cambiare un PAC in corso. Un piano di accumulo regolare ha più senso di una scommessa sul momento giusto, proprio quando i dati sono deboli e incerti.", link: "pac-piano-accumulo.html", linkText: "Vedi la guida al PAC →" },
     { keys: ["pil", "conti nazionali"], title: "PIL: cosa dice della tua situazione", body: "Oggi Istat pubblica i dati sul PIL. Il PIL descrive l'economia nel suo insieme, non il tuo stipendio: può crescere mentre il tuo potere d'acquisto resta fermo. Usalo come contesto, non come segnale per investire. Quello che conta per te resta il budget mensile e la riserva per gli imprevisti.", link: "budget-e-debiti-costosi.html", linkText: "Vedi la guida al budget →" }
   ];
+  // Edizione mensile "Cosa cambia" — voci datate (scadenze e cambiamenti),
+  // NON legate all'agenda Istat: cosa-cambia.json viene riscritto dal flusso
+  // automatico ogni 4 ore, quindi l'edizione vive qui, identica in
+  // home-widgets.js e in archivio-cosa-cambia.html. Aggiornare in entrambi.
+  var EDIZIONE = [
+    { date: "2026-12-29", title: "Buoni fruttiferi postali Premium: la sottoscrizione chiude il 29 dicembre", body: "Il Buono Premium 4 anni rende il 4,00% lordo (3,52% netto) ma si può sottoscrivere solo con nuova liquidità e solo fino al 29 dicembre 2026: dopo quella data la serie non sarà più sottoscrivibile. Se stavi valutando di portarci nuova liquidità, la finestra sta per chiudersi. Prima di decidere, confronta il rendimento netto con un conto deposito: tra lordo e netto la differenza è grande.", link: "buoni-fruttiferi-postali.html", linkText: "Leggi la guida ai buoni fruttiferi postali →" },
+    { date: "2026-12-23", title: "BCE: dal 23 dicembre il tasso sui depositi è al 2,75%", body: "Dopo il rialzo di 25 punti base del 17 dicembre — il terzo del 2026 — dal 23 dicembre il tasso BCE sui depositi sale al 2,75% (rifinanziamento principale 2,90%, marginale 3,15%). La rata in corso non cambia da sola, ma è il riferimento da cui partono i tassi di mutui e depositi: se stai valutando un mutuo, il TAN medio di ottobre (3,70%) resta il punto di confronto, non il tasso BCE.", link: "mutuo-prima-casa-under-36.html", linkText: "Leggi la guida al mutuo prima casa →" },
+    { date: "2026-12-22", title: "Manovra 2027: il voto finale alla Camera è atteso il 22 dicembre", body: "Il voto finale alla Camera è atteso la sera del 22 dicembre; il Senato deve approvare entro il 31 dicembre. Attenzione a cosa è proposta e cosa è legge: la proroga della garanzia Consap al 2029, Quota 64 e il Fondo “Valore nuovi nati” sono proposte nella Manovra, non ancora approvate. Finché non c'è la pubblicazione in Gazzetta Ufficiale, la scadenza certa delle garanzie Consap rafforzate resta il 31 dicembre 2027 e la Manovra non tocca deducibilità, TFR o tassazione dei fondi pensione.", link: "mutuo-prima-casa-under-36.html", linkText: "Leggi la guida al mutuo prima casa →" },
+    { date: "2026-12-21", title: "Conti deposito: in arrivo le medie ABI di novembre", body: "Le medie ABI di novembre sono attese intorno al 21 dicembre. Le ultime medie note sono quelle di ottobre 2026: depositi vincolati al 2,72% lordo. Su 10.000 euro vincolati un anno a quel tasso, dopo la ritenuta del 26% e il bollo dello 0,20%, restano 181,28 euro netti (1,81% effettivo). Quando escono le medie di novembre questa guida verrà aggiornata: il numero che conta è il netto, non il lordo.", link: "conto-deposito-2027.html", linkText: "Leggi la guida al conto deposito →" },
+    { date: "2026-12-20", title: "Modello 730/2027: il modello ufficiale arriva in primavera", body: "Il modello e le istruzioni ufficiali del 730/2027 saranno pubblicati dall'Agenzia delle Entrate nella primavera 2027: fino ad allora le date di dettaglio non sono note. Intanto le regole per i redditi 2026 sono già in vigore: il secondo scaglione IRPEF è sceso dal 35% al 33% (da 28.000 a 50.000 euro), con il 23% fino a 28.000 euro e il 43% oltre 50.000 euro.", link: "modello-730-2027.html", linkText: "Leggi la guida al Modello 730 2027 →" }
+  ];
   var TIPS = [
     { title: "Il consiglio di oggi: automatizza un piccolo versamento", body: "Anche 20 o 50 euro al mese, spostati in automatico il giorno dello stipendio, costruiscono l'abitudine prima ancora del capitale. La cifra conta meno della regolarità.", link: "percorso-da-zero.html", linkText: "Inizia dal percorso da zero →" },
     { title: "Il consiglio di oggi: controlla una sola spesa ricorrente", body: "Abbonamenti, app e servizi che si rinnovano da soli sono le uscite più facili da dimenticare. Controllarne uno al mese è un esercizio da dieci minuti che spesso vale più di un aumento di stipendio.", link: "budget-e-debiti-costosi.html", linkText: "Vedi la guida al budget →" },
@@ -145,12 +156,28 @@
       return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
     } catch (e) { return isoDate; }
   }
-  // Rende fino a 3 voci dell'archivio (le più recenti per prime). Stesso
-  // commento che usava la voce singola: dipende solo dal tipo di evento.
+  // Scheda dell'edizione mensile: le 5 voci datate in forma compatta, con
+  // rimando all'archivio per il significato pratico di ciascuna.
+  function renderEdizioneCard() {
+    var items = "";
+    for (var ei = 0; ei < EDIZIONE.length; ei++) {
+      var ed = EDIZIONE[ei];
+      items += '<span style="display:block;margin-bottom:6px"><time>' + escapeHtml(formatItalianDate(ed.date)) + '</time> — <a href="' + escapeHtml(ed.link) + '" style="color:#4ADE80">' + escapeHtml(ed.title) + '</a></span>';
+    }
+    return '<article class="glass-card" style="padding:20px 22px">'
+      + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>'
+      + '<h3 style="font-size:1.2rem;margin-bottom:10px">Dicembre 2026: 5 scadenze da segnare</h3>'
+      + '<p style="color:var(--muted);line-height:1.6">' + items + '</p>'
+      + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="archivio-cosa-cambia.html" style="color:#4ADE80">Leggi l\u2019edizione di dicembre con il significato pratico di ogni voce →</a></p>'
+      + '</article>';
+  }
+  // Rende la scheda dell'edizione mensile e fino a 2 voci dell'archivio
+  // (le più recenti per prime). Stesso commento che usava la voce singola:
+  // dipende solo dal tipo di evento.
   function renderCosaCambiaList(entries) {
-    var html = "";
+    var html = renderEdizioneCard();
     var seenTitles = {};
-    for (var i = 0; i < entries.length && i < 3; i++) {
+    for (var i = 0; i < entries.length && i < 2; i++) {
       var entry = entries[i];
       var c = commentFor(entry.title);
       var title = c ? c.title : "Istat pubblica: " + entry.title;
@@ -172,8 +199,9 @@
     return c ? COMMENTS.indexOf(c) : COMMENTS.length;
   }
   if (cosaCambia) {
-    // Prima l'archivio: le ultime 3 voci restano in sezione, le altre
-    // vivono nella pagina archivio-cosa-cambia.html.
+    // Prima l'archivio: la scheda dell'edizione mensile e le ultime
+    // 2 voci restano in sezione, le altre vivono nella pagina
+    // archivio-cosa-cambia.html.
     fetchJson("/cosa-cambia.json").then(function (data) {
       var entries = Array.isArray(data.entries) ? data.entries.slice() : [];
       if (!entries.length) throw new Error("empty archive");
