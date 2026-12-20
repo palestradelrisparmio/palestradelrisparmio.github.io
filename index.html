@@ -1301,6 +1301,17 @@
       font-weight: 800;
     }
 
+    /* Vetrina "I tuoi strumenti" in homepage (20 dic 2026) */
+    .home-tools { padding: 28px 0 8px; }
+    .home-tools-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .home-tool-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 18px; text-decoration: none; color: inherit; }
+    .home-tool-card:hover { text-decoration: none; }
+    .home-tool-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 46px; border-radius: 12px; background: rgba(2, 12, 36, 0.6); border: 1px solid var(--border); }
+    .home-tool-icon svg { width: 44px; height: 30px; }
+    .home-tool-card h3 { font-size: 1.05rem; line-height: 1.25; margin: 0; }
+    .home-tool-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin: 0; flex: 1; }
+    .home-tool-go { color: var(--green-light); font-weight: 700; font-size: 0.9rem; }
+
     .tool-subsection {
       padding-top: 38px;
       scroll-margin-top: 76px;
@@ -1792,6 +1803,7 @@
     @media (max-width: 1020px) {
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
+      .home-tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 720px) {
@@ -1811,6 +1823,7 @@
       .comparison-card { grid-template-columns: 1fr; }
       .comparison-visual { min-height: 150px; }
       .tools-showcase { grid-template-columns: 1fr; }
+      .home-tools-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 520px) {
@@ -2337,6 +2350,48 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="strumenti" class="home-tools" aria-labelledby="strumenti-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Gratis, senza registrazione</span>
+          <h2 class="section-title" id="strumenti-title">I tuoi strumenti</h2>
+          <p class="section-desc">Cinque strumenti per allenare le decisioni finanziarie: calcola, confronta e verifica prima di decidere.</p>
+        </div>
+        <div class="home-tools-grid">
+          <a class="glass-card home-tool-card" href="checklist-fondo-emergenza.html">
+            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"/></svg></span>
+            <h3>Checklist fondo di emergenza</h3>
+            <p>12 passi per costruire la riserva: obiettivo 3–6 mesi di spese essenziali.</p>
+            <span class="home-tool-go">Usa lo strumento →</span>
+          </a>
+          <a class="glass-card home-tool-card" href="simulatore-potere-acquisto.html">
+            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"/></svg></span>
+            <h3>Simulatore del potere d’acquisto</h3>
+            <p>10.000 € fermi oggi valgono 8.203 € tra 10 anni con l’inflazione al 2%.</p>
+            <span class="home-tool-go">Usa lo strumento →</span>
+          </a>
+          <a class="glass-card home-tool-card" href="confronto-bfp-conto-deposito.html">
+            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#buoni"/></svg></span>
+            <h3>Confronto BFP / conto deposito</h3>
+            <p>10.000 € in 4 anni: Premium 11.406,26 €, deposito 10.725,12 €, conto corrente 9.981,60 €.</p>
+            <span class="home-tool-go">Usa lo strumento →</span>
+          </a>
+          <a class="glass-card home-tool-card" href="simulatore-piccoli-investimenti.html">
+            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#growth"/></svg></span>
+            <h3>Simulatore di piccoli investimenti</h3>
+            <p>100 € al mese per 20 anni al 4% diventano 36.384 € lordi.</p>
+            <span class="home-tool-go">Usa lo strumento →</span>
+          </a>
+          <a class="glass-card home-tool-card" href="simulatore-finanziamento.html">
+            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#loan"/></svg></span>
+            <h3>Simulatore del finanziamento</h3>
+            <p>150.000 € in 25 anni al TAN 3,70%: rata 767,12 €, interessi 80.136 €.</p>
+            <span class="home-tool-go">Usa lo strumento →</span>
+          </a>
+        </div>
       </div>
     </section>
 
