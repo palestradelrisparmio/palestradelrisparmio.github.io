@@ -36,3 +36,9 @@
   /* Con il menu mobile aperto il pulsante si nasconde come il banner. */
   html.has-floating-toggle body:has(.mobile-menu.open) .privacy-manage { display: none; }
 }
+
+/* In stampa il banner privacy e la pill flottante non servono:
+   sono elementi fixed che altrimenti si ripetono sulle pagine. */
+@media print {
+  .privacy-banner, .privacy-manage { display: none !important; }
+}

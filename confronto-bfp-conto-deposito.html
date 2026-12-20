@@ -120,6 +120,9 @@
     }
     .comp-actions button:hover { border-color: #4ADE80; }
     .comp-feedback { margin-top: 10px; font-size: .9rem; color: #4ADE80; min-height: 1.2em; }
+    @media print {
+      .reading-controls, .comp-actions, .comp-inputs, .comp-feedback, .table-hint { display: none !important; }
+    }
   </style>
   <script type="application/ld+json">
   {
