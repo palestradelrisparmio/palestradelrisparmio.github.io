@@ -55,6 +55,7 @@ h1 { margin: 8px 0 14px; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.
 h2 { margin-top: 34px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
 h3 { font-size: 1.1rem; }
 .lead { color: var(--muted); font-size: 1.12rem; }
+.meta-date { color: var(--muted); font-size: .92rem; margin: 2px 0 20px; }
 .answer, .action, .caution {
   margin-block: 22px;
   padding: 18px 20px;
