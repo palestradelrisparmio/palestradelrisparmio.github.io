@@ -324,7 +324,7 @@
           <strong>TAEG stimato: 3,76%.</strong> Il TAEG è il costo complessivo annuo del finanziamento: comprende il TAN e le spese (istruttoria e costi mensili). È l'indicatore da confrontare tra offerte diverse, più del TAN da solo. Senza spese, la differenza tra TAN (3,70%) e TAEG (3,76%) è solo l'effetto della capitalizzazione mensile. Esempio dell'articolo sul mutuo: al TAN fisso del 3,75% la rata è 771,20 €, gli interessi totali 81.359,04 € e il TAEG 3,82%.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
           <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
@@ -529,13 +529,14 @@
         aggiornaPreset(s.tanPct);
       }
       function testoRisultato() {
+        /* Riepilogo letto dal DOM: rata, interessi e totale sono quelli già
+           calcolati e mostrati dalla pagina; il TAEG è letto dal riquadro di
+           confronto. Gli input sono i valori correnti dei campi. */
         var s = leggi();
-        var pay = rataMensile(s.importo, s.tan, s.mesi);
-        var interessiTotali = pay * s.mesi - s.importo;
-        var speseTotali = s.istruttoria + s.accessorio * s.mesi;
-        var totale = s.importo + interessiTotali + speseTotali;
-        var taeg = stimaTaeg(s.importo, s.tan, s.mesi, s.istruttoria, s.accessorio);
-        return 'Simulatore del finanziamento \u2014 Palestra del Risparmio: ' + fmtEuro(s.importo) + ' al TAN ' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '% in ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' (' + s.mesi + ' rate): rata ' + fmtEuro(pay) + ' al mese, interessi totali ' + fmtEuro(interessiTotali) + ', totale da restituire ' + fmtEuro(totale) + ', TAEG stimato ' + fmtPct(taeg) + '. Calcolo didattico, non un\u2019offerta. https://palestradelrisparmio.github.io/simulatore-finanziamento.html';
+        var valore = risultatoValore.textContent.replace(/\s+/g, ' ').trim();
+        var sub = risultatoSub.textContent.replace(/\s+/g, ' ').trim();
+        var taeg = confrontoTaeg.querySelector('strong').textContent.replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+        return 'Finanziamento \u2014 Palestra del Risparmio: ' + fmtEuro(s.importo) + ' al TAN ' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '% in ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' (' + s.mesi + ' rate): rata mensile ' + valore + '; ' + sub + '; ' + taeg + '. Calcolo didattico, non un\u2019offerta. https://palestradelrisparmio.github.io/simulatore-finanziamento.html';
       }
       importoEl.addEventListener('input', aggiorna);
       tanEl.addEventListener('input', aggiorna);
@@ -551,11 +552,22 @@
       });
       $('sim-copia').addEventListener('click', function () {
         var testo = testoRisultato();
-        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ok() { statusEl.textContent = 'Riepilogo copiato negli appunti.'; }
         function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = testo;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { ko(); }
+          document.body.removeChild(ta);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(testo).then(ok, ko);
-        } else { ko(); }
+          navigator.clipboard.writeText(testo).then(ok, fallback);
+        } else { fallback(); }
       });
       $('sim-condividi').addEventListener('click', function () {
         var dati = { title: 'Simulatore del finanziamento', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-finanziamento.html' };

@@ -262,7 +262,7 @@
       <div class="answer"><strong>In breve</strong><p>Il <strong>Buono Premium 4 anni</strong> rende il <strong>4,00% lordo, 3,52% netto</strong> all'anno, con gli interessi pagati tutti alla scadenza del quarto anno — ma solo fino al <strong>29 dicembre 2026</strong> e solo con <strong>nuova liquidità</strong>. Le <strong>altre serie</strong> di buoni rendono dall'<strong>1,75% al 5,00% lordo</strong> (1,53%–4,38% netto) secondo la durata. Il <strong>conto deposito vincolato</strong> rende in media il <strong>2,72% lordo</strong> (ABI, ottobre 2026): su 10.000 € restano <strong>181,28 € netti all'anno</strong>, cioè l'1,81%, dopo la ritenuta del 26% e il bollo dello 0,20%. Il <strong>conto corrente</strong> rende lo 0,40% lordo e, su 10.000 €, <strong>perde 4,60 € all'anno</strong> dopo tasse e bollo fisso di 34,20 €. I buoni sono garantiti dallo <strong>Stato italiano</strong> e pagano il 12,5% di tasse; i depositi sono garantiti dal <strong>FITD fino a 100.000 €</strong> e pagano il 26%.</p></div>
       <div class="scadenza-box" role="alert"><strong>Attenzione — scadenza: il Buono Premium 4 anni chiude il 29 dicembre 2026.</strong><p>Il Premium al 4% lordo si può sottoscrivere <strong>solo fino al 29 dicembre 2026</strong> e <strong>solo con nuova liquidità</strong> portata in Poste dopo il 12 novembre 2026. Non è un'offerta senza scadenza: se leggi questa pagina dopo quella data, il Premium è chiuso e il confronto con il conto deposito va fatto con le altre serie di buoni in collocamento. Questa pagina è aggiornata al <strong>19 dicembre 2026</strong>.</p></div>
 
-      <h2>1. La tabella: buoni fruttiferi e conto deposito a confronto</h2>
+      <h2 id="tabella-confronto">1. La tabella: buoni fruttiferi e conto deposito a confronto</h2>
       <p>Quattro colonne, dieci voci. I rendimenti dei buoni sono quelli dell'avviso CDP del 17 novembre 2026, verificati il 15 dicembre 2026; i tassi dei depositi sono le medie ABI di ottobre 2026. Le singole offerte delle banche variano molto: la media dice dove sta il mercato, non il tasso che prendi tu.</p>
       <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Buoni fruttiferi postali e conto deposito a confronto" tabindex="0"><table class="t-confronto">
         <caption>Buoni fruttiferi postali, conto deposito vincolato e conto corrente a confronto (dicembre 2026)</caption>
@@ -325,7 +325,7 @@
         <p class="comp-diff" id="comp-diff" aria-live="polite"></p>
         <p class="comp-note" id="comp-metodo"><strong>Come sono fatti i conti.</strong> Interessi semplici annuali, ai tassi attuali, senza commissioni. <strong>Premium:</strong> 4,00% lordo composto per 4 anni, ritenuta del 12,5% sull'interesse totale, bollo dello 0,20% all'anno sul capitale (non dovuto fino a 5.000 € di rimborso). <strong>Deposito vincolato:</strong> 2,72% lordo (media ABI, ottobre 2026) ogni anno, ritenuta del 26% e bollo dello 0,20% all'anno sul deposito. <strong>Conto corrente:</strong> 0,40% lordo ogni anno, ritenuta del 26% e bollo fisso di 34,20 € all'anno (non dovuto se la giacenza media non supera 5.000 €). I tassi dei depositi variano da banca a banca e possono cambiare: verifica il foglio informativo prima di firmare. Con l'inflazione di novembre 2026 al 5,4%, tutti e tre perdono potere d'acquisto in termini reali.</p>
         <div class="comp-actions">
-          <button type="button" id="comp-copia">Copia confronto</button>
+          <button type="button" id="comp-copia">Copia riepilogo</button>
           <button type="button" id="comp-condividi">Condividi</button>
         </div>
         <p class="comp-feedback" id="comp-feedback" aria-live="polite"></p>
@@ -467,23 +467,24 @@
       }
 
       function testoConfronto() {
+        /* Riepilogo letto dal DOM: montanti, guadagni e dettagli sono quelli
+           già calcolati e mostrati nelle tre schede (calcola() gira a ogni
+           input e all'avvio); l'avviso Premium è letto quando visibile. */
         var P = parseFloat(importoInput.value);
         if (!isFinite(P) || P <= 0) { P = 0; }
         var n = parseInt(anniSelect.value, 10);
+        function txt(id) { return document.getElementById(id).textContent.replace(/\s+/g, ' ').trim(); }
         var righe = [];
         righe.push('Buoni fruttiferi o conto deposito: confronto su ' + fmtEUR(P) + ' per ' + n + (n === 1 ? ' anno' : ' anni') + ' (Palestra del Risparmio, dicembre 2026)');
-        if (n === 4) {
-          var lordo = P * Math.pow(1.04, 4) - P;
-          var netInt = lordo * 0.875;
-          var bollo = P > 5000 ? P * 0.002 * 4 : 0;
-          righe.push('Buono Premium 4 anni: montante ' + fmtEUR(P + netInt - bollo) + ' (guadagno netto ' + fmtSegno(netInt - bollo) + ') — solo fino al 29/12/2026, solo nuova liquidità.');
+        if (txt('comp-premium-montante') !== '\u2014') {
+          righe.push('Buono Premium 4 anni: montante ' + txt('comp-premium-montante') + ' (' + txt('comp-premium-guadagno') + ') \u2014 ' + txt('comp-premium-dettaglio'));
         } else {
-          righe.push('Buono Premium 4 anni: non disponibile (dura 4 anni, chiude il 29/12/2026, solo nuova liquidità).');
+          righe.push('Buono Premium 4 anni: ' + txt('comp-premium-guadagno') + ' \u2014 ' + txt('comp-premium-avviso'));
         }
-        var depAnno = P * 0.0272 * 0.74 - P * 0.002;
-        righe.push('Conto deposito vincolato (2,72% lordo, media ABI ott 2026): montante ' + fmtEUR(P + depAnno * n) + ' (guadagno netto ' + fmtSegno(depAnno * n) + ').');
-        var ccAnno = P * 0.004 * 0.74 - (P > 5000 ? 34.20 : 0);
-        righe.push('Conto corrente (0,40% lordo): montante ' + fmtEUR(P + ccAnno * n) + ' (guadagno netto ' + fmtSegno(ccAnno * n) + ').');
+        righe.push('Conto deposito vincolato: montante ' + txt('comp-deposito-montante') + ' (' + txt('comp-deposito-guadagno') + ') \u2014 ' + txt('comp-deposito-dettaglio'));
+        righe.push('Conto corrente: montante ' + txt('comp-cc-montante') + ' (' + txt('comp-cc-guadagno') + ') \u2014 ' + txt('comp-cc-dettaglio'));
+        var diff = txt('comp-diff');
+        if (diff) { righe.push(diff); }
         righe.push('Calcoli semplificati: interessi semplici annuali ai tassi attuali, al netto di tassazione e bollo, senza commissioni.');
         return righe.join('\n');
       }
@@ -512,7 +513,7 @@
       }
 
       document.getElementById('comp-copia').addEventListener('click', function () {
-        copiaTesto(testoConfronto(), 'Confronto copiato negli appunti.');
+        copiaTesto(testoConfronto(), 'Riepilogo copiato negli appunti.');
       });
       document.getElementById('comp-condividi').addEventListener('click', function () {
         var url = 'https://palestradelrisparmio.github.io/confronto-bfp-conto-deposito.html';

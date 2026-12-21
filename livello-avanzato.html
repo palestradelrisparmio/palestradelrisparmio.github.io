@@ -37,6 +37,21 @@
   /* Riquadro screener: compatto finché il widget non è caricato */
   .tradingview-screener-frame:has(> .screener-fallback) { height: auto; }
   </style>
+  <style>
+/* Checklist con memoria locale (pacchetto "ritorno", parte 1) */
+.pdr-progress { margin-block: 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: rgba(11, 28, 52, .9); }
+.pdr-progress-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.pdr-progress-text { margin: 0; font-weight: 700; }
+.pdr-progress-bar { height: 10px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.pdr-progress-fill { width: 0; height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+.pdr-reset { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.pdr-reset:hover { color: var(--gold); }
+.pdr-reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.pdr-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-weight: 700; cursor: pointer; }
+.pdr-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.pdr-check input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media print { .pdr-progress, .pdr-check { display: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,18 +188,25 @@
 
       <h2>Analisi fondamentale: utile per capire, non per prevedere</h2>
       <p>L'analisi fondamentale studia bilanci, attività, debito e prospettive di un'impresa per formulare ipotesi sul suo valore. Per un investitore retail è difficile disporre di dati completi e aggiornati, valutare correttamente le ipotesi e competere con operatori professionali; un'azienda apparentemente solida può comunque essere sopravvalutata o deludere le attese. Non sostituisce la pianificazione, la diversificazione o la scelta di un orizzonte sostenibile e non è una scorciatoia per fare market timing o stock picking.</p>
-      <h2>Usare uno screener: filtrare non significa decidere</h2>
+      <h2 id="screener-limiti">Usare uno screener: filtrare non significa decidere</h2>
       <p><a href="#checklist-screening">Vai alla scheda operativa per lo screening fondamentale azionario</a>: una checklist per organizzare le verifiche senza trasformarle in segnali automatici.</p>
       <section id="checklist-screening" class="answer" aria-labelledby="checklist-screening-title">
         <h2 id="checklist-screening-title">Scheda operativa: screening fondamentale</h2>
         <p>Usa questa traccia per formulare domande e trovare le fonti originali. Non è un sistema di selezione o una raccomandazione.</p>
+        <div class="pdr-progress" data-pdr-progress data-pdr-key="pdr-livello-v1" data-pdr-total="6">
+  <div class="pdr-progress-row">
+    <p class="pdr-progress-text" data-pdr-text aria-live="polite">0 di 6 completati</p>
+    <button type="button" class="pdr-reset" data-pdr-reset>Azzera</button>
+  </div>
+  <div class="pdr-progress-bar" data-pdr-bar role="progressbar" aria-label="Progresso della scheda di screening" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="pdr-progress-fill" data-pdr-fill></div></div>
+</div>
         <ol>
-          <li><strong>Attività:</strong> sai spiegare come l'impresa genera ricavi e quali fattori possono cambiare la domanda?</li>
-          <li><strong>Redditività:</strong> confronta margini e ritorni su più anni e con imprese dello stesso settore; cerca definizioni e componenti non ricorrenti.</li>
-          <li><strong>Debito e liquidità:</strong> leggi scadenze, interessi, cassa e flussi operativi; rapporti e soglie dipendono dal settore.</li>
-          <li><strong>Valutazione:</strong> contestualizza i multipli rispetto a crescita, rischi, concorrenti e storia dell'impresa. Un multiplo basso non dimostra sottovalutazione.</li>
-          <li><strong>Qualità dei dati:</strong> controlla data, valuta, borsa, copertura e ritardi; verifica i risultati nei bilanci e nei documenti societari.</li>
-          <li><strong>Ipotesi e rischi:</strong> scrivi cosa dovrebbe andare bene e cosa invaliderebbe l'ipotesi. Considera concentrazione, perdita possibile e alternative diversificate.</li>
+          <li><strong>Attività:</strong> sai spiegare come l'impresa genera ricavi e quali fattori possono cambiare la domanda? <label class="pdr-check"><input type="checkbox" data-pdr-step="0"><span>Segna la voce «Attività» come completata</span></label></li>
+          <li><strong>Redditività:</strong> confronta margini e ritorni su più anni e con imprese dello stesso settore; cerca definizioni e componenti non ricorrenti. <label class="pdr-check"><input type="checkbox" data-pdr-step="1"><span>Segna la voce «Redditività» come completata</span></label></li>
+          <li><strong>Debito e liquidità:</strong> leggi scadenze, interessi, cassa e flussi operativi; rapporti e soglie dipendono dal settore. <label class="pdr-check"><input type="checkbox" data-pdr-step="2"><span>Segna la voce «Debito e liquidità» come completata</span></label></li>
+          <li><strong>Valutazione:</strong> contestualizza i multipli rispetto a crescita, rischi, concorrenti e storia dell'impresa. Un multiplo basso non dimostra sottovalutazione. <label class="pdr-check"><input type="checkbox" data-pdr-step="3"><span>Segna la voce «Valutazione» come completata</span></label></li>
+          <li><strong>Qualità dei dati:</strong> controlla data, valuta, borsa, copertura e ritardi; verifica i risultati nei bilanci e nei documenti societari. <label class="pdr-check"><input type="checkbox" data-pdr-step="4"><span>Segna la voce «Qualità dei dati» come completata</span></label></li>
+          <li><strong>Ipotesi e rischi:</strong> scrivi cosa dovrebbe andare bene e cosa invaliderebbe l'ipotesi. Considera concentrazione, perdita possibile e alternative diversificate. <label class="pdr-check"><input type="checkbox" data-pdr-step="5"><span>Segna la voce «Ipotesi e rischi» come completata</span></label></li>
         </ol>
         <p><strong>Assunzioni:</strong> gli indicatori sono storici o definiti dal fornitore e possono essere incompleti, ritardati o calcolati in modo diverso. Non stimano con certezza il valore futuro. La checklist è educativa e non sostituisce analisi professionale.</p>
       </section>
@@ -336,6 +358,52 @@
       menuToggle.setAttribute("aria-label", "Apri menu mobile");
     });
   });
+})();
+</script>
+
+
+<script>
+/* Checklist con memoria locale: le spunte restano salvate solo nel browser. */
+(function () {
+  var box = document.querySelector("[data-pdr-progress]");
+  if (!box) { return; }
+  var key = box.getAttribute("data-pdr-key");
+  var total = parseInt(box.getAttribute("data-pdr-total"), 10) || 0;
+  var inputs = Array.prototype.slice.call(document.querySelectorAll("input[data-pdr-step]"));
+  var text = box.querySelector("[data-pdr-text]");
+  var fill = box.querySelector("[data-pdr-fill]");
+  var bar = box.querySelector("[data-pdr-bar]");
+  var reset = box.querySelector("[data-pdr-reset]");
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) { return []; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(inputs.map(function (input, i) {
+        return input.checked ? i : -1;
+      }).filter(function (i) { return i !== -1; })));
+    } catch (e) {}
+  }
+  function render() {
+    var done = inputs.filter(function (input) { return input.checked; }).length;
+    text.textContent = done + " di " + total + " completati";
+    fill.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+    bar.setAttribute("aria-valuenow", String(done));
+  }
+  var saved = load();
+  inputs.forEach(function (input, i) {
+    input.checked = saved.indexOf(i) !== -1;
+    input.addEventListener("change", function () { save(); render(); });
+  });
+  reset.addEventListener("click", function () {
+    inputs.forEach(function (input) { input.checked = false; });
+    try { localStorage.removeItem(key); } catch (e) {}
+    render();
+  });
+  render();
 })();
 </script>
 

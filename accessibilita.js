@@ -93,3 +93,75 @@
     });
   } catch (err) { /* i pulsanti restano visibili come oggi */ }
 })();
+
+/* Ultime visite ("Hai già letto", parte 5): cronologia SOLO locale (localStorage),
+   max 5 pagine, nessun tracciamento. Il box #ultimeVisite esiste solo in
+   index.html e articoli.html; la registrazione avviene su tutte le pagine che
+   caricano questo file (31/32: archivio-cosa-cambia.html non lo carica). */
+(function () {
+  try {
+    var KEY = "pdr-ultime-visite-v1";
+    var MAX = 5;
+    if (!window.localStorage) return;
+    var path = window.location.pathname || "/";
+    var title = (document.title || "")
+      .replace(/^\s*Palestra del Risparmio\s*\|\s*/, "")
+      .replace(/\s*\|\s*Palestra del Risparmio\s*$/, "").trim() || path;
+    var now = new Date();
+    var stored = [];
+    try { stored = JSON.parse(window.localStorage.getItem(KEY) || "[]") || []; } catch (e) { stored = []; }
+    if (!Array.isArray(stored)) stored = [];
+    stored = stored.filter(function (v) { return v && v.u !== path; });
+    stored.unshift({ t: title, u: path, d: now.toISOString() });
+    stored = stored.slice(0, MAX);
+    try { window.localStorage.setItem(KEY, JSON.stringify(stored)); } catch (e) { return; }
+
+    var box = document.getElementById("ultimeVisite");
+    if (!box) return;
+    var list = document.getElementById("ultimeVisiteLista");
+    var clearBtn = document.getElementById("ultimeVisiteCancella");
+    if (!list) return;
+    var MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+    function dataRelativa(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      var startOf = function (x) { var y = new Date(x); y.setHours(0, 0, 0, 0); return y; };
+      var diff = Math.round((startOf(now) - startOf(d)) / 86400000);
+      if (diff <= 0) return "oggi";
+      if (diff === 1) return "ieri";
+      return "il " + d.getDate() + " " + MESI[d.getMonth()];
+    }
+    function render() {
+      var items = [];
+      try { items = JSON.parse(window.localStorage.getItem(KEY) || "[]") || []; } catch (e) { items = []; }
+      if (!Array.isArray(items)) items = [];
+      /* Prima visita: la cronologia contiene solo la pagina corrente -> box nascosto.
+         Il box compare solo quando c'e almeno un'altra pagina gia letta. */
+      var others = items.filter(function (v) { return v && v.u && v.u !== path; });
+      if (others.length === 0) { box.hidden = true; return; }
+      list.textContent = "";
+      items.slice(0, MAX).forEach(function (v) {
+        if (!v || !v.u || !v.t) return;
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = v.u;
+        a.textContent = v.t;
+        var span = document.createElement("span");
+        span.className = "pdr-ultime-visite-data";
+        span.textContent = dataRelativa(v.d);
+        li.appendChild(a);
+        li.appendChild(span);
+        list.appendChild(li);
+      });
+      box.hidden = list.childNodes.length === 0;
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        try { window.localStorage.removeItem(KEY); } catch (e) { /* resta nascosto comunque */ }
+        list.textContent = "";
+        box.hidden = true;
+      });
+    }
+    render();
+  } catch (e) { /* il box resta nascosto, la pagina funziona comunque */ }
+})();

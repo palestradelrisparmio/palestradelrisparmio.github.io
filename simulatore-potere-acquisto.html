@@ -296,14 +296,14 @@
           <strong>Sul conto corrente allo 0,40% lordo</strong> (media ABI, ottobre 2026) gli stessi 10.000 €, tra 10 anni, comprerebbero come <strong>8.537,59 €</strong> di oggi: l'interesse nominale recupera 334,11 € di potere d'acquisto rispetto ai soldi fermi in contanti, ma la perdita resta di 1.462,41 €. Scenario semplificato: tasso costante, al lordo di tasse e bollo.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
           <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
       </div>
 
-      <h2>Anno per anno</h2>
+      <h2 id="tabella-anno-per-anno">Anno per anno</h2>
       <p>La perdita non arriva tutta insieme: si accumula un po' alla volta, e ogni anno erode anche quello che resta. Con l'inflazione al 2%, dopo il primo anno i 10.000 € comprano già come 9.803,92 €; dopo cinque anni come 9.057,31 €; dopo dieci come 8.203,48 €.</p>
       <div class="table-wrap"><div class="table-scroll" role="region" aria-label="Potere d'acquisto anno per anno" tabindex="0"><table class="t-anni">
         <caption>Potere d'acquisto anno per anno (importo iniziale 10.000 €, inflazione 2% annua)</caption>
@@ -327,7 +327,7 @@
         <figcaption id="sim-grafico-didascalia">Il potere d'acquisto di 10.000 € con inflazione al 2% annuo: da 9.803,92 € dopo un anno a 8.203,48 € dopo dieci anni. La linea tratteggiata segna l'importo iniziale.</figcaption>
       </figure>
 
-      <h2>Come si calcola (la formula)</h2>
+      <h2 id="formula">Come si calcola (la formula)</h2>
       <p>Il valore reale di una somma dopo <em>n</em> anni con inflazione annua <em>i</em> è:</p>
       <div class="example"><strong>Valore reale = importo ÷ (1 + inflazione)<sup>anni</sup></strong><br />Esempio: 10.000 € ÷ (1 + 0,02)<sup>10</sup> = 10.000 € ÷ 1,2190 = <strong>8.203,48 €</strong>.</div>
       <p>L'inflazione si compone: non è il 2% per dieci anni uguale al 20% in tutto, ma al 21,9% — perché ogni anno l'aumento si applica a prezzi già aumentati. È lo stesso meccanismo dell'interesse composto, ma al contrario: invece di far crescere i soldi, fa crescere i prezzi. Per il confronto con il conto corrente la formula aggiunge il rendimento nominale: valore reale = importo × (1 + 0,004)<sup>anni</sup> ÷ (1 + inflazione)<sup>anni</sup>, con lo 0,40% che è il tasso medio dei conti correnti secondo l'ABI (ottobre 2026).</p>
@@ -460,12 +460,14 @@
         aggiornaPreset(s.inflPct);
       }
       function testoRisultato() {
+        /* Riepilogo letto dal DOM: etichetta, valore e dettaglio sono quelli
+           già calcolati e mostrati dalla pagina (aggiorna() gira a ogni input
+           e all'avvio); l'inflazione è il valore corrente del campo. */
         var s = leggi();
-        var finale = valoreReale(s.importo, s.infl, s.anni);
-        var perdita = s.importo - finale;
-        var pct = s.importo > 0 ? (finale / s.importo) * 100 : 0;
-        var ccFinale = valoreRealeCc(s.importo, s.infl, s.anni);
-        return 'Simulatore potere d\u2019acquisto \u2014 Palestra del Risparmio: ' + fmtEuro(s.importo) + ' oggi, con inflazione al ' + fmtPct(s.inflPct) + ' annuo, tra ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' comprano come ' + fmtEuro(finale) + ' di oggi (' + fmtPct(pct) + ' del valore iniziale, perdita di ' + fmtEuro(perdita) + '). Sul conto corrente allo 0,40%: ' + fmtEuro(ccFinale) + '. Scenari, non previsioni. https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html';
+        var label = risultatoLabel.textContent.replace(/\s+/g, ' ').trim();
+        var valore = risultatoValore.textContent.replace(/\s+/g, ' ').trim();
+        var sub = risultatoSub.textContent.replace(/\s+/g, ' ').trim();
+        return 'Potere d\u2019acquisto \u2014 Palestra del Risparmio: ' + label + ' ' + valore + ' (' + sub + '), con inflazione al ' + fmtPct(s.inflPct) + ' annuo. Scenari, non previsioni. https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html';
       }
       importoEl.addEventListener('input', aggiorna);
       inflEl.addEventListener('input', aggiorna);
@@ -479,11 +481,22 @@
       });
       $('sim-copia').addEventListener('click', function () {
         var testo = testoRisultato();
-        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ok() { statusEl.textContent = 'Riepilogo copiato negli appunti.'; }
         function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = testo;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { ko(); }
+          document.body.removeChild(ta);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(testo).then(ok, ko);
-        } else { ko(); }
+          navigator.clipboard.writeText(testo).then(ok, fallback);
+        } else { fallback(); }
       });
       $('sim-condividi').addEventListener('click', function () {
         var dati = { title: 'Simulatore potere d\u2019acquisto', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-potere-acquisto.html' };

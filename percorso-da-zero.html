@@ -32,6 +32,21 @@
   <link rel="stylesheet" href="navbar.css" />
   <link rel="stylesheet" href="accessibilita.css" />
   <style>.table-scroll table { min-width: 0; }</style>
+  <style>
+/* Checklist con memoria locale (pacchetto "ritorno", parte 1) */
+.pdr-progress { margin-block: 18px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: rgba(11, 28, 52, .9); }
+.pdr-progress-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.pdr-progress-text { margin: 0; font-weight: 700; }
+.pdr-progress-bar { height: 10px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.pdr-progress-fill { width: 0; height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+.pdr-reset { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.pdr-reset:hover { color: var(--gold); }
+.pdr-reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.pdr-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-weight: 700; cursor: pointer; }
+.pdr-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.pdr-check input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media print { .pdr-progress, .pdr-check { display: none; } }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -157,14 +172,21 @@
       <h1>Da zero, un passo alla volta</h1>
       <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#route"></use></svg></figure>
       <p class="lead">Segui queste tappe nell'ordine adatto alla tua situazione: prima rendi leggibili entrate e uscite, poi proteggi le basi e valuta il prossimo obiettivo.</p>
+      <div class="pdr-progress" data-pdr-progress data-pdr-key="pdr-percorso-v1" data-pdr-total="4">
+  <div class="pdr-progress-row">
+    <p class="pdr-progress-text" data-pdr-text aria-live="polite">0 di 4 completati</p>
+    <button type="button" class="pdr-reset" data-pdr-reset>Azzera</button>
+  </div>
+  <div class="pdr-progress-bar" data-pdr-bar role="progressbar" aria-label="Progresso del percorso" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div class="pdr-progress-fill" data-pdr-fill></div></div>
+</div>
       <div class="page-grid">
-        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#budget"></use></svg></figure><h2>1. Capisci dove vanno i soldi</h2><p>Osserva un mese reale di movimenti e distingui necessità, desideri e obiettivi. La regola 50/30/20 è un riferimento, non un obbligo.</p><a class="button-link" href="budget-e-debiti-costosi.html">Organizza budget e debiti</a></section>
-        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"></use></svg></figure><h2>2. Metti al sicuro il cuscinetto</h2><p>Somma le spese essenziali mensili e costruisci una riserva accessibile per gli imprevisti, iniziando dall'obiettivo più vicino.</p><a class="button-link" href="fondo-emergenza.html">Costruisci il fondo</a></section>
-        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#loan"></use></svg></figure><h2>3. Affronta i debiti costosi</h2><p>Prima di investire, considera interessi, durata e costo complessivo di rate e finanziamenti.</p><a class="button-link" href="simulatore-finanziamento.html">Calcola il costo di un finanziamento</a></section>
-        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#growth"></use></svg></figure><h2>4. Impara a far crescere i risparmi</h2><p>Quando obiettivi e cuscinetto sono chiari, valuta rischio, costi e orizzonte temporale. Scopri come funziona un PAC e quando potrebbe non essere adatto.</p><a class="button-link" href="pac-piano-accumulo.html">Leggi la guida al PAC</a><p><a href="rischio-e-diversificazione.html">Capisci rischio e diversificazione</a> · <a href="etf-all-world-pac/">Consulta la scheda ETF All World</a></p></section>
+        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#budget"></use></svg></figure><h2 id="quattro-passi">1. Capisci dove vanno i soldi</h2><p>Osserva un mese reale di movimenti e distingui necessità, desideri e obiettivi. La regola 50/30/20 è un riferimento, non un obbligo.</p><a class="button-link" href="budget-e-debiti-costosi.html">Organizza budget e debiti</a><label class="pdr-check"><input type="checkbox" data-pdr-step="0"><span>Segna il passo 1 come completato</span></label></section>
+        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#emergency"></use></svg></figure><h2>2. Metti al sicuro il cuscinetto</h2><p>Somma le spese essenziali mensili e costruisci una riserva accessibile per gli imprevisti, iniziando dall'obiettivo più vicino.</p><a class="button-link" href="fondo-emergenza.html">Costruisci il fondo</a><label class="pdr-check"><input type="checkbox" data-pdr-step="1"><span>Segna il passo 2 come completato</span></label></section>
+        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#loan"></use></svg></figure><h2>3. Affronta i debiti costosi</h2><p>Prima di investire, considera interessi, durata e costo complessivo di rate e finanziamenti.</p><a class="button-link" href="simulatore-finanziamento.html">Calcola il costo di un finanziamento</a><label class="pdr-check"><input type="checkbox" data-pdr-step="2"><span>Segna il passo 3 come completato</span></label></section>
+        <section class="page-card"><figure class="card-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#growth"></use></svg></figure><h2>4. Impara a far crescere i risparmi</h2><p>Quando obiettivi e cuscinetto sono chiari, valuta rischio, costi e orizzonte temporale. Scopri come funziona un PAC e quando potrebbe non essere adatto.</p><a class="button-link" href="pac-piano-accumulo.html">Leggi la guida al PAC</a><p><a href="rischio-e-diversificazione.html">Capisci rischio e diversificazione</a> · <a href="etf-all-world-pac/">Consulta la scheda ETF All World</a></p><label class="pdr-check"><input type="checkbox" data-pdr-step="3"><span>Segna il passo 4 come completato</span></label></section>
       </div>
 
-      <h2>Un esempio con numeri veri: Marco e i suoi 1.800 €</h2>
+      <h2 id="esempio-marco">Un esempio con numeri veri: Marco e i suoi 1.800 €</h2>
       <p>Marco guadagna 1.800 € netti al mese. Per un mese ha segnato tutte le spese, senza cambiare abitudini. Ecco cosa ha trovato.</p>
       <div class="table-scroll" role="region" aria-label="Spese mensili di Marco" tabindex="0"><table>
         <caption>Le spese mensili di Marco</caption>
@@ -200,6 +222,7 @@
       <p>Prima una piccola riserva di 1.000 €, poi i debiti costosi, poi il fondo completo. La riserva piccola evita di indebitarsi di nuovo al primo imprevisto.</p>
       <h3>Quando posso iniziare a investire?</h3>
       <p>Dopo la riserva e dopo aver affrontato i debiti costosi, quando hai chiaro l'orizzonte temporale e il rischio che puoi sostenere. Un PAC è un modo per iniziare con piccole cifre regolari. Se invece non vuoi rischiare il capitale, i <a href="buoni-fruttiferi-postali.html">buoni fruttiferi postali: rendimenti e scadenze</a> sono un'alternativa sicura per il risparmio a medio termine.</p>
+      <div class="answer"><strong>Prossimo allenamento:</strong><p>Il primo passo concreto è il fondo di emergenza: una piccola riserva ti protegge dagli imprevisti prima di tutto il resto.</p><p><a class="button-link" href="fondo-emergenza.html">Costruisci il fondo di emergenza</a></p></div>
     </article>
   </main>
   <footer class="arc-footer">
@@ -247,6 +270,52 @@
       menuToggle.setAttribute("aria-label", "Apri menu mobile");
     });
   });
+})();
+</script>
+
+
+<script>
+/* Checklist con memoria locale: le spunte restano salvate solo nel browser. */
+(function () {
+  var box = document.querySelector("[data-pdr-progress]");
+  if (!box) { return; }
+  var key = box.getAttribute("data-pdr-key");
+  var total = parseInt(box.getAttribute("data-pdr-total"), 10) || 0;
+  var inputs = Array.prototype.slice.call(document.querySelectorAll("input[data-pdr-step]"));
+  var text = box.querySelector("[data-pdr-text]");
+  var fill = box.querySelector("[data-pdr-fill]");
+  var bar = box.querySelector("[data-pdr-bar]");
+  var reset = box.querySelector("[data-pdr-reset]");
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) { return []; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(inputs.map(function (input, i) {
+        return input.checked ? i : -1;
+      }).filter(function (i) { return i !== -1; })));
+    } catch (e) {}
+  }
+  function render() {
+    var done = inputs.filter(function (input) { return input.checked; }).length;
+    text.textContent = done + " di " + total + " completati";
+    fill.style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+    bar.setAttribute("aria-valuenow", String(done));
+  }
+  var saved = load();
+  inputs.forEach(function (input, i) {
+    input.checked = saved.indexOf(i) !== -1;
+    input.addEventListener("change", function () { save(); render(); });
+  });
+  reset.addEventListener("click", function () {
+    inputs.forEach(function (input) { input.checked = false; });
+    try { localStorage.removeItem(key); } catch (e) {}
+    render();
+  });
+  render();
 })();
 </script>
 

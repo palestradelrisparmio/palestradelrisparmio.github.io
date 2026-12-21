@@ -14,6 +14,7 @@
   <meta name="description" content="Educazione finanziaria per principianti: guide per organizzare il budget, creare un fondo di emergenza e orientarsi tra risparmio e investimenti." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/" />
+  <link rel="alternate" type="application/rss+xml" title="Palestra del Risparmio — Aggiornamenti" href="/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
@@ -2101,6 +2102,19 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
 .arc-footer { padding-bottom: 150px; }
 @media (prefers-reduced-motion: reduce) { .glass-card { transition: none; } }
 </style>
+  <style>
+  /* Box "Hai già letto" (parte 5): discreto, stessa tavolozza del sito. */
+  .pdr-ultime-visite { margin: 28px 0 0; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(11, 28, 52, .9); }
+  .pdr-ultime-visite h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .pdr-ultime-visite ul { list-style: none; margin: 0 0 10px; padding: 0; }
+  .pdr-ultime-visite li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .10); }
+  .pdr-ultime-visite li:first-child { border-top: 0; }
+  .pdr-ultime-visite li a { color: #4ade80; }
+  .pdr-ultime-visite .pdr-ultime-visite-data { flex: 0 0 auto; color: #cbd5e1; font-size: .9rem; white-space: nowrap; }
+  .pdr-ultime-visite-cancella { padding: 0; border: 0; background: none; color: #cbd5e1; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+  .pdr-ultime-visite-cancella:hover { color: #fbbf24; }
+  .pdr-ultime-visite-nota { margin: 8px 0 0; color: #cbd5e1; font-size: .85rem; }
+  </style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -3008,6 +3022,12 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             </div>
           </div>
         </noscript>
+        <aside class="pdr-ultime-visite" id="ultimeVisite" hidden aria-label="Hai già letto">
+          <h2>Hai già letto</h2>
+          <ul id="ultimeVisiteLista"></ul>
+          <button type="button" class="pdr-ultime-visite-cancella" id="ultimeVisiteCancella">Cancella la cronologia</button>
+          <p class="pdr-ultime-visite-nota">Salvata solo in questo browser, nessun tracciamento.</p>
+        </aside>
       </div>
     </section>
 

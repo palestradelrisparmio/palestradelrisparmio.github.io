@@ -41,4 +41,25 @@
    sono elementi fixed che altrimenti si ripetono sulle pagine. */
 @media print {
   .privacy-banner, .privacy-manage { display: none !important; }
+  /* Cromatura di navigazione, controlli e feedback: in stampa non servono
+     e gli elementi fixed si ripeterebbero su ogni pagina. Regole condivise:
+     privacy.css e caricato da privacy.js su tutte le pagine, quindi coprono
+     anche le pagine senza un proprio blocco @media print (scheda-liquidita)
+     e quelle il cui blocco nasconde .site-header, classe che sulle pagine
+     attuali non esiste (l'header e .navbar). Solo stampa: nessun effetto
+     sulla visualizzazione a schermo. .related e .next-workout sono aiuti
+     alla navigazione, non contenuti editoriali. .arc-footer e il pie di
+     pagina degli articoli (brand, contatti, link utili, disclaimer): non
+     contiene contenuti editoriali, quindi in stampa si nasconde come gli
+     altri footer. I box .action NON si nascondono per intero: censimento
+     del 21 dic su tutte le pagine — 7 pagine li usano per "Cosa fare oggi
+     in 10 minuti" (esercizio con testo utile, senza link) e isee-da-soli
+     per un testo senza link; nasconderli toglierebbe contenuto editoriale.
+     Si nascondono solo i link dentro i box (.action a): cosi sparisce il
+     pulsante verde ("Inizia ora", "Prossimo allenamento") e resta il testo. */
+  .navbar, .mobile-menu, .crumbs-wrap, .reading-controls, .skip-link,
+  .site-footer, .article-footer, .arc-footer, .related,
+  .reading-progress, .floating-toggle,
+  .sim-status, .comp-feedback, .next-workout,
+  .action a { display: none !important; }
 }

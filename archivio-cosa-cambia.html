@@ -1439,6 +1439,15 @@
     .tbl-wrap th:first-child, .tbl-wrap td:first-child { text-align: left; }
     .tbl-wrap tr.tot td { color: var(--text); font-weight: 800; background: rgba(34,197,94,.08); }
     .tbl-wrap tbody tr:hover td { background: rgba(255,255,255,.05); }
+    .radar-title { max-width: 760px; margin: 0 auto 8px; font-size: 1.05rem; }
+    .radar-wrap { overflow-x: auto; max-width: 760px; margin: 0 auto 12px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .radar-wrap table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 560px; }
+    .radar-wrap th { text-align: left; padding: 11px 14px; background: rgba(255,255,255,.07); color: var(--gold); font-weight: 800; }
+    .radar-wrap td { text-align: left; padding: 9px 14px; border-top: 1px solid rgba(255,255,255,.07); color: var(--muted); vertical-align: top; line-height: 1.5; }
+    .radar-wrap td:first-child { color: var(--text); font-weight: 700; }
+    .radar-wrap tbody tr:hover td { background: rgba(255,255,255,.05); }
+    .radar-hint { display: none; max-width: 760px; margin: 0 auto 12px; text-align: right; color: var(--gold); font-size: .8rem; font-weight: 800; }
+    @media (max-width: 600px) { .radar-hint { display: block; } }
 
     .key-nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 14px 0; }
     .key-nums div { background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; font-size: .78rem; color: var(--muted); }
@@ -1688,6 +1697,18 @@
           <h2 class="section-title">Edizione di dicembre 2026</h2>
           <p class="section-desc">Cinque scadenze e cambiamenti datati, con il significato pratico per chi ha un mutuo, un PAC o un fondo di emergenza. Aggiornata ogni mese: la prossima edizione a gennaio 2027.</p>
         </div>
+        <h3 class="radar-title">Prossime finestre</h3>
+        <div class="radar-wrap" role="region" aria-label="Prossime finestre: scadenze e cambiamenti da tenere d'occhio" tabindex="0"><table>
+          <thead><tr><th scope="col">Cosa cambia</th><th scope="col">Chi riguarda</th><th scope="col">Finestra utile</th><th scope="col">Ultimo controllo</th></tr></thead>
+          <tbody>
+            <tr><td>Premium 4 anni chiude</td><td>Chi ha nuova liquidità e vuole il 4,00% lordo</td><td>Fino al 29 dic 2026</td><td>20 dic 2026</td></tr>
+            <tr><td>Tasso BCE depositi al 2,75%</td><td>Chi ha conto deposito o conti</td><td>Dal 23 dic 2026</td><td>20 dic 2026</td></tr>
+            <tr><td>Manovra 2027, voto Camera 22 dic e Senato entro 31 dic (Consap under 36, Quota 64, Fondo nuovi nati: proposte)</td><td>Under 36, futuri pensionati, neo-genitori</td><td>22–31 dic 2026</td><td>20 dic 2026</td></tr>
+            <tr><td>Medie ABI di novembre in arrivo</td><td>Chi confronta depositi</td><td>~21 dic 2026</td><td>20 dic 2026</td></tr>
+            <tr><td>Modello 730/2027 ufficiale</td><td>Chi fa il 730</td><td>Primavera 2027</td><td>20 dic 2026</td></tr>
+          </tbody>
+        </table></div>
+        <p class="radar-hint" aria-hidden="true">Scorri &rarr;</p>
         <div class="faq-list" id="edizioneList"></div>
         <div class="faq-list" id="archivioList">
           <article class="glass-card" style="padding:20px 22px">
@@ -1772,9 +1793,14 @@
     var edizioneList = document.getElementById("edizioneList");
     if (edizioneList) {
       var eHtml = "";
+      // Ancore stabili per le 5 voci dell'edizione (ordine = EDIZIONE):
+      // i badge delle guide volatili e la tabella "Prossime finestre"
+      // puntano qui. EDIZIONE resta byte-identico a home-widgets.js.
+      var ANCORE_EDIZIONE = ["voce-premium", "voce-bce", "voce-manovra", "voce-abi", "voce-730"];
       for (var ei = 0; ei < EDIZIONE.length; ei++) {
         var ed = EDIZIONE[ei];
-        eHtml += '<article class="glass-card" style="padding:20px 22px">'
+        var ancora = ANCORE_EDIZIONE[ei] ? ' id="' + ANCORE_EDIZIONE[ei] + '"' : "";
+        eHtml += '<article' + ancora + ' class="glass-card" style="padding:20px 22px;scroll-margin-top:86px">'
           + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(formatItalianDate(ed.date)) + '</time></p>'
           + '<h3 style="font-size:1.2rem;margin-bottom:10px">' + escapeHtml(ed.title) + '</h3>'
           + '<p style="color:var(--muted);line-height:1.6">' + escapeHtml(ed.body) + '</p>'
@@ -1818,5 +1844,6 @@
     }).catch(function () { /* resta la voce statica del 11 dicembre */ });
   })();
   </script>
+  <script defer src="accessibilita.js"></script>
 </body>
 </html>

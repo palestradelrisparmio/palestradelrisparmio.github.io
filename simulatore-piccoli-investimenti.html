@@ -316,7 +316,7 @@
           <strong>Dopo le tasse: 33.164,29 € netti.</strong> I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati con un'imposta sostitutiva del 26% al momento del rimborso o della vendita: su 12.384,17 € di crescita l'imposta è di 3.219,88 €. L'imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto non sono inclusi in questa simulazione.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia risultato</button>
+          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
           <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
@@ -500,12 +500,13 @@
         aggiornaPreset(s.rendPct);
       }
       function testoRisultato() {
+        /* Riepilogo letto dal DOM: valore, versato/crescita e netto dopo le
+           tasse sono quelli già calcolati e mostrati dalla pagina. */
         var s = leggi();
-        var finale = capitale(s.iniziale, s.versamento, s.rend, s.anni);
-        var versatoTotale = s.iniziale + s.versamento * s.anni * 12;
-        var crescita = finale - versatoTotale;
-        var netto = finale - (crescita > 0 ? crescita * ALIQUOTA : 0);
-        return 'Simulatore di piccoli investimenti \u2014 Palestra del Risparmio: ' + fmtEuro(s.versamento) + ' al mese' + (s.iniziale > 0 ? ' pi\u00F9 ' + fmtEuro(s.iniziale) + ' iniziali' : '') + ', al ' + fmtPct(s.rendPct) + ' annuo, dopo ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ' diventano ' + fmtEuro(finale) + ' lordi (' + fmtEuro(versatoTotale) + ' versati, crescita di ' + fmtEuro(crescita) + ', ' + fmtEuro(netto) + ' netti dopo il 26%). Scenario ipotetico, non una previsione. https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html';
+        var valore = risultatoValore.textContent.replace(/\s+/g, ' ').trim();
+        var sub = risultatoSub.textContent.replace(/\s+/g, ' ').trim();
+        var netto = confrontoTasse.querySelector('strong').textContent.replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+        return 'Piccoli investimenti \u2014 Palestra del Risparmio: ' + fmtEuro(s.versamento) + ' al mese' + (s.iniziale > 0 ? ' pi\u00F9 ' + fmtEuro(s.iniziale) + ' iniziali' : '') + ', al ' + fmtPct(s.rendPct) + ' annuo, dopo ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ': ' + valore + ' lordi (' + sub + '); ' + netto + '. Scenario ipotetico, non una previsione. https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html';
       }
       inizialeEl.addEventListener('input', aggiorna);
       versamentoEl.addEventListener('input', aggiorna);
@@ -520,11 +521,22 @@
       });
       $('sim-copia').addEventListener('click', function () {
         var testo = testoRisultato();
-        function ok() { statusEl.textContent = 'Risultato copiato negli appunti.'; }
+        function ok() { statusEl.textContent = 'Riepilogo copiato negli appunti.'; }
         function ko() { statusEl.textContent = 'Copia non riuscita: seleziona il testo del risultato e copialo manualmente.'; }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = testo;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { ko(); }
+          document.body.removeChild(ta);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(testo).then(ok, ko);
-        } else { ko(); }
+          navigator.clipboard.writeText(testo).then(ok, fallback);
+        } else { fallback(); }
       });
       $('sim-condividi').addEventListener('click', function () {
         var dati = { title: 'Simulatore di piccoli investimenti', text: testoRisultato(), url: 'https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html' };
