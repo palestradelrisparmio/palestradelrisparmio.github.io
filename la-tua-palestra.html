@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>La tua palestra: 5 livelli, quiz e medaglie per allenare i risparmi</title>
+  <meta name="description" content="La tua palestra: 5 livelli con quiz e medaglie su budget, risparmio, previdenza e investimenti. Progressi salvati nel browser, senza registrazione." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/la-tua-palestra.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="La tua palestra: 5 livelli, quiz e medaglie per allenare i risparmi" />
+  <meta property="og:description" content="La tua palestra: 5 livelli con quiz e medaglie su budget, risparmio, previdenza e investimenti. Progressi salvati nel browser, senza registrazione." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La tua palestra: 5 livelli, quiz e medaglie per allenare i risparmi" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/la-tua-palestra.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "La tua palestra: 5 livelli, quiz e medaglie per allenare i risparmi",
+        "description": "La tua palestra: 5 livelli con quiz e medaglie su budget, risparmio, previdenza e investimenti. Progressi salvati nel browser, senza registrazione.",
+        "inLanguage": "it-IT",
+        "url": "https://palestradelrisparmio.github.io/la-tua-palestra.html",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "author": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio",
+          "url": "https://palestradelrisparmio.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://palestradelrisparmio.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "La tua palestra", "item": "https://palestradelrisparmio.github.io/la-tua-palestra.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .progress-box {
+      margin: 18px 0 24px; padding: 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,.04);
+    }
+    .progress-box p { margin: 0 0 10px; font-weight: 800; color: #fff; }
+    .progress-track { height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width .3s ease; }
+    .progress-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .tool-buttons button {
+      padding: 11px 18px; border-radius: 999px; border: 1px solid #4ADE80;
+      background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer;
+    }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:hover { opacity: .9; }
+    .tool-buttons button:disabled { opacity: .45; cursor: not-allowed; }
+    .tool-buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .tool-feedback { min-height: 1.4em; margin: 0 0 8px; color: #4ADE80; font-weight: 700; }
+
+    /* Medaglie */
+    .medaglie-box { margin: 0 0 24px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); }
+    .medaglie-box h2 { margin-top: 0; }
+    .medaglie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .medaglia { padding: 14px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
+    .medaglia .medaglia-emoji { display: block; font-size: 2rem; line-height: 1.2; }
+    .medaglia .medaglia-nome { display: block; margin-top: 6px; font-weight: 800; color: #fff; font-size: .95rem; }
+    .medaglia .medaglia-stato { display: block; margin-top: 4px; font-size: .85rem; color: var(--muted); }
+    .medaglia.ottenuta { border-color: #4ADE80; background: rgba(74,222,128,.08); }
+    .medaglia.ottenuta .medaglia-stato { color: #4ADE80; font-weight: 700; }
+    .medaglia.bloccata { opacity: .55; }
+    .medaglia.bloccata .medaglia-emoji { filter: grayscale(1); }
+
+    /* Livelli */
+    .livello { margin: 0 0 28px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.03); }
+    .livello-testa { display: flex; gap: 14px; align-items: flex-start; }
+    .livello-numero {
+      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+      background: #4ADE80; color: #020c24; font-weight: 900; font-size: 1.3rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .livello-testa h3 { margin: 0 0 4px; }
+    .livello-testa p { margin: 0; color: var(--muted); }
+    .livello-medaglia { margin-left: auto; font-size: 2rem; line-height: 1; filter: grayscale(1); opacity: .4; }
+    .livello.completato .livello-medaglia { filter: none; opacity: 1; }
+    .livello-stato { margin: 12px 0 0; font-weight: 700; color: #fff; }
+    .livello.bloccato { opacity: .75; }
+    .livello.bloccato .livello-numero { background: rgba(255,255,255,.15); color: var(--muted); }
+    .livello.completato { border-color: #4ADE80; }
+    .livello-link { margin: 12px 0 0; }
+    .livello-link a { display: inline-block; margin: 0 12px 8px 0; }
+
+    /* Quiz */
+    .quiz { margin-top: 16px; }
+    .quiz-domanda { margin: 0 0 16px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.03); }
+    .quiz-domanda legend { font-weight: 800; color: #fff; padding: 0 6px; line-height: 1.45; }
+    .quiz-opzione {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 12px; margin: 8px 0 0; border: 1px solid var(--border);
+      border-radius: 10px; cursor: pointer; line-height: 1.45;
+    }
+    .quiz-opzione:hover { border-color: #4ADE80; }
+    .quiz-opzione input { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; accent-color: #4ADE80; cursor: pointer; }
+    .quiz-opzione.giusta { border-color: #4ADE80; background: rgba(74,222,128,.10); }
+    .quiz-opzione.giusta::after { content: "✓ giusta"; margin-left: auto; font-weight: 800; color: #4ADE80; white-space: nowrap; }
+    .quiz-opzione.sbagliata { border-color: #F87171; background: rgba(248,113,113,.08); }
+    .quiz-opzione.sbagliata::after { content: "✗ sbagliata"; margin-left: auto; font-weight: 800; color: #F87171; white-space: nowrap; }
+    .quiz-domanda.risposta .quiz-opzione { cursor: default; }
+    .quiz-spiegazione { margin: 10px 0 0; font-size: .92rem; color: var(--muted); line-height: 1.55; }
+    .quiz-spiegazione strong { color: #4ADE80; }
+    .quiz-esito { min-height: 1.4em; margin: 0 0 8px; font-weight: 800; color: #fff; }
+    .quiz-esito.passato { color: #4ADE80; }
+    .quiz-esito.bocciato { color: #F87171; }
+    .quiz-actions { margin: 8px 0 0; }
+
+    /* Esercizio della settimana */
+    .challenge-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid #4ADE80; border-radius: 14px; background: rgba(74,222,128,.07); }
+    .challenge-box h3 { margin: 0 0 6px; }
+    .challenge-box p { margin: 0 0 10px; }
+    .challenge-box label.esercizio-fatto { display: flex; gap: 10px; align-items: center; font-weight: 800; color: #fff; cursor: pointer; }
+    .challenge-box label.esercizio-fatto input { width: 22px; height: 22px; accent-color: #4ADE80; cursor: pointer; }
+    .esercizio-feedback { margin: 10px 0 0; color: #4ADE80; font-weight: 700; }
+    .archivio-settimane { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: .95rem; }
+    .archivio-settimane th, .archivio-settimane td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.10); text-align: left; }
+    .archivio-settimane th { color: #fff; }
+
+    @media (max-width: 640px) {
+      .medaglie-grid { grid-template-columns: repeat(2, 1fr); }
+      .quiz-opzione.giusta::after, .quiz-opzione.sbagliata::after { font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .reading-controls, .site-header, header.navbar, .privacy-banner, .privacy-manage,
+      .tool-buttons, .quiz-actions, .tool-feedback,
+      .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
+      .lead, .progress-note { display: none !important; }
+      main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      h1, h2, h3, p, .livello-stato, .quiz-domanda legend, .medaglia .medaglia-nome,
+      .quiz-esito, .challenge-box label.esercizio-fatto { color: #000 !important; }
+      .livello, .medaglia, .quiz-domanda, .quiz-opzione, .medaglie-box, .challenge-box, .progress-box {
+        border: 1px solid #999 !important; background: #fff !important; break-inside: avoid;
+      }
+      .quiz-opzione.giusta, .quiz-opzione.sbagliata { background: #fff !important; }
+      .quiz-opzione.giusta::after { content: "✓ giusta"; color: #000 !important; }
+      .quiz-opzione.sbagliata::after { content: "✗ sbagliata"; color: #000 !important; }
+      .livello-numero { background: #eee !important; color: #000 !important; }
+      .progress-track { border: 1px solid #999; background: #eee; }
+      .progress-fill { background: #000; }
+      .challenge-box { border: 1px solid #999 !important; background: #fff !important; }
+      .archivio-settimane th, .archivio-settimane td { border-bottom: 1px solid #999 !important; }
+      .print-summary { display: block; margin-top: 16px; font-size: .9rem; }
+      .print-summary p { margin: 4px 0; }
+    }
+    .print-summary { display: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Dove vanno i miei progressi? Serve registrarsi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No: i progressi restano salvati solo in questo browser, con la memoria locale. Non serve registrarsi, non c'è un account e niente viene inviato a nessuno. Se cambi browser o cancelli i dati di navigazione, la palestra riparte da zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso rifare un quiz dopo averlo superato?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì, quante volte vuoi: la medaglia resta tua e il livello successivo resta sbloccato. Rifare un quiz serve a ripassare, non a perdere nulla."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le medaglie valgono qualcosa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non c'è nessuna classifica: la gara è con se stessi."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">La tua palestra</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>La tua palestra</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#tools"></use></svg></figure>
+      <p class="lead">Cinque livelli, un quiz per livello e una medaglia per ogni traguardo: allena i risparmi un passo alla volta, con le cifre delle guide del sito. I progressi restano salvati solo in questo browser, senza registrazione.</p>
+      <p class="meta-date">Pubblicato il 22 dicembre 2026 &middot; Aggiornato il 22 dicembre 2026</p>
+      <div class="answer"><strong>In breve</strong><p>Il livello 1 è aperto da subito; ogni livello sblocca il successivo. Ogni quiz ha 3 domande e si passa con almeno 2 risposte giuste. I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. Non c'è nessuna classifica: la gara è con se stessi.</p></div>
+
+      <div class="progress-box" role="status" aria-live="polite">
+        <p id="progressText">0 di 5 livelli completati · 0%</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progressText" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-note" id="progressNote">Inizia dal livello 1: Primi passi.</p>
+      </div>
+
+      <section class="medaglie-box" aria-labelledby="medaglie-title">
+        <h2 id="medaglie-title">Le tue medaglie</h2>
+        <ul class="medaglie-grid" id="medaglieGrid">
+          <li class="medaglia bloccata" data-medaglia-livello="1"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Fondamenta</span><span class="medaglia-stato">Completa il livello 1</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="2"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Risparmiatore</span><span class="medaglia-stato">Completa il livello 2</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="3"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Previdente</span><span class="medaglia-stato">Completa il livello 3</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="4"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Investitore paziente</span><span class="medaglia-stato">Completa il livello 4</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="5"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Autonomo</span><span class="medaglia-stato">Completa il livello 5</span></li>
+          <li class="medaglia bloccata" data-medaglia-serie="1"><span class="medaglia-emoji" aria-hidden="true">🔥</span><span class="medaglia-nome">Serie di 3 mesi</span><span class="medaglia-stato" id="serieStato">Completa il check-up mensile per 3 mesi consecutivi</span></li>
+        </ul>
+        <p class="progress-note" id="serieDettaglio"></p>
+      </section>
+
+      <h2>I 5 livelli</h2>
+      <p>Ogni livello si sblocca completando quello precedente. Rispondi a tutte e 3 le domande: la risposta giusta o sbagliata si vede subito, con la spiegazione e il link alla guida da cui viene il dato. Per passare servono almeno 2 risposte giuste su 3; se non passi, puoi riprovare quante volte vuoi.</p>
+
+    <section class="livello" id="livello-1" data-livello="1">
+      <div class="livello-testa">
+        <span class="livello-numero" aria-hidden="true">1</span>
+        <div>
+          <h3>Livello 1 — Primi passi</h3>
+          <p>Budget e fondo di emergenza: le fondamenta di tutto.</p>
+        </div>
+        <span class="livello-medaglia" data-medaglia="1" aria-hidden="true">🏅</span>
+      </div>
+      <p class="livello-stato" role="status"></p>
+      <nav class="related livello-link" aria-label="Guide del livello 1">
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="checklist-fondo-emergenza.html">Checklist fondo di emergenza</a>
+        <a href="simulatore-potere-acquisto.html">Simulatore potere d'acquisto</a>
+      </nav>
+      <div class="quiz" data-quiz="1">
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>1. Che cos'è il fondo di emergenza?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q1" value="0" /><span>Una riserva per gli imprevisti, separata dal conto delle spese quotidiane</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q1" value="1" /><span>I soldi da investire in azioni</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q1" value="2" /><span>Il conto dove arriva lo stipendio</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q1" value="3" /><span>Un prestito da usare quando serve</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="1">
+          <legend>2. Quanto deve essere il fondo di emergenza?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q2" value="0" /><span>1 mese di spese essenziali</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q2" value="1" /><span>Da 3 a 6 mesi di spese essenziali</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q2" value="2" /><span>Un anno di stipendio netto</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q2" value="3" /><span>500 € per tutti, in ogni situazione</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>3. Cosa dice la regola 50/30/20?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q3" value="0" /><span>50% necessità, 30% desideri, 20% risparmio</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q3" value="1" /><span>50% risparmio, 30% necessità, 20% desideri</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q3" value="2" /><span>20% necessità, 30% desideri, 50% risparmio</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-1-q3" value="3" /><span>È una regola fiscale obbligatoria per tutti</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <div class="quiz-actions tool-buttons">
+          <button type="button" class="quiz-verifica" disabled>Verifica le risposte</button>
+          <button type="button" class="quiz-riprova secondary" hidden>Riprova</button>
+          <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
+        </div>
+        <p class="quiz-esito" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="livello" id="livello-2" data-livello="2">
+      <div class="livello-testa">
+        <span class="livello-numero" aria-hidden="true">2</span>
+        <div>
+          <h3>Livello 2 — Risparmio automatico</h3>
+          <p>Conto deposito, buoni fruttiferi e il confronto tra i due.</p>
+        </div>
+        <span class="livello-medaglia" data-medaglia="2" aria-hidden="true">🏅</span>
+      </div>
+      <p class="livello-stato" role="status"></p>
+      <nav class="related livello-link" aria-label="Guide del livello 2">
+        <a href="conto-deposito-2027.html">Conto deposito 2027</a>
+        <a href="buoni-fruttiferi-postali.html">Buoni fruttiferi postali</a>
+        <a href="confronto-bfp-conto-deposito.html">Confronto BFP / conto deposito</a>
+      </nav>
+      <div class="quiz" data-quiz="2">
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>1. Quanto copre il Fondo interbancario di tutela dei depositi (FITD)?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q1" value="0" /><span>100.000 € per depositante e per banca</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q1" value="1" /><span>50.000 € per depositante e per banca</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q1" value="2" /><span>Tutto il deposito, senza limiti</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q1" value="3" /><span>Solo i conti correnti, non i vincolati</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="1">
+          <legend>2. Come sono tassati gli interessi di un conto deposito rispetto ai buoni fruttiferi postali?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q2" value="0" /><span>Entrambi al 26%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q2" value="1" /><span>Depositi 26% (+ bollo 0,20%), buoni 12,5%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q2" value="2" /><span>Depositi 12,5%, buoni 26%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q2" value="3" /><span>Entrambi esenti da tasse</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>3. Cosa succede al Buono fruttifero postale Premium 4 anni dopo il 29 dicembre 2026?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q3" value="0" /><span>Non è più sottoscrivibile</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q3" value="1" /><span>Il tasso sale al 5%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q3" value="2" /><span>Si può sottoscrivere solo online</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-2-q3" value="3" /><span>Niente: resta sottoscrivibile come prima</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <div class="quiz-actions tool-buttons">
+          <button type="button" class="quiz-verifica" disabled>Verifica le risposte</button>
+          <button type="button" class="quiz-riprova secondary" hidden>Riprova</button>
+          <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
+        </div>
+        <p class="quiz-esito" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="livello" id="livello-3" data-livello="3">
+      <div class="livello-testa">
+        <span class="livello-numero" aria-hidden="true">3</span>
+        <div>
+          <h3>Livello 3 — Protezione e previdenza</h3>
+          <p>Fondo pensione, ISEE e 730: le tutele che contano.</p>
+        </div>
+        <span class="livello-medaglia" data-medaglia="3" aria-hidden="true">🏅</span>
+      </div>
+      <p class="livello-stato" role="status"></p>
+      <nav class="related livello-link" aria-label="Guide del livello 3">
+        <a href="fondo-pensione-2027.html">Fondo pensione 2027</a>
+        <a href="isee-da-soli.html">Come fare l'ISEE da soli</a>
+        <a href="modello-730-2027.html">Modello 730 2027</a>
+      </nav>
+      <div class="quiz" data-quiz="3">
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>1. Quanto si può dedurre ogni anno per i versamenti al fondo pensione?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q1" value="0" /><span>Fino a 5.300 € all'anno</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q1" value="1" /><span>Fino a 1.000 € all'anno</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q1" value="2" /><span>Il 19% di quanto versato</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q1" value="3" /><span>Niente: i versamenti non sono deducibili</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>2. Dal 1° luglio 2026 cosa succede ai lavoratori dipendenti privati di prima assunzione?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q2" value="0" /><span>Sono iscritti automaticamente al fondo del contratto collettivo</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q2" value="1" /><span>Il TFR resta sempre in azienda</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q2" value="2" /><span>Devono scegliere un fondo entro 7 giorni</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q2" value="3" /><span>Non cambia niente</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>3. Dal 2026 la seconda aliquota IRPEF è…</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q3" value="0" /><span>33%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q3" value="1" /><span>35%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q3" value="2" /><span>23%</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-3-q3" value="3" /><span>43%</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <div class="quiz-actions tool-buttons">
+          <button type="button" class="quiz-verifica" disabled>Verifica le risposte</button>
+          <button type="button" class="quiz-riprova secondary" hidden>Riprova</button>
+          <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
+        </div>
+        <p class="quiz-esito" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="livello" id="livello-4" data-livello="4">
+      <div class="livello-testa">
+        <span class="livello-numero" aria-hidden="true">4</span>
+        <div>
+          <h3>Livello 4 — Investire con metodo</h3>
+          <p>Screening, diversificazione e orizzonte lungo.</p>
+        </div>
+        <span class="livello-medaglia" data-medaglia="4" aria-hidden="true">🏅</span>
+      </div>
+      <p class="livello-stato" role="status"></p>
+      <nav class="related livello-link" aria-label="Guide del livello 4">
+        <a href="livello-avanzato.html">Livello avanzato</a>
+        <a href="rischio-e-diversificazione.html">Rischio e diversificazione</a>
+        <a href="simulatore-piccoli-investimenti.html">Simulatore di piccoli investimenti</a>
+      </nav>
+      <div class="quiz" data-quiz="4">
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>1. Cosa significa che la volatilità è «il prezzo del biglietto»?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q1" value="0" /><span>I ribassi temporanei, anche marcati, fanno parte del percorso</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q1" value="1" /><span>Investire costa sempre una commissione fissa</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q1" value="2" /><span>Chi vende in perdita paga una penale</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q1" value="3" /><span>I rendimenti sono garantiti se si aspetta abbastanza</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>2. Cosa NON fa la diversificazione?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q2" value="0" /><span>Non impedisce a un intero mercato di scendere</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q2" value="1" /><span>Non riduce il rischio di una singola azienda</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q2" value="2" /><span>Non richiede di seguire i propri investimenti</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q2" value="3" /><span>Non cambia i costi di gestione</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>3. 100 € al mese per 20 anni al 4% annuo effettivo diventano…</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q3" value="0" /><span>36.384 € lordi (24.000 € versati)</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q3" value="1" /><span>24.000 €, esattamente quanto versato</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q3" value="2" /><span>50.000 € netti garantiti</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-4-q3" value="3" /><span>33.164 € lordi</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <div class="quiz-actions tool-buttons">
+          <button type="button" class="quiz-verifica" disabled>Verifica le risposte</button>
+          <button type="button" class="quiz-riprova secondary" hidden>Riprova</button>
+          <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
+        </div>
+        <p class="quiz-esito" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="livello" id="livello-5" data-livello="5">
+      <div class="livello-testa">
+        <span class="livello-numero" aria-hidden="true">5</span>
+        <div>
+          <h3>Livello 5 — Autonomia</h3>
+          <p>Check-up mensile e controllo periodico: la palestra non chiude mai.</p>
+        </div>
+        <span class="livello-medaglia" data-medaglia="5" aria-hidden="true">🏅</span>
+      </div>
+      <p class="livello-stato" role="status"></p>
+      <nav class="related livello-link" aria-label="Guide del livello 5">
+        <a href="checkup-mensile.html">Check-up mensile</a>
+        <a href="piramide.html">La piramide del risparmio</a>
+        <a href="archivio-cosa-cambia.html">Cosa cambia per te</a>
+      </nav>
+      <div class="quiz" data-quiz="5">
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>1. Quanto dura il check-up mensile?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q1" value="0" /><span>15 minuti</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q1" value="1" /><span>2 ore</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q1" value="2" /><span>Un'intera giornata</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q1" value="3" /><span>5 minuti</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>2. Se hai usato il fondo di emergenza, cosa devi fare?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q2" value="0" /><span>Pianificare come ricostituirlo</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q2" value="1" /><span>Chiudere il conto dedicato</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q2" value="2" /><span>Investire quello che resta</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q2" value="3" /><span>Niente: si ricostituisce da solo</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <fieldset class="quiz-domanda" data-correct="0">
+          <legend>3. A cosa serve la rubrica «Cosa cambia per te»?</legend>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q3" value="0" /><span>A tradurre le notizie economiche in pratica, giorno per giorno</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q3" value="1" /><span>A prevedere l'andamento dei mercati</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q3" value="2" /><span>A segnalare le migliori offerte bancarie</span></label>
+          <label class="quiz-opzione"><input type="radio" name="quiz-5-q3" value="3" /><span>A pubblicare le notizie Istat così come sono</span></label>
+          <p class="quiz-spiegazione" hidden></p>
+        </fieldset>
+        <div class="quiz-actions tool-buttons">
+          <button type="button" class="quiz-verifica" disabled>Verifica le risposte</button>
+          <button type="button" class="quiz-riprova secondary" hidden>Riprova</button>
+          <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
+        </div>
+        <p class="quiz-esito" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+      <div class="print-summary" id="printSummary" aria-hidden="true">
+        <p><strong>Riepilogo — La tua palestra</strong></p>
+        <p id="printSummaryText"></p>
+      </div>
+
+      <h2>Esercizio della settimana</h2>
+      <div class="challenge-box" id="esercizioBox">
+        <h3 id="esercizioTitolo"></h3>
+        <p id="esercizioTesto"></p>
+        <label class="esercizio-fatto"><input type="checkbox" id="esercizioFatto" /> <span>Fatto</span></label>
+        <p class="esercizio-feedback" id="esercizioFeedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <h3>Archivio delle settimane passate</h3>
+      <table class="archivio-settimane" id="archivioSettimane">
+        <thead><tr><th>Settimana</th><th>Esercizio</th><th>Stato</th></tr></thead>
+        <tbody id="archivioSettimaneBody"></tbody>
+      </table>
+
+      <div class="caution"><strong>Nota onesta:</strong><p>i quiz di questa pagina sono esercizi educativi con le cifre delle guide del sito: non sono previsioni e non sono consigli d'acquisto o di investimento. Le cifre possono cambiare nel tempo: la guida collegata in ogni spiegazione è la fonte da controllare. Gli investimenti possono perdere valore e non garantiscono rendimenti.</p></div>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Domande frequenti</h2>
+        <h3>Dove vanno i miei progressi? Serve registrarsi?</h3>
+        <p>No: i progressi restano salvati solo in questo browser, con la memoria locale. Non serve registrarsi, non c'è un account e niente viene inviato a nessuno. Se cambi browser o cancelli i dati di navigazione, la palestra riparte da zero.</p>
+        <h3>Posso rifare un quiz dopo averlo superato?</h3>
+        <p>Sì, quante volte vuoi: la medaglia resta tua e il livello successivo resta sbloccato. Rifare un quiz serve a ripassare, non a perdere nulla.</p>
+        <h3>Le medaglie valgono qualcosa?</h3>
+        <p>No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non c'è nessuna classifica: la gara è con se stessi.</p>
+      </section>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che ti alleni con i quiz, fai il punto del mese: 15 minuti per controllare entrate, spese, fondo di emergenza e obiettivo.</p><p><a class="button-link" href="checkup-mensile.html">Fai il check-up mensile →</a></p></div>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="checkup-mensile.html">Check-up mensile</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. I quiz usano le cifre delle guide del sito e non sono previsioni; i progressi e le medaglie sono salvati solo in questo browser. Gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: guide e strumenti di Palestra del Risparmio (percorso da zero, conto deposito, buoni fruttiferi, fondo pensione, 730, livello avanzato, check-up mensile).</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    /* ESERCIZI DELLA SETTIMANA: per cambiare settimana basta aggiungere una
+       voce in cima all'elenco (la prima è quella corrente). Campi: id
+       (lunedì della settimana, AAAA-MM-GG), settimana (etichetta),
+       titolo, testo. */
+    var ESERCIZI = [
+      { id: "2026-12-22", settimana: "22–28 dicembre 2026",
+        titolo: "Controlla un abbonamento che non usi: quanto ti costa in un anno?",
+        testo: "Apri l'elenco degli abbonamenti (streaming, palestra, app, riviste) e trova quello che non usi da almeno un mese. Moltiplica il costo mensile per 12: è quello che ti costa in un anno. Se non ti serve, disdillo e metti da parte la cifra." }
+    ];
+    /* Spiegazioni e link dei quiz, per livello e per domanda (stesso ordine dell'HTML). */
+    var QUIZ_DATA = {"1": [{"spiegazione": "La riserva deve restare accessibile e a bassa volatilità, separata dal conto delle spese quotidiane: se perde valore o non è disponibile quando serve, non è più una riserva.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "Da 3 a 6 mesi di spese essenziali; prima tappa: 1.000 €. Con 1.200 € di spese essenziali l'obiettivo è 3.600–7.200 €.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "È un riferimento, non un obbligo: se l'affitto pesa, le percentuali cambiano. Conta la direzione, non il numero esatto.", "link": "percorso-da-zero.html", "linkTesto": "Percorso da zero"}], "2": [{"spiegazione": "La garanzia copre fino a 100.000 € per depositante e per banca; oltre quella cifra la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca).", "link": "conto-deposito-2027.html", "linkTesto": "Conto deposito 2027"}, {"spiegazione": "Sugli interessi del conto deposito si paga il 26% e l'imposta di bollo dello 0,20% annuo; sui buoni fruttiferi la tassazione è del 12,5%, come sui titoli di Stato.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}, {"spiegazione": "Il Premium si può sottoscrivere solo fino al 29 dicembre 2026 e solo con nuova liquidità; dopo quella data non è più sottoscrivibile. Restano le altre serie di buoni.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}], "3": [{"spiegazione": "I versamenti al fondo pensione sono deducibili fino a 5.300 € all'anno, escluso il TFR.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 1° luglio 2026 i neoassunti di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo; se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 2026 il secondo scaglione IRPEF è al 33% (prima era al 35%). Il modello ufficiale 730/2027 arriva in primavera.", "link": "modello-730-2027.html", "linkTesto": "Modello 730 2027"}], "4": [{"spiegazione": "La volatilità è il prezzo del biglietto per esporsi a rendimenti incerti: i ribassi temporanei, anche marcati, fanno parte del percorso, e il recupero non è garantito.", "link": "rischio-e-diversificazione.html", "linkTesto": "Rischio e diversificazione"}, {"spiegazione": "La guida lo dice chiaro: la diversificazione, anche nella parte centrale, non impedisce a un intero mercato di scendere.", "link": "livello-avanzato.html", "linkTesto": "Livello avanzato"}, {"spiegazione": "Con 100 € al mese per 20 anni al 4% si arriva a 36.384 € lordi; dopo la tassa del 26% sul guadagno restano 33.164 €. È un esempio con un tasso ipotizzato, non una promessa: i rendimenti non sono garantiti.", "link": "simulatore-piccoli-investimenti.html", "linkTesto": "Simulatore di piccoli investimenti"}], "5": [{"spiegazione": "Il check-up mensile dura 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese.", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "Il passo 5 del check-up dice: «Se ho usato il fondo, ho pianificato come ricostituirlo».", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "«Cosa cambia per te» traduce le notizie Istat in pratica per chi ha un mutuo, un PAC o un fondo di emergenza, giorno per giorno.", "link": "archivio-cosa-cambia.html", "linkTesto": "Cosa cambia per te"}]};
+    var KEY = "pdr-palestra-v1";
+    var KEY_CHECKUP = "pdr-checkup-v1";
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+                "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+    /* --- Stato (localStorage, solo questo browser) --- */
+    var stato = { passati: [], esercizio: {} };
+    try {
+      var salvato = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (salvato && typeof salvato === "object") stato = salvato;
+    } catch (e) { /* dati corrotti: si riparte da zero */ }
+    if (!Array.isArray(stato.passati)) stato.passati = [];
+    if (!stato.esercizio || typeof stato.esercizio !== "object") stato.esercizio = {};
+    function salva() {
+      try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch (e) { /* memoria piena o bloccata: la pagina resta usabile */ }
+    }
+    function passato(n) { return stato.passati.indexOf(n) >= 0; }
+    function sbloccato(n) { return n === 1 || passato(n - 1); }
+
+    /* --- Elementi --- */
+    var progressText = document.getElementById("progressText");
+    var progressBar = document.getElementById("progressBar");
+    var progressFill = document.getElementById("progressFill");
+    var progressNote = document.getElementById("progressNote");
+    var printSummaryText = document.getElementById("printSummaryText");
+
+    /* --- Serie di 3 mesi (legge lo storico del check-up) ---
+       Lo storico del check-up (chiave pdr-checkup-v1) è un array di snapshot,
+       uno per mese salvato, con chiave "AAAA-MM" (es. "2026-12") ed etichetta
+       "mese anno". La serie è il numero di mesi consecutivi che termina con
+       l'ultimo mese salvato: servono 3 mesi di calendario consecutivi
+       (es. ottobre, novembre e dicembre 2026). Un mese saltato azzera la serie. */
+    function serieCheckup() {
+      var storico = [];
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY_CHECKUP) || "null");
+        if (c && Array.isArray(c.storico)) storico = c.storico;
+      } catch (e) { storico = []; }
+      var chiavi = storico.map(function (r) { return r.chiave; })
+        .filter(function (k) { return typeof k === "string" && /^\d{4}-\d{2}$/.test(k); })
+        .sort();
+      if (!chiavi.length) return { n: 0, mesi: [] };
+      function idx(k) {
+        var p = k.split("-");
+        return parseInt(p[0], 10) * 12 + (parseInt(p[1], 10) - 1);
+      }
+      function etichetta(k) {
+        var p = k.split("-");
+        return MESI[parseInt(p[1], 10) - 1] + " " + p[0];
+      }
+      var n = 1, mesi = [chiavi[chiavi.length - 1]];
+      for (var i = chiavi.length - 1; i > 0; i--) {
+        if (idx(chiavi[i]) - idx(chiavi[i - 1]) === 1) { n++; mesi.unshift(chiavi[i - 1]); }
+        else break;
+      }
+      return { n: n, mesi: mesi.map(etichetta) };
+    }
+
+    /* --- Riepilogo generale + medaglie --- */
+    function aggiornaGenerale() {
+      var fatti = stato.passati.length;
+      var pct = Math.round((fatti / 5) * 100);
+      progressText.textContent = fatti + " di 5 livelli completati · " + pct + "%";
+      progressBar.setAttribute("aria-valuenow", String(fatti));
+      progressFill.style.width = pct + "%";
+      if (fatti === 0) progressNote.textContent = "Inizia dal livello 1: Primi passi.";
+      else if (fatti === 5) progressNote.textContent = "Palestra completata: tutti i 5 livelli sono fatti. Torna ogni mese per il check-up.";
+      else progressNote.textContent = "Ottimo: mancano " + (5 - fatti) + " livelli.";
+      printSummaryText.textContent = "Completati " + fatti + " di 5 livelli (" + pct + "%).";
+      document.querySelectorAll("[data-medaglia-livello]").forEach(function (el) {
+        var n = parseInt(el.getAttribute("data-medaglia-livello"), 10);
+        var ok = passato(n);
+        el.classList.toggle("ottenuta", ok);
+        el.classList.toggle("bloccata", !ok);
+        el.querySelector(".medaglia-stato").textContent = ok ? "Ottenuta" : "Completa il livello " + n;
+      });
+      var serie = serieCheckup();
+      var serieEl = document.querySelector("[data-medaglia-serie]");
+      var serieStato = document.getElementById("serieStato");
+      var serieDettaglio = document.getElementById("serieDettaglio");
+      var serieOk = serie.n >= 3;
+      serieEl.classList.toggle("ottenuta", serieOk);
+      serieEl.classList.toggle("bloccata", !serieOk);
+      if (serie.n === 0) {
+        serieStato.textContent = "Completa il check-up mensile per 3 mesi consecutivi";
+        serieDettaglio.textContent = "Nessun mese salvato nel check-up mensile: salva il tuo primo mese per iniziare la serie.";
+      } else if (serieOk) {
+        serieStato.textContent = "Ottenuta";
+        serieDettaglio.textContent = "Serie di " + serie.n + " mesi consecutivi: " + serie.mesi.join(", ") + ".";
+      } else {
+        serieStato.textContent = "Serie attuale: " + serie.n + " di 3 mesi consecutivi";
+        serieDettaglio.textContent = "Mesi consecutivi finora: " + serie.mesi.join(", ") + ". Salva il check-up anche il prossimo mese per continuare la serie.";
+      }
+    }
+
+    /* --- Livelli e quiz --- */
+    function statoLivello(n) {
+      if (passato(n)) return "completato";
+      if (sbloccato(n)) return "aperto";
+      return "bloccato";
+    }
+    function aggiornaLivello(n) {
+      var sezione = document.getElementById("livello-" + n);
+      var statoTxt = sezione.querySelector(".livello-stato");
+      var st = statoLivello(n);
+      sezione.classList.toggle("completato", st === "completato");
+      sezione.classList.toggle("bloccato", st === "bloccato");
+      var quiz = sezione.querySelector(".quiz");
+      var inputs = quiz.querySelectorAll("input[type=radio]");
+      if (st === "completato") {
+        statoTxt.textContent = "✓ Livello completato — medaglia ottenuta.";
+        inputs.forEach(function (i) { i.disabled = false; });
+      } else if (st === "aperto") {
+        statoTxt.textContent = "Livello aperto: rispondi al quiz per ottenere la medaglia.";
+        inputs.forEach(function (i) { i.disabled = false; });
+      } else {
+        statoTxt.textContent = "🔒 Completa il livello " + (n - 1) + " per sbloccare questo livello.";
+        inputs.forEach(function (i) { i.disabled = true; });
+      }
+    }
+    function aggiornaLivelli() {
+      for (var n = 1; n <= 5; n++) aggiornaLivello(n);
+    }
+
+    function azzeraQuiz(n) {
+      var quiz = document.querySelector('.quiz[data-quiz="' + n + '"]');
+      quiz.querySelectorAll(".quiz-domanda").forEach(function (d) {
+        d.classList.remove("risposta");
+        d.querySelectorAll("input[type=radio]").forEach(function (i) {
+          i.checked = false;
+          i.disabled = false;
+          i.closest("label").classList.remove("giusta", "sbagliata");
+        });
+        var sp = d.querySelector(".quiz-spiegazione");
+        sp.hidden = true;
+        sp.textContent = "";
+      });
+      quiz.querySelector(".quiz-verifica").disabled = true;
+      quiz.querySelector(".quiz-verifica").hidden = false;
+      quiz.querySelector(".quiz-riprova").hidden = true;
+      quiz.querySelector(".quiz-rifai").hidden = true;
+      quiz.querySelector(".quiz-esito").textContent = "";
+      quiz.querySelector(".quiz-esito").className = "quiz-esito";
+    }
+
+    document.querySelectorAll(".quiz").forEach(function (quiz) {
+      var n = parseInt(quiz.getAttribute("data-quiz"), 10);
+      var btnVerifica = quiz.querySelector(".quiz-verifica");
+      var btnRiprova = quiz.querySelector(".quiz-riprova");
+      var btnRifai = quiz.querySelector(".quiz-rifai");
+      var esito = quiz.querySelector(".quiz-esito");
+      var domande = Array.prototype.slice.call(quiz.querySelectorAll(".quiz-domanda"));
+
+      function risposteDate() {
+        var fatte = 0;
+        domande.forEach(function (d) {
+          if (d.querySelector("input[type=radio]:checked")) fatte++;
+        });
+        return fatte;
+      }
+      function risposteGiuste() {
+        var giuste = 0;
+        domande.forEach(function (d) {
+          var sel = d.querySelector("input[type=radio]:checked");
+          if (sel && parseInt(sel.value, 10) === parseInt(d.getAttribute("data-correct"), 10)) giuste++;
+        });
+        return giuste;
+      }
+
+      domande.forEach(function (d, di) {
+        d.querySelectorAll("input[type=radio]").forEach(function (input) {
+          input.addEventListener("change", function () {
+            if (d.classList.contains("risposta")) return;
+            d.classList.add("risposta");
+            var giusto = parseInt(input.value, 10) === parseInt(d.getAttribute("data-correct"), 10);
+            d.querySelectorAll("label.quiz-opzione").forEach(function (lab) {
+              var v = parseInt(lab.querySelector("input").value, 10);
+              if (v === parseInt(d.getAttribute("data-correct"), 10)) lab.classList.add("giusta");
+              else if (lab.querySelector("input") === input) lab.classList.add("sbagliata");
+            });
+            var info = QUIZ_DATA[String(n)][di];
+            var sp = d.querySelector(".quiz-spiegazione");
+            sp.innerHTML = "<strong>" + (giusto ? "Giusta." : "Sbagliata.") + "</strong> " +
+              info.spiegazione + ' <a href="' + info.link + '">' + info.linkTesto + " →</a>";
+            sp.hidden = false;
+            d.querySelectorAll("input[type=radio]").forEach(function (i) { i.disabled = true; });
+            if (risposteDate() === 3) btnVerifica.disabled = false;
+          });
+        });
+      });
+
+      btnVerifica.addEventListener("click", function () {
+        var giuste = risposteGiuste();
+        if (giuste >= 2) {
+          esito.textContent = "✓ Livello superato: " + giuste + " risposte giuste su 3. Medaglia ottenuta" + (n < 5 ? " e livello " + (n + 1) + " sbloccato." : ".");
+          esito.className = "quiz-esito passato";
+          btnVerifica.hidden = true;
+          btnRifai.hidden = false;
+          if (!passato(n)) {
+            stato.passati.push(n);
+            stato.passati.sort(function (a, b) { return a - b; });
+            salva();
+          }
+          aggiornaGenerale();
+          aggiornaLivelli();
+        } else {
+          esito.textContent = "✗ Non passato: " + giuste + " risposta giusta su 3. Servono almeno 2 su 3: riprova quando vuoi.";
+          esito.className = "quiz-esito bocciato";
+          btnVerifica.hidden = true;
+          btnRiprova.hidden = false;
+        }
+      });
+      btnRiprova.addEventListener("click", function () { azzeraQuiz(n); });
+      btnRifai.addEventListener("click", function () { azzeraQuiz(n); });
+    });
+
+    /* --- Esercizio della settimana --- */
+    var esercizioCorrente = ESERCIZI[0];
+    document.getElementById("esercizioTitolo").textContent =
+      esercizioCorrente.settimana + " — " + esercizioCorrente.titolo;
+    document.getElementById("esercizioTesto").textContent = esercizioCorrente.testo;
+    var esercizioInput = document.getElementById("esercizioFatto");
+    var esercizioFeedback = document.getElementById("esercizioFeedback");
+    esercizioInput.checked = !!stato.esercizio[esercizioCorrente.id];
+    if (esercizioInput.checked) esercizioFeedback.textContent = "Fatto: esercizio della settimana completato.";
+    esercizioInput.addEventListener("change", function () {
+      stato.esercizio[esercizioCorrente.id] = esercizioInput.checked;
+      salva();
+      esercizioFeedback.textContent = esercizioInput.checked
+        ? "Fatto: esercizio della settimana completato."
+        : "Esercizio segnato come non fatto.";
+      renderArchivioSettimane();
+    });
+    function renderArchivioSettimane() {
+      var body = document.getElementById("archivioSettimaneBody");
+      body.innerHTML = "";
+      ESERCIZI.forEach(function (e) {
+        var tr = document.createElement("tr");
+        var fatto = !!stato.esercizio[e.id];
+        tr.innerHTML = "<td>" + e.settimana + "</td><td>" + e.titolo + "</td><td>" +
+          (fatto ? "✓ Fatto" : "—") + "</td>";
+        body.appendChild(tr);
+      });
+    }
+    renderArchivioSettimane();
+
+    aggiornaGenerale();
+    aggiornaLivelli();
+  })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>
