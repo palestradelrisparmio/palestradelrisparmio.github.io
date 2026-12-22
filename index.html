@@ -1437,8 +1437,62 @@
     }
 
     .pyramid-teaser { padding-top: 40px; }
-      /* Anteprima allineamento: "Cosa cambia" a tutta larghezza come le altre sezioni */
-      #cosa-cambia .faq-list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* "Cosa cambia" compatta: una sola banda con voce in evidenza,
+         timeline delle scadenze e righe compatte (una colonna). */
+      #cosa-cambia .faq-list { max-width: none; grid-template-columns: 1fr; }
+      .cc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+      .cc-head-icon { width: 34px; height: 34px; flex: none; }
+      .cc-head-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+      .cc-head-link { margin-left: auto; color: var(--green-light); font-weight: 700; font-size: .95rem; white-space: nowrap; }
+      .cc-head-link:hover { text-decoration: underline; }
+      .cc-band { padding: 20px 22px; }
+      .cc-edition { color: var(--muted); font-size: .85rem; margin: 0 0 14px; }
+      .cc-feature { position: relative; padding: 16px 18px 16px 68px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(251,191,36,.12), rgba(34,197,94,.08)); margin-bottom: 18px; }
+      .cc-feature.is-past { opacity: .65; border-color: var(--border); background: var(--surface-soft); }
+      .cc-feature-ico { position: absolute; left: 16px; top: 16px; width: 44px; height: auto; }
+      .cc-countdown { display: inline-block; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #1a2e05; background: var(--gold); border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+      .cc-countdown.is-today { background: var(--green-light); }
+      .cc-countdown.is-past { background: var(--muted); color: #0f172a; }
+      .cc-feature h3 { font-size: 1.12rem; line-height: 1.35; margin: 0 0 6px; }
+      .cc-feature p { color: var(--muted); font-size: .92rem; line-height: 1.55; margin: 0 0 8px; }
+      .cc-feature a { color: var(--green-light); font-weight: 700; font-size: .92rem; }
+      .cc-feature a:hover { text-decoration: underline; }
+      .cc-timeline { position: relative; display: flex; justify-content: space-between; padding: 4px 4px 0; margin-bottom: 16px; }
+      .cc-timeline::before { content: ""; position: absolute; left: 10%; right: 10%; top: 33px; height: 2px; background: rgba(255,255,255,.18); }
+      .cc-tl-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; padding: 0 2px; }
+      .cc-tl-tag { height: 16px; line-height: 16px; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      .cc-tl-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--card-bg); border: 2px solid var(--green-light); z-index: 1; }
+      .cc-tl-item.is-past .cc-tl-dot { border-color: var(--muted); background: var(--muted); opacity: .6; }
+      .cc-tl-item.is-current .cc-tl-dot { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(251,191,36,.25); }
+      .cc-tl-date { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+      .cc-tl-item.is-past .cc-tl-date { opacity: .6; }
+      .cc-tl-item.is-current .cc-tl-date { color: #fff; font-weight: 800; }
+      .cc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .cc-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid transparent; border-radius: var(--radius-sm); }
+      .cc-row:hover { background: var(--surface-soft); border-color: var(--border); }
+      .cc-row.is-past { opacity: .6; }
+      .cc-row.is-current { border-color: rgba(74,222,128,.45); background: rgba(34,197,94,.08); }
+      .cc-ico { width: 30px; height: auto; flex: none; }
+      .cc-chip { flex: none; font-size: .78rem; font-weight: 700; color: var(--gold); background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.35); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+      .cc-row-title { flex: 1; min-width: 0; font-weight: 650; font-size: .95rem; line-height: 1.35; }
+      .cc-arrow { flex: none; color: var(--green-light); font-weight: 800; }
+      .cc-istat { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+      .cc-istat-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--gold); margin: 0 0 8px; }
+      .cc-istat-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: var(--radius-sm); }
+      .cc-istat-row:hover { background: var(--surface-soft); }
+      .cc-istat-title { flex: 1; min-width: 0; font-weight: 650; font-size: .95rem; line-height: 1.35; color: #fff; }
+      .cc-istat-title:hover { color: var(--green-light); }
+      .cc-istat-source { flex: none; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+      .cc-istat-source:hover { color: var(--green-light); }
+      @media (max-width: 640px) {
+        .cc-band { padding: 16px; }
+        .cc-head-title { font-size: 1.2rem; }
+        .cc-head-link { font-size: .85rem; }
+        .cc-feature { padding: 14px 14px 14px 58px; }
+        .cc-feature-ico { width: 34px; left: 14px; top: 14px; }
+        .cc-tl-date { font-size: .72rem; }
+        .cc-row-title, .cc-istat-title { font-size: .88rem; }
+      }
       .section-icon { display: block; margin: 0 auto 14px; width: 46px; height: 46px; }
       /* Anteprima teaser: bottone a sinistra, piramide al centro */
       .teaser-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-top: 10px; }
@@ -1449,7 +1503,6 @@
       @keyframes teaser-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
       @media (prefers-reduced-motion: reduce) { .teaser-pyramid { animation: none; } }
       @media (max-width: 640px) {
-        #cosa-cambia .faq-list { grid-template-columns: 1fr; }
         .teaser-row { grid-template-columns: 1fr; gap: 18px; }
         .teaser-pyramid-link { order: -1; }
         .teaser-pyramid { width: 160px; }
@@ -2635,31 +2688,61 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     </section>
 
 <!-- ======================================================================
-         COSA CAMBIA PER TE — aggiornamento automatico.
+         COSA CAMBIA PER TE — banda compatta (22 dicembre 2026).
          Le voci arrivano da cosa-cambia.json, scritto dal flusso automatico
          scripts/update_economic_news.py (una voce per evento Istat del giorno,
-         ultime 30 conservate). La sezione mostra le ultime 3 voci, la pagina
-         archivio-cosa-cambia.html le mostra tutte. I commenti sono scelti in
-         home-widgets.js in base al tipo di evento. Nessuna previsione,
-         nessuna raccomandazione.
+         ultime 30 conservate). La sezione mostra la voce in evidenza con
+         countdown dinamico, la timeline delle 5 scadenze dell'edizione
+         mensile e le ultime 2 voci Istat come righe compatte; la pagina
+         archivio-cosa-cambia.html le mostra tutte con il dettaglio.
+         L'edizione vive in home-widgets.js (array EDIZIONE), identica in
+         archivio-cosa-cambia.html: aggiornarla in entrambi. Nessuna
+         previsione, nessuna raccomandazione.
          ====================================================================== -->
     <section id="cosa-cambia" class="faq-section">
       <div class="container">
-        <div class="section-head">
-          <svg class="section-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="7" width="38" height="34" rx="5" fill="#0B2237" stroke="#4ADE80" stroke-width="2"/><path d="M11 15h13M11 21h26M11 27h26M11 33h17" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="14.5" r="3.2" fill="#FBBF24"/></svg>
-          <span class="section-eyebrow">La notizia di oggi, tradotta</span>
-          <h2 class="section-title">Cosa cambia per te</h2>
-          <p class="section-desc">Una notizia al giorno, con i numeri della fonte e cosa significa in pratica per chi ha uno stipendio, un mutuo, un PAC o un fondo di emergenza. Contenuto originale, non un elenco di titoli altrui.</p>
+        <div class="cc-head">
+          <svg class="cc-head-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="7" width="38" height="34" rx="5" fill="#0B2237" stroke="#4ADE80" stroke-width="2"/><path d="M11 15h13M11 21h26M11 27h26M11 33h17" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="14.5" r="3.2" fill="#FBBF24"/></svg>
+          <h2 class="cc-head-title">Cosa cambia per te</h2>
+          <a class="cc-head-link" href="archivio-cosa-cambia.html">Vedi tutte →</a>
         </div>
         <div class="faq-list" id="cosaCambiaContent">
-          <article class="glass-card" style="padding:20px 22px">
-            <p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time datetime="2026-12-11">11 dicembre 2026</time> · Fonte: <a href="https://www.istat.it/comunicato-stampa/il-mercato-del-lavoro-iii-trimestre-2026/" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">Istat, Il mercato del lavoro — III trimestre 2026</a></p>
-            <h3 style="font-size:1.2rem;margin-bottom:10px">Lavoro: più disoccupati, ma crescono i contratti stabili</h3>
-            <p style="color:var(--muted);line-height:1.6">Nel III trimestre 2026 gli occupati scendono a 24 milioni e 298 mila (-33 mila, -0,1% sul trimestre), mentre i disoccupati aumentano di 123 mila (+8,2%) e il tasso di disoccupazione sale al 6,3% (+0,5 punti). Crescono però i dipendenti a tempo indeterminato (+44 mila). La produzione industriale di ottobre, intanto, sale solo dello 0,2% su settembre: l'economia non accelera.</p>
-            <p style="color:var(--muted);line-height:1.6;margin-top:10px"><strong style="color:#fff">Cosa cambia per te:</strong> se hai un contratto a termine o sei autonomo — le due categorie in calo — il fondo di emergenza diventa la priorità, prima di qualsiasi investimento. Se hai un contratto stabile, è il momento di consolidare la riserva, non di allargare le spese fisse contando su aumenti. E con un'economia che cresce piano, un PAC regolare ha più senso di una scommessa su un singolo momento di ingresso. <a href="fondo-emergenza.html" style="color:#4ADE80">Vedi come costruire il fondo di emergenza →</a></p>
-          </article>
+          <!-- Contenuto statico di riserva (senza JavaScript): la versione
+               dinamica in home-widgets.js lo sostituisce al caricamento. -->
+          <div class="cc-band glass-card">
+            <p class="cc-edition">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>
+            <div class="cc-feature">
+              <svg class="cc-feature-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#buoni"></use></svg>
+              <span class="cc-countdown">Chiude il 29 dicembre</span>
+              <h3>Buoni fruttiferi postali Premium: la sottoscrizione chiude il 29 dicembre</h3>
+              <p>Il Buono Premium 4 anni rende il 4,00% lordo (3,52% netto) ma si può sottoscrivere solo con nuova liquidità e solo fino al 29 dicembre 2026.</p>
+              <a href="buoni-fruttiferi-postali.html">Leggi la guida ai buoni fruttiferi postali →</a>
+            </div>
+            <div class="cc-timeline" role="list" aria-label="Scadenze di dicembre 2026">
+              <a class="cc-tl-item is-past" role="listitem" href="modello-730-2027.html" title="Modello 730/2027"><span class="cc-tl-tag"></span><span class="cc-tl-dot"></span><span class="cc-tl-date">20 dic</span></a>
+              <a class="cc-tl-item is-past" role="listitem" href="conto-deposito-2027.html" title="Conti deposito"><span class="cc-tl-tag"></span><span class="cc-tl-dot"></span><span class="cc-tl-date">21 dic</span></a>
+              <a class="cc-tl-item is-current" role="listitem" href="mutuo-prima-casa-under-36.html" title="Manovra 2027"><span class="cc-tl-tag">oggi</span><span class="cc-tl-dot"></span><span class="cc-tl-date">22 dic</span></a>
+              <a class="cc-tl-item" role="listitem" href="mutuo-prima-casa-under-36.html" title="BCE: dal 23 dicembre il tasso sui depositi è al 2,75%"><span class="cc-tl-tag"></span><span class="cc-tl-dot"></span><span class="cc-tl-date">23 dic</span></a>
+              <a class="cc-tl-item" role="listitem" href="buoni-fruttiferi-postali.html" title="Buoni fruttiferi postali Premium"><span class="cc-tl-tag"></span><span class="cc-tl-dot"></span><span class="cc-tl-date">29 dic</span></a>
+            </div>
+            <ul class="cc-rows">
+              <li><a class="cc-row" href="buoni-fruttiferi-postali.html"><svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#buoni"></use></svg><span class="cc-chip">29 dic</span><span class="cc-row-title">Buoni fruttiferi postali Premium</span><span class="cc-arrow" aria-hidden="true">→</span></a></li>
+              <li><a class="cc-row" href="mutuo-prima-casa-under-36.html"><svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#growth"></use></svg><span class="cc-chip">23 dic</span><span class="cc-row-title">BCE: dal 23 dicembre il tasso sui depositi è al 2,75%</span><span class="cc-arrow" aria-hidden="true">→</span></a></li>
+              <li><a class="cc-row is-current" href="mutuo-prima-casa-under-36.html"><svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#budget"></use></svg><span class="cc-chip">22 dic</span><span class="cc-row-title">Manovra 2027</span><span class="cc-arrow" aria-hidden="true">→</span></a></li>
+              <li><a class="cc-row is-past" href="conto-deposito-2027.html"><svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#conto-deposito"></use></svg><span class="cc-chip">21 dic</span><span class="cc-row-title">Conti deposito</span><span class="cc-arrow" aria-hidden="true">→</span></a></li>
+              <li><a class="cc-row is-past" href="modello-730-2027.html"><svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#730"></use></svg><span class="cc-chip">20 dic</span><span class="cc-row-title">Modello 730/2027</span><span class="cc-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+            <div class="cc-istat">
+              <p class="cc-istat-label">Dall’Istat</p>
+              <div class="cc-istat-row">
+                <svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#tools"></use></svg>
+                <span class="cc-chip">22 dic 2026</span>
+                <a class="cc-istat-title" href="glossario.html">Prezzi: cosa cambia quando l'inflazione si muove <span aria-hidden="true">→</span></a>
+                <a class="cc-istat-source" href="https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/calendario-delle-diffusioni-e-degli-eventi/" target="_blank" rel="noopener noreferrer">Fonte: Istat ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
-          <p style="margin-top:16px"><a href="archivio-cosa-cambia.html" style="color:#4ADE80">Vedi tutte le voci dell'archivio →</a></p>
       </div>
     </section>
 

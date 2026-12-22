@@ -156,43 +156,146 @@
       return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
     } catch (e) { return isoDate; }
   }
-  // Scheda dell'edizione mensile: le 5 voci datate in forma compatta, con
-  // rimando all'archivio per il significato pratico di ciascuna.
-  function renderEdizioneCard() {
-    var items = "";
-    for (var ei = 0; ei < EDIZIONE.length; ei++) {
-      var ed = EDIZIONE[ei];
-      items += '<span style="display:block;margin-bottom:6px"><time>' + escapeHtml(formatItalianDate(ed.date)) + '</time> — <a href="' + escapeHtml(ed.link) + '" style="color:#4ADE80">' + escapeHtml(ed.title) + '</a></span>';
+  // --- Banda compatta "Cosa cambia per te" ---------------------------------
+  // La sezione mostra: voce in evidenza (la prima dell'edizione, la più
+  // importante secondo la redazione) con countdown dinamico, timeline
+  // grafica delle 5 scadenze e righe compatte; sotto, le ultime 2 notizie
+  // Istat come righe compatte. I contenuti non cambiano: stessa EDIZIONE,
+  // stessi commenti, stessi link. Solo la presentazione è nuova.
+  function todayKeyRome() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-    return '<article class="glass-card" style="padding:20px 22px">'
-      + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>'
-      + '<h3 style="font-size:1.2rem;margin-bottom:10px">Dicembre 2026: 5 scadenze da segnare</h3>'
-      + '<p style="color:var(--muted);line-height:1.6">' + items + '</p>'
-      + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="archivio-cosa-cambia.html" style="color:#4ADE80">Leggi l\u2019edizione di dicembre con il significato pratico di ogni voce →</a></p>'
-      + '</article>';
   }
-  // Rende la scheda dell'edizione mensile e fino a 2 voci dell'archivio
-  // (le più recenti per prime). Stesso commento che usava la voce singola:
-  // dipende solo dal tipo di evento.
-  function renderCosaCambiaList(entries) {
-    var html = renderEdizioneCard();
+  function daysUntil(isoDate) {
+    var today = new Date(todayKeyRome() + "T12:00:00Z").getTime();
+    var target = new Date(String(isoDate || "").slice(0, 10) + "T12:00:00Z").getTime();
+    if (!Number.isFinite(today) || !Number.isFinite(target)) return null;
+    return Math.round((target - today) / 86400000);
+  }
+  function countdownLabel(diff) {
+    if (diff === null || diff === undefined) return "";
+    if (diff < 0) return "già passata";
+    if (diff === 0) return "oggi";
+    if (diff === 1) return "domani";
+    return "tra " + diff + " giorni";
+  }
+  function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function shortDayMonth(isoDate) {
+    try {
+      return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(isoDate + "T12:00:00Z")).replace(".", "");
+    } catch (e) { return isoDate; }
+  }
+  function shortTitle(title) {
+    var head = String(title || "").split(":")[0].trim();
+    if (head.length >= 10) return head;
+    return String(title || "");
+  }
+  function firstSentence(body, maxLen) {
+    var s = String(body || "");
+    var cut = s.indexOf(". ");
+    var first = cut === -1 ? s : s.slice(0, cut + 1);
+    if (first.length > maxLen) {
+      var t = first.slice(0, maxLen);
+      var sp = t.lastIndexOf(" ");
+      first = (sp > 40 ? t.slice(0, sp) : t) + " …";
+    }
+    return first;
+  }
+  // Icona per voce dell'edizione, per parola chiave di titolo/link.
+  // Simboli esistenti di illustrazioni.svg; se nessuno corrisponde,
+  // l'icona neutra "articles". La regola è per parole chiave, non per
+  // posizione: resta valida quando cambia l'edizione.
+  function editionIcon(ed) {
+    var t = ((ed.title || "") + " " + (ed.link || "")).toLowerCase();
+    if (t.indexOf("buoni") !== -1) return "buoni";
+    if (t.indexOf("730") !== -1) return "730";
+    if (t.indexOf("conti deposito") !== -1 || t.indexOf("conto-deposito") !== -1) return "conto-deposito";
+    if (t.indexOf("bce") !== -1) return "growth";
+    if (t.indexOf("manovra") !== -1) return "budget";
+    return "articles";
+  }
+  function renderCcBand(entries) {
+    var today = todayKeyRome();
+    var lead = EDIZIONE[0];
+    var leadDiff = lead ? daysUntil(lead.date) : null;
+    var leadPast = leadDiff !== null && leadDiff < 0;
+    var leadNote = lead ? firstSentence(lead.body, 140) : "";
+    var html = '<div class="cc-band glass-card">';
+    html += '<p class="cc-edition">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>';
+    // Voce in evidenza: prima dell'edizione, con countdown dinamico.
+    if (lead) {
+      var chipClass = leadPast ? " is-past" : (leadDiff === 0 ? " is-today" : "");
+      html += '<div class="cc-feature' + (leadPast ? ' is-past' : '') + '">'
+        + '<svg class="cc-feature-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#' + editionIcon(lead) + '"></use></svg>'
+        + '<span class="cc-countdown' + chipClass + '">' + escapeHtml(capFirst(countdownLabel(leadDiff))) + '</span>'
+        + '<h3>' + escapeHtml(lead.title) + '</h3>'
+        + (leadNote ? '<p>' + escapeHtml(leadNote) + '</p>' : '')
+        + '<a href="' + escapeHtml(lead.link) + '">' + escapeHtml(lead.linkText) + '</a>'
+        + '</div>';
+    }
+    // Timeline grafica, in ordine cronologico.
+    var chrono = EDIZIONE.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var currentIdx = -1;
+    for (var ti = 0; ti < chrono.length; ti++) { if (String(chrono[ti].date) >= today) { currentIdx = ti; break; } }
+    html += '<div class="cc-timeline" role="list" aria-label="Scadenze di dicembre 2026">';
+    for (var i = 0; i < chrono.length; i++) {
+      var ed = chrono[i];
+      var past = String(ed.date) < today;
+      var isCurrent = i === currentIdx;
+      var tag = "";
+      if (isCurrent) tag = String(ed.date) === today ? "oggi" : "prossima";
+      html += '<a class="cc-tl-item' + (past ? ' is-past' : '') + (isCurrent ? ' is-current' : '') + '" role="listitem" href="' + escapeHtml(ed.link) + '" title="' + escapeHtml(shortTitle(ed.title)) + '">'
+        + '<span class="cc-tl-tag">' + escapeHtml(tag) + '</span>'
+        + '<span class="cc-tl-dot"></span>'
+        + '<span class="cc-tl-date">' + escapeHtml(shortDayMonth(ed.date)) + '</span>'
+        + '</a>';
+    }
+    html += '</div>';
+    // Righe compatte, nell'ordine dell'edizione (voce principale prima).
+    html += '<ul class="cc-rows">';
+    for (var ei = 0; ei < EDIZIONE.length; ei++) {
+      var e2 = EDIZIONE[ei];
+      var ePast = String(e2.date) < today;
+      var eCurrent = currentIdx >= 0 && e2 === chrono[currentIdx];
+      html += '<li><a class="cc-row' + (ePast ? ' is-past' : '') + (eCurrent ? ' is-current' : '') + '" href="' + escapeHtml(e2.link) + '">'
+        + '<svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#' + editionIcon(e2) + '"></use></svg>'
+        + '<span class="cc-chip">' + escapeHtml(shortDayMonth(e2.date)) + '</span>'
+        + '<span class="cc-row-title">' + escapeHtml(shortTitle(e2.title)) + '</span>'
+        + '<span class="cc-arrow" aria-hidden="true">→</span>'
+        + '</a></li>';
+    }
+    html += '</ul>';
+    // Notizie Istat: righe compatte, stesso commento della scheda grande.
     var seenTitles = {};
-    for (var i = 0; i < entries.length && i < 2; i++) {
-      var entry = entries[i];
+    var istat = "";
+    for (var k = 0; k < entries.length && k < 2; k++) {
+      var entry = entries[k];
       var c = commentFor(entry.title);
       var title = c ? c.title : "Istat pubblica: " + entry.title;
-      // Se due uscite diverse finiscono sullo stesso commento, distingue
-      // il titolo con il nome della rilevazione.
       var seenCount = seenTitles[title] || 0;
       seenTitles[title] = seenCount + 1;
       if (seenCount > 0) { title += " — " + String(entry.title || "").split(" | ")[0]; }
-      if (c) {
-        html += renderCosaCambia(formatItalianDate(entry.date), entry.title, entry.url || "https://www.istat.it/", title, c.body, c.link, c.linkText);
-      } else {
-        html += renderCosaCambia(formatItalianDate(entry.date), entry.title, entry.url || "https://www.istat.it/", title, "Istat diffonde questo dato. Da solo non dice come devi gestire i tuoi soldi: è un'informazione di contesto. Quello che conta resta il budget mensile e la riserva per gli imprevisti.", "fondo-emergenza.html", "Vedi come costruire il fondo di emergenza →");
-      }
+      var link = c ? c.link : "fondo-emergenza.html";
+      istat += '<div class="cc-istat-row">'
+        + '<svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#tools"></use></svg>'
+        + '<span class="cc-chip">' + escapeHtml(shortDayMonth(entry.date) + " " + String(entry.date || "").slice(0, 4)) + '</span>'
+        + '<a class="cc-istat-title" href="' + escapeHtml(link) + '">' + escapeHtml(title) + ' <span aria-hidden="true">→</span></a>'
+        + '<a class="cc-istat-source" href="' + escapeHtml(entry.url || "https://www.istat.it/") + '" target="_blank" rel="noopener noreferrer">Fonte: Istat ↗</a>'
+        + '</div>';
     }
+    if (istat) html += '<div class="cc-istat"><p class="cc-istat-label">Dall\u2019Istat</p>' + istat + '</div>';
+    html += '</div>';
     cosaCambia.innerHTML = html;
+  }
+  // Rende la banda compatta dell'edizione mensile e fino a 2 voci
+  // dell'archivio (le più recenti per prime). Stesso commento che usava
+  // la voce singola: dipende solo dal tipo di evento.
+  function renderCosaCambiaList(entries) {
+    renderCcBand(entries);
   }
   function commentPriority(title) {
     var c = commentFor(title);
