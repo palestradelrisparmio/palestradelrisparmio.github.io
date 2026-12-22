@@ -94,7 +94,7 @@
   } catch (err) { /* i pulsanti restano visibili come oggi */ }
 })();
 
-/* Ultime visite ("Hai già letto", parte 5): cronologia SOLO locale (localStorage),
+/* Ultime visite ("Riprendi da dove eri rimasto", parte 5): cronologia SOLO locale (localStorage),
    max 5 pagine, nessun tracciamento. Il box #ultimeVisite esiste solo in
    index.html e articoli.html; la registrazione avviene su tutte le pagine che
    caricano questo file (31/32: archivio-cosa-cambia.html non lo carica). */
