@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Check-up mensile: il tuo allenamento finanziario in 15 minuti</title>
+  <meta name="description" content="Check-up mensile in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Progressi salvati nel browser, senza registrazione." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/checkup-mensile.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Check-up mensile: il tuo allenamento finanziario in 15 minuti" />
+  <meta property="og:description" content="Check-up mensile in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Progressi salvati solo nel tuo browser." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Check-up mensile: il tuo allenamento finanziario in 15 minuti" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/checkup-mensile.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Check-up mensile: il tuo allenamento finanziario in 15 minuti",
+        "description": "Check-up mensile in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Progressi salvati nel browser, senza registrazione.",
+        "inLanguage": "it-IT",
+        "url": "https://palestradelrisparmio.github.io/checkup-mensile.html",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "author": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio",
+          "url": "https://palestradelrisparmio.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://palestradelrisparmio.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Check-up mensile", "item": "https://palestradelrisparmio.github.io/checkup-mensile.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .checklist { list-style: none; margin: 0 0 24px; padding: 0; }
+    .checklist li { margin-bottom: 12px; }
+    .checklist label {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+      background: rgba(255,255,255,.04); cursor: pointer;
+    }
+    .checklist label:hover { border-color: #4ADE80; }
+    .checklist input[type="checkbox"] {
+      flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px;
+      accent-color: #4ADE80; cursor: pointer;
+    }
+    .checklist .step-title { display: block; font-weight: 800; color: #fff; line-height: 1.4; }
+    .checklist .step-text { display: block; margin-top: 4px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .checklist li.done label { border-color: #4ADE80; background: rgba(74,222,128,.08); }
+    .checklist li.done .step-title { color: #4ADE80; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .progress-box {
+      margin: 18px 0 24px; padding: 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,.04);
+    }
+    .progress-box p { margin: 0 0 10px; font-weight: 800; color: #fff; }
+    .progress-track { height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width .3s ease; }
+    .progress-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+    .calc-box {
+      margin: 20px 0; padding: 18px 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: rgba(255,255,255,.04);
+    }
+    .calc-box label { display: block; font-weight: 800; color: #fff; margin: 12px 0 6px; }
+    .calc-box label:first-of-type { margin-top: 0; }
+    .calc-box input[type="number"] {
+      width: 100%; max-width: 260px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #020c24; color: #fff; font-size: 1rem;
+    }
+    .calc-box input[type="number"]:focus { outline: 2px solid #4ADE80; outline-offset: 2px; }
+    .calc-results { margin: 16px 0 0; padding: 0; list-style: none; }
+    .calc-results li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.08); line-height: 1.5; }
+    .calc-results li:last-child { border-bottom: 0; }
+    .calc-results strong { color: #fff; white-space: nowrap; }
+    .calc-example { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .tool-buttons button {
+      padding: 11px 18px; border-radius: 999px; border: 1px solid #4ADE80;
+      background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer;
+    }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:hover { opacity: .9; }
+    .tool-buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .tool-feedback { min-height: 1.4em; margin: 0 0 8px; color: #4ADE80; font-weight: 700; }
+    .print-summary { display: none; }
+    @media (max-width: 480px) {
+      .checklist label { padding: 12px; }
+      .calc-results li { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+    }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .reading-controls, .site-header, .calc-box, .tool-buttons, .tool-feedback,
+      .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
+      .lead, .progress-note, .progress-track { display: none !important; }
+      main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      h1, h2, p, .checklist .step-title, .checklist .step-text, .progress-box p { color: #000 !important; }
+      .checklist label, .progress-box { border: 1px solid #999 !important; background: #fff !important; break-inside: avoid; }
+      .checklist input[type="checkbox"] { accent-color: #000; }
+      .progress-track { border: 1px solid #999; background: #eee; }
+      .progress-fill { background: #000; }
+      .print-summary { display: block; margin-top: 16px; font-size: .9rem; }
+      .print-summary p { margin: 4px 0; }
+    }
+
+    /* Check-up mensile */
+    .checkup-gruppo { margin: 0 0 8px; }
+    .checkup-gruppo h3 { margin: 20px 0 4px; }
+    .checkup-gruppo p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+    .challenge-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid #4ADE80; border-radius: 14px; background: rgba(74,222,128,.07); }
+    .challenge-box h3 { margin: 0 0 6px; }
+    .challenge-box p { margin: 0 0 10px; }
+    .challenge-box .challenge-ris { font-weight: 800; color: #fff; }
+    .storico-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: .95rem; }
+    .storico-table th, .storico-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.10); text-align: left; }
+    .storico-table th { color: #fff; }
+    .storico-table td.num { text-align: right; white-space: nowrap; }
+    .storico-vuoto { color: var(--muted); }
+    @media print {
+      .challenge-box { border: 1px solid #999 !important; background: #fff !important; }
+      .challenge-box .challenge-ris, .storico-table th { color: #000 !important; }
+      .storico-table th, .storico-table td { border-bottom: 1px solid #999 !important; }
+      .calc-box input, .challenge-box input { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Quanto deve essere il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Da 3 a 6 mesi di spese essenziali. Prima tappa: 1.000 euro. Con 1.200 euro di spese essenziali, l'obiettivo è 3.600-7.200 euro."}
+      },
+      {
+        "@type": "Question",
+        "name": "Dove conviene tenere il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "In un posto accessibile e a bassa volatilità, separato dal conto delle spese quotidiane: conto corrente dedicato, conto deposito svincolabile o ETF monetario. I dettagli sono nella scheda sulla liquidità del sito."}
+      },
+      {
+        "@type": "Question",
+        "name": "Posso investire il fondo di emergenza?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No: se perde valore o non è disponibile quando serve, non è più una riserva. Gli investimenti sono per gli obiettivi di lungo periodo, dopo aver costruito il fondo."}
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto mettere da parte ogni mese?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Una cifra sostenibile nel tempo, anche 100-200 euro al mese. Con 200 euro al mese la prima tappa di 1.000 euro arriva in 5 mesi."}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Checklist fondo di emergenza"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Check-up mensile</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Strumento · gratuito</p>
+      <h1>Il tuo allenamento finanziario del mese</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#budget"></use></svg></figure>
+      <p class="lead">Dedica 15 minuti al mese a questo check-up: controlla entrate e spese, aggiorna il fondo di emergenza, misura il progresso verso il tuo obiettivo e completa la sfida del mese. I progressi restano salvati solo in questo browser, senza registrazione.</p>
+      <p class="meta-date">Pubblicato il 22 dicembre 2026 &middot; Aggiornato il 22 dicembre 2026</p>
+      <div class="answer"><strong>In breve</strong><p>Il check-up segue la <a href="checklist-5-passi.pdf">Checklist dei 5 Passi</a>: fai il punto sul budget, costruisci il fondo di emergenza, scegli un obiettivo concreto, automatizza l'abitudine e controlla i progressi. Ogni mese registri i numeri, spunti i passi e salvi lo snapshot: la storia dei mesi mostra se stai andando nella direzione giusta.</p></div>
+
+      <h2>1. I tuoi numeri del mese</h2>
+      <p>Inserisci le cifre di questo mese: il check-up calcola subito risparmio, tasso di risparmio e mesi di fondo emergenza coperti. I calcoli non tengono conto di eventuali interessi e non sono previsioni.</p>
+      <div class="calc-box">
+        <label for="inEntrate">Entrate nette mensili (€)</label>
+        <input type="number" id="inEntrate" inputmode="decimal" min="0" step="10" placeholder="Esempio: 2000" />
+        <label for="inSpese">Spese totali del mese (€)</label>
+        <input type="number" id="inSpese" inputmode="decimal" min="0" step="10" placeholder="Esempio: 1600" />
+        <label for="inEssenziali">Spese essenziali mensili (€)</label>
+        <input type="number" id="inEssenziali" inputmode="decimal" min="0" step="10" placeholder="Esempio: 1200" />
+        <label for="inFondo">Fondo di emergenza attuale (€)</label>
+        <input type="number" id="inFondo" inputmode="decimal" min="0" step="10" placeholder="Esempio: 3600" />
+        <label for="inAccantonato">Gi&agrave; accantonato per l'obiettivo (€)</label>
+        <input type="number" id="inAccantonato" inputmode="decimal" min="0" step="10" placeholder="Esempio: 1250" />
+        <label for="inObiettivo">Obiettivo: quanto ti serve (€)</label>
+        <input type="number" id="inObiettivo" inputmode="decimal" min="0" step="10" placeholder="Esempio: 5000" />
+        <label for="inScadenza">Obiettivo: entro quando</label>
+        <input type="month" id="inScadenza" />
+        <ul class="calc-results" aria-live="polite">
+          <li><span>Risparmio del mese</span><strong id="risRisparmio">—</strong></li>
+          <li><span>Tasso di risparmio</span><strong id="risTasso">—</strong></li>
+          <li><span>Mesi di fondo emergenza coperti</span><strong id="risMesi">—</strong></li>
+        </ul>
+        <p class="calc-example" id="numeriExample">Esempio: con 2.000 € di entrate e 1.600 € di spese, il risparmio del mese è 400 € (20%). Con 3.600 € di fondo e 1.200 € di spese essenziali, il fondo copre 3,0 mesi.</p>
+      </div>
+
+      <h2>2. I 5 passi</h2>
+      <p>Gli stessi 5 passi della Checklist dei 5 Passi. Spunta ogni voce quando l'hai fatta: la barra si aggiorna da sola e i progressi restano salvati in questo browser.</p>
+      <div class="progress-box" role="status" aria-live="polite">
+        <p id="progressText">0 di 20 passi completati · 0%</p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-labelledby="progressText" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-note" id="progressNote">Inizia dal passo 1: fai il punto sul budget.</p>
+      </div>
+
+      <div class="checkup-gruppo">
+        <h3>Passo 1 — Fai il punto sul budget</h3>
+        <p>Annota entrate e uscite di un mese: conoscere il punto di partenza è come misurare i progressi prima di allenarsi.</p>
+        <ol class="checklist" id="checklist">
+          <li><label><input type="checkbox" data-passo="0" /><span><span class="step-title">Ho segnato tutte le entrate e le spese.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="1" /><span><span class="step-title">Ho distinto bisogni, desideri e risparmio.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="2" /><span><span class="step-title">Ho scelto una spesa da rivedere senza rinunce importanti.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="3" /><span><span class="step-title">Uso il 50/30/20 solo come punto di partenza, adattandolo alla mia situazione.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="checkup-gruppo">
+        <h3>Passo 2 — Costruisci il fondo di emergenza</h3>
+        <p>Prima degli investimenti, crea una riserva accessibile per gli imprevisti, separata dal conto delle spese quotidiane.</p>
+        <ol class="checklist">
+          <li><label><input type="checkbox" data-passo="4" /><span><span class="step-title">Ho calcolato le mie spese essenziali mensili.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="5" /><span><span class="step-title">Ho definito un traguardo graduale: 3–6 mesi di spese.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="6" /><span><span class="step-title">Ho scelto una cifra sostenibile da accantonare.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="7" /><span><span class="step-title">La riserva resta liquida e facilmente disponibile.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="checkup-gruppo">
+        <h3>Passo 3 — Scegli un obiettivo concreto</h3>
+        <p>Trasforma un desiderio in un piano con importo e data: un obiettivo alla volta rende più chiaro il percorso.</p>
+        <ol class="checklist">
+          <li><label><input type="checkbox" data-passo="8" /><span><span class="step-title">Il mio obiettivo è specifico e importante per me.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="9" /><span><span class="step-title">Ho scritto quanto mi serve e per quando.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="10" /><span><span class="step-title">Ho stimato una quota mensile realistica.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="11" /><span><span class="step-title">Se il piano pesa sul budget, ho rivisto importo o scadenza.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="checkup-gruppo">
+        <h3>Passo 4 — Automatizza l'abitudine</h3>
+        <p>La costanza conta più dello sprint: programma un trasferimento dopo lo stipendio, senza mettere sotto pressione il budget.</p>
+        <ol class="checklist">
+          <li><label><input type="checkbox" data-passo="12" /><span><span class="step-title">Ho impostato un accantonamento automatico sostenibile.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="13" /><span><span class="step-title">Sto completando il fondo di emergenza prima di investire.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="14" /><span><span class="step-title">Prima di investire, capisco orizzonte, costi e rischi.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="15" /><span><span class="step-title">So che gli investimenti possono perdere valore e non garantiscono rendimenti.</span></span></label></li>
+        </ol>
+      </div>
+      <div class="checkup-gruppo">
+        <h3>Passo 5 — Controlla i progressi e aggiusta il piano</h3>
+        <p>Dedica 15 minuti al mese al tuo “check-up”: confronta il piano con la realtà e modifica ciò che non è più adatto.</p>
+        <ol class="checklist">
+          <li><label><input type="checkbox" data-passo="16" /><span><span class="step-title">Ho verificato spese, risparmio e obiettivo raggiunto.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="17" /><span><span class="step-title">Ho aggiornato il budget dopo cambiamenti nelle entrate o nelle spese.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="18" /><span><span class="step-title">Se ho usato il fondo, ho pianificato come ricostituirlo.</span></span></label></li>
+          <li><label><input type="checkbox" data-passo="19" /><span><span class="step-title">Ho riconosciuto un progresso, anche piccolo.</span></span></label></li>
+        </ol>
+      </div>
+
+      <div class="print-summary" id="printSummary" aria-hidden="true">
+        <p><strong>Riepilogo — Check-up finanziario del mese</strong></p>
+        <p id="printSummaryText"></p>
+      </div>
+
+      <h2>3. Sfida del mese — Gennaio 2027</h2>
+      <div class="challenge-box">
+        <h3>🎯 Trova 30 € di spese evitabili</h3>
+        <p>Guarda le spese di questo mese e trova 30 € che puoi evitare senza rinunce importanti: un abbonamento che non usi, un pranzo fuori in meno, una spesa impulsiva.</p>
+        <div class="calc-box">
+          <label for="inSfida">Quanti € hai trovato questo mese?</label>
+          <input type="number" id="inSfida" inputmode="decimal" min="0" step="1" placeholder="Esempio: 30" />
+          <ul class="calc-results" aria-live="polite">
+            <li><span>In un anno sono</span><strong id="risSfidaAnno">—</strong></li>
+            <li><span>Avanzamento verso i 30 €</span><strong id="risSfidaAvanzamento">—</strong></li>
+          </ul>
+          <p class="calc-example" id="sfidaExample">Se li metti da parte ogni mese, in un anno sono 360 €. È una somma, non un rendimento: niente promesse, solo la somma dei 12 mesi.</p>
+        </div>
+      </div>
+
+      <h2>4. Riepilogo</h2>
+      <p>Il riepilogo del mese, con i valori che hai inserito e i passi completati.</p>
+      <ul class="calc-results" aria-live="polite">
+        <li><span>Tasso di risparmio</span><strong id="riepTasso">—</strong></li>
+        <li><span>Mesi di fondo emergenza coperti</span><strong id="riepMesi">—</strong></li>
+        <li><span>Progresso verso l'obiettivo</span><strong id="riepObiettivo">—</strong></li>
+        <li><span>Sfida del mese</span><strong id="riepSfida">—</strong></li>
+        <li><span>Passi completati</span><strong id="riepPassi">0 di 20 · 0%</strong></li>
+      </ul>
+      <div class="tool-buttons">
+        <button type="button" id="btnSalva">Salva questo mese</button>
+        <button type="button" class="secondary" id="btnCopy">Copia riepilogo</button>
+        <button type="button" class="secondary" id="btnPrint">Stampa il check-up</button>
+      </div>
+      <p class="tool-feedback" id="toolFeedback" role="status" aria-live="polite"></p>
+      <p class="progress-note">Salvato solo in questo browser, nessun tracciamento.</p>
+
+      <h2>5. Storico</h2>
+      <p>Ogni mese che salvi resta qui: la riga dei progressi cresce mese dopo mese, ed è il motivo per tornare a fare il check-up.</p>
+      <table class="storico-table" id="storicoTable">
+        <thead><tr><th>Mese</th><th>Risparmio</th><th>Tasso</th><th>Passi</th><th>Sfida</th></tr></thead>
+        <tbody id="storicoBody"></tbody>
+      </table>
+      <p class="storico-vuoto" id="storicoVuoto">Nessun mese salvato ancora: completa il check-up e premi «Salva questo mese».</p>
+      <div class="tool-buttons">
+        <button type="button" class="secondary" id="btnCancellaStorico">Cancella lo storico</button>
+      </div>
+
+      <div class="caution"><strong>Nota onesta:</strong><p>i calcoli di questa pagina usano le cifre che inserisci e non sono previsioni: sono esempi con i tuoi numeri. Gli investimenti possono perdere valore e non garantiscono rendimenti. Se una cifra non torna, ricontrolla gli input prima di prendere decisioni.</p></div>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Domande frequenti</h2>
+        <h3>Dove vanno i dati che inserisco?</h3>
+        <p>Restano solo nel tuo browser (memoria locale): non vengono inviati a nessuno e non serve registrarsi. Se apri la pagina dallo stesso browser, li ritrovi.</p>
+        <h3>Cosa succede se cambio browser o cancello i dati?</h3>
+        <p>I progressi sono legati a questo browser: se cambi browser o cancelli i dati di navigazione, il check-up riparte da zero. Usa «Copia riepilogo» o «Stampa il check-up» per tenere una copia dei tuoi numeri.</p>
+        <h3>La sfida cambia ogni mese?</h3>
+        <p>Sì: ogni mese c'è una sfida nuova. Questo mese, gennaio 2027, la sfida è trovare 30 € di spese evitabili. Lo storico dei mesi resta e mostra i tuoi progressi.</p>
+      </section>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che hai fatto il punto, guarda cosa possono diventare i soldi messi da parte ogni mese, con un esempio concreto.</p><p><a class="button-link" href="simulatore-piccoli-investimenti.html">Simula 100 € al mese per 20 anni →</a></p></div>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="checklist-fondo-emergenza.html">Checklist fondo di emergenza</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="risorse.html">Risorse gratuite (PDF Checklist dei 5 Passi)</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Le cifre sono quelle che inserisci tu: sono esempi con i tuoi numeri, non previsioni. I calcoli non tengono conto di eventuali interessi e non sono promesse di rendimento; gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: Checklist dei 5 Passi (PDF) e guida al fondo di emergenza di Palestra del Risparmio.</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    /* Sfida del mese: UNA modifica sola qui sopra per cambiare mese, titolo e obiettivo. */
+    var SFIDA = { mese: "Gennaio 2027", titolo: "Trova 30 € di spese evitabili", obiettivo: 30 };
+    var KEY = "pdr-checkup-v1";
+    var TOTAL_PASSI = 20;
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+                "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+    function fmt(n) {
+      var s = String(Math.round(n));
+      var neg = s.charAt(0) === "-";
+      if (neg) s = s.slice(1);
+      return (neg ? "-" : "") + s.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+    }
+    function fmtMesi(n) {
+      return (Math.round(n * 10) / 10).toFixed(1).replace(".", ",") + " mesi";
+    }
+    function num(id) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? null : v;
+    }
+    function meseCorrente() {
+      var d = new Date();
+      return { chiave: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"),
+               etichetta: MESI[d.getMonth()] + " " + d.getFullYear() };
+    }
+    function meseDaChiave(chiave) {
+      var p = chiave.split("-");
+      return MESI[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+
+    /* --- Stato (localStorage, solo questo browser) --- */
+    var stato = { numeri: {}, passi: [], sfida: null, storico: [] };
+    try {
+      var salvato = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (salvato && typeof salvato === "object") stato = salvato;
+    } catch (e) { /* dati corrotti: si riparte da zero */ }
+    if (!Array.isArray(stato.passi)) stato.passi = [];
+    if (!Array.isArray(stato.storico)) stato.storico = [];
+    if (!stato.numeri || typeof stato.numeri !== "object") stato.numeri = {};
+    function salva() {
+      try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch (e) { /* memoria piena o bloccata: la pagina resta usabile */ }
+    }
+
+    /* --- Elementi --- */
+    var campi = ["inEntrate", "inSpese", "inEssenziali", "inFondo", "inAccantonato", "inObiettivo", "inScadenza"];
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-passo]'));
+    var progressText = document.getElementById("progressText");
+    var progressBar = document.getElementById("progressBar");
+    var progressFill = document.getElementById("progressFill");
+    var progressNote = document.getElementById("progressNote");
+    var printSummaryText = document.getElementById("printSummaryText");
+    var feedback = document.getElementById("toolFeedback");
+
+    function showFeedback(msg) { feedback.textContent = msg; }
+
+    /* --- Calcoli --- */
+    function calcola() {
+      var entrate = num("inEntrate"), spese = num("inSpese");
+      var essenziali = num("inEssenziali"), fondo = num("inFondo");
+      var accantonato = num("inAccantonato"), obiettivo = num("inObiettivo");
+      var risparmio = (entrate !== null && spese !== null) ? entrate - spese : null;
+      var tasso = (risparmio !== null && entrate !== null && entrate > 0) ? (risparmio / entrate) * 100 : null;
+      var mesi = (fondo !== null && essenziali !== null && essenziali > 0) ? fondo / essenziali : null;
+      var obPct = (accantonato !== null && obiettivo !== null && obiettivo > 0) ? (accantonato / obiettivo) * 100 : null;
+      return { entrate: entrate, spese: spese, essenziali: essenziali, fondo: fondo,
+               accantonato: accantonato, obiettivo: obiettivo,
+               risparmio: risparmio, tasso: tasso, mesi: mesi, obPct: obPct };
+    }
+
+    function updateNumeri() {
+      var c = calcola();
+      document.getElementById("risRisparmio").textContent = c.risparmio === null ? "—" : fmt(c.risparmio);
+      document.getElementById("risTasso").textContent = c.tasso === null ? "—" : Math.round(c.tasso) + "%";
+      document.getElementById("risMesi").textContent = c.mesi === null ? "—" : fmtMesi(c.mesi);
+      var ex = document.getElementById("numeriExample");
+      if (c.risparmio !== null) {
+        ex.textContent = "Con " + fmt(c.entrate) + " di entrate e " + fmt(c.spese) + " di spese, il risparmio del mese è " +
+          fmt(c.risparmio) + (c.tasso !== null ? " (" + Math.round(c.tasso) + "%)." : ".") +
+          (c.mesi !== null ? " Il fondo copre " + fmtMesi(c.mesi) + "." : "");
+      }
+      return c;
+    }
+
+    function passiFatti() {
+      var done = 0;
+      boxes.forEach(function (b) {
+        b.closest("li").classList.toggle("done", b.checked);
+        if (b.checked) done++;
+      });
+      return done;
+    }
+    function updatePassi() {
+      var done = passiFatti();
+      var pct = Math.round((done / TOTAL_PASSI) * 100);
+      progressText.textContent = done + " di " + TOTAL_PASSI + " passi completati · " + pct + "%";
+      progressBar.setAttribute("aria-valuenow", String(done));
+      progressFill.style.width = pct + "%";
+      if (done === 0) {
+        progressNote.textContent = "Inizia dal passo 1: fai il punto sul budget.";
+      } else if (done === TOTAL_PASSI) {
+        progressNote.textContent = "Check-up completato: tutti i 5 passi sono fatti. Salva il mese e torna il prossimo.";
+      } else {
+        progressNote.textContent = "Ottimo: mancano " + (TOTAL_PASSI - done) + " passi.";
+      }
+      printSummaryText.textContent = "Completati " + done + " di " + TOTAL_PASSI + " passi (" + pct + "%).";
+      return { done: done, pct: pct };
+    }
+
+    function updateSfida() {
+      var trovati = num("inSfida");
+      var anno = document.getElementById("risSfidaAnno");
+      var avv = document.getElementById("risSfidaAvanzamento");
+      if (trovati === null) {
+        anno.textContent = "—";
+        avv.textContent = "—";
+        return { trovati: null, anno: null };
+      }
+      anno.textContent = fmt(trovati * 12);
+      var pct = Math.min(100, Math.round((trovati / SFIDA.obiettivo) * 100));
+      avv.textContent = fmt(trovati).replace(" €", "") + " € su " + SFIDA.obiettivo + " € · " + pct + "%";
+      return { trovati: trovati, anno: trovati * 12 };
+    }
+
+    function updateRiepilogo() {
+      var c = calcola();
+      var p = updatePassi();
+      var s = updateSfida();
+      document.getElementById("riepTasso").textContent = c.tasso === null ? "—" : Math.round(c.tasso) + "%";
+      document.getElementById("riepMesi").textContent = c.mesi === null ? "—" : fmtMesi(c.mesi);
+      if (c.obPct === null) {
+        document.getElementById("riepObiettivo").textContent = "—";
+      } else {
+        var capped = Math.min(100, Math.round(c.obPct));
+        document.getElementById("riepObiettivo").textContent =
+          fmt(c.accantonato) + " su " + fmt(c.obiettivo) + " · " + capped + "%" +
+          (c.obPct >= 100 ? " · obiettivo raggiunto" : "");
+      }
+      document.getElementById("riepSfida").textContent =
+        s.trovati === null ? "—" : fmt(s.trovati) + " trovati · " + fmt(s.anno) + " in un anno";
+      document.getElementById("riepPassi").textContent = p.done + " di " + TOTAL_PASSI + " · " + p.pct + "%";
+      return { c: c, p: p, s: s };
+    }
+
+    function aggiornaTutto() {
+      updateNumeri();
+      updatePassi();
+      updateSfida();
+      updateRiepilogo();
+    }
+
+    /* --- Storico --- */
+    function renderStorico() {
+      var body = document.getElementById("storicoBody");
+      var vuoto = document.getElementById("storicoVuoto");
+      var tabella = document.getElementById("storicoTable");
+      body.innerHTML = "";
+      var lista = stato.storico.slice().sort(function (a, b) { return a.chiave < b.chiave ? -1 : 1; });
+      if (!lista.length) {
+        tabella.style.display = "none";
+        vuoto.style.display = "";
+        return;
+      }
+      tabella.style.display = "";
+      vuoto.style.display = "none";
+      lista.forEach(function (r) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + r.etichetta + "</td>" +
+          "<td class=\"num\">" + (r.risparmio === null ? "—" : fmt(r.risparmio)) + "</td>" +
+          "<td class=\"num\">" + (r.tasso === null ? "—" : Math.round(r.tasso) + "%") + "</td>" +
+          "<td class=\"num\">" + r.passi + " di " + TOTAL_PASSI + "</td>" +
+          "<td class=\"num\">" + (r.sfida === null ? "—" : fmt(r.sfida)) + "</td>";
+        body.appendChild(tr);
+      });
+    }
+
+    /* --- Riepilogo testuale --- */
+    function buildSummary() {
+      var r = updateRiepilogo();
+      var c = r.c, p = r.p, s = r.s;
+      var mese = meseCorrente().etichetta;
+      var scadenza = document.getElementById("inScadenza").value;
+      var scadTxt = "";
+      if (scadenza) {
+        var pp = scadenza.split("-");
+        scadTxt = " entro " + MESI[parseInt(pp[1], 10) - 1] + " " + pp[0];
+      }
+      var lines = [
+        "Check-up finanziario del mese — " + mese + " (Palestra del Risparmio)",
+        "Entrate nette: " + (c.entrate === null ? "—" : fmt(c.entrate)) +
+          " · Spese totali: " + (c.spese === null ? "—" : fmt(c.spese)),
+        "Risparmio del mese: " + (c.risparmio === null ? "—" : fmt(c.risparmio)) +
+          " · Tasso di risparmio: " + (c.tasso === null ? "—" : Math.round(c.tasso) + "%"),
+        "Fondo di emergenza: " + (c.fondo === null ? "—" : fmt(c.fondo)) +
+          " · Mesi coperti: " + (c.mesi === null ? "—" : fmtMesi(c.mesi)),
+        "Obiettivo: " + (c.obiettivo === null ? "—" : fmt(c.obiettivo)) + scadTxt +
+          " · Già accantonato: " + (c.accantonato === null ? "—" : fmt(c.accantonato)),
+        "Sfida del mese (" + SFIDA.mese + " — " + SFIDA.titolo + "): " +
+          (s.trovati === null ? "—" : fmt(s.trovati) + " trovati · " + fmt(s.anno) + " in un anno"),
+        "Passi completati: " + p.done + " di " + TOTAL_PASSI + " (" + p.pct + "%)"
+      ];
+      lines.push("Pagina: https://palestradelrisparmio.github.io/checkup-mensile.html");
+      return lines.join("\n");
+    }
+
+    function copyText(text, okMsg, failMsg) {
+      function done() { showFeedback(okMsg); }
+      function fail() { showFeedback(failMsg); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done, fail); });
+      } else {
+        fallbackCopy(text, done, fail);
+      }
+    }
+    function fallbackCopy(text, done, fail) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+
+    /* --- Ripristino stato --- */
+    campi.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (stato.numeri[id] !== undefined && stato.numeri[id] !== null && stato.numeri[id] !== "") {
+        el.value = stato.numeri[id];
+      }
+      el.addEventListener("input", function () {
+        stato.numeri[id] = el.value;
+        salva();
+        aggiornaTutto();
+      });
+    });
+    boxes.forEach(function (b) {
+      var i = parseInt(b.getAttribute("data-passo"), 10);
+      b.checked = !!stato.passi[i];
+      b.addEventListener("change", function () {
+        stato.passi[i] = b.checked;
+        salva();
+        updatePassi();
+        updateRiepilogo();
+      });
+    });
+    var sfidaInput = document.getElementById("inSfida");
+    if (stato.sfida !== null && stato.sfida !== undefined && stato.sfida !== "") {
+      sfidaInput.value = stato.sfida;
+    }
+    sfidaInput.addEventListener("input", function () {
+      stato.sfida = sfidaInput.value;
+      salva();
+      updateSfida();
+      updateRiepilogo();
+    });
+
+    /* --- Pulsanti --- */
+    document.getElementById("btnSalva").addEventListener("click", function () {
+      var r = updateRiepilogo();
+      var m = meseCorrente();
+      var snap = { chiave: m.chiave, etichetta: m.etichetta,
+                   risparmio: r.c.risparmio, tasso: r.c.tasso,
+                   passi: r.p.done, sfida: r.s.trovati };
+      var idx = -1;
+      stato.storico.forEach(function (x, i) { if (x.chiave === m.chiave) idx = i; });
+      if (idx >= 0) stato.storico[idx] = snap; else stato.storico.push(snap);
+      salva();
+      renderStorico();
+      showFeedback("Mese salvato nello storico: " + m.etichetta + ".");
+    });
+    document.getElementById("btnCopy").addEventListener("click", function () {
+      copyText(buildSummary(), "Riepilogo copiato negli appunti.", "Copia non riuscita: seleziona il testo manualmente.");
+    });
+    document.getElementById("btnPrint").addEventListener("click", function () {
+      updateRiepilogo();
+      window.print();
+    });
+    document.getElementById("btnCancellaStorico").addEventListener("click", function () {
+      stato.storico = [];
+      salva();
+      renderStorico();
+      showFeedback("Storico cancellato.");
+    });
+
+    aggiornaTutto();
+    renderStorico();
+  })();
+  </script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+</body>
+</html>
