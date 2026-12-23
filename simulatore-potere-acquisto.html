@@ -124,8 +124,44 @@
     .sim-chart { margin-top: 20px; }
     .sim-chart svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
     .sim-chart figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+
+    /* --- Scenari salvati / confronto / riprendi --- */
+    .sim-riprendi { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(74,222,128,.1); border: 1px solid #4ADE80; }
+    .sim-riprendi[hidden] { display: none; }
+    .sim-riprendi .sim-riprendi-info { font-size: .92rem; color: var(--muted); }
+    .sim-scenari { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .sim-scenari h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .sim-scenari-intro { color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+    .sim-salva-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
+    .sim-salva-row .sim-nome { flex: 1; min-width: 200px; }
+    .sim-salva-row label { display: block; font-weight: 800; margin-bottom: 6px; font-size: .95rem; }
+    .sim-salva-row input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #020c24; color: #fff; font-size: 1rem; font-weight: 700; box-sizing: border-box; }
+    .sim-salva-row input[type="text"]:focus { outline: 2px solid #4ADE80; outline-offset: 1px; }
+    .sim-scenario-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,.03); }
+    .sim-scenario-riga .sim-scenario-check { width: 20px; height: 20px; accent-color: #4ADE80; flex: none; }
+    .sim-scenario-riga .sim-scenario-testo { flex: 1; min-width: 180px; }
+    .sim-scenario-riga .sim-scenario-nome { font-weight: 800; }
+    .sim-scenario-riga .sim-scenario-dati { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+    .sim-scenario-riga .sim-scenario-risultato { font-weight: 800; white-space: nowrap; }
+    .sim-scenario-riga .sim-scenario-risultato small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
+    .sim-mini-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: #fff; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .sim-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .sim-mini-btn:hover { border-color: #4ADE80; }
+    .sim-mini-btn.danger:hover { border-color: #F87171; color: #FCA5A5; }
+    .sim-vuoto { color: var(--muted); font-size: .95rem; }
+    .sim-confronto-disclaimer { margin: 14px 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(251,191,36,.1); border: 1px solid #FBBF24; font-size: .92rem; line-height: 1.5; }
+    .sim-confronto-tabella { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .sim-confronto-tabella th, .sim-confronto-tabella td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .sim-confronto-tabella th:first-child, .sim-confronto-tabella td:first-child { text-align: left; white-space: normal; min-width: 110px; }
+    .sim-confronto-tabella thead th { background: #0e2a4a; color: #fff; font-weight: 800; }
+    .sim-confronto-tabella tr.migliore td { background: rgba(74,222,128,.12); font-weight: 700; }
+    .sim-confronto-tabella tr.migliore td:first-child::after { content: " \2605"; color: #4ADE80; }
+    @media (max-width: 640px) {
+      .sim-scenario-riga .sim-scenario-risultato { width: 100%; }
+      .sim-confronto-tabella { font-size: .85rem; }
+    }
     @media print {
-      .reading-controls, .sim-actions, .site-header { display: none !important; }
+      .reading-controls, .sim-actions, .site-header, .table-hint, #sim-riprendi-wrap { display: none !important; }
     }
   </style>
   <script type="application/ld+json">
@@ -262,6 +298,11 @@
       <h2>Il simulatore</h2>
       <p>Imposta l'importo, l'inflazione annua e l'orizzonte: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
       <div class="sim-box" id="simulatore">
+        <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
+          <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
+          <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
+        </div>
+
         <div class="sim-field">
           <label for="sim-importo">Quanto hai da parte?</label>
           <div class="sim-input">
@@ -305,6 +346,35 @@
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
+        <div class="sim-scenari" id="sim-scenari">
+          <h3>Salva e confronta gli scenari</h3>
+          <p class="sim-scenari-intro">Il simulatore non finisce qui: salva questo scenario, confrontane fino a tre, e ritrova l'ultima simulazione quando torni. Tutto resta nel tuo browser.</p>
+          <div class="sim-salva-row">
+            <div class="sim-nome">
+              <label for="sim-salva-nome">Nome scenario</label>
+              <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
+            </div>
+            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta inflazione 0% / 2% / 5,4%</button>
+          </div>
+          <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
+          <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
+          <div id="sim-lista-scenari"></div>
+          <div class="sim-actions">
+            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+          </div>
+          <div id="sim-confronto-wrap" hidden>
+            <p class="sim-confronto-disclaimer">Risultati ipotetici calcolati con le ipotesi inserite: non sono previsioni n&eacute; una garanzia di rendimento.</p>
+            <p id="sim-confronto-titolo" style="font-weight:800;margin:0 0 8px"></p>
+            <div class="table-wrap" id="sim-confronto-tablewrap"><div class="table-scroll" role="region" aria-label="Tabella di confronto scenari" tabindex="0">
+              <table class="sim-confronto-tabella">
+                <thead><tr><th>Scenario</th><th>Importo</th><th>Inflazione</th><th>Anni</th><th>Valore reale</th><th>Perdita</th></tr></thead>
+                <tbody id="sim-confronto-corpo"></tbody>
+              </table>
+            </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+          </div>
+        </div>
+
       </div>
 
       <h2 id="tabella-anno-per-anno">Anno per anno</h2>
@@ -535,5 +605,266 @@
   });
 })();
 </script>
+
+<script>
+(function () {
+  'use strict';
+  /* Scenari salvati / confronto / riprendi — stessa matematica della pagina:
+     valore reale = importo / (1 + inflazione)^anni (inflazione costante). */
+  var KEY_SCENARI = 'pdr-scenari-potere-acquisto-v1';
+  var KEY_ULTIMA = 'pdr-ultima-simulazione-potere-acquisto-v1';
+  var MAX_SCENARI = 10, MAX_CONFRONTO = 3;
+  var $ = function (id) { return document.getElementById(id); };
+  var importoEl = $('sim-importo'), inflEl = $('sim-inflazione'), anniEl = $('sim-anni');
+  var nomeEl = $('sim-salva-nome'), statusScenari = $('sim-scenari-status'),
+      statusEl = $('sim-status');
+  var nomeSporco = false;
+
+  function fmtEuro(v) {
+    return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
+  }
+  function fmtEuroBreve(v) {
+    return v.toLocaleString('it-IT', { maximumFractionDigits: 0, useGrouping: true }) + ' \u20AC';
+  }
+  function fmtPct(v) {
+    return v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+  function fmtNum(v) {
+    return (v % 1 === 0) ? String(v) : String(v).replace('.', ',');
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function formatData(iso) {
+    try {
+      var p = String(iso).split('-');
+      var d = new Date(+p[0], +p[1] - 1, +p[2].slice(0, 2));
+      return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return iso; }
+  }
+  function calcola(sc) {
+    var finale = sc.importo / Math.pow(1 + sc.inflazione / 100, sc.anni);
+    return { finale: finale, perdita: sc.importo - finale };
+  }
+  function leggiInput() {
+    var importo = parseFloat(importoEl.value);
+    if (!isFinite(importo) || importo < 0) importo = 0;
+    var infl = parseFloat(inflEl.value);
+    if (!isFinite(infl) || infl < 0) infl = 0;
+    var anni = parseInt(anniEl.value, 10);
+    if (!isFinite(anni) || anni < 1) anni = 1;
+    if (anni > 10) anni = 10;
+    return { importo: importo, inflazione: infl, anni: anni };
+  }
+  function nomeDefault(sc) {
+    return fmtEuroBreve(sc.importo) + ' \u00B7 inflazione ' + fmtNum(sc.inflazione) + '% \u00B7 ' + sc.anni + ' anni';
+  }
+  function leggiScenari() {
+    try { var v = JSON.parse(localStorage.getItem(KEY_SCENARI) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function salvaScenari(list) {
+    try { localStorage.setItem(KEY_SCENARI, JSON.stringify(list)); } catch (e) {}
+  }
+  function leggiUltima() {
+    try { var v = JSON.parse(localStorage.getItem(KEY_ULTIMA) || 'null'); return (v && typeof v === 'object') ? v : null; }
+    catch (e) { return null; }
+  }
+  function salvaUltima(sc) {
+    try {
+      localStorage.setItem(KEY_ULTIMA, JSON.stringify({
+        importo: sc.importo, inflazione: sc.inflazione,
+        anni: sc.anni, data: new Date().toISOString().slice(0, 10)
+      }));
+    } catch (e) {}
+  }
+  function impostaInput(sc) {
+    importoEl.value = sc.importo;
+    inflEl.value = sc.inflazione;
+    anniEl.value = sc.anni;
+    [importoEl, inflEl, anniEl].forEach(function (el) {
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
+  /* --- C. Riprendi l'ultima simulazione --- */
+  var DEFAULTS = { importo: 10000, inflazione: 2, anni: 10 };
+  function uguale(a, b) {
+    return a && b && a.importo === b.importo && a.inflazione === b.inflazione && a.anni === b.anni;
+  }
+  function aggiornaRiprendi() {
+    var u = leggiUltima(), cur = leggiInput(), wrap = $('sim-riprendi-wrap');
+    if (!u || uguale(u, cur)) { wrap.hidden = true; return; }
+    $('sim-riprendi-info').textContent = 'Ultima simulazione: ' + fmtEuro(u.importo)
+      + ', inflazione ' + fmtPct(u.inflazione) + ', ' + u.anni + (u.anni === 1 ? ' anno' : ' anni')
+      + (u.data ? ' \u00B7 ' + formatData(u.data) : '') + '.';
+    wrap.hidden = false;
+  }
+  $('sim-riprendi-btn').addEventListener('click', function () {
+    var u = leggiUltima();
+    if (!u) return;
+    impostaInput(u);
+    $('sim-riprendi-wrap').hidden = true;
+    statusEl.textContent = 'Ultima simulazione ripristinata.';
+    document.getElementById('simulatore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var tUltima = null;
+  function programmaSalvaUltima() {
+    clearTimeout(tUltima);
+    tUltima = setTimeout(function () { salvaUltima(leggiInput()); aggiornaRiprendi(); }, 400);
+  }
+  [importoEl, inflEl, anniEl].forEach(function (el) {
+    el.addEventListener('input', programmaSalvaUltima);
+  });
+  document.querySelectorAll('.sim-preset').forEach(function (b) {
+    b.addEventListener('click', programmaSalvaUltima);
+  });
+
+  /* --- A. Salva scenario --- */
+  nomeEl.addEventListener('input', function () { nomeSporco = true; });
+  function aggiornaNomeDefault() {
+    if (!nomeSporco) nomeEl.value = nomeDefault(leggiInput());
+  }
+  [importoEl, inflEl, anniEl].forEach(function (el) {
+    el.addEventListener('input', aggiornaNomeDefault);
+  });
+  document.querySelectorAll('.sim-preset').forEach(function (b) {
+    b.addEventListener('click', aggiornaNomeDefault);
+  });
+
+  function renderLista() {
+    var list = leggiScenari(), box = $('sim-lista-scenari');
+    $('sim-confronta-btn').disabled = list.length < 2;
+    if (!list.length) {
+      box.innerHTML = '<p class="sim-vuoto">Nessuno scenario salvato: calcola e salva il primo.</p>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (sc, i) {
+      var r = calcola(sc);
+      html += '<div class="sim-scenario-riga">'
+        + '<input type="checkbox" class="sim-scenario-check" data-i="' + i + '" aria-label="Seleziona ' + escapeHtml(sc.nome) + ' per il confronto" />'
+        + '<div class="sim-scenario-testo"><div class="sim-scenario-nome">' + escapeHtml(sc.nome) + '</div>'
+        + '<div class="sim-scenario-dati">' + fmtEuro(sc.importo) + ' \u00B7 inflazione ' + fmtPct(sc.inflazione)
+        + ' \u00B7 ' + sc.anni + (sc.anni === 1 ? ' anno' : ' anni')
+        + ' \u00B7 salvato il ' + formatData(sc.data || '') + '</div></div>'
+        + '<div class="sim-scenario-risultato">' + fmtEuro(r.finale) + ' reali<small>perdita ' + fmtEuro(r.perdita) + '</small></div>'
+        + '<button type="button" class="sim-mini-btn" data-carica="' + i + '">Carica</button>'
+        + '<button type="button" class="sim-mini-btn danger" data-elimina="' + i + '">Elimina</button>'
+        + '</div>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('[data-carica]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sc = leggiScenari()[+b.getAttribute('data-carica')];
+        if (!sc) return;
+        impostaInput(sc);
+        nomeSporco = false;
+        aggiornaNomeDefault();
+        statusScenari.textContent = 'Scenario \u00AB' + sc.nome + '\u00BB caricato nel simulatore.';
+        document.getElementById('simulatore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    box.querySelectorAll('[data-elimina]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l2 = leggiScenari(), i = +b.getAttribute('data-elimina');
+        var nome = l2[i] ? l2[i].nome : '';
+        l2.splice(i, 1);
+        salvaScenari(l2);
+        renderLista();
+        statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB eliminato.';
+      });
+    });
+    box.querySelectorAll('.sim-scenario-check').forEach(function (c) {
+      c.addEventListener('change', function () {
+        var checked = box.querySelectorAll('.sim-scenario-check:checked');
+        if (checked.length > MAX_CONFRONTO) {
+          c.checked = false;
+          statusScenari.textContent = 'Puoi confrontare al massimo 3 scenari alla volta.';
+        }
+      });
+    });
+  }
+
+  $('sim-salva-btn').addEventListener('click', function () {
+    var sc = leggiInput();
+    var nome = nomeEl.value.trim() || nomeDefault(sc);
+    var list = leggiScenari();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].nome.toLowerCase() === nome.toLowerCase()) { idx = i; break; }
+    }
+    if (idx === -1 && list.length >= MAX_SCENARI) {
+      statusScenari.textContent = 'Hai gi\u00E0 ' + MAX_SCENARI + ' scenari salvati: eliminane uno prima di salvarne un altro.';
+      return;
+    }
+    if (idx !== -1 && !window.confirm('Esiste gi\u00E0 uno scenario chiamato \u00AB' + nome + '\u00BB. Vuoi sovrascriverlo?')) return;
+    var rec = { nome: nome, importo: sc.importo, inflazione: sc.inflazione, anni: sc.anni, data: new Date().toISOString().slice(0, 10) };
+    if (idx !== -1) list[idx] = rec; else list.push(rec);
+    salvaScenari(list);
+    renderLista();
+    statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB salvato.';
+  });
+
+  /* --- B. Confronta scenari --- */
+  function onScrollConfronto(e) {
+    e.currentTarget.closest('.table-wrap').classList.remove('can-scroll');
+  }
+  function aggiornaHintConfronto() {
+    var wrap = $('sim-confronto-tablewrap'), scroll = wrap.querySelector('.table-scroll');
+    scroll.removeEventListener('scroll', onScrollConfronto);
+    scroll.addEventListener('scroll', onScrollConfronto, { passive: true });
+    wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1);
+    window.addEventListener('resize', function () {
+      wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1);
+    });
+  }
+  function mostraConfronto(titolo, righe) {
+    var corpo = $('sim-confronto-corpo');
+    var best = -1, bestFinale = -Infinity;
+    righe.forEach(function (r, i) { if (r.finale > bestFinale) { bestFinale = r.finale; best = i; } });
+    var html = '';
+    righe.forEach(function (r, i) {
+      html += '<tr' + (i === best ? ' class="migliore"' : '') + '><td>' + escapeHtml(r.nome) + '</td>'
+        + '<td>' + fmtEuro(r.importo) + '</td><td>' + fmtPct(r.inflazione) + '</td><td>' + r.anni + ' anni</td>'
+        + '<td>' + fmtEuro(r.finale) + '</td><td>' + fmtEuro(r.perdita) + '</td></tr>';
+    });
+    corpo.innerHTML = html;
+    $('sim-confronto-titolo').textContent = titolo;
+    $('sim-confronto-wrap').hidden = false;
+    aggiornaHintConfronto();
+    document.getElementById('sim-confronto-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('sim-confronta-btn').addEventListener('click', function () {
+    var list = leggiScenari();
+    var sel = Array.prototype.slice.call(document.querySelectorAll('.sim-scenario-check:checked'))
+      .map(function (c) { return list[+c.getAttribute('data-i')]; }).filter(Boolean);
+    if (sel.length < 2) {
+      statusScenari.textContent = 'Seleziona almeno 2 scenari da confrontare (casella a sinistra del nome).';
+      return;
+    }
+    var righe = sel.map(function (sc) {
+      var r = calcola(sc);
+      return { nome: sc.nome, importo: sc.importo, inflazione: sc.inflazione, anni: sc.anni, finale: r.finale, perdita: r.perdita };
+    });
+    mostraConfronto('Confronto tra ' + sel.length + ' scenari salvati', righe);
+  });
+  $('sim-confronto-rapido-btn').addEventListener('click', function () {
+    var base = leggiInput();
+    var righe = [0, 2, 5.4].map(function (infl) {
+      var sc = { importo: base.importo, inflazione: infl, anni: base.anni };
+      var r = calcola(sc);
+      return { nome: 'Inflazione ' + fmtPct(infl), importo: base.importo, inflazione: infl, anni: base.anni, finale: r.finale, perdita: r.perdita };
+    });
+    mostraConfronto('Confronto rapido: stesso importo (' + fmtEuro(base.importo) + ') e stessa durata (' + base.anni + ' anni), tre inflazioni \u2014 non salvato', righe);
+  });
+
+  /* --- init --- */
+  aggiornaNomeDefault();
+  renderLista();
+  aggiornaRiprendi();
+})();
+</script>
+
 </body>
 </html>

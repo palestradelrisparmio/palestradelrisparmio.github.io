@@ -124,8 +124,44 @@
     .sim-chart { margin-top: 20px; }
     .sim-chart svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
     .sim-chart figcaption { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; text-align: center; }
+
+    /* --- Scenari salvati / confronto / riprendi (anteprima) --- */
+    .sim-riprendi { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(74,222,128,.1); border: 1px solid #4ADE80; }
+    .sim-riprendi[hidden] { display: none; }
+    .sim-riprendi .sim-riprendi-info { font-size: .92rem; color: var(--muted); }
+    .sim-scenari { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .sim-scenari h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .sim-scenari-intro { color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+    .sim-salva-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
+    .sim-salva-row .sim-nome { flex: 1; min-width: 200px; }
+    .sim-salva-row label { display: block; font-weight: 800; margin-bottom: 6px; font-size: .95rem; }
+    .sim-salva-row input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #020c24; color: #fff; font-size: 1rem; font-weight: 700; box-sizing: border-box; }
+    .sim-salva-row input[type="text"]:focus { outline: 2px solid #4ADE80; outline-offset: 1px; }
+    .sim-scenario-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,.03); }
+    .sim-scenario-riga .sim-scenario-check { width: 20px; height: 20px; accent-color: #4ADE80; flex: none; }
+    .sim-scenario-riga .sim-scenario-testo { flex: 1; min-width: 180px; }
+    .sim-scenario-riga .sim-scenario-nome { font-weight: 800; }
+    .sim-scenario-riga .sim-scenario-dati { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+    .sim-scenario-riga .sim-scenario-risultato { font-weight: 800; white-space: nowrap; }
+    .sim-scenario-riga .sim-scenario-risultato small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
+    .sim-mini-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: #fff; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .sim-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .sim-mini-btn:hover { border-color: #4ADE80; }
+    .sim-mini-btn.danger:hover { border-color: #F87171; color: #FCA5A5; }
+    .sim-vuoto { color: var(--muted); font-size: .95rem; }
+    .sim-confronto-disclaimer { margin: 14px 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(251,191,36,.1); border: 1px solid #FBBF24; font-size: .92rem; line-height: 1.5; }
+    .sim-confronto-tabella { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .sim-confronto-tabella th, .sim-confronto-tabella td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .sim-confronto-tabella th:first-child, .sim-confronto-tabella td:first-child { text-align: left; white-space: normal; min-width: 110px; }
+    .sim-confronto-tabella thead th { background: #0e2a4a; color: #fff; font-weight: 800; }
+    .sim-confronto-tabella tr.migliore td { background: rgba(74,222,128,.12); font-weight: 700; }
+    .sim-confronto-tabella tr.migliore td:first-child::after { content: " \2605"; color: #4ADE80; }
+    @media (max-width: 640px) {
+      .sim-scenario-riga .sim-scenario-risultato { width: 100%; }
+      .sim-confronto-tabella { font-size: .85rem; }
+    }
     @media print {
-      .reading-controls, .sim-actions, .site-header, .table-hint { display: none !important; }
+      .reading-controls, .sim-actions, .site-header, .table-hint, #sim-riprendi-wrap { display: none !important; }
     }
   </style>
   <script type="application/ld+json">
@@ -274,6 +310,11 @@
       <h2>Il simulatore</h2>
       <p>Imposta l'importo iniziale, il versamento mensile, il rendimento annuo ipotetico e la durata: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
       <div class="sim-box" id="simulatore">
+        <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
+          <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
+          <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
+        </div>
+
         <div class="sim-field">
           <label for="sim-iniziale">Importo iniziale</label>
           <div class="sim-input">
@@ -325,6 +366,35 @@
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
+        <div class="sim-scenari" id="sim-scenari">
+          <h3>Salva e confronta gli scenari</h3>
+          <p class="sim-scenari-intro">Il simulatore non finisce qui: salva questo scenario, confrontane fino a tre, e ritrova l'ultima simulazione quando torni. Tutto resta nel tuo browser.</p>
+          <div class="sim-salva-row">
+            <div class="sim-nome">
+              <label for="sim-salva-nome">Nome scenario</label>
+              <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
+            </div>
+            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta 100 / 150 / 200 &euro;</button>
+          </div>
+          <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
+          <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
+          <div id="sim-lista-scenari"></div>
+          <div class="sim-actions">
+            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+          </div>
+          <div id="sim-confronto-wrap" hidden>
+            <p class="sim-confronto-disclaimer"><strong>Risultati ipotetici.</strong> I valori sono calcolati con le ipotesi inserite (rendimento costante, versamenti regolari, imposta del 26% sui guadagni): non sono previsioni n&eacute; una garanzia di rendimento. Il capitale reale pu&ograve; essere pi&ugrave; alto o pi&ugrave; basso, anche sotto quanto versato.</p>
+            <p id="sim-confronto-titolo" style="font-weight:800;margin:0 0 8px"></p>
+            <div class="table-wrap" id="sim-confronto-tablewrap"><div class="table-scroll" role="region" aria-label="Tabella di confronto scenari" tabindex="0">
+              <table class="sim-confronto-tabella">
+                <thead><tr><th>Scenario</th><th>Mensile</th><th>Durata</th><th>Rend.</th><th>Versato</th><th>Lordo</th><th>Netto</th><th>Guadagno</th></tr></thead>
+                <tbody id="sim-confronto-corpo"></tbody>
+              </table>
+            </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
+          </div>
+        </div>
+
       </div>
 
       <h2>Anno per anno</h2>
@@ -575,5 +645,279 @@
   });
 })();
 </script>
+
+<script>
+(function () {
+  'use strict';
+  /* Scenari salvati / confronto / riprendi — stessa matematica della pagina:
+     tasso mensile effettivo (1+r)^(1/12)-1, versamenti a fine mese,
+     imposta 26% solo sulla crescita positiva. */
+  var KEY_SCENARI = 'pdr-scenari-pac-v1';
+  var KEY_ULTIMA = 'pdr-ultima-simulazione-pac-v1';
+  var MAX_SCENARI = 10, MAX_CONFRONTO = 3;
+  var ALIQUOTA = 0.26;
+  var $ = function (id) { return document.getElementById(id); };
+  var inizialeEl = $('sim-iniziale'), versamentoEl = $('sim-versamento'),
+      rendimentoEl = $('sim-rendimento'), anniEl = $('sim-anni');
+  var nomeEl = $('sim-salva-nome'), statusScenari = $('sim-scenari-status'),
+      statusEl = $('sim-status');
+  var nomeSporco = false;
+
+  function fmtEuro(v) {
+    return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
+  }
+  function fmtPct(v) {
+    return v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+  function fmtNum(v) {
+    return (v % 1 === 0) ? String(v) : String(v).replace('.', ',');
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function formatData(iso) {
+    try {
+      var p = String(iso).split('-');
+      var d = new Date(+p[0], +p[1] - 1, +p[2].slice(0, 2));
+      return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return iso; }
+  }
+  function tassoMensile(rAnn) { return Math.pow(1 + rAnn, 1 / 12) - 1; }
+  function calcola(sc) {
+    var r = sc.rendimento / 100, im = tassoMensile(r), n = sc.anni * 12;
+    var finale = sc.iniziale * Math.pow(1 + r, sc.anni)
+      + (im === 0 ? sc.versamento * n : sc.versamento * ((Math.pow(1 + im, n) - 1) / im));
+    var versato = sc.iniziale + sc.versamento * n;
+    var crescita = finale - versato;
+    var imposta = crescita > 0 ? crescita * ALIQUOTA : 0;
+    return { finale: finale, versato: versato, crescita: crescita, imposta: imposta, netto: finale - imposta };
+  }
+  function leggiInput() {
+    var iniziale = parseFloat(inizialeEl.value);
+    if (!isFinite(iniziale) || iniziale < 0) iniziale = 0;
+    var versamento = parseFloat(versamentoEl.value);
+    if (!isFinite(versamento) || versamento < 0) versamento = 0;
+    var rend = parseFloat(rendimentoEl.value);
+    if (!isFinite(rend) || rend < 0) rend = 0;
+    var anni = parseInt(anniEl.value, 10);
+    if (!isFinite(anni) || anni < 1) anni = 1;
+    if (anni > 30) anni = 30;
+    return { iniziale: iniziale, versamento: versamento, rendimento: rend, anni: anni };
+  }
+  function nomeDefault(sc) {
+    var n = 'PAC ' + fmtNum(sc.versamento) + ' \u20AC \u00D7 ' + sc.anni + ' anni al ' + fmtNum(sc.rendimento) + '%';
+    if (sc.iniziale > 0) n += ' \u00B7 ' + fmtEuro(sc.iniziale) + ' iniziali';
+    return n;
+  }
+  function leggiScenari() {
+    try { var v = JSON.parse(localStorage.getItem(KEY_SCENARI) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function salvaScenari(list) {
+    try { localStorage.setItem(KEY_SCENARI, JSON.stringify(list)); } catch (e) {}
+  }
+  function leggiUltima() {
+    try { var v = JSON.parse(localStorage.getItem(KEY_ULTIMA) || 'null'); return (v && typeof v === 'object') ? v : null; }
+    catch (e) { return null; }
+  }
+  function salvaUltima(sc) {
+    try {
+      localStorage.setItem(KEY_ULTIMA, JSON.stringify({
+        iniziale: sc.iniziale, versamento: sc.versamento, rendimento: sc.rendimento,
+        anni: sc.anni, data: new Date().toISOString().slice(0, 10)
+      }));
+    } catch (e) {}
+  }
+  function impostaInput(sc) {
+    inizialeEl.value = sc.iniziale;
+    versamentoEl.value = sc.versamento;
+    rendimentoEl.value = sc.rendimento;
+    anniEl.value = sc.anni;
+    [inizialeEl, versamentoEl, rendimentoEl, anniEl].forEach(function (el) {
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
+  /* --- C. Riprendi l'ultima simulazione --- */
+  var DEFAULTS = { iniziale: 0, versamento: 100, rendimento: 4, anni: 20 };
+  function uguale(a, b) {
+    return a && b && a.iniziale === b.iniziale && a.versamento === b.versamento
+      && a.rendimento === b.rendimento && a.anni === b.anni;
+  }
+  function aggiornaRiprendi() {
+    var u = leggiUltima(), cur = leggiInput(), wrap = $('sim-riprendi-wrap');
+    if (!u || uguale(u, cur)) { wrap.hidden = true; return; }
+    $('sim-riprendi-info').textContent = 'Ultima simulazione: ' + fmtEuro(u.versamento)
+      + ' al mese, ' + u.anni + ' anni, rendimento ' + fmtPct(u.rendimento)
+      + (u.data ? ' \u00B7 ' + formatData(u.data) : '') + '.';
+    wrap.hidden = false;
+  }
+  $('sim-riprendi-btn').addEventListener('click', function () {
+    var u = leggiUltima();
+    if (!u) return;
+    impostaInput(u);
+    $('sim-riprendi-wrap').hidden = true;
+    statusEl.textContent = 'Ultima simulazione ripristinata.';
+    document.getElementById('simulatore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var tUltima = null;
+  function programmaSalvaUltima() {
+    clearTimeout(tUltima);
+    tUltima = setTimeout(function () { salvaUltima(leggiInput()); aggiornaRiprendi(); }, 400);
+  }
+  [inizialeEl, versamentoEl, rendimentoEl, anniEl].forEach(function (el) {
+    el.addEventListener('input', programmaSalvaUltima);
+  });
+  document.querySelectorAll('.sim-preset').forEach(function (b) {
+    b.addEventListener('click', programmaSalvaUltima);
+  });
+
+  /* --- A. Salva scenario --- */
+  nomeEl.addEventListener('input', function () { nomeSporco = true; });
+  function aggiornaNomeDefault() {
+    if (!nomeSporco) nomeEl.value = nomeDefault(leggiInput());
+  }
+  [inizialeEl, versamentoEl, rendimentoEl, anniEl].forEach(function (el) {
+    el.addEventListener('input', aggiornaNomeDefault);
+  });
+  document.querySelectorAll('.sim-preset').forEach(function (b) {
+    b.addEventListener('click', aggiornaNomeDefault);
+  });
+
+  function renderLista() {
+    var list = leggiScenari(), box = $('sim-lista-scenari');
+    $('sim-confronta-btn').disabled = list.length < 2;
+    if (!list.length) {
+      box.innerHTML = '<p class="sim-vuoto">Nessuno scenario salvato: calcola e salva il primo.</p>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (sc, i) {
+      var r = calcola(sc);
+      html += '<div class="sim-scenario-riga">'
+        + '<input type="checkbox" class="sim-scenario-check" data-i="' + i + '" aria-label="Seleziona ' + escapeHtml(sc.nome) + ' per il confronto" />'
+        + '<div class="sim-scenario-testo"><div class="sim-scenario-nome">' + escapeHtml(sc.nome) + '</div>'
+        + '<div class="sim-scenario-dati">' + fmtEuro(sc.versamento) + '/mese \u00B7 ' + sc.anni + ' anni \u00B7 ' + fmtPct(sc.rendimento)
+        + (sc.iniziale > 0 ? ' \u00B7 ' + fmtEuro(sc.iniziale) + ' iniziali' : '')
+        + ' \u00B7 salvato il ' + formatData(sc.data || '') + '</div></div>'
+        + '<div class="sim-scenario-risultato">' + fmtEuro(r.finale) + ' lordi<small>' + fmtEuro(r.netto) + ' netti</small></div>'
+        + '<button type="button" class="sim-mini-btn" data-carica="' + i + '">Carica</button>'
+        + '<button type="button" class="sim-mini-btn danger" data-elimina="' + i + '">Elimina</button>'
+        + '</div>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('[data-carica]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sc = leggiScenari()[+b.getAttribute('data-carica')];
+        if (!sc) return;
+        impostaInput(sc);
+        nomeSporco = false;
+        aggiornaNomeDefault();
+        statusScenari.textContent = 'Scenario \u00AB' + sc.nome + '\u00BB caricato nel simulatore.';
+        document.getElementById('simulatore').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    box.querySelectorAll('[data-elimina]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l2 = leggiScenari(), i = +b.getAttribute('data-elimina');
+        var nome = l2[i] ? l2[i].nome : '';
+        l2.splice(i, 1);
+        salvaScenari(l2);
+        renderLista();
+        statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB eliminato.';
+      });
+    });
+    box.querySelectorAll('.sim-scenario-check').forEach(function (c) {
+      c.addEventListener('change', function () {
+        var checked = box.querySelectorAll('.sim-scenario-check:checked');
+        if (checked.length > MAX_CONFRONTO) {
+          c.checked = false;
+          statusScenari.textContent = 'Puoi confrontare al massimo 3 scenari alla volta.';
+        }
+      });
+    });
+  }
+
+  $('sim-salva-btn').addEventListener('click', function () {
+    var sc = leggiInput();
+    var nome = nomeEl.value.trim() || nomeDefault(sc);
+    var list = leggiScenari();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].nome.toLowerCase() === nome.toLowerCase()) { idx = i; break; }
+    }
+    if (idx === -1 && list.length >= MAX_SCENARI) {
+      statusScenari.textContent = 'Hai gi\u00E0 ' + MAX_SCENARI + ' scenari salvati: eliminane uno prima di salvarne un altro.';
+      return;
+    }
+    if (idx !== -1 && !window.confirm('Esiste gi\u00E0 uno scenario chiamato \u00AB' + nome + '\u00BB. Vuoi sovrascriverlo?')) return;
+    var rec = { nome: nome, iniziale: sc.iniziale, versamento: sc.versamento, rendimento: sc.rendimento, anni: sc.anni, data: new Date().toISOString().slice(0, 10) };
+    if (idx !== -1) list[idx] = rec; else list.push(rec);
+    salvaScenari(list);
+    renderLista();
+    statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB salvato.';
+  });
+
+  /* --- B. Confronta scenari --- */
+  function onScrollConfronto(e) {
+    e.currentTarget.closest('.table-wrap').classList.remove('can-scroll');
+  }
+  function aggiornaHintConfronto() {
+    var wrap = $('sim-confronto-tablewrap'), scroll = wrap.querySelector('.table-scroll');
+    scroll.removeEventListener('scroll', onScrollConfronto);
+    scroll.addEventListener('scroll', onScrollConfronto, { passive: true });
+    wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1);
+    window.addEventListener('resize', function () {
+      wrap.classList.toggle('can-scroll', scroll.scrollWidth > scroll.clientWidth + 1);
+    });
+  }
+  function mostraConfronto(titolo, righe) {
+    var corpo = $('sim-confronto-corpo');
+    var best = -1, bestNetto = -Infinity;
+    righe.forEach(function (r, i) { if (r.netto > bestNetto) { bestNetto = r.netto; best = i; } });
+    var html = '';
+    righe.forEach(function (r, i) {
+      html += '<tr' + (i === best ? ' class="migliore"' : '') + '><td>' + escapeHtml(r.nome) + '</td>'
+        + '<td>' + fmtEuro(r.versamento) + '</td><td>' + r.anni + ' anni</td><td>' + fmtPct(r.rendimento) + '</td>'
+        + '<td>' + fmtEuro(r.versato) + '</td><td>' + fmtEuro(r.finale) + '</td><td>' + fmtEuro(r.netto) + '</td>'
+        + '<td>' + fmtEuro(r.netto - r.versato) + '</td></tr>';
+    });
+    corpo.innerHTML = html;
+    $('sim-confronto-titolo').textContent = titolo;
+    $('sim-confronto-wrap').hidden = false;
+    aggiornaHintConfronto();
+    document.getElementById('sim-confronto-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('sim-confronta-btn').addEventListener('click', function () {
+    var list = leggiScenari();
+    var sel = Array.prototype.slice.call(document.querySelectorAll('.sim-scenario-check:checked'))
+      .map(function (c) { return list[+c.getAttribute('data-i')]; }).filter(Boolean);
+    if (sel.length < 2) {
+      statusScenari.textContent = 'Seleziona almeno 2 scenari da confrontare (casella a sinistra del nome).';
+      return;
+    }
+    var righe = sel.map(function (sc) {
+      var r = calcola(sc);
+      return { nome: sc.nome, versamento: sc.versamento, anni: sc.anni, rendimento: sc.rendimento, versato: r.versato, finale: r.finale, netto: r.netto };
+    });
+    mostraConfronto('Confronto tra ' + sel.length + ' scenari salvati', righe);
+  });
+  $('sim-confronto-rapido-btn').addEventListener('click', function () {
+    var base = leggiInput();
+    var righe = [100, 150, 200].map(function (v, i) {
+      var sc = { iniziale: base.iniziale, versamento: v, rendimento: base.rendimento, anni: base.anni };
+      var r = calcola(sc);
+      return { nome: 'Scenario ' + 'ABC'[i] + ' \u00B7 ' + fmtEuro(v) + '/mese', versamento: v, anni: base.anni, rendimento: base.rendimento, versato: r.versato, finale: r.finale, netto: r.netto };
+    });
+    mostraConfronto('Confronto rapido: stesso rendimento (' + fmtPct(base.rendimento) + ') e stessa durata (' + base.anni + ' anni), tre versamenti \u2014 non salvato', righe);
+  });
+
+  /* --- init --- */
+  aggiornaNomeDefault();
+  renderLista();
+  aggiornaRiprendi();
+})();
+</script>
+
 </body>
 </html>
