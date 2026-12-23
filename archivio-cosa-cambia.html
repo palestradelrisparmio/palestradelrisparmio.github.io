@@ -1621,6 +1621,25 @@
       "isPartOf": {"@type": "WebSite", "name": "Palestra del Risparmio", "url": "https://palestradelrisparmio.github.io/"}
     }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Archivio “Cosa cambia per te”"
+      }
+    ]
+  }
+  </script>
 
   <style>
     .arc-footer { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding: 36px 0 28px; background: rgba(2,12,36,.55); }
@@ -1637,6 +1656,11 @@
       .navbar .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
       .navbar .nav-links > a { padding: 7px 10px; font-size: .85rem; }
     }
+    .crumbs-wrap { width: min(100% - 24px, 780px); margin: 0 auto; }
+    /* Briciole di pane sotto la navbar (stessa larghezza del testo articolo, come navbar.css) */
+    .breadcrumbs { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .breadcrumbs span { padding-inline: 5px; }
+    .breadcrumbs span[aria-hidden="true"] { color: var(--gold); }
   </style>
 </head>
 <body>
@@ -1683,6 +1707,10 @@
       </nav>
     </div>
   </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Archivio “Cosa cambia per te”</span></nav>
+  </div>
   <main>
     <section class="faq-section">
       <div class="container">

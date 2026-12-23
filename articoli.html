@@ -53,6 +53,25 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articoli"
+      }
+    ]
+  }
+  </script>
   <style>
   /* Box "Riprendi da dove eri rimasto" (parte 5): discreto, stessa tavolozza del sito. */
   .pdr-ultime-visite { margin: 28px 0 0; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; background: rgba(11, 28, 52, .9); }
@@ -136,6 +155,10 @@
       <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
     </div>
   </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Articoli</span></nav>
+  </div>
   <main id="contenuto" class="article">
     <article>
       <p class="eyebrow">Guide della redazione</p>
