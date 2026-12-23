@@ -2281,6 +2281,8 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     .gam-medaglia.bloccata .gam-medaglia-emoji { filter: grayscale(1); }
     .gam-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; text-decoration: none; }
     .gam-cta:hover { text-decoration: none; }
+    /* Secondo pulsante della banda #palestra (dashboard personale La mia Palestra). */
+    .gam-cta-secondary { background: transparent; border-color: #FBBF24; color: #FBBF24; margin-left: 10px; }
     @media (max-width: 1020px) { .gam-livelli { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 720px) {
       .gam-livello { display: grid; grid-template-columns: 32px 36px 1fr auto; column-gap: 8px; row-gap: 2px; align-items: center; }
@@ -2794,6 +2796,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <span class="gam-medaglia bloccata" data-gam-medaglia-serie title="Medaglia Serie di 3 mesi: completa il check-up mensile per 3 mesi consecutivi"><span class="gam-medaglia-emoji" aria-hidden="true">&#128293;</span><span class="gam-medaglia-nome">Serie di 3 mesi</span><span class="gam-medaglia-stato" id="gamSerieStato" aria-hidden="true">&#128274;</span></span>
           </div>
           <a class="gam-cta" href="la-tua-palestra.html">Inizia il percorso &rarr;</a>
+          <a class="gam-cta gam-cta-secondary" href="la-mia-palestra.html">&#127947; Entra nella tua palestra</a>
         </div>
       </div>
     </section>

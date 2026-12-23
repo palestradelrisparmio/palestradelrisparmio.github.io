@@ -165,3 +165,108 @@
     render();
   } catch (e) { /* il box resta nascosto, la pagina funziona comunque */ }
 })();
+
+/* Pulsante "Salva articolo" (dashboard "La mia Palestra"): iniettato dopo
+   l'H1 su ogni pagina, tranne la dashboard stessa (che mostra l'elenco).
+   Salvataggio SOLO locale (localStorage), max 50 articoli, nessun duplicato
+   per URL. Non tocca la logica esistente (ultime visite, accessibilità,
+   consenso): è un blocco indipendente in coda al file. */
+(function () {
+  try {
+    if (!window.localStorage) return;
+    var path = window.location.pathname || "/";
+    /* Esclusione dashboard: è lei a mostrare gli articoli salvati. */
+    if (/(^|\/)la-mia-palestra\.html$/.test(path)) return;
+    var h1 = document.querySelector("h1");
+    if (!h1) return;
+
+    var KEY = "pdr-articoli-salvati-v1";
+    var MAX = 50;
+    var url = path.replace(/^\//, "") || "index.html";
+    if (url === "") url = "index.html";
+
+    function leggi() {
+      var v = [];
+      try { v = JSON.parse(window.localStorage.getItem(KEY) || "[]") || []; } catch (e) { v = []; }
+      if (!Array.isArray(v)) v = [];
+      return v;
+    }
+    function scrivi(v) {
+      try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* resta invariato */ }
+    }
+    function titoloPagina() {
+      var t = (h1.textContent || "").trim();
+      if (t) return t;
+      return (document.title || "")
+        .replace(/^\s*Palestra del Risparmio\s*\|\s*/, "")
+        .replace(/\s*\|\s*Palestra del Risparmio\s*$/, "").trim() || url;
+    }
+    function dataOdierna() {
+      var d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+    }
+    function isSalvato() {
+      return leggi().some(function (a) { return a && a.url === url; });
+    }
+
+    /* Stile del pulsante: coerente col sito (pill oro outline, come il CTA
+       secondario della banda #palestra in index.html). */
+    var style = document.createElement("style");
+    style.textContent =
+      ".pdr-salva-wrap{margin:10px 0 4px;}" +
+      ".pdr-salva-btn{display:inline-block;padding:8px 16px;border-radius:999px;" +
+      "border:1px solid #FBBF24;background:transparent;color:#FBBF24;" +
+      "font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit;}" +
+      ".pdr-salva-btn:hover{background:rgba(251,191,36,.12);}" +
+      ".pdr-salva-btn.salvato{border-color:#4ADE80;color:#4ADE80;}" +
+      ".pdr-salva-btn.salvato:hover{background:rgba(74,222,128,.12);}" +
+      ".pdr-salva-nota{margin-left:10px;font-size:.9rem;color:#CBD5E1;}";
+    document.head.appendChild(style);
+
+    var wrap = document.createElement("div");
+    wrap.className = "pdr-salva-wrap";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pdr-salva-btn";
+    var nota = document.createElement("span");
+    nota.className = "pdr-salva-nota";
+    nota.setAttribute("role", "status");
+    wrap.appendChild(btn);
+    wrap.appendChild(nota);
+    h1.insertAdjacentElement("afterend", wrap);
+
+    function aggiorna() {
+      var salvato = isSalvato();
+      btn.classList.toggle("salvato", salvato);
+      btn.textContent = salvato ? "\u2713 Salvato" : "\u2606 Salva articolo";
+      btn.setAttribute("aria-pressed", salvato ? "true" : "false");
+      btn.setAttribute("aria-label", salvato ? "Rimuovi questo articolo dagli articoli salvati" : "Salva questo articolo nella tua palestra");
+      if (!salvato) nota.textContent = "";
+    }
+
+    btn.addEventListener("click", function () {
+      var lista = leggi();
+      var i = -1;
+      for (var k = 0; k < lista.length; k++) {
+        if (lista[k] && lista[k].url === url) { i = k; break; }
+      }
+      if (i !== -1) {
+        lista.splice(i, 1);
+        scrivi(lista);
+        nota.textContent = "Articolo rimosso dagli articoli salvati.";
+      } else {
+        if (lista.length >= MAX) {
+          nota.textContent = "Hai già 50 articoli salvati: rimuovine uno da \u00abLa mia Palestra\u00bb per salvarne un altro.";
+          return;
+        }
+        lista.unshift({ url: url, titolo: titoloPagina(), data: dataOdierna() });
+        scrivi(lista);
+        nota.textContent = "Articolo salvato: lo trovi in \u00abLa mia Palestra\u00bb.";
+      }
+      aggiorna();
+    });
+
+    aggiorna();
+  } catch (e) { /* il pulsante resta assente, la pagina funziona comunque */ }
+})();
