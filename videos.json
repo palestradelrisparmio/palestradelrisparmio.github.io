@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "8NtorkrBC2w",
+      "title": "Pacchetti Streaming + Internet: Conviene Davvero o È Solo un Vincolo? (Guida Pratica)",
+      "url": "https://www.youtube.com/watch?v=8NtorkrBC2w",
+      "thumbnail": "/images/youtube/8NtorkrBC2w.jpg",
+      "published": "20261223"
+    },
+    {
       "id": "nslWK-4TRSU",
       "title": "Usare l'Intelligenza Artificiale negli Investimenti (Senza Farsi Illudere)",
       "url": "https://www.youtube.com/watch?v=nslWK-4TRSU",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=H8w2Wx-6uz0",
       "thumbnail": "/images/youtube/H8w2Wx-6uz0.jpg",
       "published": "20261217"
-    },
-    {
-      "id": "m2ZP0MSrx5k",
-      "title": "Educazione finanziaria a scuola: perché dovrebbe essere una materia obbligatoria",
-      "url": "https://www.youtube.com/watch?v=m2ZP0MSrx5k",
-      "thumbnail": "/images/youtube/m2ZP0MSrx5k.jpg",
-      "published": "20261216"
     }
   ]
 }
