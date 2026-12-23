@@ -1221,13 +1221,6 @@
       display: block !important;
     }
 
-    .home-pages {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
     .video-section { padding-top: 40px; }
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
     .video-card { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: rgba(6,20,38,.78); text-align: left; box-shadow: var(--shadow-3d); }
@@ -1419,7 +1412,7 @@
 
     /* Vetrina "I tuoi strumenti" in homepage (20 dic 2026) */
     .home-tools { padding: 28px 0 8px; }
-    .home-tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .home-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .home-tool-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 14px; text-decoration: none; color: inherit; }
     .home-tool-card:hover { text-decoration: none; }
     .home-tool-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 38px; border-radius: 12px; background: rgba(2, 12, 36, 0.6); border: 1px solid var(--border); }
@@ -1985,7 +1978,6 @@
       .mission-card img { height: 180px; min-height: 0; }
       .mission-card .mission-artwork { height: min(220px, 56vw); min-height: 0; }
       .mission-copy { padding: 24px 20px; }
-      .home-pages { grid-template-columns: 1fr 1fr; }
       .sim-summary { grid-template-columns: 1fr; }
       .sim-card, .modal-dialog { padding: 18px; }
       .hero-comparison { grid-template-columns: 1fr; margin-top: 28px; }
@@ -2002,7 +1994,6 @@
       .navbar .brand { gap: 8px; font-size: 0.98rem; }
       .navbar .brand svg { width: 36px; height: 36px; }
       .menu-toggle { width: 40px; height: 40px; border-radius: 12px; }
-      .home-pages { grid-template-columns: 1fr; }
     }
 
     /* ==========================================================================
@@ -2256,6 +2247,53 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
   .pdr-ultime-visite-nota { margin: 8px 0 0; color: #cbd5e1; font-size: .85rem; }
   </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+  <style>
+    /* Gamification: livelli in 2 colonne, medaglie in chip su una riga. */
+    .home-palestra { padding: 34px 0 40px; }
+    .home-palestra .section-head { margin-bottom: 16px; }
+    .home-palestra .section-title { font-size: 1.5rem; }
+    .home-palestra .section-desc { margin: 8px 0 0; }
+    .gam-box { padding: 16px 18px; }
+    .gam-progress-text { margin: 0; font-weight: 800; }
+    .gam-progress-track { height: 12px; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .gam-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width 0.3s ease; }
+    .gam-progress-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .gam-livelli { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .gam-livello { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.03); color: inherit; text-decoration: none; }
+    .gam-livello:hover { border-color: var(--border-glow); text-decoration: none; }
+    .gam-numero { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(251, 191, 36, 0.14); color: var(--gold); font-weight: 800; }
+    .gam-livello-icon { flex: 0 0 auto; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(2, 12, 36, 0.6); border: 1px solid var(--border); }
+    .gam-livello-icon svg { width: 30px; height: 21px; }
+    .gam-livello-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .gam-livello-nome { font-weight: 800; }
+    .gam-livello-desc { font-size: 0.85rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gam-livello-stato { flex: 0 0 auto; font-size: 0.85rem; font-weight: 700; color: var(--green-light); white-space: nowrap; }
+    .gam-livello.completato .gam-numero { background: #4ADE80; color: #020c24; }
+    .gam-livello.bloccato { opacity: 0.55; }
+    .gam-medaglie { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .gam-medaglia { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255, 255, 255, 0.04); font-size: 0.88rem; white-space: nowrap; }
+    .gam-medaglia-emoji { font-size: 1rem; line-height: 1; }
+    .gam-medaglia-nome { font-weight: 800; }
+    .gam-medaglia-stato { font-size: 0.85rem; }
+    .gam-medaglia.ottenuta { border-color: #4ADE80; background: rgba(74, 222, 128, 0.08); }
+    .gam-medaglia.ottenuta .gam-medaglia-stato { color: #4ADE80; font-weight: 700; }
+    .gam-medaglia.bloccata { opacity: 0.55; }
+    .gam-medaglia.bloccata .gam-medaglia-emoji { filter: grayscale(1); }
+    .gam-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; text-decoration: none; }
+    .gam-cta:hover { text-decoration: none; }
+    @media (max-width: 1020px) { .gam-livelli { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 720px) {
+      .gam-livello { display: grid; grid-template-columns: 32px 36px 1fr auto; column-gap: 8px; row-gap: 2px; align-items: center; }
+      .gam-livello-testo { display: contents; }
+      .gam-numero { grid-column: 1; grid-row: 1; width: 32px; height: 32px; }
+      .gam-livello-icon { grid-column: 2; grid-row: 1; width: 36px; height: 28px; }
+      .gam-livello-nome { grid-column: 3; grid-row: 1; }
+      .gam-livello-desc { grid-column: 1 / 4; grid-row: 2; white-space: normal; overflow: visible; text-overflow: clip; }
+      .gam-livello-stato { grid-column: 4; grid-row: 2; font-size: 0.8rem; }
+      .gam-medaglie { gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .gam-progress-fill { transition: none; } }
+  </style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
@@ -2659,7 +2697,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         <div class="section-head">
           <span class="section-eyebrow">Gratis, senza registrazione</span>
           <h2 class="section-title" id="strumenti-title">I tuoi strumenti</h2>
-          <p class="section-desc">Sette strumenti per allenare le decisioni finanziarie: calcola, confronta e verifica prima di decidere.</p>
+          <p class="section-desc">Sei strumenti per allenare le decisioni finanziarie: calcola, confronta e verifica prima di decidere.</p>
         </div>
         <div class="home-tools-grid">
           <a class="glass-card home-tool-card" href="checklist-fondo-emergenza.html">
@@ -2698,46 +2736,68 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <p>150.000 € in 25 anni, TAN 3,70%: rata 767,12 €.</p>
             <span class="home-tool-go">Usa lo strumento →</span>
           </a>
-          <a class="glass-card home-tool-card" href="la-tua-palestra.html">
-            <span class="home-tool-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#tools"/></svg></span>
-            <h3>La tua palestra</h3>
-            <p>5 livelli, quiz e medaglie: allena le tue decisioni finanziarie un passo alla volta.</p>
-            <span class="home-tool-go">Usa lo strumento →</span>
-          </a>
         </div>
       </div>
     </section>
 
-    <section class="mission-section">
+    <section id="palestra" class="home-palestra" aria-labelledby="palestra-title">
       <div class="container">
-        <div class="home-pages" aria-label="Esplora il sito">
-          <a class="glass-card home-page-card" href="percorso-da-zero.html">
-            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#route"></use></svg>
-            <span>Parti da qui</span>
-            <h3>Percorso da zero</h3>
-            <p>Le tappe in sequenza per mettere ordine alle tue finanze.</p>
-          </a>
-          <a class="glass-card home-page-card" href="attrezzi.html">
-            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#tools"></use></svg>
-            <span>Metti alla prova</span>
-            <h3>Attrezzi da Palestra</h3>
-            <p>Simulazioni per capire crescita, tassi e costo delle rate.</p>
-          </a>
-          <a class="glass-card home-page-card" href="articoli.html">
-            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#articles"></use></svg>
-            <span>Approfondisci</span>
-            <h3>Articoli della redazione</h3>
-            <p>Guide semplici su budget, rischio, PAC e interesse composto.</p>
-          </a>
-          <a class="glass-card home-page-card" href="risorse.html">
-            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#resources"></use></svg>
-            <span>Inizia subito</span>
-            <h3>Risorse gratuite</h3>
-            <p>Checklist, PDF ed Excel pronti da usare nel tuo mese.</p>
-          </a>
+        <div class="section-head">
+          <span class="section-eyebrow">Gioca e impara &middot; Gratis, senza registrazione</span>
+          <h2 class="section-title" id="palestra-title">La tua palestra</h2>
+          <p class="section-desc">Cinque livelli, un quiz per livello e una medaglia per livello &mdash; i progressi restano salvati in questo browser, senza account.</p>
+        </div>
+        <div class="gam-box glass-card">
+          <div class="gam-progress">
+            <p class="gam-progress-text" id="gamProgressText">0 di 5 livelli completati &middot; 0%</p>
+            <div class="gam-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="gamProgressText" id="gamProgressBar"><div class="gam-progress-fill" id="gamProgressFill"></div></div>
+            <p class="gam-progress-note" id="gamProgressNote">Inizia dal livello 1: Primi passi.</p>
+          </div>
+          <ol class="gam-livelli">
+            <li><a class="gam-livello" href="la-tua-palestra.html#livello-1" data-gam-livello="1">
+              <span class="gam-numero" aria-hidden="true">1</span>
+              <span class="gam-livello-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#budget"/></svg></span>
+              <span class="gam-livello-testo"><span class="gam-livello-nome">Primi passi</span><span class="gam-livello-desc">Budget e fondo di emergenza.</span></span>
+              <span class="gam-livello-stato" data-gam-stato="1">Inizia &rarr;</span>
+            </a></li>
+            <li><a class="gam-livello" href="la-tua-palestra.html#livello-2" data-gam-livello="2">
+              <span class="gam-numero" aria-hidden="true">2</span>
+              <span class="gam-livello-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"/></svg></span>
+              <span class="gam-livello-testo"><span class="gam-livello-nome">Risparmio automatico</span><span class="gam-livello-desc">Conto deposito e buoni fruttiferi.</span></span>
+              <span class="gam-livello-stato" data-gam-stato="2">&#128274; Bloccato</span>
+            </a></li>
+            <li><a class="gam-livello" href="la-tua-palestra.html#livello-3" data-gam-livello="3">
+              <span class="gam-numero" aria-hidden="true">3</span>
+              <span class="gam-livello-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#isee"/></svg></span>
+              <span class="gam-livello-testo"><span class="gam-livello-nome">Protezione e previdenza</span><span class="gam-livello-desc">Fondo pensione, ISEE e 730.</span></span>
+              <span class="gam-livello-stato" data-gam-stato="3">&#128274; Bloccato</span>
+            </a></li>
+            <li><a class="gam-livello" href="la-tua-palestra.html#livello-4" data-gam-livello="4">
+              <span class="gam-numero" aria-hidden="true">4</span>
+              <span class="gam-livello-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#growth"/></svg></span>
+              <span class="gam-livello-testo"><span class="gam-livello-nome">Investire con metodo</span><span class="gam-livello-desc">Screening e diversificazione.</span></span>
+              <span class="gam-livello-stato" data-gam-stato="4">&#128274; Bloccato</span>
+            </a></li>
+            <li><a class="gam-livello" href="la-tua-palestra.html#livello-5" data-gam-livello="5">
+              <span class="gam-numero" aria-hidden="true">5</span>
+              <span class="gam-livello-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#route"/></svg></span>
+              <span class="gam-livello-testo"><span class="gam-livello-nome">Autonomia</span><span class="gam-livello-desc">Check-up mensile periodico.</span></span>
+              <span class="gam-livello-stato" data-gam-stato="5">&#128274; Bloccato</span>
+            </a></li>
+          </ol>
+          <div class="gam-medaglie" aria-label="Le tue medaglie">
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="1" title="Medaglia Fondamenta: completa il livello 1"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Fondamenta</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="2" title="Medaglia Risparmiatore: completa il livello 2"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Risparmiatore</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="3" title="Medaglia Previdente: completa il livello 3"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Previdente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="4" title="Medaglia Investitore paziente: completa il livello 4"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Investitore paziente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="5" title="Medaglia Autonomo: completa il livello 5"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Autonomo</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-serie title="Medaglia Serie di 3 mesi: completa il check-up mensile per 3 mesi consecutivi"><span class="gam-medaglia-emoji" aria-hidden="true">&#128293;</span><span class="gam-medaglia-nome">Serie di 3 mesi</span><span class="gam-medaglia-stato" id="gamSerieStato" aria-hidden="true">&#128274;</span></span>
+          </div>
+          <a class="gam-cta" href="la-tua-palestra.html">Inizia il percorso &rarr;</a>
         </div>
       </div>
     </section>
+
 
 <!-- ======================================================================
          COSA CAMBIA PER TE — banda compatta (22 dicembre 2026).
@@ -4940,6 +5000,83 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-external-content"] });
     update();
   })();
+  </script>
+  <script>
+    /* Gamification: legge le stesse chiavi localStorage del hub
+       la-tua-palestra.html ("pdr-palestra-v1" {passati:[n...]} e
+       "pdr-checkup-v1" {storico:[{chiave:"AAAA-MM"}]}) e aggiorna barra,
+       livelli e medaglie. Stessa logica del hub: livello n sbloccato se n==1
+       o se n-1 è completato; serie = mesi consecutivi di check-up, >=3 = medaglia. */
+    (function () {
+      var KEY = "pdr-palestra-v1";
+      var KEY_CHECKUP = "pdr-checkup-v1";
+      var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+                  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+      var passati = [];
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (s && Array.isArray(s.passati)) passati = s.passati;
+      } catch (e) { passati = []; }
+      function passato(n) { return passati.indexOf(n) >= 0; }
+      var fatti = passati.length, pct = Math.round((fatti / 5) * 100);
+      var t = document.getElementById("gamProgressText");
+      var f = document.getElementById("gamProgressFill");
+      var b = document.getElementById("gamProgressBar");
+      var nn = document.getElementById("gamProgressNote");
+      if (t) t.textContent = fatti + " di 5 livelli completati \u00b7 " + pct + "%";
+      if (f) f.style.width = pct + "%";
+      if (b) b.setAttribute("aria-valuenow", String(fatti));
+      if (nn) nn.textContent = fatti === 0 ? "Inizia dal livello 1: Primi passi."
+        : fatti === 5 ? "Palestra completata: tutti i 5 livelli sono fatti. Torna ogni mese per il check-up."
+        : "Ottimo: mancano " + (5 - fatti) + " livelli.";
+      document.querySelectorAll("[data-gam-livello]").forEach(function (el) {
+        var lv = parseInt(el.getAttribute("data-gam-livello"), 10);
+        var ok = passato(lv), unlocked = lv === 1 || passato(lv - 1);
+        el.classList.toggle("completato", ok);
+        el.classList.toggle("bloccato", !unlocked);
+        var st = el.querySelector("[data-gam-stato]");
+        if (st) st.textContent = ok ? "\u2713 Completato" : lv === 1 ? "Inizia \u2192" : unlocked ? "Continua \u2192" : "\uD83D\uDD12 Bloccato";
+      });
+      document.querySelectorAll("[data-gam-medaglia-livello]").forEach(function (el) {
+        var lv = parseInt(el.getAttribute("data-gam-medaglia-livello"), 10);
+        var ok = passato(lv);
+        el.classList.toggle("ottenuta", ok);
+        el.classList.toggle("bloccata", !ok);
+        var st = el.querySelector(".gam-medaglia-stato");
+        if (st) st.textContent = ok ? "\u2713" : "\uD83D\uDD12";
+        var nome = (el.querySelector(".gam-medaglia-nome") || {}).textContent || ("livello " + lv);
+        el.setAttribute("title", "Medaglia " + nome + ": " + (ok ? "ottenuta" : "completa il livello " + lv));
+      });
+      function serieCheckup() {
+        var storico = [];
+        try {
+          var c = JSON.parse(localStorage.getItem(KEY_CHECKUP) || "null");
+          if (c && Array.isArray(c.storico)) storico = c.storico;
+        } catch (e) { storico = []; }
+        var chiavi = storico.map(function (r) { return r.chiave; })
+          .filter(function (k) { return typeof k === "string" && /^\d{4}-\d{2}$/.test(k); })
+          .sort();
+        if (!chiavi.length) return { n: 0, mesi: [] };
+        function idx(k) { var p = k.split("-"); return parseInt(p[0], 10) * 12 + (parseInt(p[1], 10) - 1); }
+        function etichetta(k) { var p = k.split("-"); return MESI[parseInt(p[1], 10) - 1] + " " + p[0]; }
+        var n = 1, mesi = [chiavi[chiavi.length - 1]];
+        for (var i = chiavi.length - 1; i > 0; i--) {
+          if (idx(chiavi[i]) - idx(chiavi[i - 1]) === 1) { n++; mesi.unshift(chiavi[i - 1]); }
+          else break;
+        }
+        return { n: n, mesi: mesi.map(etichetta) };
+      }
+      var serie = serieCheckup();
+      var serieEl = document.querySelector("[data-gam-medaglia-serie]");
+      var serieStato = document.getElementById("gamSerieStato");
+      if (serieEl) {
+        var ok = serie.n >= 3;
+        serieEl.classList.toggle("ottenuta", ok);
+        serieEl.classList.toggle("bloccata", !ok);
+        if (serieStato) serieStato.textContent = ok ? "\u2713" : "\uD83D\uDD12";
+        serieEl.setAttribute("title", "Medaglia Serie di 3 mesi: " + (ok ? "ottenuta" : serie.n === 0 ? "completa il check-up mensile per 3 mesi consecutivi" : "serie attuale: " + serie.n + " di 3 mesi consecutivi"));
+      }
+    })();
   </script>
 </body>
 </html>
