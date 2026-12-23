@@ -2,7 +2,6 @@
   "use strict";
   var KEY = "pdr-privacy-choice-v1";
   var MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-  var GTM_ID = "GTM-PQHJDW39";
   var stored = null;
 
   function readChoice() {
@@ -13,26 +12,21 @@
     } catch (ignore) {}
     return null;
   }
-  function saveChoice(analytics, external) {
-    var revokeAnalytics = stored && stored.analytics && !analytics;
+  function saveChoice(external) {
+    // I consensi salvati prima del 23 dic 2026 possono contenere un campo in più
+    // (la vecchia categoria rimossa): viene ignorato, mai letto, e sparisce
+    // al primo salvataggio successivo. Nessun errore, nessun reload.
     var revokeExternal = stored && stored.external && !external;
-    var choice = { analytics: !!analytics, external: !!external, updated: new Date().toISOString(), expires: Date.now() + MAX_AGE };
+    var choice = { external: !!external, updated: new Date().toISOString(), expires: Date.now() + MAX_AGE };
     try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (ignore) {}
     stored = choice;
     applyChoice(choice);
     hideBanner();
-    if ((revokeAnalytics && window.__pdrGtmLoaded) || (revokeExternal && (window.__pdrTradingViewLoaded || window.__pdrSteadyLoaded))) window.location.reload();
+    if (revokeExternal && (window.__pdrTradingViewLoaded || window.__pdrSteadyLoaded)) window.location.reload();
   }
   function applyChoice(choice) {
-    if (choice.analytics && !window.__pdrGtmLoaded) {
-      window.__pdrGtmLoaded = true;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      var script = document.createElement("script");
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
-      document.head.appendChild(script);
-    }
+    // Nessun caricamento di script di tracciamento, in nessuno stato di
+    // consenso. I campi extra di vecchi consensi salvati vengono ignorati.
     document.documentElement.dataset.externalContent = choice.external ? "allowed" : "blocked";
     document.querySelectorAll("img[data-external-src]").forEach(function (image) {
       if (choice.external && image.complete && image.naturalWidth === 0) image.src = image.dataset.externalSrc;
@@ -47,8 +41,7 @@
     var panel = document.getElementById("privacySettings");
     panel.hidden = !settings;
     if (settings && stored) {
-      document.getElementById("privacyAnalytics").checked = stored.analytics;
-      document.getElementById("privacyExternal").checked = stored.external;
+      document.getElementById("privacyExternal").checked = !!stored.external;
     }
     document.getElementById("privacyAccept").focus({ preventScroll: true });
   }
@@ -63,7 +56,7 @@
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "privacyTitle");
   banner.hidden = true;
-  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Google Analytics raccoglie statistiche solo se lo autorizzi. Il widget TradingView invia dati tecnici al suo fornitore. Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta Analytics</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyAnalytics" type="checkbox"><span><strong>Google Analytics</strong> — statistiche di utilizzo del sito.</span></label><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView e modulo newsletter Steady. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Il widget TradingView invia dati tecnici al suo fornitore. Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta servizi esterni</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView e modulo newsletter Steady. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
   document.body.appendChild(banner);
   var manage = document.createElement("button");
   manage.type = "button";
@@ -74,14 +67,14 @@
 
   stored = readChoice();
   if (stored) applyChoice(stored); else showBanner(false);
-  document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true, false); });
-  document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false, false); });
+  document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true); });
+  document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false); });
   document.getElementById("privacyCustomize").addEventListener("click", function () {
     var panel = document.getElementById("privacySettings");
     showBanner(panel.hidden);
   });
   document.getElementById("privacySave").addEventListener("click", function () {
-    saveChoice(document.getElementById("privacyAnalytics").checked, document.getElementById("privacyExternal").checked);
+    saveChoice(document.getElementById("privacyExternal").checked);
   });
   manage.addEventListener("click", function () { showBanner(true); });
   document.addEventListener("click", function (event) {
