@@ -22,7 +22,7 @@
     stored = choice;
     applyChoice(choice);
     hideBanner();
-    if (revokeExternal && (window.__pdrTradingViewLoaded || window.__pdrSteadyLoaded)) window.location.reload();
+    if (revokeExternal && window.__pdrSteadyLoaded) window.location.reload();
   }
   function applyChoice(choice) {
     // Nessun caricamento di script di tracciamento, in nessuno stato di
@@ -56,7 +56,7 @@
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "privacyTitle");
   banner.hidden = true;
-  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Il widget TradingView invia dati tecnici al suo fornitore. Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta servizi esterni</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva, widget TradingView e modulo newsletter Steady. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta servizi esterni</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva e modulo newsletter Steady. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
   document.body.appendChild(banner);
   var manage = document.createElement("button");
   manage.type = "button";
@@ -77,65 +77,6 @@
     saveChoice(document.getElementById("privacyExternal").checked);
   });
   manage.addEventListener("click", function () { showBanner(true); });
-  document.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-load-tradingview]");
-    if (!button) return;
-    if (!stored || !stored.external) { showBanner(true); document.getElementById("privacyExternal").focus({ preventScroll: true }); return; }
-    if (window.__pdrTradingViewLoaded || window.__pdrTradingViewLoading) return;
-    var container = document.querySelector("[data-tradingview-container]");
-    var status = container.querySelector("[data-tradingview-status]");
-    var script = document.createElement("script");
-    script.type = "module";
-    script.src = "https://widgets.tradingview-widget.com/w/it/tv-screener.js";
-    window.__pdrTradingViewLoading = true;
-    button.disabled = true;
-    button.textContent = "Caricamento dello screener…";
-    status.textContent = "Connessione a TradingView in corso…";
-
-    var failed = false;
-    var timeout = window.setTimeout(showFailure, 15000);
-    function showFailure() {
-      if (failed || window.__pdrTradingViewLoaded) return;
-      failed = true;
-      window.clearTimeout(timeout);
-      window.__pdrTradingViewLoading = false;
-      button.disabled = false;
-      button.textContent = "Riprova a caricare lo screener";
-      status.textContent = "TradingView non ha risposto. Controlla la connessione oppure apri il suo screener in una nuova scheda.";
-      var fallback = document.createElement("a");
-      fallback.href = "https://www.tradingview.com/screener/";
-      fallback.target = "_blank";
-      fallback.rel = "noopener noreferrer";
-      fallback.textContent = "Apri TradingView Screener ↗";
-      status.appendChild(document.createTextNode(" "));
-      status.appendChild(fallback);
-      script.remove();
-    }
-    script.addEventListener("error", showFailure, { once: true });
-    script.addEventListener("load", function () {
-      if (!window.customElements || !window.customElements.whenDefined) {
-        showFailure();
-        return;
-      }
-      window.customElements.whenDefined("tv-screener").then(function () {
-        if (failed) return;
-        window.clearTimeout(timeout);
-        var widget = document.createElement("tv-screener");
-        widget.setAttribute("screener-type", "stock");
-        widget.setAttribute("market", "europe");
-        widget.setAttribute("columns", "overview");
-        widget.setAttribute("screen", "most_capitalized");
-        widget.setAttribute("theme", "dark");
-        widget.setAttribute("locale", "it");
-        container.replaceChildren(widget);
-        window.__pdrTradingViewLoaded = true;
-        window.__pdrTradingViewLoading = false;
-        button.textContent = "Screener caricato";
-      }).catch(showFailure);
-    }, { once: true });
-    document.head.appendChild(script);
-  });
-
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-load-steady]");
     if (!button) return;

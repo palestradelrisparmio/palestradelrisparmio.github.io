@@ -34,8 +34,6 @@
   <style>
   /* Tabelle di questa pagina: si adattano alla colonna, senza scorrimento orizzontale */
   .table-scroll table { min-width: 0; }
-  /* Riquadro screener: compatto finché il widget non è caricato */
-  .tradingview-screener-frame:has(> .screener-fallback) { height: auto; }
   </style>
   <style>
 /* Checklist con memoria locale (pacchetto "ritorno", parte 1) */
@@ -61,7 +59,7 @@
     "inLanguage": "it-IT",
     "mainEntityOfPage": "https://palestradelrisparmio.github.io/livello-avanzato.html",
     "datePublished": "2026-12-03",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-23",
     "author": {
       "@type": "Organization",
       "name": "Palestra del Risparmio"
@@ -174,7 +172,7 @@
       <h1>Investimenti avanzati: rischio, rendimento e screener</h1>
       <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#risk"></use></svg></figure>
       <p class="lead">Questo approfondimento non è un punto di partenza né un invito a investire. Esplora alcuni concetti per chi ha già compreso le basi e sa che gli investimenti possono perdere valore.</p>
-      <p class="meta-date">Pubblicato il 3 dicembre 2026 &middot; Aggiornato il 21 dicembre 2026</p>
+      <p class="meta-date">Pubblicato il 3 dicembre 2026 &middot; Aggiornato il 23 dicembre 2026</p>
 
       <aside class="caution">
         <strong>Requisiti prima di leggere</strong>
@@ -254,33 +252,25 @@
       </div>
       <p><strong>Fonti:</strong> bilanci consolidati IWB 2021–2025 e relazione semestrale al 30 giugno 2026; <a href="https://www.borsaitaliana.it/borsa/azioni/dati-completi.html?isin=IT0005075764&amp;lang=it" target="_blank" rel="noopener noreferrer">scheda del titolo su Borsa Italiana</a>. I risultati annuali 2026 sono attesi nella primavera 2027: è la prossima verifica di questa analisi.</p>
 
-      <h2>Screener TradingView: uso e limiti</h2>
-      <p>Lo screener qui sotto è impostato sul mercato azionario europeo con la vista Overview, più adatta a uno spazio responsive. Puoi cambiare vista, colonne e filtri dai comandi dello screener, quando disponibili. La copertura e la tempestività variano per borsa: TradingView indica, per esempio, dati di fine giornata (EOD) per MIL (Borsa Italiana). Verifica sempre mercato, valuta e ritardi mostrati dal widget.</p>
-      <p>Questa pagina è un approfondimento separato dal percorso per principianti. Lo screener e i widget servono a esplorare dati, non a suggerire cosa comprare: non sostituiscono il metodo passivo a tappe, la valutazione dei propri obiettivi o una consulenza professionale quando necessaria.</p>
-      <div class="answer">
-        <strong>Trasparenza e attribuzione</strong>
-        <p>Il widget è fornito da TradingView e deve mantenere visibili il branding e il link di attribuzione originali. I dati vanno mostrati, non copiati, estratti o ridistribuiti. TradingView dichiara che il widget non imposta cookie, ma può ricevere l'URL della pagina, il tipo di widget, il simbolo mostrato e l'indirizzo IP: questa nota non sostituisce l'informativa privacy del sito.</p>
+<h2 id="cerca-value">Come cercare azioni Value: 10 controlli prima di investire</h2>
+      <p>La checklist qui sopra e l'esempio IWB diventano un metodo solo se li applichi sempre allo stesso modo, azienda dopo azienda. Questi sono i 10 controlli da fare prima di mettere un'azione nella lista ristretta: nessuno di essi, da solo, dice se comprare — insieme ti dicono se vale la pena approfondire.</p>
+      <ol>
+        <li><strong>Spiega l'azienda in due frasi.</strong> Cosa vende, a chi, e perché i clienti restano. Se non ci riesci, non sei ancora pronto a valutarla.</li>
+        <li><strong>Ricavi e utili regolari su 3–5 anni.</strong> Non un singolo trimestre fortunato: costanza, non un anno eccezionale.</li>
+        <li><strong>Margini stabili o in crescita.</strong> Se si restringono ogni anno, scopri perché: costi in salita, prezzi in calo o concorrenza.</li>
+        <li><strong>Utile e cassa vanno insieme.</strong> Free cash flow positivo e ricorrente — in almeno 3 degli ultimi 5 anni — non solo utili dichiarati.</li>
+        <li><strong>Debito sotto controllo.</strong> Debito su patrimonio, copertura degli interessi e scadenze: le soglie cambiano molto tra settori.</li>
+        <li><strong>ROE sopra il 10–15% e stabile, ROIC sopra il costo del capitale.</strong> E superiori ai concorrenti diretti, non solo positivi.</li>
+        <li><strong>Multipli confrontati.</strong> P/E, P/B ed EV/EBITDA contro la storia dell'azienda, il settore e due concorrenti diretti — mai da soli.</li>
+        <li><strong>Sai perché il prezzo sembra a sconto.</strong> Motivo temporaneo o problema strutturale? Se è strutturale, non è uno sconto.</li>
+        <li><strong>Dividendo coperto da utili e cassa.</strong> Un rendimento altissimo può segnalare problemi, non un affare.</li>
+        <li><strong>Margine di sicurezza anche con stime prudenti.</strong> Se deve andare tutto perfettamente, non c'è margine.</li>
+      </ol>
+      <div class="action">
+        <p><strong>Prova il Laboratorio Value.</strong> Inserisci i fondamentali di un'azienda e ottieni una lettura qualitativa con le verifiche da approfondire: ti aiuta a fare domande, non ti dice cosa comprare.</p>
+        <p><a class="button-link" href="laboratorio-value.html">Apri il laboratorio Value</a></p>
+        <p class="note-small">Strumento educativo: i dati li inserisci tu e restano nel tuo browser. Nessun segnale di acquisto o vendita.</p>
       </div>
-      <p>Lo Screener qui sotto è configurato per l'area europea, con colonne fondamentali e schermata “più capitalizzate”. I criteri elencati sopra aiutano a leggere i dati, ma non costituiscono una formula di selezione né una raccomandazione. I dati possono essere ritardati e la valuta dipende dalla quotazione; controlla la borsa di ciascun titolo e le condizioni indicate da TradingView.</p>
-      <div class="tradingview-screener-container">
-        <p>Il widget è fornito da TradingView. Se lo carichi, TradingView riceve dati tecnici come l’indirizzo IP e la pagina di provenienza. Il riquadro adatta la larghezza allo schermo; i comandi possono variare sui dispositivi mobili.</p>
-        <button type="button" class="button-link" data-load-tradingview>Carica lo screener TradingView</button>
-        <div class="tradingview-screener-frame" data-tradingview-container role="region" aria-label="Screener azionario TradingView">
-          <p class="screener-fallback" data-tradingview-status aria-live="polite">Lo screener viene caricato solo dopo la tua richiesta e il consenso ai servizi esterni.</p>
-        </div>
-      </div>
-      <div class="download-row">
-        <a class="button-link" href="https://www.tradingview.com/widget-docs/widgets/screeners/screener/" target="_blank" rel="noopener noreferrer">Apri il configuratore ufficiale</a>
-        <a class="button-link secondary" href="https://www.tradingview.com/screener/" target="_blank" rel="noopener noreferrer">Vai a TradingView Screener</a>
-      </div>
-
-      <h2>Documentazione TradingView</h2>
-      <ul>
-        <li><a href="https://www.tradingview.com/widget-docs/widgets/screeners/screener/" target="_blank" rel="noopener noreferrer">Screener Widget e configuratore</a></li>
-        <li><a href="https://www.tradingview.com/widget-docs/faq/data.md" target="_blank" rel="noopener noreferrer">Dati, ritardi e mercati disponibili</a></li>
-        <li><a href="https://www.tradingview.com/widget-docs/markets/europe/" target="_blank" rel="noopener noreferrer">Mercati europei: dati disponibili per MIL</a></li>
-        <li><a href="https://www.tradingview.com/policies/" target="_blank" rel="noopener noreferrer">Termini d'uso e regole di attribuzione</a></li>
-      </ul>
 
       <aside class="caution"><strong>Nota educativa:</strong><p>Un filtro può omettere rischi qualitativi, cambiamenti recenti e informazioni non incluse nei dati. Verifica i documenti originali e non basare una decisione su un singolo indicatore o sull'output di uno screener.</p></aside>
 

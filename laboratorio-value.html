@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Laboratorio Value: analizza un'azienda con la checklist | Palestra del Risparmio</title>
+  <meta name="description" content="Laboratorio Value: inserisci i fondamentali di un'azienda e ottieni una lettura qualitativa con le verifiche da approfondire. Strumento educativo, nessun segnale di acquisto o vendita." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/laboratorio-value.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Laboratorio Value: analizza un'azienda con la checklist | Palestra del Risparmio" />
+  <meta property="og:description" content="Laboratorio Value: inserisci i fondamentali di un'azienda e ottieni una lettura qualitativa con le verifiche da approfondire. Strumento educativo, nessun segnale di acquisto o vendita." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Laboratorio Value: analizza un'azienda con la checklist | Palestra del Risparmio" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/laboratorio-value.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Laboratorio Value: analizza un'azienda con la checklist | Palestra del Risparmio" />
+  <meta name="twitter:description" content="Laboratorio Value: inserisci i fondamentali di un'azienda e ottieni una lettura qualitativa con le verifiche da approfondire. Strumento educativo, nessun segnale di acquisto o vendita." />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/index.png" />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Laboratorio Value: analizza un'azienda con la checklist",
+        "description": "Laboratorio Value: inserisci i fondamentali di un'azienda e ottieni una lettura qualitativa con le verifiche da approfondire. Strumento educativo, nessun segnale di acquisto o vendita.",
+        "inLanguage": "it-IT",
+        "url": "https://palestradelrisparmio.github.io/laboratorio-value.html",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Palestra del Risparmio",
+          "url": "https://palestradelrisparmio.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://palestradelrisparmio.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Laboratorio Value", "item": "https://palestradelrisparmio.github.io/laboratorio-value.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    /* Laboratorio Value: solo regole specifiche dello strumento (il resto viene da articolo.css) */
+    fieldset { margin: 26px 0; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: rgba(11, 28, 52, .9); }
+    legend { padding: 0 8px; font-weight: 800; color: var(--accent); }
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    .lab-grid .full { grid-column: 1 / -1; }
+    label.lab-field { display: block; font-size: .95rem; }
+    label.lab-field span.lab-label { display: block; font-weight: 700; margin-bottom: 4px; }
+    label.lab-field small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; }
+    input, select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #071224; color: var(--text); font: inherit; }
+    input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .demo-banner { margin-block: 22px; padding: 16px 18px; border: 1px solid rgba(251, 191, 36, .55); border-radius: 14px; background: rgba(251, 191, 36, .10); }
+    .demo-banner strong { color: var(--gold); }
+    .flag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .82rem; font-weight: 800; white-space: nowrap; }
+    .flag-ok { color: #86efac; border: 1px solid rgba(74, 222, 128, .55); }
+    .flag-open { color: #fde68a; border: 1px solid rgba(251, 191, 36, .55); }
+    .mos-box { margin: 22px 0; padding: 18px 20px; border: 1px solid rgba(74, 222, 128, .45); border-radius: 14px; background: rgba(11, 28, 52, .9); }
+    .mos-big { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 800; color: var(--accent); }
+    .check-list { margin: 14px 0; padding-left: 22px; }
+    .check-list li { margin-bottom: 8px; }
+    .note-small { font-size: .88rem; color: var(--muted); }
+    @media (max-width: 520px) { .lab-grid { grid-template-columns: 1fr; } .button-row { display: grid; grid-template-columns: 1fr; } .button-link { text-align: center; } }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .reading-controls, header.navbar, .privacy-banner, .privacy-manage, .button-row, .related, .article-footer { display: none !important; }
+      main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      h1, h2, h3, p, td, th { color: #000 !important; }
+      .answer, .caution, .demo-banner, .mos-box, fieldset { border: 1px solid #999 !important; background: #fff !important; break-inside: avoid; }
+      input, select { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html" aria-current="page">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Laboratorio Value</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+<p class="eyebrow">Strumento educativo · Livello avanzato</p>
+<h1>Laboratorio Value</h1>
+<p class="lead">Inserisci i fondamentali di un'azienda, premi Analizza e ottieni una lettura qualitativa con le verifiche da approfondire. I dati li inserisci tu: il laboratorio non li scarica da nessuna parte e non li verifica.</p>
+<div class="answer"><strong>Cos'è — e cosa non è.</strong>
+<p>Questo strumento ti aiuta a <strong>formulare domande</strong> su un'azienda, usando i riferimenti della <a href="livello-avanzato.html#checklist-screening">checklist di analisi fondamentale</a> del sito. Non dà voti, non dà semafori e non dice se comprare o vendere: un P/E basso può indicare convenienza oppure problemi strutturali, e solo le verifiche — non i multipli — distinguono i due casi.</p></div>
+<div class="demo-banner"><strong>Valori dimostrativi.</strong>
+<p>I campi sono precompilati con i numeri dell'esempio IWB pubblicato sul sito (chiusura 9 dicembre 2026). Sostituiscili con i dati reali dell'azienda che vuoi analizzare: i risultati cambiano con i dati che inserisci.</p></div>
+
+<form id="labForm" onsubmit="return false">
+<fieldset>
+<legend>L'azienda</legend>
+<div class="lab-grid">
+<label class="lab-field"><span class="lab-label">Azienda</span><input id="nome" type="text" autocomplete="off"></label>
+<label class="lab-field"><span class="lab-label">Ticker</span><input id="ticker" type="text" autocomplete="off"></label>
+<label class="lab-field"><span class="lab-label">Valuta</span><select id="valuta"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="CHF">CHF</option></select></label>
+<label class="lab-field"><span class="lab-label">Periodo contabile</span><select id="periodo"><option value="annuale">Annuale</option><option value="trimestrale">Trimestrale</option></select><small>I dati trimestrali non vanno confrontati indiscriminatamente con quelli annuali.</small></label>
+<label class="lab-field full"><span class="lab-label">Fonte dei dati</span><input id="fonte" type="text" autocomplete="off" placeholder="Es. bilancio consolidato 2025, sezione Investor Relations"></label>
+<label class="lab-field"><span class="lab-label">Data di aggiornamento</span><input id="dataAgg" type="date"></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Fondamentali</legend>
+<div class="lab-grid">
+<label class="lab-field"><span class="lab-label">Prezzo dell'azione</span><input id="prezzo" type="number" step="any" min="0" inputmode="decimal"><small>Il prezzo al momento dell'analisi.</small></label>
+<label class="lab-field"><span class="lab-label">EPS — utile per azione</span><input id="eps" type="number" step="any" inputmode="decimal"><small>Utile attribuibile a ogni azione. Attenzione a reported vs adjusted.</small></label>
+<label class="lab-field"><span class="lab-label">Ricavi (milioni)</span><input id="ricavi" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">Crescita ricavi, media 3–5 anni (%)</span><input id="crescitaRicavi" type="number" step="any" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">Crescita EPS, media 3–5 anni (%)</span><input id="crescitaEps" type="number" step="any" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">Margine netto (%)</span><input id="margineNetto" type="number" step="any" inputmode="decimal"><small>Utile netto diviso ricavi.</small></label>
+<label class="lab-field"><span class="lab-label">Margine operativo (%)</span><input id="margineOperativo" type="number" step="any" inputmode="decimal"><small>Utile operativo diviso ricavi.</small></label>
+<label class="lab-field"><span class="lab-label">Trend dei margini</span><select id="trendMargini"><option value="stabili">Stabili</option><option value="crescita">In crescita</option><option value="calo">In calo</option></select><small>Margini che si restringono ogni anno vanno spiegati.</small></label>
+<label class="lab-field"><span class="lab-label">ROE (%)</span><input id="roe" type="number" step="any" inputmode="decimal"><small>Utile netto su patrimonio. Riferimento checklist: sopra 10–15%.</small></label>
+<label class="lab-field"><span class="lab-label">ROIC (%)</span><input id="roic" type="number" step="any" inputmode="decimal"><small>Rendimento sul capitale investito, debito incluso.</small></label>
+<label class="lab-field"><span class="lab-label">Costo del capitale stimato (%) — facoltativo</span><input id="costoCapitale" type="number" step="any" inputmode="decimal"><small>Serve per giudicare il ROIC: sopra il costo del capitale, l'azienda crea valore.</small></label>
+<label class="lab-field"><span class="lab-label">Debito netto (milioni)</span><input id="debitoNetto" type="number" step="any" inputmode="decimal"><small>Negativo se l'azienda ha cassa netta.</small></label>
+<label class="lab-field"><span class="lab-label">EBITDA (milioni)</span><input id="ebitda" type="number" step="any" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">Free cash flow (milioni)</span><input id="fcf" type="number" step="any" inputmode="decimal"><small>Cassa reale dopo gli investimenti necessari.</small></label>
+<label class="lab-field"><span class="lab-label">Azioni in circolazione (milioni)</span><input id="azioni" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">Patrimonio netto per azione</span><input id="bvps" type="number" step="any" inputmode="decimal"><small>Serve per il P/B.</small></label>
+<label class="lab-field"><span class="lab-label">Capitalizzazione (milioni)</span><input id="cap" type="number" step="any" min="0" inputmode="decimal"><small>Serve per l'EV/EBITDA.</small></label>
+<label class="lab-field"><span class="lab-label">Dividendo per azione</span><input id="dps" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">P/E medio del settore — facoltativo</span><input id="peSettore" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="lab-field"><span class="lab-label">P/E medio storico dell'azienda — facoltativo</span><input id="peStorico" type="number" step="any" min="0" inputmode="decimal"></label>
+<label class="lab-field full"><span class="lab-label">La tua stima di fair value per azione</span><input id="fairValue" type="number" step="any" min="0" inputmode="decimal"><small>Il laboratorio non calcola un fair value: lo inserisci tu, con gli scenari della checklist (prudente / base / ottimista). Nell'esempio IWB: 13,50 € prudente, 22–28 € base, circa 35 € ottimista. Il margine di sicurezza dipende interamente da questa ipotesi.</small></label>
+<label class="lab-field full"><span class="lab-label"><input id="buyback" type="checkbox" style="width:auto;min-height:0"> La crescita dell'EPS è arrivata anche riducendo il numero di azioni (riacquisti)</span></label>
+</div>
+</fieldset>
+
+<div class="button-row">
+<button type="button" class="button-link" id="btnAnalizza">Analizza</button>
+<button type="button" class="button-link secondary" id="btnSvuota">Svuota il modulo</button>
+<button type="button" class="button-link secondary" id="btnDemo">Ripristina valori dimostrativi</button>
+</div>
+<p class="note-small" id="labSalvata" hidden></p>
+<div class="caution" id="labErrore" hidden></div>
+</form>
+
+<section id="labOutput" hidden>
+<h2 id="labOutputTitolo">Risultato dell'analisi</h2>
+<p class="muted" id="labOutputMeta"></p>
+<div class="caution" id="labTrimAvviso" hidden><strong>Attenzione ai trimestrali.</strong><p>Stai usando dati trimestrali: non confrontarli indiscriminatamente con quelli annuali. Il primo semestre non è confrontabile con gli anni interi per la stagionalità (nell'esempio IWB: il vino vende di più a fine anno). Confronta trimestri con trimestri e anni con anni.</p></div>
+<div class="table-scroll" role="region" aria-label="Lettura qualitativa degli indicatori" tabindex="0">
+<table>
+<caption>Lettura qualitativa: ogni riga è una domanda, non un giudizio. "In linea" significa che il valore rientra nei riferimenti della checklist; "Domanda aperta" che serve una verifica.</caption>
+<thead><tr><th scope="col">Indicatore</th><th scope="col">Valore</th><th scope="col">Lettura — cosa chiedersi</th><th scope="col">Stato</th></tr></thead>
+<tbody id="labRighe"></tbody>
+</table>
+</div>
+<div class="mos-box" id="labMos" hidden>
+<h3 style="margin-top:0">Margine di sicurezza (sulla tua stima)</h3>
+<p class="mos-big" id="labMosValore"></p>
+<p id="labMosTesto"></p>
+<p class="note-small">Formula: (fair value stimato − prezzo) / fair value stimato. Il laboratorio non stima il fair value: se la tua ipotesi è sbagliata, il margine è un'illusione. Prova lo scenario prudente: se anche con stime ottimistiche il prezzo non lascia margine, non c'è margine.</p>
+</div>
+<h3>Verifiche da approfondire</h3>
+<ul class="check-list" id="labVerifiche"></ul>
+<p class="note-small">Per andare oltre: confronta l'azienda con due concorrenti diretti, leggi l'ultimo bilancio e la relazione annuale, e rifai l'analisi a ogni nuova trimestrale. La watchlist con le aziende salvate arriverà in una versione successiva: per ora l'ultima analisi resta salvata solo in questo browser.</p>
+<div class="answer"><strong>Disclaimer.</strong><p>Strumento educativo, non consulenza finanziaria e non un consiglio d'investimento. I risultati sono ipotesi legate ai dati che hai inserito tu: non sono verificati dal sito e non sono previsioni. Investire in azioni comporta il rischio di perdere parte o tutto il capitale: prima di investire, valuta costi, fiscalità e diversificazione, e rivolgiti a un professionista abilitato se necessario.</p>
+<p><button type="button" class="button-link secondary" id="btnCancellaSalvata">Cancella i dati salvati</button></p></div>
+</section>
+
+<p class="note-small">I riferimenti usati (soglie e letture) vengono dalla <a href="livello-avanzato.html#checklist-screening">checklist di analisi fondamentale</a> del sito e dall'esempio lavorato su Italian Wine Brands. I dati che inserisci restano nel tuo browser: non vengono inviati a nessun server.</p>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Rileggi i 10 controlli prima di investire e rifai l'analisi con i dati dell'ultima trimestrale: i multipli cambiano con i bilanci.</p><p><a class="button-link" href="livello-avanzato.html#cerca-value">Rileggi i 10 controlli →</a></p></div>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="livello-avanzato.html">Livello avanzato</a>
+        <a href="checkup-mensile.html">Check-up mensile</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Il laboratorio non scarica dati e non verifica quelli inseriti: i risultati sono ipotesi legate ai dati che hai inserito tu e non sono previsioni né segnali di acquisto o vendita. I dati restano salvati solo in questo browser. Gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: checklist di analisi fondamentale del sito e esempio lavorato su Italian Wine Brands (livello avanzato).</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <script src="accessibilita.js" defer></script>
+  <script src="/pwa.js" defer></script>
+  <script src="/privacy.js" defer></script>
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "pdr-laboratorio-value-v1";
+  var WATCH_KEY = "pdr-watchlist-value-v1"; /* riservata: la watchlist arriva in una versione successiva */
+  var DEMO = {
+    nome: "Italian Wine Brands (esempio dimostrativo)", ticker: "IWB", valuta: "EUR",
+    periodo: "annuale", fonte: "Bilanci consolidati IWB 2021–2025 (esempio pubblicato sul sito)",
+    dataAgg: "2026-12-10",
+    prezzo: 15.48, eps: 1.72, ricavi: 395.9, crescitaRicavi: -1.5, crescitaEps: -3,
+    margineNetto: 4.2, margineOperativo: 9.5, trendMargini: "calo",
+    roe: 7.1, roic: 8.1, costoCapitale: 8,
+    debitoNetto: 57.6, ebitda: 49.1, fcf: 15.58, azioni: 9.31,
+    bvps: 24.57, cap: 146, dps: 0.50,
+    peSettore: 12, peStorico: 11, buyback: false, fairValue: 22
+  };
+  var FIELDS = ["nome","ticker","valuta","periodo","fonte","dataAgg","prezzo","eps","ricavi","crescitaRicavi","crescitaEps","margineNetto","margineOperativo","trendMargini","roe","roic","costoCapitale","debitoNetto","ebitda","fcf","azioni","bvps","cap","dps","peSettore","peStorico","fairValue"];
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value.replace(",", ".")); return isNaN(v) ? null : v; }
+  function fmt(v, dec) { if (v === null || v === undefined || !isFinite(v)) return "—"; return v.toLocaleString("it-IT", { minimumFractionDigits: dec === undefined ? 2 : dec, maximumFractionDigits: dec === undefined ? 2 : dec }); }
+  function fmtPct(v, dec) { return fmt(v, dec) + " %"; }
+  function fmtX(v) { return fmt(v, 2) + "x"; }
+  function readAll() {
+    var d = {};
+    FIELDS.forEach(function (f) { var el = $(f); if (!el) return; d[f] = el.type === "checkbox" ? el.checked : el.value; });
+    d.buyback = $("buyback").checked;
+    return d;
+  }
+  function fillAll(d) {
+    FIELDS.forEach(function (f) { var el = $(f); if (!el || d[f] === undefined || d[f] === null) return; el.value = d[f]; });
+    $("buyback").checked = !!d.buyback;
+  }
+  function isDemo(d) {
+    return ["prezzo","eps","ricavi","ebitda","debitoNetto","fcf","cap","bvps","dps"].every(function (f) {
+      return String(d[f]) === String(DEMO[f]);
+    });
+  }
+  function save(d) {
+    try { localStorage.setItem(KEY, JSON.stringify({ salvato: new Date().toISOString(), dati: d })); } catch (e) {}
+  }
+  function loadSaved() {
+    try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function row(nome, valore, lettura, flag) {
+    return { nome: nome, valore: valore, lettura: lettura, flag: flag };
+  }
+  function analyze() {
+    var err = $("labErrore"); err.hidden = true; err.textContent = "";
+    var prezzo = num("prezzo"), eps = num("eps");
+    if (prezzo === null || prezzo <= 0 || eps === null) {
+      err.hidden = false;
+      err.textContent = "Per iniziare inserisci almeno prezzo ed EPS (utile per azione). Gli altri campi sono facoltativi: le righe senza dati restano vuote.";
+      $("labOutput").hidden = true;
+      return;
+    }
+    var d = readAll();
+    var ricavi = num("ricavi"), crescitaRicavi = num("crescitaRicavi"), crescitaEps = num("crescitaEps");
+    var margineNetto = num("margineNetto"), margineOperativo = num("margineOperativo");
+    var trendMargini = $("trendMargini").value;
+    var roe = num("roe"), roic = num("roic"), costoCapitale = num("costoCapitale");
+    var debitoNetto = num("debitoNetto"), ebitda = num("ebitda"), fcf = num("fcf"), azioni = num("azioni");
+    var bvps = num("bvps"), cap = num("cap"), dps = num("dps");
+    var peSettore = num("peSettore"), peStorico = num("peStorico");
+    var fairValue = num("fairValue");
+    var rows = [], verifiche = [];
+    /* P/E */
+    var pe = eps > 0 ? prezzo / eps : null;
+    if (eps <= 0) {
+      rows.push(row("P/E (prezzo / utili)", "non calcolabile", "Utili negativi: il P/E non ha senso. L'azienda perde soldi: le perdite sono temporanee o strutturali? Verifica da quanto durano e come vengono finanziate.", "open"));
+      verifiche.push("Utili negativi: da quanto durano le perdite e come vengono finanziate?");
+    } else {
+      var peTxt = "Un multiplo basso non dimostra uno sconto: confrontalo con la media storica dell'azienda e del settore, a parità di qualità. Perché il mercato lo prezza così?";
+      if (peSettore !== null && peStorico !== null) {
+        peTxt = "P/E " + fmtX(pe) + " contro settore " + fmtX(peSettore) + " e media storica " + fmtX(peStorico) + ": è sotto entrambi. " + peTxt;
+      } else if (peSettore !== null) {
+        peTxt = "P/E " + fmtX(pe) + " contro settore " + fmtX(peSettore) + ". " + peTxt;
+      }
+      rows.push(row("P/E (prezzo / utili)", fmtX(pe), peTxt, "open"));
+      verifiche.push("Perché il P/E è a questo livello? Confrontalo con storia, settore e due concorrenti diretti.");
+    }
+    /* P/B */
+    if (bvps !== null && bvps > 0) {
+      var pb = prezzo / bvps;
+      rows.push(row("P/B (prezzo / patrimonio netto)", fmtX(pb),
+        pb < 1
+          ? "Il mercato valuta l'azienda meno del suo patrimonio contabile: perché? Verifica la qualità degli asset — ad esempio, l'avviamento da acquisizioni può gonfiare il patrimonio (nell'esempio IWB: circa 216 milioni di avviamento su circa 233 milioni di patrimonio)."
+          : "Utile soprattutto per banche, assicurazioni e aziende con molti beni materiali: per le altre, pesano di più EV/EBITDA e P/FCF. Quanto vale il patrimonio senza avviamento?",
+        "open"));
+      if (pb < 1) verifiche.push("P/B sotto 1: quanta parte del patrimonio è avviamento? Qual è il patrimonio senza di esso?");
+    }
+    /* EV/EBITDA */
+    if (ebitda !== null && cap !== null) {
+      if (ebitda <= 0) {
+        rows.push(row("EV/EBITDA", "non calcolabile", "EBITDA negativo: il multiplo non ha senso. L'attività operativa genera cassa o la brucia?", "open"));
+        verifiche.push("EBITDA negativo: l'attività operativa genera cassa o la brucia?");
+      } else {
+        var ev = cap + (debitoNetto || 0);
+        var eve = ev / ebitda;
+        rows.push(row("EV/EBITDA", fmtX(eve),
+          "È più neutro del P/E perché considera anche il debito (EV = capitalizzazione + debito netto). Confrontalo con aziende dello stesso settore: un valore basso da solo non dimostra uno sconto.",
+          "open"));
+        verifiche.push("EV/EBITDA confrontato con lo stesso settore: l'azienda è davvero più economica dei concorrenti?");
+      }
+    }
+    /* P/FCF */
+    if (fcf !== null && azioni !== null && azioni > 0) {
+      var fcfAz = fcf / azioni;
+      if (fcf <= 0) {
+        rows.push(row("P/FCF (prezzo / free cash flow)", "non calcolabile", "Free cash flow negativo: l'azienda brucia cassa. Da quanti anni? Come finanzia le attività — con debito o con nuove azioni?", "open"));
+        verifiche.push("Free cash flow negativo da quanti anni? Come vengono finanziate le attività?");
+      } else {
+        rows.push(row("P/FCF (prezzo / free cash flow)", fmtX(prezzo / fcfAz),
+          "Il free cash flow è cassa reale dopo gli investimenti necessari. È positivo e ricorrente? La checklist chiede FCF positivo in almeno 3 degli ultimi 5 anni — e che vada nella stessa direzione degli utili dichiarati.",
+          "ok"));
+      }
+    }
+    /* Dividendo */
+    if (dps !== null) {
+      if (dps <= 0) {
+        rows.push(row("Rendimento da dividendo", "0 % — nessun dividendo", "Nessun dividendo: l'azienda reinveste gli utili. È una scelta coerente con la crescita, o gli utili non bastano per pagarne uno?", "ok"));
+      } else {
+        var y = dps / prezzo * 100;
+        var payout = eps > 0 ? dps / eps * 100 : null;
+        var yTxt = "Rendimento " + fmtPct(y, 1) + ".";
+        var yFlag = "ok";
+        if (y > 6) { yTxt += " Rendimento molto alto: è coperto da utili e cassa? Un dividendo altissimo può segnalare problemi reali, non un affare."; yFlag = "open"; verifiche.push("Dividendo sopra il 6%: è coperto da utili e cassa, o viene pagato indebitandosi?"); }
+        else { yTxt += " Sostenibile solo se coperto da utili e cassa: verifica la copertura."; }
+        if (payout !== null && payout > 100) { yTxt += " Il dividendo (" + fmtPct(payout, 0) + " degli utili) supera gli utili: da dove viene la cassa? È sostenibile?"; yFlag = "open"; verifiche.push("Dividendo superiore agli utili: da dove viene la cassa?"); }
+        rows.push(row("Rendimento da dividendo", fmtPct(y, 1) + (payout !== null ? " · payout " + fmtPct(payout, 0) : ""), yTxt, yFlag));
+      }
+    }
+    /* ROE */
+    if (roe !== null) {
+      var roeFlag = roe >= 15 ? "ok" : (roe >= 10 ? "ok" : "open");
+      rows.push(row("ROE", fmtPct(roe, 1),
+        roe >= 15 ? "Sopra il riferimento 10–15% della checklist. È stabile per più anni, o è un picco isolato? Confrontalo con il settore."
+        : roe >= 10 ? "Nel riferimento 10–15% della checklist. È stabile per più anni, o è un picco isolato?"
+        : "Sotto il riferimento 10–15% della checklist: il capitale degli azionisti rende poco. È un anno difficile o una caratteristica dell'azienda?",
+        roeFlag));
+      if (roe < 10) verifiche.push("ROE sotto il 10%: è un anno difficile o una caratteristica stabile dell'azienda?");
+    }
+    /* ROIC */
+    if (roic !== null) {
+      if (costoCapitale !== null) {
+        rows.push(row("ROIC vs costo del capitale", fmtPct(roic, 1) + " vs " + fmtPct(costoCapitale, 1),
+          roic > costoCapitale ? "Sopra il costo del capitale: l'azienda crea valore su ogni euro investito. È superiore anche ai concorrenti diretti?"
+          : roic === costoCapitale ? "Uguale al costo del capitale: l'azienda non crea né distrugge valore. Cosa dovrebbe cambiare?"
+          : "Sotto il costo del capitale: l'azienda distrugge valore a ogni euro investito. Perché continuare a investire in questo business?",
+          roic > costoCapitale ? "ok" : "open"));
+        if (roic <= costoCapitale) verifiche.push("ROIC sotto il costo del capitale: perché l'azienda continua a investire in questo business?");
+      } else {
+        rows.push(row("ROIC", fmtPct(roic, 1), "La checklist chiede un ROIC sopra il costo del capitale e sopra i concorrenti diretti. Qual è il costo del capitale di questa azienda? Senza quel numero il ROIC resta a metà.", "open"));
+        verifiche.push("Qual è il costo del capitale dell'azienda? Senza di esso il ROIC non si può giudicare.");
+      }
+    }
+    /* Margini */
+    if (margineNetto !== null) {
+      rows.push(row("Margine netto", fmtPct(margineNetto, 1),
+        trendMargini === "calo" ? "Margini che si restringono ogni anno vanno spiegati: costi in salita, prezzi in calo o concorrenza? Il margine netto è " + fmtPct(margineNetto, 1) + " e il trend è in calo."
+        : trendMargini === "crescita" ? "Margini in crescita, come chiede la checklist. Reggono da più anni o dipendono da un anno eccezionale?"
+        : "Margini stabili, come chiede la checklist. Reggono da più anni? Confrontali con il settore.",
+        trendMargini === "calo" ? "open" : "ok"));
+      if (trendMargini === "calo") verifiche.push("Margini in calo: costi in salita, prezzi in calo o concorrenza? Da quanti anni dura il calo?");
+    }
+    if (margineOperativo !== null) {
+      rows.push(row("Margine operativo", fmtPct(margineOperativo, 1),
+        "Quota di ricavi che resta come utile operativo. Confronta margini e ritorni su più anni e con imprese dello stesso settore; cerca componenti non ricorrenti che gonfiano il dato.",
+        "open"));
+    }
+    /* Crescita ricavi */
+    if (crescitaRicavi !== null) {
+      rows.push(row("Crescita ricavi (3–5 anni)", fmtPct(crescitaRicavi, 1),
+        crescitaRicavi < 0 ? "Ricavi in calo: come nell'esempio IWB, lo sconto può riflettere un deterioramento atteso. Il calo è temporaneo o strutturale? Il settore cresce o si contrae?"
+        : "Crescita regolare, anche moderata, senza crolli frequenti: regge su 3–5 anni o dipende da un'acquisizione?",
+        crescitaRicavi < 0 ? "open" : "ok"));
+      if (crescitaRicavi < 0) verifiche.push("Ricavi in calo: il calo è temporaneo o strutturale? Il settore cresce o si contrae?");
+    }
+    /* Crescita EPS + buyback */
+    if (crescitaEps !== null) {
+      var epsTxt = crescitaEps < 0
+        ? "EPS in calo: cosa lo spiega? Ricavi fermi, margini in calo o costi non ricorrenti che si ripetono?"
+        : "EPS in crescita nel tempo. Attenzione a come è ottenuta:";
+      if (crescitaEps >= 0 && d.buyback) epsTxt += " parte della crescita arriva dalla riduzione del numero di azioni: l'utile totale cresce, o solo quello per azione?";
+      if (crescitaEps >= 0 && !d.buyback) epsTxt += " verifica che non arrivi solo dalla riduzione del numero di azioni.";
+      rows.push(row("Crescita EPS (3–5 anni)", fmtPct(crescitaEps, 1), epsTxt, crescitaEps < 0 ? "open" : "ok"));
+      if (crescitaEps < 0) verifiche.push("EPS in calo: ricavi fermi, margini in calo o costi non ricorrenti?");
+      if (d.buyback) verifiche.push("La crescita dell'EPS arriva anche dai riacquisti di azioni: l'utile totale cresce o solo quello per azione?");
+    }
+    /* PEG */
+    if (pe !== null && crescitaEps !== null) {
+      if (crescitaEps <= 0) {
+        rows.push(row("PEG (P/E / crescita utili)", "non calcolabile", "Con una crescita degli utili negativa il PEG non ha senso: prima capisci perché gli utili calano, poi ha senso parlare di prezzo rispetto alla crescita.", "open"));
+      } else {
+        var peg = pe / crescitaEps;
+        rows.push(row("PEG (P/E / crescita utili)", fmt(peg, 2),
+          peg <= 1 ? "Intorno o sotto 1: può indicare un prezzo ragionevole rispetto alla crescita, da verificare con gli altri dati. La crescita è sostenibile o è un anno eccezionale?"
+          : "Sopra 1: il prezzo è alto rispetto alla crescita degli utili. Cosa giustifica il premio?",
+          peg <= 1 ? "ok" : "open"));
+      }
+    }
+    /* Debito netto / EBITDA */
+    if (debitoNetto !== null && ebitda !== null && ebitda > 0) {
+      var de = debitoNetto / ebitda;
+      var deTxt, deFlag;
+      if (debitoNetto < 0) { deTxt = "Cassa netta: l'azienda ha più cassa che debiti. La cassa è davvero disponibile o serve per investimenti già decisi?"; deFlag = "ok"; }
+      else if (de < 2) { deTxt = "Debito contenuto rispetto alla capacità di generare cassa (sotto 2 volte l'EBITDA). Verifica comunque scadenze e copertura degli interessi."; deFlag = "ok"; }
+      else if (de <= 3) { deTxt = "Debito da verificare: tra 2 e 3 volte l'EBITDA. Leggi scadenze, interessi e cassa: l'azienda regge un anno difficile o un rialzo dei tassi?"; deFlag = "open"; }
+      else { deTxt = "Debito elevato rispetto alla capacità di generare cassa (sopra 3 volte l'EBITDA). Quanto pesa sugli utili? Cosa succede se i ricavi calano?"; deFlag = "open"; }
+      rows.push(row("Debito netto / EBITDA", fmtX(de), deTxt, deFlag));
+      if (de >= 2) verifiche.push("Debito sopra 2 volte l'EBITDA: scadenze, interessi e cassa reggono un anno difficile?");
+    }
+    /* FCF */
+    if (fcf !== null) {
+      rows.push(row("Free cash flow", fmt(fcf, 2) + " mln " + ($("valuta").value || "€"),
+        fcf > 0 ? "Positivo: cassa reale generata dopo gli investimenti necessari. È positivo in almeno 3 degli ultimi 5 anni? Va nella stessa direzione degli utili dichiarati?"
+        : "Negativo: l'azienda brucia cassa. Da quanti anni? Come finanzia le attività?",
+        fcf > 0 ? "ok" : "open"));
+      if (fcf <= 0) verifiche.push("Free cash flow negativo: da quanti anni? Come vengono finanziate le attività?");
+    }
+    /* ---- render righe ---- */
+    var tbody = $("labRighe");
+    tbody.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.innerHTML = "<strong>" + r.nome + "</strong>";
+      var td2 = document.createElement("td"); td2.className = "num"; td2.textContent = r.valore;
+      var td3 = document.createElement("td"); td3.textContent = r.lettura;
+      var td4 = document.createElement("td");
+      var sp = document.createElement("span");
+      sp.className = "flag " + (r.flag === "ok" ? "flag-ok" : "flag-open");
+      sp.textContent = r.flag === "ok" ? "In linea" : "Domanda aperta";
+      td4.appendChild(sp);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tbody.appendChild(tr);
+    });
+    /* ---- verifiche ---- */
+    var baseVerifiche = [
+      "Confronta ogni multiplo con media del settore, media storica dell'azienda e due concorrenti diretti.",
+      "Leggi l'ultimo bilancio e la relazione annuale: reported e adjusted possono differire molto (nell'esempio IWB: 16,6 contro 25,6 milioni nel 2025).",
+      "Verifica che i valori confrontati siano dello stesso periodo e dello stesso settore."
+    ];
+    var ul = $("labVerifiche"); ul.innerHTML = "";
+    verifiche.concat(baseVerifiche).forEach(function (v) {
+      var li = document.createElement("li"); li.textContent = v; ul.appendChild(li);
+    });
+    /* ---- margine di sicurezza ---- */
+    var mosBox = $("labMos");
+    if (fairValue !== null && fairValue > 0) {
+      var mos = (fairValue - prezzo) / fairValue * 100;
+      $("labMosValore").textContent = fmtPct(mos, 1);
+      var mosTxt;
+      if (mos > 20) mosTxt = "Margine ampio, se la tua ipotesi regge: il prezzo è ben sotto la tua stima. Ricorda che dipende interamente dall'ipotesi inserita — se il fair value è sbagliato, il margine è un'illusione.";
+      else if (mos > 0) mosTxt = "Margine ridotto: il prezzo è sotto la tua stima, ma di poco. Basta una stima un po' ottimistica per farlo sparire: prova lo scenario prudente della checklist.";
+      else mosTxt = "Nessun margine: il prezzo è sopra la tua stima di fair value. Secondo la tua ipotesi, il titolo non è a sconto.";
+      $("labMosTesto").textContent = mosTxt;
+      mosBox.hidden = false;
+    } else {
+      mosBox.hidden = true;
+    }
+    /* ---- intestazione output ---- */
+    var demo = isDemo(d);
+    $("labOutputTitolo").textContent = demo
+      ? "Analisi sui valori dimostrativi (esempio IWB)"
+      : "Analisi sui dati inseriti: " + ($("nome").value || "azienda senza nome");
+    $("labOutputMeta").textContent =
+      "Periodo: " + ($("periodo").value === "trimestrale" ? "trimestrale" : "annuale") +
+      " · Fonte: " + ($("fonte").value || "non indicata") +
+      " · Aggiornato al: " + ($("dataAgg").value || "data non indicata");
+    $("labTrimAvviso").hidden = $("periodo").value !== "trimestrale";
+    $("labOutput").hidden = false;
+    $("labOutput").scrollIntoView({ behavior: "instant", block: "start" });
+    save(d);
+    var nota = $("labSalvata");
+    nota.hidden = false;
+    nota.textContent = "Ultima analisi salvata solo in questo browser. La watchlist con più aziende arriverà in una versione successiva.";
+  }
+  function clearForm() {
+    FIELDS.forEach(function (f) { var el = $(f); if (el) el.value = ""; });
+    $("buyback").checked = false;
+    $("valuta").value = "EUR"; $("periodo").value = "annuale"; $("trendMargini").value = "stabili";
+    $("labOutput").hidden = true;
+    $("labSalvata").hidden = true;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var saved = loadSaved();
+    if (saved && saved.dati) {
+      fillAll(saved.dati);
+      var nota = $("labSalvata");
+      nota.hidden = false;
+      nota.textContent = "Ultima analisi del " + (saved.salvato ? new Date(saved.salvato).toLocaleDateString("it-IT") : "data sconosciuta") + " ripristinata (salvata solo in questo browser).";
+    } else {
+      fillAll(DEMO);
+    }
+    $("btnAnalizza").addEventListener("click", analyze);
+    $("btnSvuota").addEventListener("click", clearForm);
+    $("btnDemo").addEventListener("click", function () { fillAll(DEMO); $("labOutput").hidden = true; window.scrollTo(0, 0); });
+    $("btnCancellaSalvata").addEventListener("click", function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      $("labSalvata").hidden = true;
+    });
+  });
+})();
+</script>
+</body>
+</html>
