@@ -56,26 +56,41 @@
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "privacyTitle");
   banner.hidden = true;
-  banner.innerHTML = '<h2 id="privacyTitle">La tua privacy</h2><p>Il modulo della newsletter Steady si carica solo quando lo richiedi e invia l\'email di iscrizione a Steady. I video YouTube si caricano quando li selezioni. Puoi modificare la scelta in qualsiasi momento. <a href="/privacy-cookie.html">Informativa privacy e cookie</a>.</p><div class="privacy-actions"><button type="button" id="privacyAccept">Accetta servizi esterni</button><button type="button" id="privacyReject">Rifiuta gli opzionali</button><button type="button" class="secondary" id="privacyCustomize">Personalizza</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyExternal" type="checkbox"><span><strong>Servizi esterni</strong> — miniature YouTube di riserva e modulo newsletter Steady. I video YouTube si aprono solo se li selezioni; il modulo Steady si carica solo se lo richiedi.</span></label><div class="privacy-actions"><button type="button" id="privacySave">Salva le preferenze</button></div></div>';
+  function bannerHtml() {
+    return '<h2 id="privacyTitle">' + PDR_I18N.t("pv.title") + '</h2><p>' + PDR_I18N.t("pv.body") + '</p><div class="privacy-actions"><button type="button" id="privacyAccept">' + PDR_I18N.t("pv.accept") + '</button><button type="button" id="privacyReject">' + PDR_I18N.t("pv.reject") + '</button><button type="button" class="secondary" id="privacyCustomize">' + PDR_I18N.t("pv.custom") + '</button></div><div class="privacy-settings" id="privacySettings" hidden><label><input id="privacyExternal" type="checkbox"><span><strong>' + PDR_I18N.t("pv.ext.title") + '</strong> ' + PDR_I18N.t("pv.ext.body") + '</span></label><div class="privacy-actions"><button type="button" id="privacySave">' + PDR_I18N.t("pv.save") + '</button></div></div>';
+  }
+  function renderBanner() {
+    var wasOpen = document.getElementById("privacySettings") ? !document.getElementById("privacySettings").hidden : false;
+    banner.innerHTML = bannerHtml();
+    var panel = document.getElementById("privacySettings");
+    panel.hidden = !wasOpen;
+    if (wasOpen && stored) document.getElementById("privacyExternal").checked = !!stored.external;
+    bindBannerButtons();
+  }
+  function bindBannerButtons() {
+    document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true); });
+    document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false); });
+    document.getElementById("privacyCustomize").addEventListener("click", function () {
+      var panel = document.getElementById("privacySettings");
+      showBanner(panel.hidden);
+    });
+    document.getElementById("privacySave").addEventListener("click", function () {
+      saveChoice(document.getElementById("privacyExternal").checked);
+    });
+  }
+  banner.innerHTML = bannerHtml();
+  document.addEventListener("pdr:langchange", function () { renderBanner(); manage.textContent = PDR_I18N.t("pv.manage"); });
   document.body.appendChild(banner);
   var manage = document.createElement("button");
   manage.type = "button";
   manage.className = "privacy-manage";
-  manage.textContent = "Privacy e cookie";
+  manage.textContent = PDR_I18N.t("pv.manage");
   manage.setAttribute("aria-label", "Apri le preferenze privacy e cookie");
   document.body.appendChild(manage);
 
   stored = readChoice();
   if (stored) applyChoice(stored); else showBanner(false);
-  document.getElementById("privacyAccept").addEventListener("click", function () { saveChoice(true); });
-  document.getElementById("privacyReject").addEventListener("click", function () { saveChoice(false); });
-  document.getElementById("privacyCustomize").addEventListener("click", function () {
-    var panel = document.getElementById("privacySettings");
-    showBanner(panel.hidden);
-  });
-  document.getElementById("privacySave").addEventListener("click", function () {
-    saveChoice(document.getElementById("privacyExternal").checked);
-  });
+  bindBannerButtons();
   manage.addEventListener("click", function () { showBanner(true); });
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-load-steady]");
@@ -89,8 +104,8 @@
     script.src = "https://steady.page/widget_loader/8dabc338-9af0-409b-a5d2-94e6f9a7ec79";
     window.__pdrSteadyLoading = true;
     button.disabled = true;
-    button.textContent = "Caricamento del modulo…";
-    status.textContent = "Connessione a Steady in corso…";
+    button.textContent = PDR_I18N.t("nl.steady.loading");
+    status.textContent = PDR_I18N.t("nl.steady.connecting");
     var failed = false;
     var timeout = window.setTimeout(showFailure, 15000);
     function showFailure() {
@@ -99,13 +114,13 @@
       window.clearTimeout(timeout);
       window.__pdrSteadyLoading = false;
       button.disabled = false;
-      button.textContent = "Riprova a caricare il modulo";
-      status.textContent = "Steady non ha risposto. Controlla la connessione oppure iscriviti direttamente dalla pagina Steady.";
+      button.textContent = PDR_I18N.t("nl.steady.retry");
+      status.textContent = PDR_I18N.t("nl.steady.noresponse");
       var fallback = document.createElement("a");
       fallback.href = "https://steady.page/it/palestra-del-risparmio/newsletter/sign_up";
       fallback.target = "_blank";
       fallback.rel = "noopener noreferrer";
-      fallback.textContent = "Iscriviti su Steady ↗";
+      fallback.textContent = PDR_I18N.t("nl.steady.open");
       status.appendChild(document.createTextNode(" "));
       status.appendChild(fallback);
       script.remove();
@@ -116,7 +131,7 @@
       window.__pdrSteadyLoaded = true;
       window.__pdrSteadyLoading = false;
       button.style.display = "none";
-      status.textContent = "Modulo caricato: compila i campi qui sopra per iscriverti.";
+      status.textContent = PDR_I18N.t("nl.steady.loaded");
       window.setTimeout(function () {
         var embed = document.getElementById("steady_newsletter_signup_embed");
         if (embed && embed.children.length > 0) {
@@ -127,13 +142,13 @@
         window.__pdrSteadyLoading = false;
         button.style.display = "";
         button.disabled = false;
-        button.textContent = "Riprova a caricare il modulo";
-        status.textContent = "Il modulo non si è caricato: il tuo browser potrebbe bloccare Steady. Puoi iscriverti direttamente dalla pagina Steady.";
+        button.textContent = PDR_I18N.t("nl.steady.retry");
+        status.textContent = PDR_I18N.t("nl.steady.blocked");
         var fallback = document.createElement("a");
         fallback.href = "https://steady.page/it/palestra-del-risparmio/newsletter/sign_up";
         fallback.target = "_blank";
         fallback.rel = "noopener noreferrer";
-        fallback.textContent = "Iscriviti su Steady ↗";
+        fallback.textContent = PDR_I18N.t("nl.steady.open");
         status.appendChild(document.createTextNode(" "));
         status.appendChild(fallback);
         script.remove();

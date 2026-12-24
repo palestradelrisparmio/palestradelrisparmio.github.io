@@ -68,7 +68,7 @@
     toggle.type = "button";
     toggle.className = "floating-toggle";
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Mostra i controlli di accessibilità e privacy");
+    toggle.setAttribute("aria-label", PDR_I18N.t("a11y.toggle.show"));
     toggle.textContent = "Aa";
     document.body.appendChild(toggle);
     document.documentElement.classList.add("has-floating-toggle");
@@ -76,7 +76,7 @@
     function setOpen(open) {
       document.body.classList.toggle("floating-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Nascondi i controlli di accessibilità e privacy" : "Mostra i controlli di accessibilità e privacy");
+      toggle.setAttribute("aria-label", open ? PDR_I18N.t("a11y.toggle.hide") : PDR_I18N.t("a11y.toggle.show"));
       toggle.textContent = open ? "✕" : "Aa";
     }
     toggle.addEventListener("click", function () {
@@ -239,9 +239,9 @@
     function aggiorna() {
       var salvato = isSalvato();
       btn.classList.toggle("salvato", salvato);
-      btn.textContent = salvato ? "\u2713 Salvato" : "\u2606 Salva articolo";
+      btn.textContent = salvato ? PDR_I18N.t("save.btn.saved") : PDR_I18N.t("save.btn");
       btn.setAttribute("aria-pressed", salvato ? "true" : "false");
-      btn.setAttribute("aria-label", salvato ? "Rimuovi questo articolo dagli articoli salvati" : "Salva questo articolo nella tua palestra");
+      btn.setAttribute("aria-label", salvato ? PDR_I18N.t("save.aria.remove") : PDR_I18N.t("save.aria.save"));
       if (!salvato) nota.textContent = "";
     }
 
@@ -254,19 +254,20 @@
       if (i !== -1) {
         lista.splice(i, 1);
         scrivi(lista);
-        nota.textContent = "Articolo rimosso dagli articoli salvati.";
+        nota.textContent = PDR_I18N.t("save.note.removed");
       } else {
         if (lista.length >= MAX) {
-          nota.textContent = "Hai già 50 articoli salvati: rimuovine uno da \u00abLa mia Palestra\u00bb per salvarne un altro.";
+          nota.textContent = PDR_I18N.t("save.note.max");
           return;
         }
         lista.unshift({ url: url, titolo: titoloPagina(), data: dataOdierna() });
         scrivi(lista);
-        nota.textContent = "Articolo salvato: lo trovi in \u00abLa mia Palestra\u00bb.";
+        nota.textContent = PDR_I18N.t("save.note.saved");
       }
       aggiorna();
     });
 
     aggiorna();
+    document.addEventListener("pdr:langchange", function () { aggiorna(); });
   } catch (e) { /* il pulsante resta assente, la pagina funziona comunque */ }
 })();

@@ -291,13 +291,20 @@
   }
   </script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+<script>
+/* Pacchetto v93: applica subito tema e lingua salvati (niente flash del tema). */
+(function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="tema.css" />
+<script src="i18n.js"></script>
+<script defer src="theme-lang.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
-    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
-    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
-    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo" data-i18n-aria="a11y.group">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo" data-i18n-aria="a11y.decrease">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo" data-i18n-aria="a11y.current">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo" data-i18n-aria="a11y.increase">A+</button>
   </div>
   <header class="navbar">
     <div class="container nav-inner">
@@ -333,16 +340,29 @@
       </a>
 
       <nav class="nav-links" aria-label="Menu principale">
-        <a href="/">Home</a>
-        <a href="percorso-da-zero.html">Percorso da zero</a>
-        <a href="piramide.html">Piramide</a>
-        <a href="attrezzi.html">Attrezzi da Palestra</a>
-        <a href="articoli.html">Articoli</a>
-        <a href="risorse.html">Risorse</a>
-        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+        <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+        <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+        <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+        <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+<div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Passa al tema chiaro" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <select class="lang-select" id="langSelect" aria-label="Lingua" data-i18n-aria="nav.lang.label">
+          <option value="it">IT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" data-i18n-aria="nav.menu.open" aria-expanded="false" aria-controls="mobileMenu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -352,18 +372,18 @@
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="/">Home</a>
-      <a href="percorso-da-zero.html">Percorso da zero</a>
-      <a href="piramide.html">Piramide</a>
-      <a href="attrezzi.html">Attrezzi da Palestra</a>
-      <a href="articoli.html">Articoli</a>
-      <a href="risorse.html">Risorse</a>
-      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+      <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+      <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+      <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+      <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
     </div>
   </header>
 
   <div class="crumbs-wrap">
-    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Glossario essenziale</span></nav>
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/" data-i18n="nav.home">Home</a><span aria-hidden="true">›</span><span aria-current="page">Glossario essenziale</span></nav>
   </div>
   <main id="contenuto" class="article">
     <article>
@@ -429,26 +449,26 @@
     <div class="container arc-footer-grid">
       <div>
         <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
-        <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+        <p data-i18n-html="ft.contacts.html">Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
       </div>
       <div>
-        <h2>Chi siamo</h2>
-        <p>Palestra del Risparmio: guide gratuite e indipendenti su budget, risparmio e investimenti.</p>
-        <p><a href="chi-siamo.html">Scopri il progetto →</a></p>
+        <h2 data-i18n="ft.about.h">Chi siamo</h2>
+        <p data-i18n="ft.about.p">Palestra del Risparmio: guide gratuite e indipendenti su budget, risparmio e investimenti.</p>
+        <p><a href="chi-siamo.html" data-i18n="ft.about.link">Scopri il progetto →</a></p>
       </div>
       <nav aria-label="Link utili">
-        <h2>Link utili</h2>
-        <a href="/">Home</a>
-        <a href="glossario.html">Glossario essenziale</a>
-        <a href="note-legali.html">Note legali e copyright</a>
-        <a href="privacy-cookie.html">Informativa privacy e cookie</a>
-        <a href="chi-siamo.html">Chi siamo</a>
-        <a href="metodo-editoriale.html">Metodo editoriale</a>
+        <h2 data-i18n="ft.links.h">Link utili</h2>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="glossario.html" data-i18n="ft.links.glossario">Glossario essenziale</a>
+        <a href="note-legali.html" data-i18n="ft.links.notelegali">Note legali e copyright</a>
+        <a href="privacy-cookie.html" data-i18n="ft.links.privacy">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html" data-i18n="ft.links.chi">Chi siamo</a>
+        <a href="metodo-editoriale.html" data-i18n="ft.links.metodo">Metodo editoriale</a>
       </nav>
     </div>
     <div class="container">
-      <p class="arc-disclaimer"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
-      <p class="arc-disclaimer">Aggiornato il 24 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
+      <p class="arc-disclaimer" data-i18n-html="ft.disclaimer.html"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer" data-i18n="ft.updated">Aggiornato il 24 dicembre 2026. Le ipotesi di ogni simulazione sono indicate accanto allo strumento; i risultati reali possono differire e le condizioni dei prodotti possono cambiare.</p>
     </div>
   </footer>
   <script src="accessibilita.js"></script>
@@ -462,13 +482,13 @@
   menuToggle.addEventListener("click", function () {
     var isOpen = mobileMenu.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+    menuToggle.setAttribute("aria-label", isOpen ? PDR_I18N.t("nav.menu.close") : PDR_I18N.t("nav.menu.open"));
   });
   mobileMenu.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () {
       mobileMenu.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+      menuToggle.setAttribute("aria-label", PDR_I18N.t("nav.menu.open"));
     });
   });
 })();

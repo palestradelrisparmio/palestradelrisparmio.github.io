@@ -5,12 +5,13 @@
 
   function updateClock() {
     var now = new Date();
-    dateNode.textContent = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
-    timeNode.textContent = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
+    dateNode.textContent = new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+    timeNode.textContent = new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
     timeNode.dateTime = now.toISOString();
   }
   updateClock();
   window.setInterval(updateClock, 1000);
+  document.addEventListener("pdr:langchange", updateClock);
 
   var dailyTicker = document.getElementById("dailyTicker");
   var tickerTrack = document.getElementById("dailyTickerTrack");
@@ -55,23 +56,23 @@
     }
   }
 
-  fetchJson("/agenda.json").then(function (data) {
-    var events = Array.isArray(data.events) ? data.events : [];
+  var lastAgenda = null;
+  function buildTicker(events) {
     var group = document.createElement("div");
     group.className = "ticker-group";
-    var today = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(new Date());
+    var today = new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(new Date());
 
     events.slice(0, 8).forEach(function (event) {
       var starts = new Date(event.starts);
       if (!Number.isFinite(starts.getTime()) || !event.title || !event.url) return;
-      var day = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(starts);
-      var timeLabel = event.allDay ? "tutto il giorno" : new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(starts);
-      addTickerLink(group, "Evento", event.title, event.url, event.source || "Istat", day === today ? "oggi · " + timeLabel : day + " · " + timeLabel, null);
+      var day = new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(starts);
+      var timeLabel = event.allDay ? PDR_I18N.t("clock.ticker.allday") : new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).format(starts);
+      addTickerLink(group, PDR_I18N.t("clock.ticker.event"), event.title, event.url, event.source || "Istat", day === today ? PDR_I18N.t("clock.ticker.today") + " · " + timeLabel : day + " · " + timeLabel, null);
     });
     if (!group.childElementCount) {
       var empty = document.createElement("span");
       empty.className = "ticker-item";
-      empty.textContent = "Nessun evento Istat in agenda al momento.";
+      empty.textContent = PDR_I18N.t("clock.ticker.empty");
       group.appendChild(empty);
       tickerToggle.disabled = true;
       tickerTrack.replaceChildren(group);
@@ -88,16 +89,24 @@
       tickerTrack.appendChild(duplicate);
     } else {
       dailyTicker.classList.add("is-paused");
-      tickerToggle.textContent = "Movimento ridotto";
+      tickerToggle.textContent = PDR_I18N.t("clock.ticker.reduced");
       tickerToggle.disabled = true;
-      tickerToggle.title = "Lo scorrimento automatico rispetta la preferenza di movimento ridotto del browser.";
+      tickerToggle.title = PDR_I18N.t("clock.ticker.reduced.title");
     }
+  }
+  fetchJson("/agenda.json").then(function (data) {
+    var events = Array.isArray(data.events) ? data.events : [];
+    lastAgenda = events;
+    buildTicker(events);
+  });
+  document.addEventListener("pdr:langchange", function () {
+    if (lastAgenda) buildTicker(lastAgenda);
   });
 
   tickerToggle.addEventListener("click", function () {
     var paused = dailyTicker.classList.toggle("is-paused");
     tickerToggle.setAttribute("aria-pressed", String(paused));
-    tickerToggle.textContent = paused ? "Riprendi" : "Pausa";
+    tickerToggle.textContent = paused ? PDR_I18N.t("clock.ticker.resume") : PDR_I18N.t("clock.ticker.pause");
   });
 
   // "Cosa cambia per te" dinamico: ogni giorno la voce segue l'agenda Istat
@@ -145,15 +154,15 @@
   }
   function renderCosaCambia(dateLabel, sourceTitle, sourceUrl, title, body, link, linkText) {
     return '<article class="glass-card" style="padding:20px 22px">'
-      + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(dateLabel) + '</time> · Fonte: <a href="' + sourceUrl + '" target="_blank" rel="noopener noreferrer" style="color:#4ADE80">' + escapeHtml(sourceTitle) + '</a></p>'
+      + '<p style="color:var(--muted);font-size:.85rem;margin-bottom:8px"><time>' + escapeHtml(dateLabel) + '</time> · Fonte: <a href="' + sourceUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--green-light)">' + escapeHtml(sourceTitle) + '</a></p>'
       + '<h3 style="font-size:1.2rem;margin-bottom:10px">' + escapeHtml(title) + '</h3>'
       + '<p style="color:var(--muted);line-height:1.6">' + escapeHtml(body) + '</p>'
-      + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="' + link + '" style="color:#4ADE80">' + escapeHtml(linkText) + '</a></p>'
+      + '<p style="color:var(--muted);line-height:1.6;margin-top:10px"><a href="' + link + '" style="color:var(--green-light)">' + escapeHtml(linkText) + '</a></p>'
       + '</article>';
   }
   function formatItalianDate(isoDate) {
     try {
-      return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
+      return new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
     } catch (e) { return isoDate; }
   }
   // --- Banda compatta "Cosa cambia per te" ---------------------------------
@@ -178,15 +187,15 @@
   }
   function countdownLabel(diff) {
     if (diff === null || diff === undefined) return "";
-    if (diff < 0) return "già passata";
-    if (diff === 0) return "oggi";
-    if (diff === 1) return "domani";
-    return "tra " + diff + " giorni";
+    if (diff < 0) return PDR_I18N.t("cc.countdown.past");
+    if (diff === 0) return PDR_I18N.t("cc.countdown.today");
+    if (diff === 1) return PDR_I18N.t("cc.countdown.tomorrow");
+    return PDR_I18N.t("cc.countdown.days", { n: diff });
   }
   function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function shortDayMonth(isoDate) {
     try {
-      return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(isoDate + "T12:00:00Z")).replace(".", "");
+      return new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(isoDate + "T12:00:00Z")).replace(".", "");
     } catch (e) { return isoDate; }
   }
   function shortTitle(title) {
@@ -225,7 +234,9 @@
     var leadPast = leadDiff !== null && leadDiff < 0;
     var leadNote = lead ? firstSentence(lead.body, 140) : "";
     var html = '<div class="cc-band glass-card">';
-    html += '<p class="cc-edition">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>';
+    var leadDate = lead ? new Date(lead.date + "T12:00:00Z") : null;
+    var nextDate = leadDate ? new Date(Date.UTC(leadDate.getUTCFullYear(), leadDate.getUTCMonth() + 1, 1)) : null;
+    html += '<p class="cc-edition">' + escapeHtml(PDR_I18N.t("cc.edition", { month: leadDate ? PDR_I18N.monthName(leadDate) : "", year: leadDate ? leadDate.getUTCFullYear() : "", nextMonth: nextDate ? PDR_I18N.monthName(nextDate) : "", nextYear: nextDate ? nextDate.getUTCFullYear() : "" })) + '</p>';
     // Voce in evidenza: prima dell'edizione, con countdown dinamico.
     if (lead) {
       var chipClass = leadPast ? " is-past" : (leadDiff === 0 ? " is-today" : "");
@@ -241,13 +252,13 @@
     var chrono = EDIZIONE.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     var currentIdx = -1;
     for (var ti = 0; ti < chrono.length; ti++) { if (String(chrono[ti].date) >= today) { currentIdx = ti; break; } }
-    html += '<div class="cc-timeline" role="list" aria-label="Scadenze di dicembre 2026">';
+    html += '<div class="cc-timeline" role="list" aria-label="' + escapeHtml(PDR_I18N.t("cc.timeline.label", { month: leadDate ? PDR_I18N.monthName(leadDate) : "", year: leadDate ? leadDate.getUTCFullYear() : "" })) + '">';
     for (var i = 0; i < chrono.length; i++) {
       var ed = chrono[i];
       var past = String(ed.date) < today;
       var isCurrent = i === currentIdx;
       var tag = "";
-      if (isCurrent) tag = String(ed.date) === today ? "oggi" : "prossima";
+      if (isCurrent) tag = String(ed.date) === today ? PDR_I18N.t("cc.timeline.today") : PDR_I18N.t("cc.timeline.next");
       html += '<a class="cc-tl-item' + (past ? ' is-past' : '') + (isCurrent ? ' is-current' : '') + '" role="listitem" href="' + escapeHtml(ed.link) + '" title="' + escapeHtml(shortTitle(ed.title)) + '">'
         + '<span class="cc-tl-tag">' + escapeHtml(tag) + '</span>'
         + '<span class="cc-tl-dot"></span>'
@@ -284,19 +295,24 @@
         + '<svg class="cc-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#tools"></use></svg>'
         + '<span class="cc-chip">' + escapeHtml(shortDayMonth(entry.date) + " " + String(entry.date || "").slice(0, 4)) + '</span>'
         + '<a class="cc-istat-title" href="' + escapeHtml(link) + '">' + escapeHtml(title) + ' <span aria-hidden="true">→</span></a>'
-        + '<a class="cc-istat-source" href="' + escapeHtml(entry.url || "https://www.istat.it/") + '" target="_blank" rel="noopener noreferrer">Fonte: Istat ↗</a>'
+        + '<a class="cc-istat-source" href="' + escapeHtml(entry.url || "https://www.istat.it/") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(PDR_I18N.t("cc.istat.source")) + '</a>'
         + '</div>';
     }
-    if (istat) html += '<div class="cc-istat"><p class="cc-istat-label">Dall\u2019Istat</p>' + istat + '</div>';
+    if (istat) html += '<div class="cc-istat"><p class="cc-istat-label">' + escapeHtml(PDR_I18N.t("cc.istat.label")) + '</p>' + istat + '</div>';
     html += '</div>';
     cosaCambia.innerHTML = html;
   }
   // Rende la banda compatta dell'edizione mensile e fino a 2 voci
   // dell'archivio (le più recenti per prime). Stesso commento che usava
   // la voce singola: dipende solo dal tipo di evento.
+  var lastEntries = null;
   function renderCosaCambiaList(entries) {
+    lastEntries = entries;
     renderCcBand(entries);
   }
+  document.addEventListener("pdr:langchange", function () {
+    if (lastEntries) renderCcBand(lastEntries);
+  });
   function commentPriority(title) {
     var c = commentFor(title);
     return c ? COMMENTS.indexOf(c) : COMMENTS.length;
@@ -319,7 +335,7 @@
       var events = Array.isArray(data.events) ? data.events.slice() : [];
       if (!events.length) return;
       events.sort(function (a, b) { return String(a.starts || "").localeCompare(String(b.starts || "")); });
-      var today = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+      var today = new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric" }).format(new Date());
       var todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
       var todays = events.filter(function (ev) { return String(ev.starts || "").slice(0, 10) === todayKey; });
       var chosen = null;

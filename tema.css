@@ -1,0 +1,658 @@
+/* ============================================================
+   tema.css — Palestra del Risparmio (pacchetto SW v93)
+   Toggle tema chiaro/scuro + selettore lingua su tutte le pagine.
+   Sezione A: stili nuovi (toggle tema, selettore lingua, visual
+   scheda "Il tuo prossimo allenamento") — validi in entrambi i temi.
+   Sezione B: tema chiaro (html[data-theme="light"]) per la homepage
+   (dall'anteprima approvata, con 2 correzioni: vedi note).
+   Sezione C: tema chiaro per le pagine articolo.css / navbar.css.
+   Sezione D: tema chiaro per gli strumenti (simulatori, checklist,
+   quiz, dashboard, mini-gioco, laboratorio, confronto, archivio).
+   Correzione 24 dic (dopo test contrasto nel render): .pdr-search-btn
+   in chiaro usa gli stessi colori del tema scuro (#22c55e + #020c24,
+   11,15:1) — il verde #16a34a con testo bianco era 3,3:1 < 4,5:1.
+   Il tema scuro resta quello attuale, invariato.
+   ============================================================ */
+
+/* ---------- A. Toggle tema + selettore lingua ---------- */
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  flex: 0 0 auto;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  color: #fde68a;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, .14); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle.is-light .icon-sun { display: block; }
+.theme-toggle.is-light .icon-moon { display: none; }
+.lang-select {
+  height: 36px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  color: #e2e8f0;
+  font: 700 .85rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.lang-select:hover { background: rgba(255, 255, 255, .14); }
+.lang-select:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.lang-select option { color: #0f172a; background: #fff; }
+
+/* ---------- A2. Navbar compatta (per far stare toggle + selettore) ----------
+   Con 7 pill + brand + strumenti la navbar non sta in 1120px: si compattano
+   pill e brand, e sotto i 1200px la navbar collassa nel menu hamburger
+   (invece che a 1020px come nel sito live). */
+.nav-inner { gap: 8px; }
+.nav-links { gap: 6px; }
+.nav-links > a:not(.nav-cta) { padding: 8px 9px; font-size: .85rem; }
+.nav-cta { padding: 9px 13px; font-size: .88rem; }
+.navbar .brand { font-size: 1rem; gap: 8px; }
+.navbar .brand svg { width: 40px; height: 40px; }
+@media (max-width: 1200px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+
+/* ---------- A. Visual scheda "Il tuo prossimo allenamento" ---------- */
+.nw-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: center;
+}
+.nw-main { min-width: 0; }
+.nw-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 10px 2px;
+}
+.nw-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, .16);
+  border: 1px solid rgba(74, 222, 128, .35);
+  color: #4ade80;
+}
+.nw-icon svg { width: 52px; height: 36px; }
+.nw-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+.nw-ring { display: block; transform: rotate(-90deg); }
+.nw-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, .14);
+  stroke-width: 10;
+}
+.nw-ring-fg {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset .8s ease;
+}
+.nw-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+.nw-ring-center b { font-size: 1.5rem; line-height: 1; color: #fff; }
+.nw-ring-center i { font-style: normal; font-size: .68rem; line-height: 1.2; color: var(--muted); }
+.nw-ring-next {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .nw-card { grid-template-columns: 1fr; gap: 18px; }
+  .nw-visual { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; padding-top: 0; }
+  .nw-ring-wrap { width: 104px; height: 104px; }
+  .nw-ring { width: 104px; height: 104px; }
+  .nw-icon { width: 48px; height: 48px; }
+  .nw-icon svg { width: 42px; height: 29px; }
+  .nw-ring-next { width: 100%; text-align: center; }
+}
+@media (max-width: 520px) {
+  .theme-toggle { width: 36px; height: 36px; }
+  .lang-select { height: 36px; font-size: .8rem; }
+  .nav-tools { gap: 6px; margin-left: 4px; }
+}
+
+/* ============================================================
+   B. TEMA CHIARO — html[data-theme="light"]
+   Palette verificata per contrasto (testo scuro su sfondo chiaro):
+   testo #10231a (~16:1 su bianco), secondario #47564e (~7,8:1),
+   verde testo #15803d (~5,0:1), oro testo #92600a (~5,4:1),
+   blu testo #0369a1 (~5,9:1), rosso testo #b91c1c (~6,5:1).
+   CORREZIONI rispetto all'anteprima (documentate nel report):
+   1) --gold: #92600a (l'anteprima lo lasciava #fbbf24: i testi che
+      usano var(--gold) — eyebrow, tabelle, separatori — restavano
+      illeggibili su chiaro).
+   2) .arc-footer-brand aggiunto alla regola del footer (l'anteprima
+      citava .brand-name, classe che non esiste: il marchio restava
+      bianco su sfondo chiaro).
+   3) .mobile-menu a[aria-current] a #14532d (l'anteprima usava
+      #15803d su sfondo azzurrino: 4,0:1, sotto 4,5:1).
+   ============================================================ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-gradient: linear-gradient(50deg, #e9f6ef 0%, #dff0e6 45%, #cdeeda 75%, #bfe6cf 100%);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --surface-soft: rgba(15, 60, 40, 0.06);
+  --border: rgba(15, 60, 40, 0.16);
+  --border-glow: rgba(22, 163, 74, 0.5);
+  --border-gold: rgba(180, 130, 10, 0.5);
+  --green: #16a34a;
+  --green-light: #15803d;
+  --blue: #0369a1;
+  --gold: #92600a;
+  --text: #10231a;
+  --muted: #47564e;
+  --shadow-3d: 0 18px 40px rgba(15, 60, 40, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  /* Variabili di articolo.css (stessi valori chiari) */
+  --page-bg: #e9f6ef;
+  --surface: #ffffff;
+  --accent: #15803d;
+}
+html[data-theme="light"] body {
+  background-image: radial-gradient(rgba(15, 60, 40, .07) 1px, transparent 1px);
+}
+
+/* Testi in oro/verde chiaro -> versioni scure leggibili */
+html[data-theme="light"] .section-eyebrow,
+html[data-theme="light"] .hero-badge,
+html[data-theme="light"] .cc-chip,
+html[data-theme="light"] .cc-istat-label,
+html[data-theme="light"] .cc-tl-tag,
+html[data-theme="light"] .art-row-go,
+html[data-theme="light"] .ticker-kind,
+html[data-theme="light"] .ticker-date,
+html[data-theme="light"] .home-page-card span,
+html[data-theme="light"] .gam-numero { color: #92600a; }
+html[data-theme="light"] .hero h1 span,
+html[data-theme="light"] .hero-trust strong,
+html[data-theme="light"] .stat-big b {
+  background: linear-gradient(90deg, #15803d, #b45309);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme="light"] .brand-accent {
+  background: linear-gradient(90deg, #b45309, #15803d);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme="light"] .gam-livello.completato .gam-numero { color: #052e16; }
+
+/* Navigazione */
+html[data-theme="light"] .navbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(238, 245, 240, .9));
+  border-bottom: 1px solid var(--border);
+}
+html[data-theme="light"] .nav-links a {
+  color: #1e3a2c;
+  background: rgba(15, 60, 40, .05);
+  border-color: rgba(15, 60, 40, .1);
+}
+html[data-theme="light"] .nav-links a:hover { color: #0b3b2a; background: rgba(15, 60, 40, .09); }
+html[data-theme="light"] .nav-links a[aria-current="page"] {
+  color: #0b3b2a;
+  background: rgba(3, 105, 161, .12);
+}
+html[data-theme="light"] .menu-toggle svg { stroke: #14532d; }
+html[data-theme="light"] .mobile-menu {
+  background: linear-gradient(180deg, #ffffff, #eef5f0);
+  border-top: 1px solid var(--border);
+}
+html[data-theme="light"] .mobile-menu a { color: #10231a; }
+html[data-theme="light"] .mobile-menu a[aria-current="page"] { color: #14532d; background: rgba(3, 105, 161, .1); }
+html[data-theme="light"] .theme-toggle {
+  border-color: rgba(15, 60, 40, .2);
+  background: rgba(15, 60, 40, .06);
+  color: #92600a;
+}
+html[data-theme="light"] .theme-toggle:hover { background: rgba(15, 60, 40, .1); }
+html[data-theme="light"] .lang-select {
+  border-color: rgba(15, 60, 40, .2);
+  background: rgba(15, 60, 40, .06);
+  color: #10231a;
+}
+html[data-theme="light"] .lang-select:hover { background: rgba(15, 60, 40, .1); }
+
+/* Pulsanti */
+html[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  color: #03190c;
+}
+html[data-theme="light"] .btn-outline {
+  background: transparent;
+  border: 1px solid rgba(15, 60, 40, .3);
+  color: #10231a;
+}
+html[data-theme="light"] .btn-outline:hover {
+  background: rgba(15, 60, 40, .08);
+  border-color: #10231a;
+}
+
+/* Hero */
+html[data-theme="light"] .hero-visual .bar-label { color: #14532d; }
+html[data-theme="light"] .home-clock {
+  background: linear-gradient(90deg, rgba(15, 60, 40, .07), rgba(15, 60, 40, .03));
+}
+html[data-theme="light"] .home-clock-xmas { color: #92600a; text-shadow: none; }
+html[data-theme="light"] .ticker { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .ticker-title { color: #10231a; }
+html[data-theme="light"] .ticker-toggle {
+  background: rgba(15, 60, 40, .07);
+  border-color: rgba(15, 60, 40, .14);
+}
+html[data-theme="light"] .pdr-search input {
+  background: #fff;
+  color: #10231a;
+  border: 1px solid rgba(15, 60, 40, .3);
+}
+html[data-theme="light"] .pdr-search input::placeholder { color: #47564e; }
+html[data-theme="light"] .pdr-search-results {
+  background: #fff;
+  border: 1px solid rgba(15, 60, 40, .2);
+  box-shadow: 0 12px 32px rgba(15, 60, 40, .16);
+}
+html[data-theme="light"] .pdr-search-results a { color: #10231a; }
+html[data-theme="light"] .pdr-search-results a:hover { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .pdr-search-results a.see-all { color: #15803d; }
+html[data-theme="light"] .pdr-search-results a small { color: #47564e; }
+html[data-theme="light"] .pdr-search-empty { color: #47564e; }
+html[data-theme="light"] .pdr-search-btn { background: #22c55e; color: #020c24; }
+
+/* Scheda prossimo allenamento */
+html[data-theme="light"] .nw-livello { color: #15803d; }
+html[data-theme="light"] .nw-testo { color: var(--muted); }
+html[data-theme="light"] .nw-icon {
+  background: rgba(22, 163, 74, .12);
+  border-color: rgba(22, 163, 74, .4);
+  color: #15803d;
+}
+html[data-theme="light"] .nw-ring-bg { stroke: rgba(15, 60, 40, .14); }
+html[data-theme="light"] .nw-ring-fg { stroke: #16a34a; }
+html[data-theme="light"] .nw-ring-center b { color: #10231a; }
+
+/* Banda gamification */
+html[data-theme="light"] .gam-livello,
+html[data-theme="light"] .gam-medaglia { background: #fff; }
+html[data-theme="light"] .gam-livello-icon { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .gam-streak { color: #10231a; }
+html[data-theme="light"] .gam-cta-secondary {
+  border-color: #b45309;
+  color: #92600a;
+  background: transparent;
+}
+html[data-theme="light"] .gam-cta-secondary:hover { background: rgba(180, 83, 9, .08); }
+
+/* Banda Cosa cambia */
+html[data-theme="light"] .cc-feature a { color: #15803d; }
+html[data-theme="light"] .cc-timeline::before { background: rgba(15, 60, 40, .2); }
+html[data-theme="light"] .cc-tl-item.is-current .cc-tl-date { color: #10231a; }
+html[data-theme="light"] .cc-istat-title { color: #10231a; }
+html[data-theme="light"] .cc-head-link { color: #15803d; }
+
+/* Guide */
+html[data-theme="light"] .art-row-icon { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .article-cat { color: #0369a1; }
+
+/* Video */
+html[data-theme="light"] .video-card { background: #fff; }
+html[data-theme="light"] .video-card-title { color: #10231a; }
+html[data-theme="light"] .youtube-dialog { background: #fff; color: #10231a; border: 1px solid rgba(15, 60, 40, .2); }
+html[data-theme="light"] .youtube-close { background: rgba(15, 60, 40, .07); color: #10231a; }
+html[data-theme="light"] .youtube-dialog a { color: #15803d; }
+html[data-theme="light"] .pdr-share-btn {
+  border-color: rgba(15, 60, 40, .25);
+  background: rgba(15, 60, 40, .05);
+  color: #10231a;
+}
+html[data-theme="light"] .pdr-share-btn:hover { background: rgba(15, 60, 40, .1); }
+
+/* FAQ */
+html[data-theme="light"] .faq-list summary { color: #10231a; }
+html[data-theme="light"] .faq-list summary::after { color: #15803d; }
+html[data-theme="light"] .faq-list p a { color: #15803d; }
+
+/* Newsletter */
+html[data-theme="light"] .pdr-newsletter input[type="email"] {
+  background: #fff;
+  color: #10231a;
+  border: 1px solid rgba(15, 60, 40, .3);
+}
+html[data-theme="light"] .pdr-newsletter input[type="email"]::placeholder { color: #47564e; }
+html[data-theme="light"] .pdr-newsletter label { color: #10231a; }
+html[data-theme="light"] .newsletter-cookie-note a { color: #92600a; }
+html[data-theme="light"] .pdr-consent a,
+html[data-theme="light"] .pdr-news-note a { color: #15803d; }
+html[data-theme="light"] .pdr-news-error { color: #b91c1c; }
+
+/* Footer */
+html[data-theme="light"] .arc-footer { background: #eef5f0; }
+html[data-theme="light"] .arc-footer h2,
+html[data-theme="light"] .arc-footer .brand-name,
+html[data-theme="light"] .arc-footer-brand { color: #10231a; }
+html[data-theme="light"] .arc-footer a,
+html[data-theme="light"] .footer-about a { color: #15803d; }
+html[data-theme="light"] .footer-links a { color: #33443a; }
+html[data-theme="light"] .footer-links a:hover { color: #10231a; }
+html[data-theme="light"] footer.site-footer { background: #dcebe1; }
+html[data-theme="light"] .arc-disclaimer { border-top-color: rgba(15, 60, 40, .15); }
+
+/* Controlli accessibilita + banner privacy */
+html[data-theme="light"] .reading-controls {
+  background: #fff;
+  border-color: rgba(15, 60, 40, .25);
+  color: #10231a;
+  box-shadow: 0 8px 24px rgba(15, 60, 40, .18);
+}
+html[data-theme="light"] .reading-controls button { border-color: rgba(15, 60, 40, .25); }
+html[data-theme="light"] .reading-controls button:hover:not(:disabled) { background: rgba(15, 60, 40, .07); }
+html[data-theme="light"] .floating-toggle {
+  background: #fff;
+  border-color: rgba(15, 60, 40, .25);
+  color: #10231a;
+  box-shadow: 0 8px 24px rgba(15, 60, 40, .18);
+}
+html[data-theme="light"] .privacy-banner {
+  background: #fff;
+  border-color: rgba(15, 60, 40, .25);
+  color: #10231a;
+  box-shadow: 0 12px 48px rgba(15, 60, 40, .25);
+}
+html[data-theme="light"] .privacy-banner a { color: #15803d; }
+html[data-theme="light"] .privacy-actions button.secondary {
+  background: transparent;
+  border-color: #47564e;
+  color: #10231a;
+}
+html[data-theme="light"] .privacy-actions a { color: #15803d; }
+html[data-theme="light"] .privacy-settings { border-top-color: rgba(15, 60, 40, .2); }
+html[data-theme="light"] .privacy-manage {
+  background: #fff;
+  border-color: #15803d;
+  color: #10231a;
+}
+
+/* ============================================================
+   C. TEMA CHIARO — pagine articolo.css / navbar.css
+   articolo.css e navbar.css usano quasi ovunque le variabili
+   (override sopra); qui solo i colori scritti in chiaro.
+   NOTA: il body chiaro resta bianco + puntini come nell'anteprima
+   approvata (la regola della sezione B sostituisce l'immagine di
+   sfondo): la variabile --bg-gradient chiara è definita ma il body
+   usa i puntini, come in homepage.
+   ============================================================ */
+html[data-theme="light"] .site-header,
+html[data-theme="light"] .site-footer { background: rgba(255, 255, 255, .94); }
+html[data-theme="light"] .answer,
+html[data-theme="light"] .action,
+html[data-theme="light"] .caution {
+  background: linear-gradient(180deg, var(--accent), #16a34a) left / 4px 100% no-repeat, #fff;
+  box-shadow: 0 10px 28px rgba(15, 60, 40, .14);
+}
+html[data-theme="light"] .caution {
+  background: linear-gradient(180deg, var(--gold), #d97706) left / 4px 100% no-repeat, #fff;
+}
+html[data-theme="light"] .example {
+  background: linear-gradient(180deg, var(--accent), var(--gold)) left / 4px 100% no-repeat, rgba(15, 60, 40, .05);
+  box-shadow: 0 10px 28px rgba(15, 60, 40, .12);
+}
+html[data-theme="light"] .table-scroll thead th { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .table-scroll tbody tr:nth-child(even) td { background: rgba(15, 60, 40, .03); }
+html[data-theme="light"] .table-scroll tbody tr:hover td { background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .page-card { background: #fff; }
+html[data-theme="light"] .page-card:hover {
+  box-shadow: 0 14px 30px rgba(15, 60, 40, .16), 0 0 0 1px rgba(22, 163, 74, .25);
+}
+html[data-theme="light"] .button-link {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  color: #03190c;
+}
+html[data-theme="light"] .glossary-list > div { background: #fff; }
+html[data-theme="light"] .glossary-list dt { color: #15803d; }
+html[data-theme="light"] .glossary-list dd { color: #33443a; }
+html[data-theme="light"] .topic-illustration { border-color: rgba(15, 60, 40, .16); }
+html[data-theme="light"] .reading-progress span { background: linear-gradient(90deg, var(--accent), var(--gold)); }
+
+/* Pulsante "Salva articolo" (stili iniettati da accessibilita.js) */
+html[data-theme="light"] .pdr-salva-btn { border-color: #92600a; color: #92600a; }
+html[data-theme="light"] .pdr-salva-btn:hover { background: rgba(180, 83, 9, .08); }
+html[data-theme="light"] .pdr-salva-btn.salvato { border-color: #15803d; color: #15803d; }
+html[data-theme="light"] .pdr-salva-btn.salvato:hover { background: rgba(22, 163, 74, .1); }
+html[data-theme="light"] .pdr-salva-nota { color: #47564e; }
+
+/* Tabelle e figure delle guide */
+html[data-theme="light"] .table-wrap::after {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92));
+}
+html[data-theme="light"] .fig-viz { background: #fff; }
+html[data-theme="light"] .screenshot img { border-color: rgba(15, 60, 40, .25); }
+html[data-theme="light"] .screenshot figcaption { color: #47564e; }
+
+/* Accenti di input (non testo: coerenza visiva col tema chiaro) */
+html[data-theme="light"] input[type="range"],
+html[data-theme="light"] input[type="checkbox"] { accent-color: #16a34a; }
+html[data-theme="light"] input[type="range"] { background: rgba(15, 60, 40, .18); }
+
+/* ============================================================
+   D. TEMA CHIARO — strumenti e pagine speciali
+   ============================================================ */
+
+/* --- Ultime visite ("Riprendi da dove eri rimasto") --- */
+html[data-theme="light"] .pdr-ultime-visite { background: #fff; border-color: rgba(15, 60, 40, .2); }
+html[data-theme="light"] .pdr-ultime-visite li { border-top-color: rgba(15, 60, 40, .1); }
+html[data-theme="light"] .pdr-ultime-visite li a { color: #15803d; }
+html[data-theme="light"] .pdr-ultime-visite .pdr-ultime-visite-data,
+html[data-theme="light"] .pdr-ultime-visite-cancella,
+html[data-theme="light"] .pdr-ultime-visite-nota { color: #47564e; }
+html[data-theme="light"] .pdr-ultime-visite-cancella:hover { color: #92600a; }
+
+/* --- Checklist / progressi / calcolatori (checklist, check-up, hub) --- */
+html[data-theme="light"] .checklist label,
+html[data-theme="light"] .progress-box,
+html[data-theme="light"] .calc-box,
+html[data-theme="light"] .medaglie-box,
+html[data-theme="light"] .medaglia,
+html[data-theme="light"] .livello,
+html[data-theme="light"] .quiz-domanda,
+html[data-theme="light"] .giochi-box,
+html[data-theme="light"] .classifica-box,
+html[data-theme="light"] .comparatore,
+html[data-theme="light"] .sim-box,
+html[data-theme="light"] .sim-cc,
+html[data-theme="light"] .pdr-progress { background: #fff; }
+html[data-theme="light"] .checklist .step-title,
+html[data-theme="light"] .progress-box p,
+html[data-theme="light"] .calc-box label,
+html[data-theme="light"] .calc-results strong,
+html[data-theme="light"] .medaglia .medaglia-nome,
+html[data-theme="light"] .livello-stato,
+html[data-theme="light"] .quiz-domanda legend,
+html[data-theme="light"] .quiz-esito,
+html[data-theme="light"] .classifica-stato,
+html[data-theme="light"] .classifica-tabella th,
+html[data-theme="light"] .classifica-form label,
+html[data-theme="light"] .challenge-box .challenge-ris,
+html[data-theme="light"] .challenge-box label.esercizio-fatto,
+html[data-theme="light"] .archivio-settimane th,
+html[data-theme="light"] .streak-riga,
+html[data-theme="light"] .sim-result .sim-result-value,
+html[data-theme="light"] .sim-cc strong { color: #10231a; }
+html[data-theme="light"] .checklist label:hover { border-color: #16a34a; }
+html[data-theme="light"] .checklist li.done label { border-color: #16a34a; background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .checklist li.done .step-title,
+html[data-theme="light"] .tool-feedback,
+html[data-theme="light"] .medaglia.ottenuta .medaglia-stato,
+html[data-theme="light"] .quiz-opzione.giusta::after,
+html[data-theme="light"] .quiz-spiegazione strong,
+html[data-theme="light"] .quiz-esito.passato,
+html[data-theme="light"] .quiz-share-note,
+html[data-theme="light"] .classifica-nota,
+html[data-theme="light"] .esercizio-feedback,
+html[data-theme="light"] .sim-status { color: #15803d; }
+html[data-theme="light"] .progress-track,
+html[data-theme="light"] .pdr-progress-bar { background: rgba(15, 60, 40, .14); }
+html[data-theme="light"] .progress-fill,
+html[data-theme="light"] .livello-numero { background: #16a34a; }
+html[data-theme="light"] .livello.bloccato .livello-numero { background: rgba(15, 60, 40, .1); }
+html[data-theme="light"] .livello.completato,
+html[data-theme="light"] .medaglia.ottenuta { border-color: #16a34a; }
+html[data-theme="light"] .medaglia.ottenuta { background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .calc-box input[type="number"],
+html[data-theme="light"] .sim-input input[type="number"],
+html[data-theme="light"] .sim-salva-row input[type="text"],
+html[data-theme="light"] .classifica-form input[type="text"],
+html[data-theme="light"] .comp-field input,
+html[data-theme="light"] .comp-field select { background: #fff; color: #10231a; }
+html[data-theme="light"] .calc-results li { border-bottom-color: rgba(15, 60, 40, .1); }
+html[data-theme="light"] .tool-buttons button,
+html[data-theme="light"] .quiz-share button,
+html[data-theme="light"] .classifica-azioni button { background: #4ade80; border-color: #4ade80; color: #020c24; }
+html[data-theme="light"] .tool-buttons button.secondary,
+html[data-theme="light"] .quiz-share button.secondary,
+html[data-theme="light"] .classifica-azioni button.secondary { background: transparent; color: #15803d; border-color: #15803d; }
+html[data-theme="light"] .tool-buttons button:hover,
+html[data-theme="light"] .quiz-share button:hover,
+html[data-theme="light"] .classifica-azioni button:hover { border-color: #15803d; }
+html[data-theme="light"] .challenge-box { border-color: #16a34a; background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .storico-table th,
+html[data-theme="light"] .storico-table td,
+html[data-theme="light"] .classifica-tabella th,
+html[data-theme="light"] .classifica-tabella td,
+html[data-theme="light"] .archivio-settimane th,
+html[data-theme="light"] .archivio-settimane td { border-bottom-color: rgba(15, 60, 40, .12); }
+html[data-theme="light"] .classifica-tabella tr.mio { background: rgba(22, 163, 74, .1); }
+html[data-theme="light"] .classifica-azioni button.pericolo { background: transparent; border-color: #b91c1c; color: #b91c1c; }
+html[data-theme="light"] .classifica-nota.errore,
+html[data-theme="light"] .quiz-esito.bocciato,
+html[data-theme="light"] .quiz-opzione.sbagliata::after { color: #b91c1c; }
+html[data-theme="light"] .quiz-opzione:hover { border-color: #16a34a; }
+html[data-theme="light"] .quiz-opzione.giusta { border-color: #16a34a; background: rgba(22, 163, 74, .1); }
+html[data-theme="light"] .quiz-opzione.sbagliata { border-color: #b91c1c; background: rgba(185, 28, 28, .06); }
+
+/* --- Simulatori --- */
+html[data-theme="light"] .sim-preset { color: #10231a; }
+html[data-theme="light"] .sim-preset:hover { border-color: #16a34a; }
+html[data-theme="light"] .sim-preset[aria-pressed="true"] { background: #4ade80; border-color: #4ade80; color: #020c24; }
+html[data-theme="light"] .sim-result { background: #fff; border-color: #16a34a; }
+html[data-theme="light"] .sim-result .sim-result-sub strong { color: #92600a; }
+html[data-theme="light"] .sim-btn { color: #10231a; }
+html[data-theme="light"] .sim-btn:hover { border-color: #16a34a; }
+html[data-theme="light"] .sim-btn.primary { background: #4ade80; border-color: #4ade80; color: #020c24; }
+html[data-theme="light"] .sim-riprendi { background: rgba(22, 163, 74, .1); border-color: #16a34a; }
+html[data-theme="light"] .sim-scenario-riga { background: #fff; }
+html[data-theme="light"] .sim-mini-btn { color: #10231a; }
+html[data-theme="light"] .sim-mini-btn:hover { border-color: #16a34a; }
+html[data-theme="light"] .sim-mini-btn.danger:hover { border-color: #b91c1c; color: #b91c1c; }
+html[data-theme="light"] .sim-confronto-tabella thead th { background: #dcebe1; color: #10231a; }
+html[data-theme="light"] .sim-confronto-tabella tr.migliore td { background: rgba(22, 163, 74, .12); }
+html[data-theme="light"] .sim-confronto-tabella tr.migliore td:first-child::after { color: #15803d; }
+
+/* --- Confronto BFP / conto deposito --- */
+html[data-theme="light"] .table-scroll thead th { background: #dcebe1; color: #10231a; border-bottom-color: #16a34a; }
+html[data-theme="light"] .table-scroll tbody tr:nth-child(even) { background: rgba(15, 60, 40, .04); }
+html[data-theme="light"] .table-scroll td strong { color: #10231a; }
+html[data-theme="light"] .scadenza-box strong { color: #92600a; }
+html[data-theme="light"] .comp-card { background: #fff; }
+html[data-theme="light"] .comp-card .comp-montante { color: #15803d; }
+html[data-theme="light"] .comp-card.is-best { border-color: #16a34a; }
+html[data-theme="light"] .comp-card.is-best h4::after { color: #15803d; }
+html[data-theme="light"] .comp-actions button { background: #dcebe1; color: #10231a; }
+html[data-theme="light"] .comp-actions button:hover { border-color: #16a34a; }
+html[data-theme="light"] .comp-feedback { color: #15803d; }
+
+/* --- Dashboard "La mia Palestra" --- */
+html[data-theme="light"] .mp-wrap { --border: rgba(15, 60, 40, .16); --border-glow: rgba(22, 163, 74, .5); --border-gold: rgba(180, 130, 10, .5); --shadow-3d: 0 18px 40px rgba(15, 60, 40, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
+html[data-theme="light"] .mp-wrap .riga { background: #fff; }
+html[data-theme="light"] .mp-wrap .badge { background: #fbbf24; color: #020c24; }
+html[data-theme="light"] .mp-wrap .badge.ok { background: #4ade80; color: #020c24; }
+html[data-theme="light"] .mp-wrap .progress-track { background: rgba(15, 60, 40, .14); }
+html[data-theme="light"] .mp-wrap .btn { background: #4ade80; border-color: #4ade80; color: #020c24; }
+html[data-theme="light"] .mp-wrap .btn.secondario { background: transparent; color: #15803d; border-color: #15803d; }
+html[data-theme="light"] .mp-wrap .btn.oro { background: transparent; border-color: #92600a; color: #92600a; }
+html[data-theme="light"] .mp-wrap .btn-rimuovi:hover { border-color: #b91c1c; color: #b91c1c; }
+html[data-theme="light"] .mp-wrap .bacheca-voce { background: #fff; }
+html[data-theme="light"] .mp-wrap .bacheca-voce.ottenuta { border-color: #16a34a; }
+
+/* --- Mini-gioco --- */
+html[data-theme="light"] .gioco-carta { color: #10231a; background: #fff; }
+html[data-theme="light"] .gioco-carta:hover { border-color: #16a34a; }
+html[data-theme="light"] .gioco-carta:disabled { border-color: #16a34a; box-shadow: 0 0 0 1px #16a34a; background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .gioco-carta .carta-simbolo { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .gioco-ordine li { background: rgba(22, 163, 74, .08); }
+html[data-theme="light"] .gioco-feedback .fb-carta { background: #fff; }
+html[data-theme="light"] .gioco-feedback .fb-carta.giusta { border-color: #16a34a; }
+html[data-theme="light"] .gioco-feedback .fb-carta.sbagliata { border-color: #b91c1c; }
+
+/* --- Piramide --- */
+html[data-theme="light"] .pyr-level.active polygon { stroke: #92600a; }
+html[data-theme="light"] .step-num { background: #fbbf24; color: #422006; }
+
+/* --- Laboratorio Value --- */
+html[data-theme="light"] fieldset,
+html[data-theme="light"] .mos-box { background: #fff; }
+html[data-theme="light"] input,
+html[data-theme="light"] select { background: #fff; color: #10231a; }
+html[data-theme="light"] .flag-ok { color: #15803d; }
+html[data-theme="light"] .flag-open { color: #92600a; }
+
+/* --- Tabelle radar / totali (homepage e archivio) --- */
+html[data-theme="light"] .tbl-wrap th,
+html[data-theme="light"] .radar-wrap th { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .tbl-wrap td,
+html[data-theme="light"] .radar-wrap td { border-top-color: rgba(15, 60, 40, .1); }
+html[data-theme="light"] .tbl-wrap tr.tot td { background: rgba(22, 163, 74, .1); }
+html[data-theme="light"] .tbl-wrap tbody tr:hover td,
+html[data-theme="light"] .radar-wrap tbody tr:hover td { background: rgba(15, 60, 40, .05); }
+
+/* --- Pillole di stato, numeri chiave, campi numerici (homepage) --- */
+html[data-theme="light"] .pill.ok { color: #12703a; }
+html[data-theme="light"] .pill.warn { color: #92600a; }
+html[data-theme="light"] .pill.bad { color: #b91c1c; }
+html[data-theme="light"] .path-number { color: #12703a; }
+html[data-theme="light"] .num-field { background: rgba(15, 60, 40, .06); }
+html[data-theme="light"] .num-field input { color: #10231a; }
+html[data-theme="light"] .sim-stat.red .sim-stat-val { color: #b91c1c; }
+html[data-theme="light"] .pillar-icon-3d { background: rgba(15, 60, 40, .05); border-color: rgba(15, 60, 40, .16); }
+html[data-theme="light"] .pdr-jumpnav a { border-color: rgba(15, 60, 40, .25); background: rgba(15, 60, 40, .04); }
+html[data-theme="light"] .pdr-jumpnav a:hover,
+html[data-theme="light"] .pdr-jumpnav a:focus-visible { border-color: #15803d; color: #15803d; }
