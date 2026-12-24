@@ -2083,6 +2083,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     .gam-medaglia.ottenuta .gam-medaglia-stato { color: #4ADE80; font-weight: 700; }
     .gam-medaglia.bloccata { opacity: 0.55; }
     .gam-medaglia.bloccata .gam-medaglia-emoji { filter: grayscale(1); }
+    .gam-medaglia-emoji svg { width: 20px; height: 14px; display: block; }
+    .gam-streak { margin: 12px 0 0; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center; }
+    .gam-streak svg { width: 22px; height: 16px; flex: 0 0 auto; }
     .gam-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; text-decoration: none; }
     .gam-cta:hover { text-decoration: none; }
     /* Secondo pulsante della banda #palestra (dashboard personale La mia Palestra). */
@@ -2378,6 +2381,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         </div>
       </div>
     </section>
+    <script src="esercizi-settimanali.js"></script>
     <script>
     (function () {
       "use strict";
@@ -2389,13 +2393,13 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         4: { nome: "Investire con metodo", esercizio: "Simula 100 € al mese per 20 anni", desc: "Screening, diversificazione e orizzonte lungo." },
         5: { nome: "Autonomia", esercizio: "Fai il check-up mensile", desc: "Check-up mensile e controllo periodico: la palestra non chiude mai." }
       };
-      /* Esercizio settimanale corrente del hub (la-tua-palestra.html, array ESERCIZI). */
-      var ESERCIZIO_SETTIMANALE = {
-        settimana: "22–28 dicembre 2026",
-        titolo: "Controlla un abbonamento che non usi: quanto ti costa in un anno?",
-        testo: "Apri l'elenco degli abbonamenti (streaming, palestra, app, riviste) e trova quello che non usi da almeno un mese. Moltiplica il costo mensile per 12: è quello che ti costa in un anno. Se non ti serve, disdillo e metti da parte la cifra.",
-        link: "la-tua-palestra.html#esercizioBox"
-      };
+      /* Esercizio settimanale corrente: file condiviso esercizi-settimanali.js
+         (stesso file letto da hub e dashboard). */
+      var ESERCIZIO_SETTIMANALE = (window.PDR_ESERCIZIO_SETTIMANALE)
+        ? window.PDR_ESERCIZIO_SETTIMANALE()
+        : { settimana: "", titolo: "Esercizio della settimana",
+            testo: "Apri l'hub La tua palestra per l'esercizio di questa settimana.",
+            link: "la-tua-palestra.html#esercizioBox" };
       function leggi(chiave) {
         try { var v = JSON.parse(localStorage.getItem(chiave) || "null"); return (v && typeof v === "object") ? v : null; }
         catch (e) { return null; }
@@ -2473,13 +2477,15 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             </a></li>
           </ol>
           <div class="gam-medaglie" aria-label="Le tue medaglie">
-            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="1" title="Medaglia Fondamenta: completa il livello 1"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Fondamenta</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
-            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="2" title="Medaglia Risparmiatore: completa il livello 2"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Risparmiatore</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
-            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="3" title="Medaglia Previdente: completa il livello 3"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Previdente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
-            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="4" title="Medaglia Investitore paziente: completa il livello 4"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Investitore paziente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
-            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="5" title="Medaglia Autonomo: completa il livello 5"><span class="gam-medaglia-emoji" aria-hidden="true">&#127941;</span><span class="gam-medaglia-nome">Autonomo</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
-            <span class="gam-medaglia bloccata" data-gam-medaglia-serie title="Medaglia Serie di 3 mesi: completa il check-up mensile per 3 mesi consecutivi"><span class="gam-medaglia-emoji" aria-hidden="true">&#128293;</span><span class="gam-medaglia-nome">Serie di 3 mesi</span><span class="gam-medaglia-stato" id="gamSerieStato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="1" title="Medaglia Fondamenta: completa il livello 1"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-1"/></svg></span><span class="gam-medaglia-nome">Fondamenta</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="2" title="Medaglia Risparmiatore: completa il livello 2"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-2"/></svg></span><span class="gam-medaglia-nome">Risparmiatore</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="3" title="Medaglia Previdente: completa il livello 3"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-3"/></svg></span><span class="gam-medaglia-nome">Previdente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="4" title="Medaglia Investitore paziente: completa il livello 4"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-4"/></svg></span><span class="gam-medaglia-nome">Investitore paziente</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-livello="5" title="Medaglia Autonomo: completa il livello 5"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-5"/></svg></span><span class="gam-medaglia-nome">Autonomo</span><span class="gam-medaglia-stato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-serie title="Medaglia Serie di 3 mesi: completa il check-up mensile per 3 mesi consecutivi"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-mesi"/></svg></span><span class="gam-medaglia-nome">Serie di 3 mesi</span><span class="gam-medaglia-stato" id="gamSerieStato" aria-hidden="true">&#128274;</span></span>
+            <span class="gam-medaglia bloccata" data-gam-medaglia-serie-settimane title="Medaglia Serie di 4 settimane: completa l'esercizio settimanale per 4 settimane di fila"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-settimane"/></svg></span><span class="gam-medaglia-nome">Serie di 4 settimane</span><span class="gam-medaglia-stato" id="gamSerieSettimaneStato" aria-hidden="true">&#128274;</span></span>
           </div>
+          <p class="gam-streak" id="gamStreak"></p>
           <a class="gam-cta" href="la-tua-palestra.html">Inizia il percorso &rarr;</a>
           <a class="gam-cta gam-cta-secondary" href="la-mia-palestra.html">&#127947; Entra nella tua palestra</a>
         </div>
@@ -3845,9 +3851,11 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
                   "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
       var passati = [];
+      var statoPalestra = null;
       try {
         var s = JSON.parse(localStorage.getItem(KEY) || "null");
         if (s && Array.isArray(s.passati)) passati = s.passati;
+        if (s && typeof s === "object") statoPalestra = s;
       } catch (e) { passati = []; }
       function passato(n) { return passati.indexOf(n) >= 0; }
       var fatti = passati.length, pct = Math.round((fatti / 5) * 100);
@@ -3898,6 +3906,61 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         }
         return { n: n, mesi: mesi.map(etichetta) };
       }
+
+      /* --- Serie settimanale (streak) ---
+         pdr-palestra-v1.streak = { settimane: ["AAAA-MM-GG" (lunedì), …],
+         migliore: n, serie4: true/false }. Check-in = completare l'esercizio
+         settimanale (la checkbox dell'hub): registra il lunedì della settimana
+         corrente. Settimana = lunedì (data locale del browser, Europe/Rome).
+         Tolleranza: se la settimana in corso non è ancora fatta, la serie
+         NON si azzera a metà settimana. Una settimana saltata oltre la
+         tolleranza azzera la serie corrente; "migliore" resta salvata.
+         La medaglia "Serie di 4 settimane" (serie4) una volta ottenuta resta
+         ottenuta, come le altre medaglie. File vecchi senza streak continuano
+         a funzionare (normalizzaStreak riparte da zero). */
+      function lunediCorrente() {
+        var d = new Date();
+        var dow = (d.getDay() + 6) % 7; /* lunedì = 0 */
+        d.setDate(d.getDate() - dow);
+        return fmtLunedi(d);
+      }
+      function fmtLunedi(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+          "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function lunediPrecedente(lunedi) {
+        var p = lunedi.split("-");
+        var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+        d.setDate(d.getDate() - 7);
+        return fmtLunedi(d);
+      }
+      function normalizzaStreak(s) {
+        if (!s || typeof s !== "object") return { settimane: [], migliore: 0, serie4: false };
+        var sett = Array.isArray(s.settimane) ? s.settimane.filter(function (x) {
+          return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+        }) : [];
+        sett = sett.filter(function (x, i) { return sett.indexOf(x) === i; }).sort();
+        return {
+          settimane: sett,
+          migliore: (typeof s.migliore === "number" && s.migliore >= 0) ? Math.floor(s.migliore) : 0,
+          serie4: s.serie4 === true
+        };
+      }
+      function serieSettimanale(streak) {
+        var st = normalizzaStreak(streak);
+        var oggi = lunediCorrente();
+        var prec = lunediPrecedente(oggi);
+        var atteso = null;
+        if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
+        else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
+        else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+        var set = {};
+        st.settimane.forEach(function (x) { set[x] = true; });
+        var n = 0;
+        while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
+        return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+      }
+
       var serie = serieCheckup();
       var serieEl = document.querySelector("[data-gam-medaglia-serie]");
       var serieStato = document.getElementById("gamSerieStato");
@@ -3907,6 +3970,21 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         serieEl.classList.toggle("bloccata", !ok);
         if (serieStato) serieStato.textContent = ok ? "\u2713" : "\uD83D\uDD12";
         serieEl.setAttribute("title", "Medaglia Serie di 3 mesi: " + (ok ? "ottenuta" : serie.n === 0 ? "completa il check-up mensile per 3 mesi consecutivi" : "serie attuale: " + serie.n + " di 3 mesi consecutivi"));
+      }
+      var serieSett = serieSettimanale(statoPalestra ? statoPalestra.streak : null);
+      var serieSettEl = document.querySelector("[data-gam-medaglia-serie-settimane]");
+      if (serieSettEl) {
+        var okSett = serieSett.ottenuta4;
+        serieSettEl.classList.toggle("ottenuta", okSett);
+        serieSettEl.classList.toggle("bloccata", !okSett);
+        var stSett = serieSettEl.querySelector(".gam-medaglia-stato");
+        if (stSett) stSett.textContent = okSett ? "\u2713" : "\uD83D\uDD12";
+        serieSettEl.setAttribute("title", "Medaglia Serie di 4 settimane: " + (okSett ? "ottenuta" : serieSett.n === 0 ? "completa l'esercizio settimanale per 4 settimane di fila" : "serie attuale: " + serieSett.n + " di 4 settimane di fila"));
+      }
+      var gamStreak = document.getElementById("gamStreak");
+      if (gamStreak) {
+        gamStreak.innerHTML = '<svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg><span>' +
+          (serieSett.n === 0 ? "Serie settimanale non ancora iniziata: completa l'esercizio della settimana." : serieSett.n + (serieSett.n === 1 ? " settimana di fila" : " settimane di fila") + " \u00b7 migliore: " + serieSett.migliore + (serieSett.migliore === 1 ? " settimana" : " settimane") + ".") + "</span>";
       }
     })();
   </script>

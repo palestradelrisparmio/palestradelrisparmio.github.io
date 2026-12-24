@@ -1,4 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110">
+  <defs>
+    <linearGradient id="medagliaOro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="fiammaArancio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="fiammaVerde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="55%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
   <symbol id="route" viewBox="0 0 160 110">
     <path d="M25 82c22 0 20-46 47-46s22 40 43 40h20" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
     <circle cx="25" cy="82" r="13" fill="#123d49" stroke="#4ade80" stroke-width="4"/>
@@ -138,5 +155,51 @@
     <circle cx="128" cy="24" r="13" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
     <path d="M135.2 18.4A8 8 0 1 0 135.2 29.6" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
     <path d="M122 21h14M122 27h14" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="medaglia-1" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">1</text>
+  </symbol>
+  <symbol id="medaglia-2" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">2</text>
+  </symbol>
+  <symbol id="medaglia-3" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">3</text>
+  </symbol>
+  <symbol id="medaglia-4" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">4</text>
+  </symbol>
+  <symbol id="medaglia-5" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">5</text>
+  </symbol>
+  <symbol id="medaglia-serie-mesi" viewBox="0 0 160 110">
+    <path d="M80 12 C 89 30, 106 40, 106 62 A 26 26 0 1 1 54 62 C 54 51, 61 45, 65 36 C 67 43, 72 47, 77 47 C 75 35, 76 22, 80 12 Z" fill="url(#fiammaArancio)"/>
+    <path d="M80 50 C 87 59, 93 63, 93 72 A 13 13 0 1 1 67 72 C 67 65, 71 60, 74 56 C 75 60, 78 62, 80 62 C 79 58, 79 54, 80 50 Z" fill="#FDE68A" opacity="0.9"/>
+  </symbol>
+  <symbol id="medaglia-serie-settimane" viewBox="0 0 160 110">
+    <path d="M80 12 C 89 30, 106 40, 106 62 A 26 26 0 1 1 54 62 C 54 51, 61 45, 65 36 C 67 43, 72 47, 77 47 C 75 35, 76 22, 80 12 Z" fill="url(#fiammaVerde)"/>
+    <path d="M80 50 C 87 59, 93 63, 93 72 A 13 13 0 1 1 67 72 C 67 65, 71 60, 74 56 C 75 60, 78 62, 80 62 C 79 58, 79 54, 80 50 Z" fill="#ECFDF5" opacity="0.9"/>
+    <circle cx="114" cy="88" r="14" fill="#020C24" stroke="#4ADE80" stroke-width="3"/>
+    <text x="114" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#FFFFFF">4</text>
   </symbol>
 </svg>

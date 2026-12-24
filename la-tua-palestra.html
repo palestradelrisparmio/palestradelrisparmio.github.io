@@ -86,13 +86,14 @@
     .medaglie-box h2 { margin-top: 0; }
     .medaglie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
     .medaglia { padding: 14px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); text-align: center; }
-    .medaglia .medaglia-emoji { display: block; font-size: 2rem; line-height: 1.2; }
+    .medaglia .medaglia-simbolo { display: block; }
+    .medaglia .medaglia-simbolo svg { width: 64px; height: 44px; }
     .medaglia .medaglia-nome { display: block; margin-top: 6px; font-weight: 800; color: #fff; font-size: .95rem; }
     .medaglia .medaglia-stato { display: block; margin-top: 4px; font-size: .85rem; color: var(--muted); }
     .medaglia.ottenuta { border-color: #4ADE80; background: rgba(74,222,128,.08); }
     .medaglia.ottenuta .medaglia-stato { color: #4ADE80; font-weight: 700; }
     .medaglia.bloccata { opacity: .55; }
-    .medaglia.bloccata .medaglia-emoji { filter: grayscale(1); }
+    .medaglia.bloccata .medaglia-simbolo { filter: grayscale(1); }
 
     /* Livelli */
     .livello { margin: 0 0 28px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.03); }
@@ -105,6 +106,7 @@
     .livello-testa h3 { margin: 0 0 4px; }
     .livello-testa p { margin: 0; color: var(--muted); }
     .livello-medaglia { margin-left: auto; font-size: 2rem; line-height: 1; filter: grayscale(1); opacity: .4; }
+    .livello-medaglia svg { width: 40px; height: 28px; display: block; }
     .livello.completato .livello-medaglia { filter: none; opacity: 1; }
     .livello-stato { margin: 12px 0 0; font-weight: 700; color: #fff; }
     .livello.bloccato { opacity: .75; }
@@ -135,6 +137,16 @@
     .quiz-esito.passato { color: #4ADE80; }
     .quiz-esito.bocciato { color: #F87171; }
     .quiz-actions { margin: 8px 0 0; }
+    .quiz-share { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; align-items: center; }
+    .quiz-share[hidden] { display: none; }
+    .quiz-share button { padding: 9px 16px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer; font-family: inherit; }
+    .quiz-share button.secondary { background: transparent; color: #4ADE80; }
+    .quiz-share-note { width: 100%; margin: 4px 0 0; color: #4ADE80; font-weight: 700; font-size: .92rem; }
+    .streak-riga { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; font-weight: 700; color: #fff; }
+    .streak-riga svg { width: 28px; height: 20px; flex: 0 0 auto; }
+    .giochi-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
+    .giochi-box h3 { margin: 0 0 6px; }
+    .giochi-box p { margin: 0 0 10px; }
 
     /* Esercizio della settimana */
     .challenge-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid #4ADE80; border-radius: 14px; background: rgba(74,222,128,.07); }
@@ -157,7 +169,7 @@
     @media print {
       body { background: #fff !important; color: #000 !important; }
       .reading-controls, .site-header, header.navbar, .privacy-banner, .privacy-manage,
-      .tool-buttons, .quiz-actions, .tool-feedback,
+      .tool-buttons, .quiz-actions, .quiz-share, .tool-feedback,
       .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
       .lead, .progress-note { display: none !important; }
       main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -305,14 +317,17 @@
       <section class="medaglie-box" aria-labelledby="medaglie-title">
         <h2 id="medaglie-title">Le tue medaglie</h2>
         <ul class="medaglie-grid" id="medaglieGrid">
-          <li class="medaglia bloccata" data-medaglia-livello="1"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Fondamenta</span><span class="medaglia-stato">Completa il livello 1</span></li>
-          <li class="medaglia bloccata" data-medaglia-livello="2"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Risparmiatore</span><span class="medaglia-stato">Completa il livello 2</span></li>
-          <li class="medaglia bloccata" data-medaglia-livello="3"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Previdente</span><span class="medaglia-stato">Completa il livello 3</span></li>
-          <li class="medaglia bloccata" data-medaglia-livello="4"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Investitore paziente</span><span class="medaglia-stato">Completa il livello 4</span></li>
-          <li class="medaglia bloccata" data-medaglia-livello="5"><span class="medaglia-emoji" aria-hidden="true">🏅</span><span class="medaglia-nome">Autonomo</span><span class="medaglia-stato">Completa il livello 5</span></li>
-          <li class="medaglia bloccata" data-medaglia-serie="1"><span class="medaglia-emoji" aria-hidden="true">🔥</span><span class="medaglia-nome">Serie di 3 mesi</span><span class="medaglia-stato" id="serieStato">Completa il check-up mensile per 3 mesi consecutivi</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-1"></use></svg></span><span class="medaglia-nome">Fondamenta</span><span class="medaglia-stato">Completa il livello 1</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="2"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-2"></use></svg></span><span class="medaglia-nome">Risparmiatore</span><span class="medaglia-stato">Completa il livello 2</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="3"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-3"></use></svg></span><span class="medaglia-nome">Previdente</span><span class="medaglia-stato">Completa il livello 3</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="4"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-4"></use></svg></span><span class="medaglia-nome">Investitore paziente</span><span class="medaglia-stato">Completa il livello 4</span></li>
+          <li class="medaglia bloccata" data-medaglia-livello="5"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-5"></use></svg></span><span class="medaglia-nome">Autonomo</span><span class="medaglia-stato">Completa il livello 5</span></li>
+          <li class="medaglia bloccata" data-medaglia-serie="1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-mesi"></use></svg></span><span class="medaglia-nome">Serie di 3 mesi</span><span class="medaglia-stato" id="serieStato">Completa il check-up mensile per 3 mesi consecutivi</span></li>
+          <li class="medaglia bloccata" data-medaglia-serie-settimane="1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg></span><span class="medaglia-nome">Serie di 4 settimane</span><span class="medaglia-stato" id="serieSettimaneStato">Completa l'esercizio settimanale per 4 settimane di fila</span></li>
         </ul>
         <p class="progress-note" id="serieDettaglio"></p>
+        <p class="progress-note" id="serieSettimaneDettaglio"></p>
+        <p class="progress-note" id="medaglieConteggio">Medaglie ottenute: 0 di 7</p>
       </section>
 
       <h2>I 5 livelli</h2>
@@ -325,7 +340,7 @@
           <h3>Livello 1 — Primi passi</h3>
           <p>Il quiz livello 1 &egrave; gratuito e senza registrazione: 3 domande su budget e fondo di emergenza, le fondamenta di tutto.</p>
         </div>
-        <span class="livello-medaglia" data-medaglia="1" aria-hidden="true">🏅</span>
+        <span class="livello-medaglia" data-medaglia="1" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-1"></use></svg></span>
       </div>
       <p class="livello-stato" role="status"></p>
       <nav class="related livello-link" aria-label="Guide del livello 1">
@@ -364,6 +379,12 @@
           <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
         </div>
         <p class="quiz-esito" role="status" aria-live="polite"></p>
+        <div class="quiz-share" hidden>
+          <button type="button" class="quiz-condividi">Condividi il risultato</button>
+          <button type="button" class="quiz-copia secondary">Copia testo</button>
+          <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
+          <p class="quiz-share-note" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -374,7 +395,7 @@
           <h3>Livello 2 — Risparmio automatico</h3>
           <p>Conto deposito, buoni fruttiferi e il confronto tra i due.</p>
         </div>
-        <span class="livello-medaglia" data-medaglia="2" aria-hidden="true">🏅</span>
+        <span class="livello-medaglia" data-medaglia="2" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-2"></use></svg></span>
       </div>
       <p class="livello-stato" role="status"></p>
       <nav class="related livello-link" aria-label="Guide del livello 2">
@@ -413,6 +434,12 @@
           <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
         </div>
         <p class="quiz-esito" role="status" aria-live="polite"></p>
+        <div class="quiz-share" hidden>
+          <button type="button" class="quiz-condividi">Condividi il risultato</button>
+          <button type="button" class="quiz-copia secondary">Copia testo</button>
+          <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
+          <p class="quiz-share-note" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -423,7 +450,7 @@
           <h3>Livello 3 — Protezione e previdenza</h3>
           <p>Fondo pensione, ISEE e 730: le tutele che contano.</p>
         </div>
-        <span class="livello-medaglia" data-medaglia="3" aria-hidden="true">🏅</span>
+        <span class="livello-medaglia" data-medaglia="3" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-3"></use></svg></span>
       </div>
       <p class="livello-stato" role="status"></p>
       <nav class="related livello-link" aria-label="Guide del livello 3">
@@ -462,6 +489,12 @@
           <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
         </div>
         <p class="quiz-esito" role="status" aria-live="polite"></p>
+        <div class="quiz-share" hidden>
+          <button type="button" class="quiz-condividi">Condividi il risultato</button>
+          <button type="button" class="quiz-copia secondary">Copia testo</button>
+          <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
+          <p class="quiz-share-note" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -472,7 +505,7 @@
           <h3>Livello 4 — Investire con metodo</h3>
           <p>Screening, diversificazione e orizzonte lungo.</p>
         </div>
-        <span class="livello-medaglia" data-medaglia="4" aria-hidden="true">🏅</span>
+        <span class="livello-medaglia" data-medaglia="4" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-4"></use></svg></span>
       </div>
       <p class="livello-stato" role="status"></p>
       <nav class="related livello-link" aria-label="Guide del livello 4">
@@ -511,6 +544,12 @@
           <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
         </div>
         <p class="quiz-esito" role="status" aria-live="polite"></p>
+        <div class="quiz-share" hidden>
+          <button type="button" class="quiz-condividi">Condividi il risultato</button>
+          <button type="button" class="quiz-copia secondary">Copia testo</button>
+          <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
+          <p class="quiz-share-note" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -521,7 +560,7 @@
           <h3>Livello 5 — Autonomia</h3>
           <p>Check-up mensile e controllo periodico: la palestra non chiude mai.</p>
         </div>
-        <span class="livello-medaglia" data-medaglia="5" aria-hidden="true">🏅</span>
+        <span class="livello-medaglia" data-medaglia="5" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-5"></use></svg></span>
       </div>
       <p class="livello-stato" role="status"></p>
       <nav class="related livello-link" aria-label="Guide del livello 5">
@@ -560,6 +599,12 @@
           <button type="button" class="quiz-rifai secondary" hidden>Rifai il quiz</button>
         </div>
         <p class="quiz-esito" role="status" aria-live="polite"></p>
+        <div class="quiz-share" hidden>
+          <button type="button" class="quiz-condividi">Condividi il risultato</button>
+          <button type="button" class="quiz-copia secondary">Copia testo</button>
+          <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
+          <p class="quiz-share-note" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -574,6 +619,7 @@
         <p id="esercizioTesto"></p>
         <label class="esercizio-fatto"><input type="checkbox" id="esercizioFatto" /> <span>Fatto</span></label>
         <p class="esercizio-feedback" id="esercizioFeedback" role="status" aria-live="polite"></p>
+        <p class="streak-riga" id="streakRiga" role="status"></p>
       </div>
 
       <h3>Archivio delle settimane passate</h3>
@@ -581,6 +627,12 @@
         <thead><tr><th>Settimana</th><th>Esercizio</th><th>Stato</th></tr></thead>
         <tbody id="archivioSettimaneBody"></tbody>
       </table>
+
+      <div class="giochi-box" id="giochiBox">
+        <h3>Mini-giochi</h3>
+        <p>Metti alla prova l'ordine giusto: 5 carte da sistemare secondo la piramide del sito, con una spiegazione per ogni carta.</p>
+        <p><a class="button-link" href="mini-gioco-priorita.html">Metti in ordine le priorità →</a></p>
+      </div>
 
       <div class="caution"><strong>Nota onesta:</strong><p>i quiz di questa pagina sono esercizi educativi con le cifre delle guide del sito: non sono previsioni e non sono consigli d'acquisto o di investimento. Le cifre possono cambiare nel tempo: la guida collegata in ogni spiegazione è la fonte da controllare. Gli investimenti possono perdere valore e non garantiscono rendimenti.</p></div>
 
@@ -611,18 +663,14 @@
   <script src="accessibilita.js" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/privacy.js" defer></script>
+  <script src="esercizi-settimanali.js"></script>
   <script>
   (function () {
     "use strict";
-    /* ESERCIZI DELLA SETTIMANA: per cambiare settimana basta aggiungere una
-       voce in cima all'elenco (la prima è quella corrente). Campi: id
-       (lunedì della settimana, AAAA-MM-GG), settimana (etichetta),
-       titolo, testo. */
-    var ESERCIZI = [
-      { id: "2026-12-22", settimana: "22–28 dicembre 2026",
-        titolo: "Controlla un abbonamento che non usi: quanto ti costa in un anno?",
-        testo: "Apri l'elenco degli abbonamenti (streaming, palestra, app, riviste) e trova quello che non usi da almeno un mese. Moltiplica il costo mensile per 12: è quello che ti costa in un anno. Se non ti serve, disdillo e metti da parte la cifra." }
-    ];
+    /* Esercizi della settimana: file condiviso esercizi-settimanali.js
+       (stesso file letto da homepage e dashboard: un solo punto da
+       aggiornare ogni lunedì). La prima voce è quella corrente. */
+    var ESERCIZI = (window.PDR_ESERCIZI && window.PDR_ESERCIZI.length) ? window.PDR_ESERCIZI : [];
     /* Spiegazioni e link dei quiz, per livello e per domanda (stesso ordine dell'HTML). */
     var QUIZ_DATA = {"1": [{"spiegazione": "La riserva deve restare accessibile e a bassa volatilità, separata dal conto delle spese quotidiane: se perde valore o non è disponibile quando serve, non è più una riserva.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "Da 3 a 6 mesi di spese essenziali; prima tappa: 1.000 €. Con 1.200 € di spese essenziali l'obiettivo è 3.600–7.200 €.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "È un riferimento, non un obbligo: se l'affitto pesa, le percentuali cambiano. Conta la direzione, non il numero esatto.", "link": "percorso-da-zero.html", "linkTesto": "Percorso da zero"}], "2": [{"spiegazione": "La garanzia copre fino a 100.000 € per depositante e per banca; oltre quella cifra la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca).", "link": "conto-deposito-2027.html", "linkTesto": "Conto deposito 2027"}, {"spiegazione": "Sugli interessi del conto deposito si paga il 26% e l'imposta di bollo dello 0,20% annuo; sui buoni fruttiferi la tassazione è del 12,5%, come sui titoli di Stato.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}, {"spiegazione": "Il Premium si può sottoscrivere solo fino al 29 dicembre 2026 e solo con nuova liquidità; dopo quella data non è più sottoscrivibile. Restano le altre serie di buoni.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}], "3": [{"spiegazione": "I versamenti al fondo pensione sono deducibili fino a 5.300 € all'anno, escluso il TFR.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 1° luglio 2026 i neoassunti di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo; se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 2026 il secondo scaglione IRPEF è al 33% (prima era al 35%). Il modello ufficiale 730/2027 arriva in primavera.", "link": "modello-730-2027.html", "linkTesto": "Modello 730 2027"}], "4": [{"spiegazione": "La volatilità è il prezzo del biglietto per esporsi a rendimenti incerti: i ribassi temporanei, anche marcati, fanno parte del percorso, e il recupero non è garantito.", "link": "rischio-e-diversificazione.html", "linkTesto": "Rischio e diversificazione"}, {"spiegazione": "La guida lo dice chiaro: la diversificazione, anche nella parte centrale, non impedisce a un intero mercato di scendere.", "link": "livello-avanzato.html", "linkTesto": "Livello avanzato"}, {"spiegazione": "Con 100 € al mese per 20 anni al 4% si arriva a 36.384 € lordi; dopo la tassa del 26% sul guadagno restano 33.164 €. È un esempio con un tasso ipotizzato, non una promessa: i rendimenti non sono garantiti.", "link": "simulatore-piccoli-investimenti.html", "linkTesto": "Simulatore di piccoli investimenti"}], "5": [{"spiegazione": "Il check-up mensile dura 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese.", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "Il passo 5 del check-up dice: «Se ho usato il fondo, ho pianificato come ricostituirlo».", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "«Cosa cambia per te» traduce le notizie Istat in pratica per chi ha un mutuo, un PAC o un fondo di emergenza, giorno per giorno.", "link": "archivio-cosa-cambia.html", "linkTesto": "Cosa cambia per te"}]};
     var KEY = "pdr-palestra-v1";
@@ -638,6 +686,7 @@
     } catch (e) { /* dati corrotti: si riparte da zero */ }
     if (!Array.isArray(stato.passati)) stato.passati = [];
     if (!stato.esercizio || typeof stato.esercizio !== "object") stato.esercizio = {};
+    stato.streak = normalizzaStreak(stato.streak);
     function salva() {
       try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch (e) { /* memoria piena o bloccata: la pagina resta usabile */ }
     }
@@ -683,6 +732,61 @@
       return { n: n, mesi: mesi.map(etichetta) };
     }
 
+
+    /* --- Serie settimanale (streak) ---
+       pdr-palestra-v1.streak = { settimane: ["AAAA-MM-GG" (lunedì), …],
+       migliore: n, serie4: true/false }. Check-in = completare l'esercizio
+       settimanale (la checkbox dell'hub): registra il lunedì della settimana
+       corrente. Settimana = lunedì (data locale del browser, Europe/Rome).
+       Tolleranza: se la settimana in corso non è ancora fatta, la serie
+       NON si azzera a metà settimana. Una settimana saltata oltre la
+       tolleranza azzera la serie corrente; "migliore" resta salvata.
+       La medaglia "Serie di 4 settimane" (serie4) una volta ottenuta resta
+       ottenuta, come le altre medaglie. File vecchi senza streak continuano
+       a funzionare (normalizzaStreak riparte da zero). */
+    function lunediCorrente() {
+      var d = new Date();
+      var dow = (d.getDay() + 6) % 7; /* lunedì = 0 */
+      d.setDate(d.getDate() - dow);
+      return fmtLunedi(d);
+    }
+    function fmtLunedi(d) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+        "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function lunediPrecedente(lunedi) {
+      var p = lunedi.split("-");
+      var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      d.setDate(d.getDate() - 7);
+      return fmtLunedi(d);
+    }
+    function normalizzaStreak(s) {
+      if (!s || typeof s !== "object") return { settimane: [], migliore: 0, serie4: false };
+      var sett = Array.isArray(s.settimane) ? s.settimane.filter(function (x) {
+        return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+      }) : [];
+      sett = sett.filter(function (x, i) { return sett.indexOf(x) === i; }).sort();
+      return {
+        settimane: sett,
+        migliore: (typeof s.migliore === "number" && s.migliore >= 0) ? Math.floor(s.migliore) : 0,
+        serie4: s.serie4 === true
+      };
+    }
+    function serieSettimanale(streak) {
+      var st = normalizzaStreak(streak);
+      var oggi = lunediCorrente();
+      var prec = lunediPrecedente(oggi);
+      var atteso = null;
+      if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
+      else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
+      else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+      var set = {};
+      st.settimane.forEach(function (x) { set[x] = true; });
+      var n = 0;
+      while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
+      return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+    }
+
     /* --- Riepilogo generale + medaglie --- */
     function aggiornaGenerale() {
       var fatti = stato.passati.length;
@@ -718,6 +822,97 @@
         serieStato.textContent = "Serie attuale: " + serie.n + " di 3 mesi consecutivi";
         serieDettaglio.textContent = "Mesi consecutivi finora: " + serie.mesi.join(", ") + ". Salva il check-up anche il prossimo mese per continuare la serie.";
       }
+      var serieSett = serieSettimanale(stato.streak);
+      var serieSettEl = document.querySelector("[data-medaglia-serie-settimane]");
+      var serieSettStato = document.getElementById("serieSettimaneStato");
+      var serieSettDettaglio = document.getElementById("serieSettimaneDettaglio");
+      var serieSettOk = serieSett.ottenuta4;
+      serieSettEl.classList.toggle("ottenuta", serieSettOk);
+      serieSettEl.classList.toggle("bloccata", !serieSettOk);
+      if (serieSett.n === 0 && !serieSettOk) {
+        serieSettStato.textContent = "Completa l'esercizio settimanale per 4 settimane di fila";
+        serieSettDettaglio.textContent = "Nessuna settimana completata: spunta «Fatto» sull'esercizio della settimana per iniziare la serie.";
+      } else if (serieSettOk) {
+        serieSettStato.textContent = "Ottenuta";
+        serieSettDettaglio.textContent = "Serie di 4 settimane raggiunta" + (serieSett.n > 0 ? " (serie attuale: " + serieSett.n + (serieSett.n === 1 ? " settimana" : " settimane") + ")" : "") + ". La medaglia resta tua anche se la serie si interrompe.";
+      } else {
+        serieSettStato.textContent = "Serie attuale: " + serieSett.n + " di 4 settimane di fila";
+        serieSettDettaglio.textContent = "Continua a completare l'esercizio ogni settimana: a 4 settimane di fila ottieni la medaglia.";
+      }
+      var ottenute = stato.passati.length + (serie.n >= 3 ? 1 : 0) + (serieSettOk ? 1 : 0);
+      document.getElementById("medaglieConteggio").textContent = "Medaglie ottenute: " + ottenute + " di 7";
+      aggiornaStreakRiga();
+    }
+
+    function aggiornaStreakRiga() {
+      var el = document.getElementById("streakRiga");
+      if (!el) return;
+      var s = serieSettimanale(stato.streak);
+      var fiamma = '<svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg>';
+      if (s.n === 0) {
+        el.innerHTML = fiamma + "<span>Serie settimanale non ancora iniziata: completa l'esercizio di questa settimana.</span>";
+      } else {
+        el.innerHTML = fiamma + "<span>" + s.n + (s.n === 1 ? " settimana di fila" : " settimane di fila") + " · migliore: " + s.migliore + (s.migliore === 1 ? " settimana" : " settimane") + ".</span>";
+      }
+    }
+
+
+    /* --- Immagini PNG via canvas (forme canvas, MAI <use> SVG: i riferimenti
+       interni non si risolvono nel canvas) --- */
+    function scaricaBlob(blob, nomeFile) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = nomeFile;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    function scaricaOCondividiPng(cv, nomeFile, notaEl, okMsg) {
+      cv.toBlob(function (blob) {
+        if (!blob) { notaEl.textContent = "Impossibile creare l'immagine in questo browser."; return; }
+        var file = null;
+        try { file = new File([blob], nomeFile, { type: "image/png" }); } catch (e) { file = null; }
+        if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          navigator.share({ files: [file], title: "Palestra del Risparmio" }).then(function () {
+            notaEl.textContent = "Immagine condivisa.";
+          }, function () { scaricaBlob(blob, nomeFile); notaEl.textContent = okMsg; });
+        } else { scaricaBlob(blob, nomeFile); notaEl.textContent = okMsg; }
+      }, "image/png");
+    }
+    function copiaFallback(testo) {
+      var ta = document.createElement("textarea");
+      ta.value = testo;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) { /* clipboard non disponibile */ }
+      ta.remove();
+    }
+
+    /* Disegno PNG del risultato quiz (1080x1080): solo livello, punteggio
+       e nome del sito. Niente dati personali, niente rendimenti. */
+    function disegnaPngQuiz(n, giuste) {
+      var W = 1080, H = 1080;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var x = cv.getContext("2d");
+      x.fillStyle = "#020c24"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#062238"; x.fillRect(0, 0, W, 200);
+      x.fillStyle = "#4ADE80"; x.font = "800 44px Arial, sans-serif"; x.textAlign = "center";
+      x.fillText("PALESTRA DEL RISPARMIO", W / 2, 120);
+      x.beginPath(); x.arc(W / 2, 480, 190, 0, Math.PI * 2); x.fillStyle = "#FBBF24"; x.fill();
+      x.beginPath(); x.arc(W / 2, 480, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
+      x.fillStyle = "#78350F"; x.font = "900 200px Arial, sans-serif";
+      x.fillText(String(n), W / 2, 550);
+      x.fillStyle = "#FFFFFF"; x.font = "800 64px Arial, sans-serif";
+      x.fillText("Livello " + n + " completato", W / 2, 790);
+      x.fillStyle = "#CBD5E1"; x.font = "700 52px Arial, sans-serif";
+      x.fillText(giuste + " risposte giuste su 3", W / 2, 870);
+      x.fillStyle = "#4ADE80"; x.font = "700 40px Arial, sans-serif";
+      x.fillText("palestradelrisparmio.github.io", W / 2, 990);
+      return cv;
     }
 
     /* --- Livelli e quiz --- */
@@ -768,6 +963,10 @@
       quiz.querySelector(".quiz-rifai").hidden = true;
       quiz.querySelector(".quiz-esito").textContent = "";
       quiz.querySelector(".quiz-esito").className = "quiz-esito";
+      quiz.querySelector(".quiz-share").hidden = true;
+      var sn = quiz.querySelector(".quiz-share-note");
+      if (sn) sn.textContent = "";
+      quiz.removeAttribute("data-ultime-giuste");
     }
 
     document.querySelectorAll(".quiz").forEach(function (quiz) {
@@ -823,6 +1022,8 @@
           esito.className = "quiz-esito passato";
           btnVerifica.hidden = true;
           btnRifai.hidden = false;
+          quiz.setAttribute("data-ultime-giuste", String(giuste));
+          quiz.querySelector(".quiz-share").hidden = false;
           if (!passato(n)) {
             stato.passati.push(n);
             stato.passati.sort(function (a, b) { return a - b; });
@@ -839,25 +1040,83 @@
       });
       btnRiprova.addEventListener("click", function () { azzeraQuiz(n); });
       btnRifai.addEventListener("click", function () { azzeraQuiz(n); });
+
+      /* --- Condivisione del risultato (solo livello e punteggio) --- */
+      var shareBox = quiz.querySelector(".quiz-share");
+      var shareNote = quiz.querySelector(".quiz-share-note");
+      var btnCondividi = quiz.querySelector(".quiz-condividi");
+      var btnCopia = quiz.querySelector(".quiz-copia");
+      var btnImmagine = quiz.querySelector(".quiz-immagine");
+      function testoCondivisione() {
+        var g = parseInt(quiz.getAttribute("data-ultime-giuste") || "0", 10);
+        return "Livello " + n + " completato su Palestra del Risparmio: " + g +
+          " risposte giuste su 3. Prova anche tu il quiz: https://palestradelrisparmio.github.io/la-tua-palestra.html#livello-" + n;
+      }
+      function urlLivello() {
+        return "https://palestradelrisparmio.github.io/la-tua-palestra.html#livello-" + n;
+      }
+      if (!navigator.share) btnCondividi.hidden = true;
+      btnCondividi.addEventListener("click", function () {
+        navigator.share({ title: "Palestra del Risparmio — Livello " + n,
+          text: testoCondivisione(), url: urlLivello() }).then(function () {
+          shareNote.textContent = "Risultato condiviso.";
+        }, function () {
+          shareNote.textContent = "Condivisione annullata: puoi usare «Copia testo».";
+        });
+      });
+      btnCopia.addEventListener("click", function () {
+        var testo = testoCondivisione();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(testo).then(function () {
+            shareNote.textContent = "Testo copiato: incollalo dove vuoi.";
+          }, function () { copiaFallback(testo); shareNote.textContent = "Testo copiato: incollalo dove vuoi."; });
+        } else { copiaFallback(testo); shareNote.textContent = "Testo copiato: incollalo dove vuoi."; }
+      });
+      btnImmagine.addEventListener("click", function () {
+        var g = parseInt(quiz.getAttribute("data-ultime-giuste") || "0", 10);
+        scaricaOCondividiPng(disegnaPngQuiz(n, g), "palestra-livello-" + n + ".png",
+          shareNote, "Immagine scaricata: puoi condividerla dove vuoi.");
+      });
     });
 
     /* --- Esercizio della settimana --- */
-    var esercizioCorrente = ESERCIZI[0];
-    document.getElementById("esercizioTitolo").textContent =
-      esercizioCorrente.settimana + " — " + esercizioCorrente.titolo;
-    document.getElementById("esercizioTesto").textContent = esercizioCorrente.testo;
+    var esercizioCorrente = ESERCIZI[0] || null;
     var esercizioInput = document.getElementById("esercizioFatto");
     var esercizioFeedback = document.getElementById("esercizioFeedback");
-    esercizioInput.checked = !!stato.esercizio[esercizioCorrente.id];
-    if (esercizioInput.checked) esercizioFeedback.textContent = "Fatto: esercizio della settimana completato.";
-    esercizioInput.addEventListener("change", function () {
-      stato.esercizio[esercizioCorrente.id] = esercizioInput.checked;
-      salva();
-      esercizioFeedback.textContent = esercizioInput.checked
-        ? "Fatto: esercizio della settimana completato."
-        : "Esercizio segnato come non fatto.";
-      renderArchivioSettimane();
-    });
+    if (!esercizioCorrente) {
+      document.getElementById("esercizioTitolo").textContent = "Esercizio della settimana non disponibile: ricarica la pagina.";
+      esercizioInput.disabled = true;
+    } else {
+      document.getElementById("esercizioTitolo").textContent =
+        esercizioCorrente.settimana + " — " + esercizioCorrente.titolo;
+      document.getElementById("esercizioTesto").textContent = esercizioCorrente.testo;
+      esercizioInput.checked = !!stato.esercizio[esercizioCorrente.id];
+      if (esercizioInput.checked) esercizioFeedback.textContent = "Fatto: esercizio della settimana completato.";
+      esercizioInput.addEventListener("change", function () {
+        stato.esercizio[esercizioCorrente.id] = esercizioInput.checked;
+        /* Check-in della serie settimanale: la checkbox registra il lunedì
+           della settimana corrente (tolleranza: la serie non si azzera se la
+           settimana in corso non è ancora fatta). */
+        var st = normalizzaStreak(stato.streak);
+        var lun = lunediCorrente();
+        if (esercizioInput.checked) {
+          if (st.settimane.indexOf(lun) === -1) st.settimane.push(lun);
+          st.settimane.sort();
+          var s = serieSettimanale(st);
+          st.migliore = Math.max(st.migliore, s.n);
+          if (s.n >= 4) st.serie4 = true;
+        } else {
+          st.settimane = st.settimane.filter(function (x) { return x !== lun; });
+        }
+        stato.streak = st;
+        salva();
+        esercizioFeedback.textContent = esercizioInput.checked
+          ? "Fatto: esercizio della settimana completato."
+          : "Esercizio segnato come non fatto.";
+        renderArchivioSettimane();
+        aggiornaGenerale();
+      });
+    }
     function renderArchivioSettimane() {
       var body = document.getElementById("archivioSettimaneBody");
       body.innerHTML = "";

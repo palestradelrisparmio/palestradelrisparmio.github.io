@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Metti in ordine le priorità | Palestra del Risparmio</title>
+  <meta name="description" content="Un mini-gioco gratuito: 5 carte da mettere nell'ordine giusto, secondo la piramide di Palestra del Risparmio. Senza punteggio salvato e senza classifica." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/mini-gioco-priorita.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Metti in ordine le priorità | Palestra del Risparmio" />
+  <meta property="og:description" content="Un mini-gioco gratuito: 5 carte da mettere nell'ordine giusto, secondo la piramide di Palestra del Risparmio. Senza punteggio salvato e senza classifica." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Attrezzi da Palestra" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/mini-gioco-priorita.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta name="twitter:title" content="Metti in ordine le priorità | Palestra del Risparmio" />
+  <meta name="twitter:description" content="Un mini-gioco gratuito: 5 carte da mettere nell'ordine giusto, secondo la piramide di Palestra del Risparmio. Senza punteggio salvato e senza classifica." />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Metti in ordine le priorità | Palestra del Risparmio",
+    "description": "Un mini-gioco gratuito: 5 carte da mettere nell'ordine giusto, secondo la piramide di Palestra del Risparmio. Senza punteggio salvato e senza classifica.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/mini-gioco-priorita.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio"
+    },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Metti in ordine le priorità"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "L'ordine giusto è uguale per tutti?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: è l'ordine della piramide di Palestra del Risparmio, un percorso educativo generale. La tua situazione può richiedere un ordine diverso: in caso di dubbio, confrontati con un professionista."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Il mio risultato viene salvato o condiviso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi rigiocare quante volte vuoi, senza lasciare traccia."
+        }
+      }
+    ]
+  }
+  </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+  <style>
+    .gioco-carte { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gioco-carta { width: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-family: inherit; font-size: 1rem; line-height: 1.45; }
+    .gioco-carta:hover { border-color: #4ADE80; }
+    .gioco-carta:disabled { opacity: .35; cursor: default; }
+    .gioco-carta strong { display: block; font-size: 1.05rem; }
+    .gioco-carta span { color: var(--muted); font-size: .92rem; }
+    .gioco-ordine { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: ordine; }
+    .gioco-ordine li { counter-increment: ordine; padding: 12px 14px 12px 48px; margin: 0 0 8px; border: 1px solid var(--border); border-radius: 12px; background: rgba(74,222,128,.07); position: relative; cursor: pointer; }
+    .gioco-ordine li::before { content: counter(ordine); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: #4ADE80; color: #020c24; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .gioco-ordine li strong { display: block; }
+    .gioco-ordine li span { color: var(--muted); font-size: .92rem; }
+    .gioco-vuoto { color: var(--muted); }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+    .tool-buttons button { padding: 11px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; cursor: pointer; font-family: inherit; }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:disabled { opacity: .45; cursor: not-allowed; }
+    .tool-feedback { min-height: 1.4em; margin: 10px 0 0; color: #4ADE80; font-weight: 700; }
+    .gioco-feedback { margin: 16px 0 0; }
+    .gioco-feedback[hidden] { display: none; }
+    .gioco-feedback .fb-carta { padding: 14px 16px; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.03); }
+    .gioco-feedback .fb-carta.giusta { border-color: #4ADE80; }
+    .gioco-feedback .fb-carta.sbagliata { border-color: #F87171; }
+    .gioco-feedback .fb-carta h3 { margin: 0 0 4px; font-size: 1rem; }
+    .gioco-feedback .fb-carta p { margin: 4px 0 0; }
+    .meta-date { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 640px) { .gioco-carte { grid-template-columns: 1fr; } }
+    @media print {
+      .tool-buttons, .gioco-carte { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/">Home</a>
+        <a href="percorso-da-zero.html">Percorso da zero</a>
+        <a href="piramide.html">Piramide</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+        <a href="articoli.html">Articoli</a>
+        <a href="risorse.html">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Home</a>
+      <a href="percorso-da-zero.html">Percorso da zero</a>
+      <a href="piramide.html">Piramide</a>
+      <a href="attrezzi.html">Attrezzi da Palestra</a>
+      <a href="articoli.html">Articoli</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Metti in ordine le priorità</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Gioco · gratuito</p>
+      <h1>Metti in ordine le priorità</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#route"></use></svg></figure>
+      <p class="lead">Cinque carte, un solo ordine giusto: quello della piramide del sito. Tocca le carte nell'ordine in cui le metteresti, poi premi «Verifica l'ordine».</p>
+      <p class="meta-date">Pubblicato il 24 dicembre 2026</p>
+      <div class="answer"><strong>In breve</strong><p>L'ordine giusto segue i gradini della piramide: prima il budget, poi il fondo di emergenza, poi i debiti costosi, poi gli obiettivi e solo alla fine gli investimenti. Il gioco non salva punteggi e non ha classifiche: serve solo a imparare l'ordine.</p></div>
+
+      <h2>Le carte</h2>
+      <p>Tocca una carta per metterla nel tuo ordine. Tocca di nuovo una carta già scelta per toglierla.</p>
+      <ul class="gioco-carte" id="giocoCarte"></ul>
+
+      <h2>Il tuo ordine</h2>
+      <ol class="gioco-ordine" id="giocoOrdine"></ol>
+      <p class="gioco-vuoto" id="giocoVuoto">Non hai ancora scelto nessuna carta.</p>
+      <div class="tool-buttons">
+        <button type="button" id="giocoVerifica" disabled>Verifica l'ordine</button>
+        <button type="button" id="giocoRicomincia" class="secondary">Ricomincia</button>
+      </div>
+      <p class="tool-feedback" id="giocoEsito" role="status" aria-live="polite"></p>
+      <div class="gioco-feedback" id="giocoFeedback" hidden></div>
+
+      <aside class="caution"><strong>Nota:</strong> il primo gradino della piramide — iniziare con una piccola cifra sostenibile — non è una carta: è l'abitudine che accompagna tutto il percorso, prima di ogni scelta e a ogni passo. L'ordine delle carte è un percorso educativo generale, non una regola valida per ogni situazione personale.</aside>
+
+      <h2>Domande frequenti</h2>
+      <h3>L'ordine giusto è uguale per tutti?</h3>
+      <p>No: è l'ordine della piramide di Palestra del Risparmio, un percorso educativo generale. La tua situazione può richiedere un ordine diverso: in caso di dubbio, confrontati con un professionista.</p>
+      <h3>Il mio risultato viene salvato o condiviso?</h3>
+      <p>No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi rigiocare quante volte vuoi, senza lasciare traccia.</p>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che conosci l'ordine, guarda la piramide completa e fai il quiz del livello 1.</p><p><a class="button-link" href="piramide.html">Vedi la piramide →</a></p><p><a class="button-link" href="la-tua-palestra.html#livello-1">Fai il quiz livello 1 →</a></p></div>
+
+      <nav class="related" aria-label="Guide correlate">
+        <a href="piramide.html">Piramide</a>
+        <a href="la-tua-palestra.html">La tua palestra</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Il gioco usa l'ordine della piramide del sito e non è una raccomandazione personalizzata. Gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: la piramide di Palestra del Risparmio e le guide del sito (budget, fondo di emergenza, debiti, previdenza, investimenti).</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      </div>
+      <div>
+        <h2>Chi siamo</h2>
+        <p>Palestra del Risparmio: guide gratuite e indipendenti su budget, risparmio e investimenti.</p>
+        <p><a href="chi-siamo.html">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2>Link utili</h2>
+        <a href="/">Home</a>
+        <a href="glossario.html">Glossario essenziale</a>
+        <a href="note-legali.html">Note legali e copyright</a>
+        <a href="privacy-cookie.html">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html">Chi siamo</a>
+        <a href="metodo-editoriale.html">Metodo editoriale</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="arc-disclaimer"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer">Aggiornato il 7 dicembre 2026. Le simulazioni usano ipotesi semplificate: i risultati non sono previsioni e possono escludere costi, imposte e inflazione.</p>
+    </div>
+  </footer>
+<script src="accessibilita.js"></script>
+<script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  /* Mini-gioco n. 1 — "Metti in ordine le priorità".
+     Ordine giusto = gradini 2-6 della piramide (piramide.html):
+     budget (2), fondo emergenza (3), debiti costosi (4), previdenza (5),
+     investire (6). Il gradino 1 (piccola cifra) non è una carta: è
+     l'abitudine che accompagna tutto il percorso.
+     NESSUN punteggio salvato: niente localStorage, nessuna classifica,
+     nessuna condivisione del punteggio. Solo feedback educativo. */
+  var CARTE = [
+    { id: "budget", nome: "Budget", sotto: "Metti ordine e automatizza",
+      spiegazione: "Secondo gradino della piramide: annota entrate e uscite e, se puoi, automatizza l'accantonamento. Senza una fotografia del budget non sai quanto puoi mettere da parte.",
+      link: "budget-e-debiti-costosi.html", linkTesto: "Fai una fotografia del budget" },
+    { id: "fondo", nome: "Fondo emergenza", sotto: "La riserva per gli imprevisti",
+      spiegazione: "Terzo gradino: costruisci gradualmente una riserva accessibile per gli imprevisti, da 3 a 6 mesi di spese essenziali. Prima la riserva, poi i debiti: se un imprevisto arriva mentre stai estinguendo un debito, senza riserva torni a indebitarti.",
+      link: "fondo-emergenza.html", linkTesto: "Scopri il fondo di emergenza" },
+    { id: "debiti", nome: "Debiti costosi", sotto: "Affronta i più onerosi",
+      spiegazione: "Quarto gradino: confronta tassi e costi e affronta i debiti più costosi. Ridurre un debito oneroso può avere priorità rispetto ad assumere nuovo rischio, ma viene dopo aver messo in ordine il budget e costruito la riserva.",
+      link: "budget-e-debiti-costosi.html", linkTesto: "Fai il punto sui debiti" },
+    { id: "previdenza", nome: "Previdenza", sotto: "Dai un orizzonte ai tuoi obiettivi",
+      spiegazione: "Quinto gradino: definisci quando ti serviranno i soldi e mantieni disponibili le somme per gli obiettivi vicini. Per gli obiettivi a qualche anno, un'opzione sicura sono i buoni fruttiferi postali.",
+      link: "fondo-pensione-2027.html", linkTesto: "Leggi la guida al fondo pensione" },
+    { id: "investire", nome: "Investire", sotto: "Con metodo",
+      spiegazione: "Sesto e ultimo gradino: valuta gli investimenti solo dopo budget, riserva, debiti e obiettivi, considerando orizzonte, rischi, costi e diversificazione. Il capitale può diminuire.",
+      link: "rischio-e-diversificazione.html", linkTesto: "Impara a valutare il rischio" }
+  ];
+  var ORDINE_GIUSTO = ["budget", "fondo", "debiti", "previdenza", "investire"];
+  /* Ordine di presentazione volutamente mescolato (fisso, non casuale). */
+  var PRESENTAZIONE = ["investire", "debiti", "budget", "previdenza", "fondo"];
+  var scelti = [];
+
+  var elCarte = document.getElementById("giocoCarte");
+  var elOrdine = document.getElementById("giocoOrdine");
+  var elVuoto = document.getElementById("giocoVuoto");
+  var btnVerifica = document.getElementById("giocoVerifica");
+  var btnRicomincia = document.getElementById("giocoRicomincia");
+  var elEsito = document.getElementById("giocoEsito");
+  var elFeedback = document.getElementById("giocoFeedback");
+
+  function carta(id) {
+    for (var i = 0; i < CARTE.length; i++) if (CARTE[i].id === id) return CARTE[i];
+    return null;
+  }
+  function disegna() {
+    elCarte.innerHTML = "";
+    PRESENTAZIONE.forEach(function (id) {
+      var c = carta(id);
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gioco-carta";
+      b.disabled = scelti.indexOf(id) !== -1;
+      b.innerHTML = "<strong></strong><span></span>";
+      b.querySelector("strong").textContent = c.nome;
+      b.querySelector("span").textContent = c.sotto;
+      b.addEventListener("click", function () {
+        if (scelti.indexOf(id) === -1) { scelti.push(id); disegna(); }
+      });
+      li.appendChild(b);
+      elCarte.appendChild(li);
+    });
+    elOrdine.innerHTML = "";
+    scelti.forEach(function (id) {
+      var c = carta(id);
+      var li = document.createElement("li");
+      li.innerHTML = "<strong></strong><span></span>";
+      li.querySelector("strong").textContent = c.nome;
+      li.querySelector("span").textContent = c.sotto + " — tocca per togliere";
+      li.addEventListener("click", function () {
+        scelti = scelti.filter(function (x) { return x !== id; });
+        elFeedback.hidden = true;
+        elFeedback.innerHTML = "";
+        elEsito.textContent = "";
+        disegna();
+      });
+      elOrdine.appendChild(li);
+    });
+    elVuoto.hidden = scelti.length > 0;
+    btnVerifica.disabled = scelti.length !== 5;
+  }
+  btnVerifica.addEventListener("click", function () {
+    var giuste = 0;
+    elFeedback.innerHTML = "";
+    ORDINE_GIUSTO.forEach(function (id, pos) {
+      var c = carta(id);
+      var scelta = scelti[pos];
+      var ok = scelta === id;
+      if (ok) giuste++;
+      var div = document.createElement("div");
+      div.className = "fb-carta " + (ok ? "giusta" : "sbagliata");
+      var h = document.createElement("h3");
+      h.textContent = (ok ? "✓ " : "✗ ") + "Posizione " + (pos + 1) + ": " + c.nome +
+        (ok ? " — giusta" : " — qui va " + carta(scelti[pos]).nome + ", non " + c.nome);
+      div.appendChild(h);
+      var p = document.createElement("p");
+      p.textContent = c.spiegazione;
+      div.appendChild(p);
+      var a = document.createElement("a");
+      a.href = c.link;
+      a.textContent = c.linkTesto + " →";
+      div.appendChild(a);
+      elFeedback.appendChild(div);
+    });
+    elFeedback.hidden = false;
+    elEsito.textContent = giuste === 5
+      ? "Ordine perfetto: 5 posizioni giuste su 5. Ora sai da dove cominciare."
+      : giuste + (giuste === 1 ? " posizione giusta" : " posizioni giuste") +
+        " su 5: leggi le spiegazioni qui sotto e riprova quando vuoi.";
+  });
+  btnRicomincia.addEventListener("click", function () {
+    scelti = [];
+    elFeedback.hidden = true;
+    elFeedback.innerHTML = "";
+    elEsito.textContent = "";
+    disegna();
+  });
+  disegna();
+})();
+</script>
+
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Chiudi menu mobile" : "Apri menu mobile");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Apri menu mobile");
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

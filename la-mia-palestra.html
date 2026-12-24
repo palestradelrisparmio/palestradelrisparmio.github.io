@@ -213,6 +213,21 @@
   .mp-wrap .nota-import { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
   .mp-wrap #fileImport { display: none; }
 
+  /* Bacheca medaglie */
+  .mp-wrap .bacheca { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .mp-wrap .bacheca-voce { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 12px; text-align: center; background: var(--surface-soft); }
+  .mp-wrap .bacheca-voce svg { width: 64px; height: 44px; }
+  .mp-wrap .bacheca-voce.ottenuta { border-color: var(--green-light); }
+  .mp-wrap .bacheca-voce.bloccata { opacity: .6; }
+  .mp-wrap .bacheca-voce.bloccata svg { filter: grayscale(1); }
+  .mp-wrap .bacheca-nome { display: block; margin-top: 6px; font-weight: 800; }
+  .mp-wrap .bacheca-stato { display: block; margin-top: 4px; font-size: .9rem; color: var(--muted); }
+  .mp-wrap .bacheca-voce.ottenuta .bacheca-stato { color: var(--green-light); font-weight: 700; }
+  .mp-wrap .bacheca-voce .btn-rimuovi { margin-top: 10px; }
+  @media (max-width: 560px) {
+    .mp-wrap .bacheca { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 560px) {
     .mp-wrap h1 { font-size: 1.6rem; }
     .mp-wrap .riga { padding: 16px 18px; }
@@ -301,7 +316,7 @@
       <p class="eyebrow">Strumento · gratuito · personale</p>
       <h1>🏋️ La mia Palestra</h1>
       <p class="lead">I tuoi progressi, in un colpo d'occhio. Niente account, niente registrazione: tutto resta in questo browser.</p>
-      <p class="meta-date">Pubblicato il 23 dicembre 2026</p>
+      <p class="meta-date">Pubblicato il 23 dicembre 2026 &middot; Aggiornato il 24 dicembre 2026</p>
 
   <div class="mp-wrap">
     <section class="riga" aria-labelledby="tit-allenamenti">
@@ -333,6 +348,19 @@
       <p class="valore" id="valSalvati">—</p>
       <ul class="salvati-lista" id="listaSalvati"></ul>
       <p class="dettaglio" id="detSalvati"></p>
+    </section>
+
+    <section class="riga" aria-labelledby="tit-serie">
+      <h2 id="tit-serie">Serie settimanale</h2>
+      <p class="valore" id="valSerie">—</p>
+      <p class="dettaglio" id="detSerie"></p>
+    </section>
+
+    <section class="riga" aria-labelledby="tit-medaglie">
+      <h2 id="tit-medaglie">Le tue medaglie</h2>
+      <p class="valore" id="valMedaglie">—</p>
+      <ul class="bacheca" id="listaMedaglie"></ul>
+      <p class="dettaglio" id="detMedaglie"></p>
     </section>
 
     <section class="riga" aria-labelledby="tit-backup">
@@ -379,6 +407,7 @@
   <script src="accessibilita.js" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/privacy.js" defer></script>
+  <script src="esercizi-settimanali.js"></script>
   <script>
 (function () {"use strict";
 
@@ -418,12 +447,11 @@
     4: "Investitore paziente",
     5: "Autonomo"
   };
-  /* Esercizio settimanale corrente del hub (la-tua-palestra.html, array ESERCIZI). */
-  var ESERCIZIO_SETTIMANALE = {
-    settimana: "22–28 dicembre 2026",
-    titolo: "Controlla un abbonamento che non usi: quanto ti costa in un anno?",
-    link: "la-tua-palestra.html#esercizioBox"
-  };
+  /* Esercizio settimanale corrente: file condiviso esercizi-settimanali.js
+     (stesso file letto da hub e homepage). */
+  var ESERCIZIO_SETTIMANALE = (window.PDR_ESERCIZIO_SETTIMANALE)
+    ? window.PDR_ESERCIZIO_SETTIMANALE()
+    : { settimana: "", titolo: "Esercizio della settimana", link: "la-tua-palestra.html#esercizioBox" };
 
   function meseCorrente() {
     var d = new Date();
@@ -455,6 +483,185 @@
     var p = String(iso || "").split("-");
     if (p.length !== 3) return String(iso || "");
     return parseInt(p[2], 10) + " " + MESI[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+
+
+  /* --- Serie settimanale (streak) ---
+     pdr-palestra-v1.streak = { settimane: ["AAAA-MM-GG" (lunedì), …],
+     migliore: n, serie4: true/false }. Check-in = completare l'esercizio
+     settimanale (la checkbox dell'hub): registra il lunedì della settimana
+     corrente. Settimana = lunedì (data locale del browser, Europe/Rome).
+     Tolleranza: se la settimana in corso non è ancora fatta, la serie
+     NON si azzera a metà settimana. Una settimana saltata oltre la
+     tolleranza azzera la serie corrente; "migliore" resta salvata.
+     La medaglia "Serie di 4 settimane" (serie4) una volta ottenuta resta
+     ottenuta, come le altre medaglie. File vecchi senza streak continuano
+     a funzionare (normalizzaStreak riparte da zero). */
+  function lunediCorrente() {
+    var d = new Date();
+    var dow = (d.getDay() + 6) % 7; /* lunedì = 0 */
+    d.setDate(d.getDate() - dow);
+    return fmtLunedi(d);
+  }
+  function fmtLunedi(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+      "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function lunediPrecedente(lunedi) {
+    var p = lunedi.split("-");
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    d.setDate(d.getDate() - 7);
+    return fmtLunedi(d);
+  }
+  function normalizzaStreak(s) {
+    if (!s || typeof s !== "object") return { settimane: [], migliore: 0, serie4: false };
+    var sett = Array.isArray(s.settimane) ? s.settimane.filter(function (x) {
+      return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+    }) : [];
+    sett = sett.filter(function (x, i) { return sett.indexOf(x) === i; }).sort();
+    return {
+      settimane: sett,
+      migliore: (typeof s.migliore === "number" && s.migliore >= 0) ? Math.floor(s.migliore) : 0,
+      serie4: s.serie4 === true
+    };
+  }
+  function serieSettimanale(streak) {
+    var st = normalizzaStreak(streak);
+    var oggi = lunediCorrente();
+    var prec = lunediPrecedente(oggi);
+    var atteso = null;
+    if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
+    else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
+    else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+    var set = {};
+    st.settimane.forEach(function (x) { set[x] = true; });
+    var n = 0;
+    while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
+    return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+  }
+
+  /* --- Serie di 3 mesi (legge lo storico del check-up) ---
+     Stessa logica dell'hub: mesi consecutivi che terminano con l'ultimo
+     mese salvato; un mese saltato azzera la serie. */
+  function serieCheckup() {
+    var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+                "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+    var checkup = leggi(KEY_CHECKUP) || { storico: [] };
+    var storico = Array.isArray(checkup.storico) ? checkup.storico : [];
+    var chiavi = storico.map(function (r) { return r.chiave; })
+      .filter(function (k) { return typeof k === "string" && /^\d{4}-\d{2}$/.test(k); })
+      .sort();
+    if (!chiavi.length) return { n: 0, mesi: [] };
+    function idx(k) {
+      var p = k.split("-");
+      return parseInt(p[0], 10) * 12 + (parseInt(p[1], 10) - 1);
+    }
+    function etichetta(k) {
+      var p = k.split("-");
+      return MESI[parseInt(p[1], 10) - 1] + " " + p[0];
+    }
+    var n = 1, mesi = [chiavi[chiavi.length - 1]];
+    for (var i = chiavi.length - 1; i > 0; i--) {
+      if (idx(chiavi[i]) - idx(chiavi[i - 1]) === 1) { n++; mesi.unshift(chiavi[i - 1]); }
+      else break;
+    }
+    return { n: n, mesi: mesi.map(etichetta) };
+  }
+
+  /* --- Immagini PNG via canvas (forme canvas, MAI <use> SVG: i riferimenti
+     interni non si risolvono nel canvas) --- */
+  function scaricaBlob(blob, nomeFile) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nomeFile;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function scaricaOCondividiPng(cv, nomeFile, notaEl, okMsg) {
+    cv.toBlob(function (blob) {
+      if (!blob) { notaEl.textContent = "Impossibile creare l'immagine in questo browser."; return; }
+      var file = null;
+      try { file = new File([blob], nomeFile, { type: "image/png" }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], title: "Palestra del Risparmio" }).then(function () {
+          notaEl.textContent = "Immagine condivisa.";
+        }, function () { scaricaBlob(blob, nomeFile); notaEl.textContent = okMsg; });
+      } else { scaricaBlob(blob, nomeFile); notaEl.textContent = okMsg; }
+    }, "image/png");
+  }
+  function copiaFallback(testo) {
+    var ta = document.createElement("textarea");
+    ta.value = testo;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* clipboard non disponibile */ }
+    ta.remove();
+  }
+
+  /* --- PNG della medaglia via canvas (1080x1080, forme canvas) --- */
+  function disegnaFiammaCanvas(x, cx, cy, s, c1, c2) {
+    x.save();
+    x.translate(cx, cy);
+    x.scale(s, s);
+    var g = x.createLinearGradient(0, -50, 0, 40);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    x.fillStyle = g;
+    x.beginPath();
+    x.moveTo(0, -48);
+    x.bezierCurveTo(10, -28, 26, -18, 26, 4);
+    x.bezierCurveTo(26, 24, 14, 38, 0, 38);
+    x.bezierCurveTo(-14, 38, -26, 24, -26, 4);
+    x.bezierCurveTo(-26, -8, -18, -16, -13, -24);
+    x.bezierCurveTo(-11, -16, -6, -12, -2, -12);
+    x.bezierCurveTo(-5, -24, -4, -36, 0, -48);
+    x.fill();
+    x.restore();
+  }
+  function disegnaPngMedaglia(v) {
+    var W = 1080, H = 1080;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    x.fillStyle = "#020c24"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#062238"; x.fillRect(0, 0, W, 200);
+    x.fillStyle = "#4ADE80"; x.font = "800 44px Arial, sans-serif"; x.textAlign = "center";
+    x.fillText("PALESTRA DEL RISPARMIO", W / 2, 120);
+    if (v.livello) {
+      x.fillStyle = "#DC2626";
+      x.beginPath(); x.moveTo(420, 250); x.lineTo(500, 250); x.lineTo(480, 420); x.lineTo(400, 420); x.closePath(); x.fill();
+      x.fillStyle = "#38BDF8";
+      x.beginPath(); x.moveTo(580, 250); x.lineTo(660, 250); x.lineTo(680, 420); x.lineTo(600, 420); x.closePath(); x.fill();
+      x.beginPath(); x.arc(W / 2, 560, 190, 0, Math.PI * 2); x.fillStyle = "#FBBF24"; x.fill();
+      x.beginPath(); x.arc(W / 2, 560, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
+      x.fillStyle = "#78350F"; x.font = "900 200px Arial, sans-serif";
+      x.fillText(String(v.livello), W / 2, 630);
+    } else if (v.simbolo === "medaglia-serie-mesi") {
+      disegnaFiammaCanvas(x, W / 2, 560, 4.4, "#FDE68A", "#DC2626");
+    } else {
+      disegnaFiammaCanvas(x, W / 2, 560, 4.4, "#A7F3D0", "#0EA5E9");
+      x.beginPath(); x.arc(700, 730, 62, 0, Math.PI * 2); x.fillStyle = "#020C24"; x.fill();
+      x.lineWidth = 10; x.strokeStyle = "#4ADE80"; x.stroke();
+      x.fillStyle = "#FFFFFF"; x.font = "900 72px Arial, sans-serif";
+      x.fillText("4", 700, 755);
+    }
+    x.fillStyle = "#FFFFFF"; x.font = "800 64px Arial, sans-serif";
+    x.fillText("Medaglia: " + v.nome, W / 2, 850);
+    x.fillStyle = "#CBD5E1"; x.font = "700 44px Arial, sans-serif";
+    x.fillText("Ottenuta su Palestra del Risparmio", W / 2, 930);
+    x.fillStyle = "#4ADE80"; x.font = "700 40px Arial, sans-serif";
+    x.fillText("palestradelrisparmio.github.io", W / 2, 1010);
+    return cv;
+  }
+  function condividiMedagliaPng(v) {
+    var nota = document.getElementById("notaImport");
+    var nomeFile = "palestra-medaglia-" + v.simbolo + ".png";
+    scaricaOCondividiPng(disegnaPngMedaglia(v), nomeFile, nota,
+      "Immagine della medaglia scaricata: puoi condividerla dove vuoi.");
   }
 
   function render() {
@@ -549,7 +756,75 @@
       salvati.length === 0 ? "Nessun articolo salvato: quando leggi una guida, potrai salvarla qui per ritrovarla."
       : "Gli articoli salvati restano in questo browser finché non li rimuovi.";
 
+    /* 6. Serie settimanale */
+    var serieSett = serieSettimanale(palestra.streak);
+    document.getElementById("valSerie").textContent = serieSett.n > 0
+      ? "Serie settimanale: " + serieSett.n + (serieSett.n === 1 ? " settimana di fila" : " settimane di fila")
+      : "Serie settimanale: non ancora iniziata";
+    document.getElementById("detSerie").textContent = serieSett.n > 0
+      ? "Migliore serie: " + serieSett.migliore + (serieSett.migliore === 1 ? " settimana" : " settimane") + ". Completa l'esercizio della settimana nell'hub per continuare la serie."
+      : "Completa l'esercizio della settimana nell'hub per iniziare la serie: 4 settimane di fila valgono la medaglia «Serie di 4 settimane».";
+
+    /* 7. Bacheca medaglie */
+    renderBacheca(palestra, serieSett);
+
     aggiornaUltimoBackup();
+  }
+
+  var NOMI_MEDAGLIE = ["Fondamenta", "Risparmiatore", "Previdente", "Investitore paziente", "Autonomo"];
+  function renderBacheca(palestra, serieSett) {
+    var passati = Array.isArray(palestra.passati) ? palestra.passati.filter(function (n) { return n >= 1 && n <= 5; }) : [];
+    var serieMesi = serieCheckup();
+    var voci = [];
+    for (var l = 1; l <= 5; l++) {
+      voci.push({ simbolo: "medaglia-" + l, nome: NOMI_MEDAGLIE[l - 1], livello: l,
+        ottenuta: passati.indexOf(l) !== -1,
+        stato: passati.indexOf(l) !== -1 ? "Ottenuta" : "Completa il livello " + l });
+    }
+    voci.push({ simbolo: "medaglia-serie-mesi", nome: "Serie di 3 mesi", livello: 0,
+      ottenuta: serieMesi.n >= 3,
+      stato: serieMesi.n === 0 ? "Completa il check-up mensile per 3 mesi consecutivi"
+        : serieMesi.n >= 3 ? "Ottenuta" : "Serie attuale: " + serieMesi.n + " di 3 mesi consecutivi" });
+    voci.push({ simbolo: "medaglia-serie-settimane", nome: "Serie di 4 settimane", livello: 0,
+      ottenuta: serieSett.ottenuta4,
+      stato: serieSett.ottenuta4 ? "Ottenuta"
+        : serieSett.n === 0 ? "Completa l'esercizio settimanale per 4 settimane di fila"
+        : "Serie attuale: " + serieSett.n + " di 4 settimane di fila" });
+    var ottenute = voci.filter(function (v) { return v.ottenuta; }).length;
+    document.getElementById("valMedaglie").textContent = "Medaglie ottenute: " + ottenute + " di 7";
+    var lista = document.getElementById("listaMedaglie");
+    lista.innerHTML = "";
+    voci.forEach(function (v) {
+      var li = document.createElement("li");
+      li.className = "bacheca-voce" + (v.ottenuta ? " ottenuta" : " bloccata");
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 160 110");
+      svg.setAttribute("aria-hidden", "true");
+      var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "illustrazioni.svg#" + v.simbolo);
+      svg.appendChild(use);
+      li.appendChild(svg);
+      var nome = document.createElement("span");
+      nome.className = "bacheca-nome";
+      nome.textContent = v.nome;
+      li.appendChild(nome);
+      var stato = document.createElement("span");
+      stato.className = "bacheca-stato";
+      stato.textContent = v.stato;
+      li.appendChild(stato);
+      if (v.ottenuta) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-rimuovi";
+        btn.textContent = "Condividi come immagine";
+        btn.addEventListener("click", function () { condividiMedagliaPng(v); });
+        li.appendChild(btn);
+      }
+      lista.appendChild(li);
+    });
+    document.getElementById("detMedaglie").textContent = ottenute === 7
+      ? "Tutte le medaglie ottenute: 5 dai quiz, 1 dalla serie mensile del check-up e 1 dalla serie settimanale."
+      : "Le medaglie si ottengono con i quiz, con il check-up mensile per 3 mesi di fila e con l'esercizio settimanale per 4 settimane di fila. Le immagini delle medaglie ottenute si possono condividere.";
   }
 
   /* --- Ultimo backup --- */
@@ -645,8 +920,21 @@
   /* Validazione per sezione (se presente nel file). Una sezione malformata
      viene scartata con avviso, senza bloccare le altre. */
   function validaPalestra(p) {
-    return isOggetto(p) && Array.isArray(p.passati) &&
-      p.passati.every(function (n) { return typeof n === "number" && n >= 1 && n <= 5; });
+    /* Tollerante sul sotto-campo streak (Fase 3): un export v2 con streak
+       valida si importa; un export v1 senza streak si importa come prima.
+       Una streak malformata scarta solo questa sezione, mai l'intero import. */
+    if (!isOggetto(p) || !Array.isArray(p.passati) ||
+        !p.passati.every(function (n) { return typeof n === "number" && n >= 1 && n <= 5; })) return false;
+    if (p.streak !== undefined) {
+      if (!isOggetto(p.streak)) return false;
+      if (p.streak.settimane !== undefined &&
+          (!Array.isArray(p.streak.settimane) ||
+           !p.streak.settimane.every(function (x) { return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x); }))) return false;
+      if (p.streak.migliore !== undefined &&
+          (typeof p.streak.migliore !== "number" || p.streak.migliore < 0)) return false;
+      if (p.streak.serie4 !== undefined && typeof p.streak.serie4 !== "boolean") return false;
+    }
+    return true;
   }
   function validaCheckup(c) {
     return isOggetto(c) && Array.isArray(c.storico) &&
