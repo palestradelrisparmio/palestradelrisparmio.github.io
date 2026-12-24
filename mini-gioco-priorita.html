@@ -98,11 +98,20 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
   <style>
     .gioco-carte { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .gioco-carta { width: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-family: inherit; font-size: 1rem; line-height: 1.45; }
-    .gioco-carta:hover { border-color: #4ADE80; }
-    .gioco-carta:disabled { opacity: .35; cursor: default; }
-    .gioco-carta strong { display: block; font-size: 1.05rem; }
-    .gioco-carta span { color: var(--muted); font-size: .92rem; }
+    .gioco-carta { position: relative; width: 100%; text-align: left; padding: 14px 16px 14px 14px; border: 1px solid var(--border); border-left: 4px solid var(--accento, var(--border)); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-family: inherit; font-size: 1rem; line-height: 1.45; display: flex; align-items: center; gap: 14px; }
+    .gioco-carta[data-carta="budget"] { --accento: #FBBF24; --tinta: rgba(251,191,36,.14); }
+    .gioco-carta[data-carta="fondo"] { --accento: #38BDF8; --tinta: rgba(56,189,248,.14); }
+    .gioco-carta[data-carta="debiti"] { --accento: #F87171; --tinta: rgba(248,113,113,.14); }
+    .gioco-carta[data-carta="previdenza"] { --accento: #A78BFA; --tinta: rgba(167,139,250,.16); }
+    .gioco-carta[data-carta="investire"] { --accento: #4ADE80; --tinta: rgba(74,222,128,.14); }
+    .gioco-carta:hover { border-color: #4ADE80; border-left-color: var(--accento, var(--border)); }
+    .gioco-carta:disabled { opacity: 1; cursor: default; border-color: #4ADE80; border-left-color: var(--accento, var(--border)); box-shadow: 0 0 0 1px #4ADE80; background: rgba(74,222,128,.07); }
+    .gioco-carta .carta-simbolo { flex: 0 0 auto; width: 76px; height: 52px; border-radius: 10px; background: var(--tinta, rgba(255,255,255,.06)); padding: 4px; }
+    .gioco-carta .carta-testo { flex: 1; min-width: 0; }
+    .gioco-carta .carta-testo strong { display: block; font-size: 1.05rem; }
+    .gioco-carta .carta-testo span { color: var(--muted); font-size: .92rem; }
+    .gioco-carta .carta-numero { position: absolute; top: -10px; right: -8px; width: 30px; height: 30px; border-radius: 50%; background: #4ADE80; color: #020c24; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+    .gioco-carta .carta-numero[hidden] { display: none; }
     .gioco-ordine { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: ordine; }
     .gioco-ordine li { counter-increment: ordine; padding: 12px 14px 12px 48px; margin: 0 0 8px; border: 1px solid var(--border); border-radius: 12px; background: rgba(74,222,128,.07); position: relative; cursor: pointer; }
     .gioco-ordine li::before { content: counter(ordine); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: #4ADE80; color: #020c24; font-weight: 900; display: flex; align-items: center; justify-content: center; }
@@ -122,7 +131,7 @@
     .gioco-feedback .fb-carta h3 { margin: 0 0 4px; font-size: 1rem; }
     .gioco-feedback .fb-carta p { margin: 4px 0 0; }
     .meta-date { color: var(--muted); font-size: .9rem; }
-    @media (max-width: 640px) { .gioco-carte { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .gioco-carte { grid-template-columns: 1fr; } .gioco-carta .carta-simbolo { width: 64px; height: 44px; } }
     @media print {
       .tool-buttons, .gioco-carte { display: none !important; }
     }
@@ -287,19 +296,19 @@
      NESSUN punteggio salvato: niente localStorage, nessuna classifica,
      nessuna condivisione del punteggio. Solo feedback educativo. */
   var CARTE = [
-    { id: "budget", nome: "Budget", sotto: "Metti ordine e automatizza",
+    { id: "budget", simbolo: "budget", nome: "Budget", sotto: "Metti ordine e automatizza",
       spiegazione: "Secondo gradino della piramide: annota entrate e uscite e, se puoi, automatizza l'accantonamento. Senza una fotografia del budget non sai quanto puoi mettere da parte.",
       link: "budget-e-debiti-costosi.html", linkTesto: "Fai una fotografia del budget" },
-    { id: "fondo", nome: "Fondo emergenza", sotto: "La riserva per gli imprevisti",
+    { id: "fondo", simbolo: "emergency", nome: "Fondo emergenza", sotto: "La riserva per gli imprevisti",
       spiegazione: "Terzo gradino: costruisci gradualmente una riserva accessibile per gli imprevisti, da 3 a 6 mesi di spese essenziali. Prima la riserva, poi i debiti: se un imprevisto arriva mentre stai estinguendo un debito, senza riserva torni a indebitarti.",
       link: "fondo-emergenza.html", linkTesto: "Scopri il fondo di emergenza" },
-    { id: "debiti", nome: "Debiti costosi", sotto: "Affronta i più onerosi",
+    { id: "debiti", simbolo: "loan", nome: "Debiti costosi", sotto: "Affronta i più onerosi",
       spiegazione: "Quarto gradino: confronta tassi e costi e affronta i debiti più costosi. Ridurre un debito oneroso può avere priorità rispetto ad assumere nuovo rischio, ma viene dopo aver messo in ordine il budget e costruito la riserva.",
       link: "budget-e-debiti-costosi.html", linkTesto: "Fai il punto sui debiti" },
-    { id: "previdenza", nome: "Previdenza", sotto: "Dai un orizzonte ai tuoi obiettivi",
+    { id: "previdenza", simbolo: "pensione", nome: "Previdenza", sotto: "Dai un orizzonte ai tuoi obiettivi",
       spiegazione: "Quinto gradino: definisci quando ti serviranno i soldi e mantieni disponibili le somme per gli obiettivi vicini. Per gli obiettivi a qualche anno, un'opzione sicura sono i buoni fruttiferi postali.",
       link: "fondo-pensione-2027.html", linkTesto: "Leggi la guida al fondo pensione" },
-    { id: "investire", nome: "Investire", sotto: "Con metodo",
+    { id: "investire", simbolo: "growth", nome: "Investire", sotto: "Con metodo",
       spiegazione: "Sesto e ultimo gradino: valuta gli investimenti solo dopo budget, riserva, debiti e obiettivi, considerando orizzonte, rischi, costi e diversificazione. Il capitale può diminuire.",
       link: "rischio-e-diversificazione.html", linkTesto: "Impara a valutare il rischio" }
   ];
@@ -328,10 +337,14 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "gioco-carta";
-      b.disabled = scelti.indexOf(id) !== -1;
-      b.innerHTML = "<strong></strong><span></span>";
-      b.querySelector("strong").textContent = c.nome;
-      b.querySelector("span").textContent = c.sotto;
+      b.dataset.carta = id;
+      var pos = scelti.indexOf(id);
+      b.disabled = pos !== -1;
+      b.innerHTML = '<svg class="carta-simbolo" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#' + c.simbolo + '"></use></svg><span class="carta-testo"><strong></strong><span></span></span><span class="carta-numero" aria-hidden="true" hidden></span>';
+      b.querySelector(".carta-testo strong").textContent = c.nome;
+      b.querySelector(".carta-testo span").textContent = c.sotto;
+      var badge = b.querySelector(".carta-numero");
+      if (pos !== -1) { badge.hidden = false; badge.textContent = String(pos + 1); }
       b.addEventListener("click", function () {
         if (scelti.indexOf(id) === -1) { scelti.push(id); disegna(); }
       });
