@@ -229,6 +229,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -349,19 +350,27 @@
 
       <h2>2. Mini-comparatore: quanto rendono sui tuoi importi</h2>
       <p>Inserisci l'importo e l'orizzonte: il comparatore calcola il montante finale netto di ciascuna opzione. Il Premium compare solo con un orizzonte di 4 anni, perché dura 4 anni e gli interessi arrivano tutti alla scadenza.</p>
-      <div class="comparatore" id="comparatore">
+      <div class="comparatore mv-sim" id="comparatore">
         <h3>Confronta i rendimenti netti</h3>
         <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
           <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
           <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
         </div>
 
+      <article class="mv-card mv-area" aria-labelledby="mv-area1-h">
+        <span class="mv-area-num" aria-hidden="true">1</span>
+        <h3 id="mv-area1-h" data-i18n="mv.area1.title">Inserisci i dati</h3>
+        <p class="mv-area-desc" data-i18n="mv.area1.desc">Muovi gli slider e cambia i valori: risultato e grafico si aggiornano subito.</p>
         <div class="comp-inputs">
-          <div class="comp-field">
+          <div class="comp-field mv-field">
             <label for="comp-importo">Importo (€)</label>
             <input type="number" id="comp-importo" min="50" step="50" value="10000" inputmode="decimal" aria-describedby="comp-metodo" />
+            <div class="mv-field-row">
+              <input type="range" id="comp-importo-slider" min="1000" max="50000" step="500" value="10000" aria-label="Importo con cursore" />
+              <output class="mv-field-value" id="comp-importo-out" for="comp-importo-slider">10.000 &euro;</output>
+            </div>
           </div>
-          <div class="comp-field">
+          <div class="comp-field mv-field">
             <label for="comp-anni">Orizzonte</label>
             <select id="comp-anni">
               <option value="1">1 anno</option>
@@ -371,6 +380,12 @@
             </select>
           </div>
         </div>
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area2-h">
+        <span class="mv-area-num" aria-hidden="true">2</span>
+        <h3 id="mv-area2-h" data-i18n="mv.area2.title">Visualizza il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area2.desc">I numeri principali del tuo scenario, in evidenza.</p>
         <div class="comp-results" id="comp-results" aria-live="polite">
           <div class="comp-card" id="comp-card-premium">
             <h4>Buono Premium 4 anni</h4>
@@ -395,9 +410,10 @@
         <p class="comp-diff" id="comp-diff" aria-live="polite"></p>
         <p class="comp-note" id="comp-metodo"><strong>Come sono fatti i conti.</strong> Interessi semplici annuali, ai tassi attuali, senza commissioni. <strong>Premium:</strong> 4,00% lordo composto per 4 anni, ritenuta del 12,5% sull'interesse totale, bollo dello 0,20% all'anno sul capitale (non dovuto fino a 5.000 € di rimborso). <strong>Deposito vincolato:</strong> 2,72% lordo (media ABI, ottobre 2026) ogni anno, ritenuta del 26% e bollo dello 0,20% all'anno sul deposito. <strong>Conto corrente:</strong> 0,40% lordo ogni anno, ritenuta del 26% e bollo fisso di 34,20 € all'anno (non dovuto se la giacenza media non supera 5.000 €). I tassi dei depositi variano da banca a banca e possono cambiare: verifica il foglio informativo prima di firmare. Con l'inflazione di novembre 2026 al 5,4%, tutti e tre perdono potere d'acquisto in termini reali.</p>
         <div class="comp-actions">
-          <button type="button" id="comp-copia">Copia riepilogo</button>
-          <button type="button" id="comp-email">Invia per email</button>
-          <button type="button" id="comp-condividi">Condividi</button>
+          <button type="button" class="mv-btn mv-btn--secondary" id="comp-copia">Copia riepilogo</button>
+          <button type="button" class="mv-btn mv-btn--secondary" id="comp-email">Invia per email</button>
+          <button type="button" class="mv-btn mv-btn--secondary" id="comp-condividi">Condividi</button>
+          <button type="button" class="mv-btn mv-btn--ghost" id="comp-ripristina" data-i18n="sim.reset">Ripristina</button>
         </div>
         <p class="comp-feedback" id="comp-feedback" aria-live="polite"></p>
         <div class="sim-scenari" id="sim-scenari">
@@ -408,14 +424,14 @@
               <label for="sim-salva-nome">Nome scenario</label>
               <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
             </div>
-            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
-            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta 5.000 / 10.000 / 20.000 &euro;</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-confronto-rapido-btn">Confronta 5.000 / 10.000 / 20.000 &euro;</button>
           </div>
           <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
           <div class="sim-actions">
-            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
           </div>
           <div id="sim-confronto-wrap" hidden>
             <p class="sim-confronto-disclaimer"><strong>Risultati ipotetici.</strong> Risultati ipotetici calcolati con le ipotesi inserite: non sono previsioni n&eacute; una garanzia di rendimento. I tassi usati sono quelli della pagina (Premium 4,00% lordo, deposito vincolato 2,72% lordo, media ABI ottobre 2026) e possono cambiare.</p>
@@ -428,9 +444,34 @@
             </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
           </div>
         </div>
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area3-h">
+        <span class="mv-area-num" aria-hidden="true">3</span>
+        <h3 id="mv-area3-h" data-i18n="mv.area3.title">Comprendi il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area3.desc">Come si arriva al numero, e cosa c'&egrave; dietro.</p>
+
+        <figure class="mv-chart-wrap">
+          <svg class="mv-chart" id="sim-grafico-confronto" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: montante finale netto per opzione"></svg>
+          <p class="mv-chart-caption" id="sim-grafico-confronto-didascalia">Montante finale netto su 10.000,00 &euro; in 4 anni: Premium 4 anni 11.406,26 &euro;, Deposito 10.725,12 &euro;, Conto corrente 9.981,60 &euro;. La linea tratteggiata segna l'importo iniziale (10.000,00 &euro;).</p>
+        </figure>
+
+        <h3 class="mv-ipotesi-title" data-i18n="mv.ipotesi.title">Ipotesi utilizzate</h3>
+        <ul class="mv-ipotesi">
+          <li>Interessi semplici annuali, ai tassi attuali, senza commissioni.</li>
+          <li>Premium: 4,00% lordo composto per 4 anni, ritenuta del 12,5% sull'interesse totale, bollo dello 0,20% all'anno sul capitale (non dovuto fino a 5.000 &euro; di rimborso).</li>
+          <li>Deposito vincolato: 2,72% lordo (media ABI, ottobre 2026) ogni anno, ritenuta del 26% e bollo dello 0,20% all'anno sul deposito.</li>
+          <li>Conto corrente: 0,40% lordo ogni anno, ritenuta del 26% e bollo fisso di 34,20 &euro; all'anno (non dovuto se la giacenza media non supera 5.000 &euro;).</li>
+        </ul>
+
+        <div class="mv-callout mv-callout--warn" style="margin-top:24px; margin-bottom:0">
+          <h3 data-i18n="mv.avvertenza.title">Attenzione</h3>
+          <p>I tassi dei depositi variano da banca a banca e possono cambiare: verifica il foglio informativo prima di firmare. Con l'inflazione di novembre 2026 al 5,4%, tutti e tre perdono potere d'acquisto in termini reali.</p>
+        </div>
+      </article>
 
       </div>
-      <div class="example"><strong>Esempio — 10.000 € per 4 anni:</strong> il Premium lascia <strong>1.406,26 € netti</strong> (1.486,26 € di interessi netti meno 80 € di bollo in 4 anni), il conto deposito <strong>725,12 €</strong> (181,28 € all'anno) e il conto corrente <strong>perde 18,40 €</strong> (−4,60 € all'anno). La differenza tra Premium e deposito è di <strong>681,14 €</strong> — ma solo se i soldi possono restare fermi 4 anni, se hai nuova liquidità e se sottoscrivi entro il 29 dicembre 2026.</div>
+      <div class="example"><strong>Esempio &mdash; 10.000 &euro; per 4 anni:</strong> il Premium lascia <strong>1.406,26 € netti</strong> (1.486,26 € di interessi netti meno 80 € di bollo in 4 anni), il conto deposito <strong>725,12 €</strong> (181,28 € all'anno) e il conto corrente <strong>perde 18,40 €</strong> (−4,60 € all'anno). La differenza tra Premium e deposito è di <strong>681,14 €</strong> — ma solo se i soldi possono restare fermi 4 anni, se hai nuova liquidità e se sottoscrivi entro il 29 dicembre 2026.</div>
 
       <h2>3. Chi vince e quando</h2>
       <p><strong>Se hai nuova liquidità e 4 anni davanti:</strong> il Premium è l'opzione che rende di più, e di molto. Con 10.000 € lascia quasi il doppio del deposito vincolato in 4 anni. La condizione è rigida: chi rimborsa prima dei 4 anni riprende solo il capitale, zero interessi. È un buono per soldi di cui sei sicuro di non avere bisogno.</p>
@@ -496,6 +537,8 @@
       var importoInput = document.getElementById('comp-importo');
       var anniSelect = document.getElementById('comp-anni');
       var feedback = document.getElementById('comp-feedback');
+      var importoSlider = document.getElementById('comp-importo-slider');
+      var importoOut = document.getElementById('comp-importo-out');
 
       function calcola() {
         var P = parseFloat(importoInput.value);
@@ -558,6 +601,14 @@
           (P > 5000 ? '34,20 €/anno' : 'non dovuto fino a 5.000 € di giacenza media') + ').';
         document.getElementById('comp-card-cc').classList.toggle('is-best', ccGain >= depGain && (n !== 4 || premiumGain === null || ccGain >= premiumGain));
 
+        disegnaGraficoConfronto(P, n, premiumMontante, depMontante, ccMontante);
+        /* Sincronizza slider importo + lettura con il valore corrente
+           (lo slider copre 1.000-50.000 euro; il campo numerico resta libero). */
+        if (importoSlider) {
+          importoSlider.value = Math.min(50000, Math.max(1000, P));
+          importoOut.textContent = fmtEUR(P).replace(',00', '');
+        }
+
         var diffEl = document.getElementById('comp-diff');
         if (n === 4 && P > 0) {
           diffEl.textContent = 'Differenza Premium − deposito vincolato: ' + fmtSegno(premiumGain - depGain) +
@@ -567,6 +618,49 @@
         } else {
           diffEl.textContent = '';
         }
+      }
+
+      /* Grafico nuovo (modello v1): montante finale netto per opzione,
+         con linea tratteggiata sull'importo iniziale. Stesse formule di
+         calcola(): Premium 4,00% composto 4 anni, deposito 2,72% semplice,
+         conto corrente 0,40% semplice, al netto di tasse e bollo. */
+      function disegnaGraficoConfronto(P, n, premiumMontante, depMontante, ccMontante) {
+        var svg2 = document.getElementById('sim-grafico-confronto');
+        var did2 = document.getElementById('sim-grafico-confronto-didascalia');
+        if (!svg2) return;
+        var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
+            plotH = baseY - padT, svg = '';
+        var barre = [];
+        if (premiumMontante !== null) barre.push({ nome: 'Premium 4 anni', valore: premiumMontante, colore: '#FBBF24' });
+        barre.push({ nome: 'Deposito', valore: depMontante, colore: '#38BDF8' });
+        barre.push({ nome: 'Conto corrente', valore: ccMontante, colore: '#94A3B8' });
+        var maxV = Math.max(P, depMontante, ccMontante, premiumMontante || 0, 1);
+        var temaChiaro = document.documentElement.getAttribute('data-theme') === 'light';
+        var colTesto = temaChiaro ? '#0f172a' : '#ffffff';
+        var colSecondario = temaChiaro ? '#475569' : '#94a3b8';
+        var colVerde = temaChiaro ? '#16a34a' : '#4ADE80';
+        var yLinea = baseY - (P / maxV) * plotH * 0.88;
+        svg += '<text x="20" y="24" fill="' + colTesto + '" font-size="15" font-weight="800">Montante finale netto dopo ' + n + (n === 1 ? ' anno' : ' anni') + '</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="' + colVerde + '" font-size="11" text-anchor="end">importo iniziale: ' + fmtEUR(P) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + yLinea.toFixed(1) + '" x2="' + (W - padL) + '" y2="' + yLinea.toFixed(1) + '" stroke="' + colVerde + '" stroke-width="2" stroke-dasharray="6 4"/>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="' + colSecondario + '" stroke-width="1" opacity="0.5"/>';
+        var step = (W - padL * 2) / barre.length, barW = 96;
+        for (var i = 0; i < barre.length; i++) {
+          var b = barre[i];
+          var h = (b.valore / maxV) * plotH * 0.88;
+          var x = padL + step * i + (step - barW) / 2;
+          var y = baseY - h;
+          var col = (b.colore === '#38BDF8' && temaChiaro) ? '#2563eb' : b.colore;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="5" fill="' + col + '"/>';
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="' + colTesto + '" font-size="11" font-weight="700" text-anchor="middle">' + fmtEUR(b.valore) + '</text>';
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="' + colSecondario + '" font-size="12" text-anchor="middle">' + b.nome + '</text>';
+        }
+        svg2.innerHTML = svg;
+        var parti = barre.map(function (b) { return b.nome + ' ' + fmtEUR(b.valore); });
+        var did = 'Montante finale netto su ' + fmtEUR(P) + ' in ' + n + (n === 1 ? ' anno' : ' anni') + ': ' + parti.join(', ') + '. La linea tratteggiata segna l\u2019importo iniziale (' + fmtEUR(P) + ').';
+        if (premiumMontante === null) did += ' Il Premium dura 4 anni: con un orizzonte di ' + n + (n === 1 ? ' anno' : ' anni') + ' non \u00e8 disponibile.';
+        if (did2) did2.textContent = did;
+        svg2.setAttribute('aria-label', 'Grafico a barre: ' + did);
       }
 
       function testoConfronto() {
@@ -661,6 +755,22 @@
       importoInput.addEventListener('input', calcola);
       importoInput.addEventListener('change', calcola);
       anniSelect.addEventListener('change', calcola);
+      if (importoSlider) importoSlider.addEventListener('input', function () {
+        importoInput.value = importoSlider.value;
+        importoInput.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      /* Ripristina (modello v1): reset ai default del live (10.000 euro, 4 anni). */
+      var ripristinaBtn = document.getElementById('comp-ripristina');
+      if (ripristinaBtn) ripristinaBtn.addEventListener('click', function () {
+        importoInput.value = 10000;
+        anniSelect.value = '4';
+        importoInput.dispatchEvent(new Event('input', { bubbles: true }));
+        anniSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        feedback.textContent = (window.PDR_I18N ? window.PDR_I18N.t('sim.reset.done') : 'Valori ripristinati ai valori iniziali.');
+      });
+      /* Il cambio di tema ridisegna il grafico con i colori del nuovo tema. */
+      var themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', function () { setTimeout(calcola, 0); });
       calcola();
     })();
   </script>

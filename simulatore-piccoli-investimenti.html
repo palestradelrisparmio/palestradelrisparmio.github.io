@@ -229,6 +229,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -329,13 +330,17 @@
 
       <h2>Il simulatore</h2>
       <p>Imposta l'importo iniziale, il versamento mensile, il rendimento annuo ipotetico e la durata: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
-      <div class="sim-box" id="simulatore">
+      <div class="sim-box mv-sim" id="simulatore">
+      <article class="mv-card mv-area" aria-labelledby="mv-area1-h">
+        <span class="mv-area-num" aria-hidden="true">1</span>
+        <h3 id="mv-area1-h" data-i18n="mv.area1.title">Inserisci i dati</h3>
+        <p class="mv-area-desc" data-i18n="mv.area1.desc">Muovi gli slider e cambia i valori: risultato e grafico si aggiornano subito.</p>
         <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
           <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
           <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
         </div>
 
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-iniziale">Importo iniziale</label>
           <div class="sim-input">
             <input type="number" id="sim-iniziale" min="0" max="10000000" step="100" value="0" inputmode="decimal" aria-describedby="sim-iniziale-hint" />
@@ -343,15 +348,19 @@
           </div>
           <span class="hint" id="sim-iniziale-hint">I soldi che hai già da parte e investi subito. Può essere anche zero.</span>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-versamento">Versamento mensile</label>
           <div class="sim-input">
             <input type="number" id="sim-versamento" min="0" max="10000" step="10" value="100" inputmode="decimal" aria-describedby="sim-versamento-hint" />
             <span class="unit" aria-hidden="true">€</span>
           </div>
           <span class="hint" id="sim-versamento-hint">Quanto metti da parte ogni mese, a fine mese, senza interruzioni.</span>
+          <div class="mv-field-row">
+            <input type="range" id="sim-versamento-slider" min="50" max="500" step="10" value="100" aria-label="Versamento mensile con cursore" />
+            <output class="mv-field-value" id="sim-versamento-out" for="sim-versamento-slider">100 &euro;</output>
+          </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-rendimento">Rendimento annuo ipotetico</label>
           <div class="sim-input">
             <input type="number" id="sim-rendimento" min="0" max="20" step="0.1" value="4" inputmode="decimal" aria-describedby="sim-rendimento-hint" />
@@ -359,20 +368,26 @@
           </div>
           <span class="hint" id="sim-rendimento-hint">Un'ipotesi di lavoro costante per tutto l'orizzonte, non una previsione.</span>
           <div class="sim-presets" role="group" aria-label="Scenari di rendimento pronti">
-            <button type="button" class="sim-preset" data-rendimento="2" aria-pressed="false">2% · prudente</button>
-            <button type="button" class="sim-preset" data-rendimento="4" aria-pressed="true">4% · intermedio</button>
-            <button type="button" class="sim-preset" data-rendimento="6" aria-pressed="false">6% · ottimista</button>
+            <button type="button" class="sim-preset mv-preset" data-rendimento="2" aria-pressed="false">2% · prudente</button>
+            <button type="button" class="sim-preset mv-preset" data-rendimento="4" aria-pressed="true">4% · intermedio</button>
+            <button type="button" class="sim-preset mv-preset" data-rendimento="6" aria-pressed="false">6% · ottimista</button>
           </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-anni">Durata</label>
-          <div class="sim-slider-row">
+          <div class="mv-field-row">
             <input type="range" id="sim-anni" min="1" max="30" step="1" value="20" aria-describedby="sim-anni-hint" />
-            <output id="sim-anni-out" for="sim-anni">20 anni</output>
+            <output class="mv-field-value" id="sim-anni-out" for="sim-anni">20 anni</output>
           </div>
           <span class="hint" id="sim-anni-hint">Da 1 a 30 anni.</span>
         </div>
-        <div class="sim-result" role="status" aria-live="polite">
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area2-h">
+        <span class="mv-area-num" aria-hidden="true">2</span>
+        <h3 id="mv-area2-h" data-i18n="mv.area2.title">Visualizza il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area2.desc">I numeri principali del tuo scenario, in evidenza.</p>
+        <div class="sim-result mv-result" role="status" aria-live="polite">
           <span class="sim-result-label" id="sim-risultato-label">Dopo 20 anni avrai</span>
           <span class="sim-result-value" id="sim-risultato-valore">36.384,17 €</span>
           <span class="sim-result-sub" id="sim-risultato-sub">versati <strong>24.000,00 €</strong> · crescita <strong>+12.384,17 €</strong></span>
@@ -381,10 +396,11 @@
           <strong>Dopo le tasse: 33.164,29 € netti.</strong> I guadagni di un ETF armonizzato (UCITS) sono redditi di capitale, tassati con un'imposta sostitutiva del 26% al momento del rimborso o della vendita: su 12.384,17 € di crescita l'imposta è di 3.219,88 €. L'imposta di bollo dello 0,20% annuo e gli eventuali costi del prodotto non sono inclusi in questa simulazione.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
-          <button type="button" class="sim-btn" id="sim-email">Invia per email</button>
-          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
-          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-copia">Copia riepilogo</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-email">Invia per email</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--ghost" id="sim-ripristina" data-i18n="sim.reset">Ripristina</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
         <div class="sim-scenari" id="sim-scenari">
@@ -395,14 +411,14 @@
               <label for="sim-salva-nome">Nome scenario</label>
               <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
             </div>
-            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
-            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta 100 / 150 / 200 &euro;</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-confronto-rapido-btn">Confronta 100 / 150 / 200 &euro;</button>
           </div>
           <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
           <div class="sim-actions">
-            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
           </div>
           <div id="sim-confronto-wrap" hidden>
             <p class="sim-confronto-disclaimer"><strong>Risultati ipotetici.</strong> I valori sono calcolati con le ipotesi inserite (rendimento costante, versamenti regolari, imposta del 26% sui guadagni): non sono previsioni n&eacute; una garanzia di rendimento. Il capitale reale pu&ograve; essere pi&ugrave; alto o pi&ugrave; basso, anche sotto quanto versato.</p>
@@ -415,6 +431,31 @@
             </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
           </div>
         </div>
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area3-h">
+        <span class="mv-area-num" aria-hidden="true">3</span>
+        <h3 id="mv-area3-h" data-i18n="mv.area3.title">Comprendi il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area3.desc">Come si arriva al numero, e cosa c'&egrave; dietro.</p>
+
+        <figure class="mv-chart-wrap">
+          <svg class="mv-chart" id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il capitale di 100 euro al mese al 4 per cento cresce anno dopo anno, da 1.221,84 euro dopo un anno a 36.384,17 euro dopo venti anni."></svg>
+          <p class="mv-chart-caption" id="sim-grafico-didascalia">Il capitale con 100 &euro; al mese al 4% annuo: da 1.221,84 &euro; dopo un anno a 36.384,17 &euro; dopo venti anni. La linea tratteggiata segna il totale versato (24.000 &euro;).</p>
+        </figure>
+
+        <h3 class="mv-ipotesi-title" data-i18n="mv.ipotesi.title">Ipotesi utilizzate</h3>
+        <ul class="mv-ipotesi">
+          <li>Un'ipotesi di lavoro costante per tutto l'orizzonte, non una previsione.</li>
+          <li>Versamenti mensili a fine mese, senza interruzioni.</li>
+          <li>Imposta sostitutiva del 26% applicata solo sui guadagni, al momento del rimborso o della vendita.</li>
+          <li>Imposta di bollo dello 0,20% annuo e costi del prodotto (TER, commissioni) non inclusi.</li>
+        </ul>
+
+        <div class="mv-callout mv-callout--warn" style="margin-top:24px; margin-bottom:0">
+          <h3 data-i18n="mv.avvertenza.title">Attenzione</h3>
+          <p>Il simulatore ipotizza un rendimento costante per tutto l'orizzonte. Nella realt&agrave; i mercati oscillano: l'indice MSCI World in euro ha reso in media il 7,85% annuo dal 1998 (dati MSCI, novembre 2026), ma con un calo massimo del 57,71% e anni come il 2022 a &minus;12,34%. Il rendimento pu&ograve; anche essere negativo e il capitale pu&ograve; scendere sotto quanto versato. Usa gli scenari per confrontare gli ordini di grandezza, non per prevedere il futuro.</p>
+        </div>
+      </article>
 
       </div>
 
@@ -447,10 +488,6 @@
         </tbody>
       </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
 
-      <figure class="fig-viz sim-chart">
-        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il capitale di 100 euro al mese al 4 per cento cresce anno dopo anno, da 1.221,84 euro dopo un anno a 36.384,17 euro dopo venti anni."></svg>
-        <figcaption id="sim-grafico-didascalia">Il capitale con 100 € al mese al 4% annuo: da 1.221,84 € dopo un anno a 36.384,17 € dopo venti anni. La linea tratteggiata segna il totale versato (24.000 €).</figcaption>
-      </figure>
 
       <h2>Come si calcola (la formula)</h2>
       <p>Il capitale dopo <em>n</em> anni con rendimento annuo <em>r</em>, versamento mensile <em>v</em> e importo iniziale <em>C</em> è:</p>
@@ -512,7 +549,8 @@
           risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
           risultatoSub = $('sim-risultato-sub'), confrontoTasse = $('sim-confronto-tasse'),
           statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
-          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset')),
+          versamentoSlider = $('sim-versamento-slider'), versamentoOut = $('sim-versamento-out');
 
       function fmtEuro(v) {
         return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
@@ -552,20 +590,32 @@
             step = (W - padL * 2) / s.anni, svg = '',
             maxV = Math.max(finale, versatoTotale, 1),
             yLinea = baseY - (versatoTotale / maxV) * plotH * 0.88;
-        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Capitale anno per anno</text>';
-        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">versato totale: ' + fmtEuro(versatoTotale) + '</text>';
-        svg += '<line x1="' + padL + '" y1="' + yLinea.toFixed(1) + '" x2="' + (W - padL) + '" y2="' + yLinea.toFixed(1) + '" stroke="#4ADE80" stroke-width="2" stroke-dasharray="6 4"/>';
-        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        /* Colori del testo dal tema corrente (come nell'anteprima del modello):
+           in tema chiaro il bianco su fondo chiaro sarebbe illeggibile. */
+        var temaChiaro = document.documentElement.getAttribute('data-theme') === 'light';
+        var colTesto = temaChiaro ? '#0f172a' : '#ffffff';
+        var colSecondario = temaChiaro ? '#475569' : '#94a3b8';
+        var colVerde = temaChiaro ? '#16a34a' : '#4ADE80';
+        svg += '<text x="20" y="24" fill="' + colTesto + '" font-size="15" font-weight="800">Capitale anno per anno</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="' + colVerde + '" font-size="11" text-anchor="end">versato totale: ' + fmtEuro(versatoTotale) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + yLinea.toFixed(1) + '" x2="' + (W - padL) + '" y2="' + yLinea.toFixed(1) + '" stroke="' + colVerde + '" stroke-width="2" stroke-dasharray="6 4"/>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="' + colSecondario + '" stroke-width="1" opacity="0.5"/>';
         for (var a = 1; a <= s.anni; a++) {
           var v = capitale(s.iniziale, s.versamento, s.rend, a);
           var h = (v / maxV) * plotH * 0.88;
           var x = padL + step * (a - 1) + (step - barW) / 2;
           var y = baseY - h;
           svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="5" fill="#4ADE80"/>';
-          if (s.anni <= 20 || a % 2 === 1) {
-            svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(v) + '</text>';
+          /* Etichette valore solo ogni 5 anni (e sull'ultima barra): con
+             20-30 barre le etichette su ogni barra si sovrappongono. */
+          if (s.anni <= 5 || a % 5 === 0 || a === s.anni) {
+            var lastBar = a === s.anni;
+            var lx = lastBar ? (W - padL) : (x + barW / 2);
+            var anchor = lastBar ? 'end' : 'middle';
+            svg += '<text x="' + lx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="' + colTesto + '" font-size="10" font-weight="700" text-anchor="' + anchor + '">' + fmtEuro(v) + '</text>';
           }
-          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + a + '</text>';
+          /* Asse x: solo il numero dell'anno ("anno N" non entra con 20-30 barre). */
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="' + colSecondario + '" font-size="12" text-anchor="middle">' + a + '</text>';
         }
         grafico.innerHTML = svg;
         var primo = capitale(s.iniziale, s.versamento, s.rend, 1);
@@ -596,6 +646,12 @@
         caption.textContent = 'Capitale anno per anno (' + fmtEuro(s.versamento) + ' al mese, rendimento ' + fmtPct(s.rendPct) + ' annuo, importo iniziale ' + fmtEuro(s.iniziale) + ')';
         disegnaGrafico(s, finale, versatoTotale);
         aggiornaPreset(s.rendPct);
+        /* Sincronizza slider importo + lettura con il valore corrente
+           (lo slider copre 50-500 euro; il campo numerico resta libero). */
+        if (versamentoSlider) {
+          versamentoSlider.value = Math.min(500, Math.max(50, s.versamento));
+          versamentoOut.textContent = fmtEuro(s.versamento).replace(',00', '');
+        }
       }
       function testoRisultato() {
         /* Riepilogo letto dal DOM: valore, versato/crescita e netto dopo le
@@ -608,6 +664,13 @@
       }
       inizialeEl.addEventListener('input', aggiorna);
       versamentoEl.addEventListener('input', aggiorna);
+      if (versamentoSlider) versamentoSlider.addEventListener('input', function () {
+        versamentoEl.value = versamentoSlider.value;
+        versamentoEl.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      /* Il cambio di tema ridisegna il grafico con i colori del nuovo tema. */
+      var themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', function () { setTimeout(aggiorna, 0); });
       rendimentoEl.addEventListener('input', aggiorna);
       anniEl.addEventListener('input', aggiorna);
       presets.forEach(function (b) {
@@ -963,6 +1026,15 @@
       return { nome: 'Scenario ' + 'ABC'[i] + ' \u00B7 ' + fmtEuro(v) + '/mese', versamento: v, anni: base.anni, rendimento: base.rendimento, versato: r.versato, finale: r.finale, netto: r.netto };
     });
     mostraConfronto('Confronto rapido: stesso rendimento (' + fmtPct(base.rendimento) + ') e stessa durata (' + base.anni + ' anni), tre versamenti \u2014 non salvato', righe);
+  });
+
+  /* --- D. Ripristina (modello v1): reset ai default del live --- */
+  var ripristinaBtn = $('sim-ripristina');
+  if (ripristinaBtn) ripristinaBtn.addEventListener('click', function () {
+    impostaInput(DEFAULTS);
+    nomeSporco = false;
+    aggiornaNomeDefault();
+    statusEl.textContent = (window.PDR_I18N ? window.PDR_I18N.t('sim.reset.done') : 'Valori ripristinati ai valori iniziali.');
   });
 
   /* --- init --- */

@@ -229,6 +229,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -329,21 +330,29 @@
 
       <h2>Il simulatore</h2>
       <p>Imposta l'importo, il TAN, la durata e le spese: rata, interessi, totale e TAEG si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
-      <div class="sim-box" id="simulatore">
+      <div class="sim-box mv-sim" id="simulatore">
+      <article class="mv-card mv-area" aria-labelledby="mv-area1-h">
+        <span class="mv-area-num" aria-hidden="true">1</span>
+        <h3 id="mv-area1-h" data-i18n="mv.area1.title">Inserisci i dati</h3>
+        <p class="mv-area-desc" data-i18n="mv.area1.desc">Muovi gli slider e cambia i valori: risultato e grafico si aggiornano subito.</p>
         <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
           <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
           <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
         </div>
 
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-importo">Importo richiesto</label>
           <div class="sim-input">
             <input type="number" id="sim-importo" min="500" max="1000000" step="500" value="150000" inputmode="decimal" aria-describedby="sim-importo-hint" />
             <span class="unit" aria-hidden="true">€</span>
           </div>
           <span class="hint" id="sim-importo-hint">La somma che chiedi in prestito, al netto di eventuali spese trattenute.</span>
+          <div class="mv-field-row">
+            <input type="range" id="sim-importo-slider" min="10000" max="500000" step="5000" value="150000" aria-label="Importo richiesto con cursore" />
+            <output class="mv-field-value" id="sim-importo-out" for="sim-importo-slider">150.000 &euro;</output>
+          </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-tan">Tasso annuo nominale (TAN)</label>
           <div class="sim-input">
             <input type="number" id="sim-tan" min="0" max="40" step="0.05" value="3.7" inputmode="decimal" aria-describedby="sim-tan-hint" />
@@ -351,20 +360,20 @@
           </div>
           <span class="hint" id="sim-tan-hint">Il tasso d'interesse annuo del finanziamento, prima delle spese.</span>
           <div class="sim-presets" role="group" aria-label="Scenari di TAN pronti">
-            <button type="button" class="sim-preset" data-tan="3.7" aria-pressed="true">3,70% · media Banca d'Italia ott 2026</button>
-            <button type="button" class="sim-preset" data-tan="5" aria-pressed="false">5% · prestito personale</button>
-            <button type="button" class="sim-preset" data-tan="7.5" aria-pressed="false">7,5% · esempio inline</button>
+            <button type="button" class="sim-preset mv-preset" data-tan="3.7" aria-pressed="true">3,70% · media Banca d'Italia ott 2026</button>
+            <button type="button" class="sim-preset mv-preset" data-tan="5" aria-pressed="false">5% · prestito personale</button>
+            <button type="button" class="sim-preset mv-preset" data-tan="7.5" aria-pressed="false">7,5% · esempio inline</button>
           </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-anni">Durata</label>
-          <div class="sim-slider-row">
+          <div class="mv-field-row">
             <input type="range" id="sim-anni" min="1" max="30" step="1" value="25" aria-describedby="sim-anni-hint" />
-            <output id="sim-anni-out" for="sim-anni">25 anni · 300 rate</output>
+            <output class="mv-field-value" id="sim-anni-out" for="sim-anni">25 anni · 300 rate</output>
           </div>
           <span class="hint" id="sim-anni-hint">Da 1 a 30 anni (12–360 rate mensili).</span>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-istruttoria">Spese di istruttoria (una tantum)</label>
           <div class="sim-input">
             <input type="number" id="sim-istruttoria" min="0" max="100000" step="10" value="0" inputmode="decimal" aria-describedby="sim-istruttoria-hint" />
@@ -372,7 +381,7 @@
           </div>
           <span class="hint" id="sim-istruttoria-hint">Le spese iniziali del finanziamento, se previste dal contratto.</span>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-accessorio">Costo mensile accessorio</label>
           <div class="sim-input">
             <input type="number" id="sim-accessorio" min="0" max="500" step="0.5" value="0" inputmode="decimal" aria-describedby="sim-accessorio-hint" />
@@ -380,7 +389,13 @@
           </div>
           <span class="hint" id="sim-accessorio-hint">Costi fissi mensili, per esempio l'incasso rata. Si sommano alla rata.</span>
         </div>
-        <div class="sim-result" role="status" aria-live="polite">
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area2-h">
+        <span class="mv-area-num" aria-hidden="true">2</span>
+        <h3 id="mv-area2-h" data-i18n="mv.area2.title">Visualizza il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area2.desc">I numeri principali del tuo scenario, in evidenza.</p>
+        <div class="sim-result mv-result" role="status" aria-live="polite">
           <span class="sim-result-label" id="sim-risultato-label">Rata mensile</span>
           <span class="sim-result-value" id="sim-risultato-valore">767,12 €</span>
           <span class="sim-result-sub" id="sim-risultato-sub">interessi totali <strong>80.136,19 €</strong> · totale da restituire <strong>230.136,19 €</strong></span>
@@ -389,10 +404,11 @@
           <strong>TAEG stimato: 3,76%.</strong> Il TAEG è il costo complessivo annuo del finanziamento: comprende il TAN e le spese (istruttoria e costi mensili). È l'indicatore da confrontare tra offerte diverse, più del TAN da solo. Senza spese, la differenza tra TAN (3,70%) e TAEG (3,76%) è solo l'effetto della capitalizzazione mensile. Esempio dell'articolo sul mutuo: al TAN fisso del 3,75% la rata è 771,20 €, gli interessi totali 81.359,04 € e il TAEG 3,82%.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
-          <button type="button" class="sim-btn" id="sim-email">Invia per email</button>
-          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
-          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-copia">Copia riepilogo</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-email">Invia per email</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--ghost" id="sim-ripristina" data-i18n="sim.reset">Ripristina</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
         <div class="sim-scenari" id="sim-scenari">
@@ -403,14 +419,14 @@
               <label for="sim-salva-nome">Nome scenario</label>
               <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
             </div>
-            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
-            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta durate &minus;5 / +5 anni</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-confronto-rapido-btn">Confronta durate &minus;5 / +5 anni</button>
           </div>
           <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
           <div class="sim-actions">
-            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
           </div>
           <div id="sim-confronto-wrap" hidden>
             <p class="sim-confronto-disclaimer"><strong>Risultati ipotetici calcolati con le ipotesi inserite: non sono previsioni n&eacute; una garanzia di rendimento.</strong> La rata e il costo complessivo dipendono dal TAN e dalle spese inserite; con un tasso variabile la rata cambia nel tempo, quindi la simulazione mostra solo la rata di partenza.</p>
@@ -423,6 +439,31 @@
             </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
           </div>
         </div>
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area3-h">
+        <span class="mv-area-num" aria-hidden="true">3</span>
+        <h3 id="mv-area3-h" data-i18n="mv.area3.title">Comprendi il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area3.desc">Come si arriva al numero, e cosa c'&egrave; dietro.</p>
+
+        <figure class="mv-chart-wrap">
+          <svg class="mv-chart" id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: ogni anno la rata si divide tra interessi e capitale; gli interessi calano da 5.487,37 euro del primo anno a 181,87 euro dell'ultimo."></svg>
+          <p class="mv-chart-caption" id="sim-grafico-didascalia">La rata annua di 9.205,44 € divisa tra interessi (oro) e capitale rimborsato (verde): gli interessi calano da 5.487,37 € del primo anno a 181,87 € dell'ultimo.</p>
+        </figure>
+
+        <h3 class="mv-ipotesi-title" data-i18n="mv.ipotesi.title">Ipotesi utilizzate</h3>
+        <ul class="mv-ipotesi">
+          <li>Rata costante (ammortamento alla francese): gli interessi di ogni mese si calcolano sul debito residuo.</li>
+          <li>Tasso fisso per tutta la durata: con un tasso variabile la rata cambia nel tempo, quindi la simulazione mostra solo la rata di partenza.</li>
+          <li>Il TAEG &egrave; una stima del costo complessivo: comprende il TAN e le spese (istruttoria e costi mensili).</li>
+          <li>Senza spese, la differenza tra TAN e TAEG &egrave; solo l'effetto della capitalizzazione mensile.</li>
+        </ul>
+
+        <div class="mv-callout mv-callout--warn" style="margin-top:24px; margin-bottom:0">
+          <h3 data-i18n="mv.avvertenza.title">Attenzione</h3>
+          <p>La simulazione esclude assicurazioni e condizioni contrattuali non inserite (per esempio polizze abbinate o spese di estinzione). Con un tasso variabile la rata cambia quando cambia il tasso: la simulazione mostra la rata di partenza, non quelle future. Prima di firmare, leggi il contratto e il documento con le informazioni europee di base sul credito.</p>
+        </div>
+      </article>
 
       </div>
 
@@ -460,10 +501,6 @@
         </tbody>
       </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
 
-      <figure class="fig-viz sim-chart">
-        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: ogni anno la rata si divide tra interessi e capitale; gli interessi calano da 5.487,37 euro del primo anno a 181,87 euro dell'ultimo."></svg>
-        <figcaption id="sim-grafico-didascalia">La rata annua di 9.205,44 € divisa tra interessi (oro) e capitale rimborsato (verde): gli interessi calano da 5.487,37 € del primo anno a 181,87 € dell'ultimo.</figcaption>
-      </figure>
 
       <h2>Come si calcola (la formula)</h2>
       <p>La rata dell'ammortamento alla francese, con tasso mensile <em>i</em> = TAN ÷ 12 e <em>n</em> rate mensili, è:</p>
@@ -522,7 +559,8 @@
           risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
           risultatoSub = $('sim-risultato-sub'), confrontoTaeg = $('sim-confronto-taeg'),
           statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
-          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset')),
+          importoSlider = $('sim-importo-slider'), importoOut = $('sim-importo-out');
 
       function fmtEuro(v) {
         return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
@@ -581,9 +619,15 @@
         var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
             plotH = baseY - padT, barW = Math.min(34, (W - padL * 2) / s.anni * 0.62),
             step = (W - padL * 2) / s.anni, svg = '';
-        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Rata annua: interessi e capitale</text>';
-        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">rata annua: ' + fmtEuro(rataAnnua) + '</text>';
-        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        /* Colori del testo dal tema corrente (come nell'anteprima del modello):
+           in tema chiaro il bianco su fondo chiaro sarebbe illeggibile. */
+        var temaChiaro = document.documentElement.getAttribute('data-theme') === 'light';
+        var colTesto = temaChiaro ? '#0f172a' : '#ffffff';
+        var colSecondario = temaChiaro ? '#475569' : '#94a3b8';
+        var colVerde = temaChiaro ? '#16a34a' : '#4ADE80';
+        svg += '<text x="20" y="24" fill="' + colTesto + '" font-size="15" font-weight="800">Rata annua: interessi e capitale</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="' + colVerde + '" font-size="11" text-anchor="end">rata annua: ' + fmtEuro(rataAnnua) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="' + colSecondario + '" stroke-width="1" opacity="0.5"/>';
         for (var a = 0; a < anni.length; a++) {
           var Y = anni[a];
           var hCap = (Y.cap / rataAnnua) * plotH * 0.88;
@@ -592,10 +636,16 @@
           var yCap = baseY - hCap, yInt = yCap - hInt;
           svg += '<rect x="' + x.toFixed(1) + '" y="' + yCap.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hCap, 1).toFixed(1) + '" rx="3" fill="#4ADE80"/>';
           svg += '<rect x="' + x.toFixed(1) + '" y="' + yInt.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hInt, 1).toFixed(1) + '" rx="3" fill="#FBBF24"/>';
-          if (s.anni <= 15 || a % 2 === 0) {
-            svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (yInt - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(Y.inter) + '</text>';
+          /* Etichette valore solo ogni 5 anni (e sull'ultima barra): con
+             25 barre le etichette su ogni barra si sovrappongono. */
+          if (s.anni <= 5 || Y.anno % 5 === 0 || a === anni.length - 1) {
+            var lastBar = a === anni.length - 1;
+            var lx = lastBar ? (W - padL) : (x + barW / 2);
+            var anchor = lastBar ? 'end' : 'middle';
+            svg += '<text x="' + lx.toFixed(1) + '" y="' + (yInt - 6).toFixed(1) + '" fill="' + colTesto + '" font-size="10" font-weight="700" text-anchor="' + anchor + '">' + fmtEuro(Y.inter) + '</text>';
           }
-          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + Y.anno + '</text>';
+          /* Asse x: solo il numero dell'anno ("anno N" non entra con 25 barre). */
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="' + colSecondario + '" font-size="12" text-anchor="middle">' + Y.anno + '</text>';
         }
         grafico.innerHTML = svg;
         var primo = anni[0], ultimo = anni[anni.length - 1];
@@ -625,6 +675,12 @@
         caption.textContent = 'Piano di ammortamento anno per anno (' + fmtEuro(s.importo) + ', TAN ' + s.tanPct.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%, ' + s.anni + (s.anni === 1 ? ' anno' : ' anni') + ')';
         disegnaGrafico(s, anni, pay * 12);
         aggiornaPreset(s.tanPct);
+        /* Sincronizza slider importo + lettura con il valore corrente
+           (lo slider copre 10.000-500.000 euro; il campo numerico resta libero). */
+        if (importoSlider) {
+          importoSlider.value = Math.min(500000, Math.max(10000, s.importo));
+          importoOut.textContent = fmtEuro(s.importo).replace(',00', '');
+        }
       }
       function testoRisultato() {
         /* Riepilogo letto dal DOM: rata, interessi e totale sono quelli già
@@ -638,6 +694,13 @@
       }
       importoEl.addEventListener('input', aggiorna);
       tanEl.addEventListener('input', aggiorna);
+      if (importoSlider) importoSlider.addEventListener('input', function () {
+        importoEl.value = importoSlider.value;
+        importoEl.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      /* Il cambio di tema ridisegna il grafico con i colori del nuovo tema. */
+      var themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', function () { setTimeout(aggiorna, 0); });
       anniEl.addEventListener('input', aggiorna);
       istruttoriaEl.addEventListener('input', aggiorna);
       accessorioEl.addEventListener('input', aggiorna);
@@ -1021,6 +1084,15 @@
       return { nome: 'Durata ' + fmtAnni(a), importo: sc.importo, tan: sc.tan, anni: a, rata: r.rata, interessi: r.interessi, totale: r.totale };
     });
     mostraConfronto('Confronto rapido: stesso importo (' + fmtEuro(base.importo) + ') e stesso TAN (' + fmtPct(base.tan) + '), tre durate \u2014 non salvato', righe);
+  });
+
+  /* --- D. Ripristina (modello v1): reset ai default del live --- */
+  var ripristinaBtn = $('sim-ripristina');
+  if (ripristinaBtn) ripristinaBtn.addEventListener('click', function () {
+    impostaInput(DEFAULTS);
+    nomeSporco = false;
+    aggiornaNomeDefault();
+    statusEl.textContent = (window.PDR_I18N ? window.PDR_I18N.t('sim.reset.done') : 'Valori ripristinati ai valori iniziali.');
   });
 
   /* --- init --- */

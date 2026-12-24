@@ -223,7 +223,18 @@
       "save.note.max": "Hai gi\u00e0 50 articoli salvati: rimuovine uno da \u00abLa mia Palestra\u00bb per salvarne un altro.",
       "clock.ticker.reduced.title": "Lo scorrimento automatico rispetta la preferenza di movimento ridotto del browser.",
       "share.copied": "Link copiato ✓",
-      "share.channel.text": "Educazione finanziaria senza paroloni"
+      "share.channel.text": "Educazione finanziaria senza paroloni",
+      "mv.area1.title": "Inserisci i dati",
+      "mv.area1.desc": "Muovi gli slider e cambia i valori: risultato e grafico si aggiornano subito.",
+      "mv.area2.title": "Visualizza il risultato",
+      "mv.area2.desc": "I numeri principali del tuo scenario, in evidenza.",
+      "mv.area3.title": "Comprendi il risultato",
+      "mv.area3.desc": "Come si arriva al numero, e cosa c'è dietro.",
+      "mv.ipotesi.title": "Ipotesi utilizzate",
+      "mv.avvertenza.title": "Attenzione",
+      "sim.reset": "Ripristina",
+      "sim.reset.done": "Valori ripristinati ai valori iniziali.",
+      "mission.title": "La nostra missione"
     },
     en: {
       "meta.title": "Palestra del Risparmio | Financial education",
@@ -434,7 +445,18 @@
       "save.note.max": "You already have 50 saved articles: remove one from \u201cYour gym\u201d to save another.",
       "clock.ticker.reduced.title": "Automatic scrolling respects the browser's reduced-motion preference.",
       "share.copied": "Link copied ✓",
-      "share.channel.text": "Financial education without jargon"
+      "share.channel.text": "Financial education without jargon",
+      "mv.area1.title": "Enter your details",
+      "mv.area1.desc": "Move the sliders and change the values: the result and the chart update immediately.",
+      "mv.area2.title": "See the result",
+      "mv.area2.desc": "The key figures of your scenario, highlighted.",
+      "mv.area3.title": "Understand the result",
+      "mv.area3.desc": "How the number is reached, and what lies behind it.",
+      "mv.ipotesi.title": "Assumptions used",
+      "mv.avvertenza.title": "Warning",
+      "sim.reset": "Reset",
+      "sim.reset.done": "Values reset to the initial values.",
+      "mission.title": "Our mission"
     },
     es: {
       "meta.title": "Palestra del Risparmio | Educación financiera",
@@ -645,7 +667,18 @@
       "save.note.max": "Ya tienes 50 art\u00edculos guardados: quita uno de \u00abTu gimnasio\u00bb para guardar otro.",
       "clock.ticker.reduced.title": "El desplazamiento automático respeta la preferencia de movimiento reducido del navegador.",
       "share.copied": "Enlace copiado ✓",
-      "share.channel.text": "Educación financiera sin palabrería"
+      "share.channel.text": "Educación financiera sin palabrería",
+      "mv.area1.title": "Introduce tus datos",
+      "mv.area1.desc": "Mueve los controles y cambia los valores: el resultado y el gráfico se actualizan al instante.",
+      "mv.area2.title": "Consulta el resultado",
+      "mv.area2.desc": "Las cifras principales de tu escenario, destacadas.",
+      "mv.area3.title": "Comprende el resultado",
+      "mv.area3.desc": "Cómo se llega a la cifra y qué hay detrás.",
+      "mv.ipotesi.title": "Hipótesis utilizadas",
+      "mv.avvertenza.title": "Atención",
+      "sim.reset": "Restablecer",
+      "sim.reset.done": "Valores restablecidos a los valores iniciales.",
+      "mission.title": "Nuestra misión"
     },
     fr: {
       "meta.title": "Palestra del Risparmio | Éducation financière",
@@ -856,7 +889,18 @@
       "save.note.max": "Tu as d\u00e9j\u00e0 50 articles enregistr\u00e9s : retires-en un de \u00ab Ta salle de sport \u00bb pour en enregistrer un autre.",
       "clock.ticker.reduced.title": "Le défilement automatique respecte la préférence de mouvement réduit du navigateur.",
       "share.copied": "Lien copié ✓",
-      "share.channel.text": "L'éducation financière sans jargon"
+      "share.channel.text": "L'éducation financière sans jargon",
+      "mv.area1.title": "Saisissez vos données",
+      "mv.area1.desc": "Déplacez les curseurs et modifiez les valeurs : le résultat et le graphique se mettent à jour immédiatement.",
+      "mv.area2.title": "Voir le résultat",
+      "mv.area2.desc": "Les chiffres clés de votre scénario, en évidence.",
+      "mv.area3.title": "Comprendre le résultat",
+      "mv.area3.desc": "Comment on arrive à ce chiffre, et ce qu'il y a derrière.",
+      "mv.ipotesi.title": "Hypothèses utilisées",
+      "mv.avvertenza.title": "Attention",
+      "sim.reset": "Réinitialiser",
+      "sim.reset.done": "Valeurs réinitialisées aux valeurs initiales.",
+      "mission.title": "Notre mission"
     },
     de: {
       "meta.title": "Palestra del Risparmio | Finanzbildung",
@@ -1067,7 +1111,18 @@
       "save.note.max": "Du hast bereits 50 gespeicherte Artikel: Entferne einen aus \u00abDein Fitnessstudio\u00bb, um einen weiteren zu speichern.",
       "clock.ticker.reduced.title": "Automatisches Scrollen respektiert die Einstellung für reduzierte Bewegung im Browser.",
       "share.copied": "Link kopiert ✓",
-      "share.channel.text": "Finanzbildung ohne Fachchinesisch"
+      "share.channel.text": "Finanzbildung ohne Fachchinesisch",
+      "mv.area1.title": "Daten eingeben",
+      "mv.area1.desc": "Bewegen Sie die Regler und ändern Sie die Werte: Ergebnis und Diagramm aktualisieren sich sofort.",
+      "mv.area2.title": "Ergebnis ansehen",
+      "mv.area2.desc": "Die wichtigsten Zahlen Ihres Szenarios auf einen Blick.",
+      "mv.area3.title": "Ergebnis verstehen",
+      "mv.area3.desc": "Wie die Zahl zustande kommt und was dahinter steckt.",
+      "mv.ipotesi.title": "Verwendete Annahmen",
+      "mv.avvertenza.title": "Achtung",
+      "sim.reset": "Zurücksetzen",
+      "sim.reset.done": "Werte auf die Anfangswerte zurückgesetzt.",
+      "mission.title": "Unsere Mission"
     }
   };
 

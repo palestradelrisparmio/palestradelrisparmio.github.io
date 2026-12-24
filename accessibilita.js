@@ -215,7 +215,7 @@
     var style = document.createElement("style");
     style.textContent =
       ".pdr-salva-wrap{margin:10px 0 4px;}" +
-      ".pdr-salva-btn{display:inline-block;padding:8px 16px;border-radius:999px;" +
+      ".pdr-salva-btn{display:inline-block;padding:10px 16px;min-height:44px;border-radius:999px;" +
       "border:1px solid #FBBF24;background:transparent;color:#FBBF24;" +
       "font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit;}" +
       ".pdr-salva-btn:hover{background:rgba(251,191,36,.12);}" +

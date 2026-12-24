@@ -217,6 +217,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -317,21 +318,29 @@
 
       <h2>Il simulatore</h2>
       <p>Imposta l'importo, l'inflazione annua e l'orizzonte: il risultato, la tabella e il grafico si aggiornano da soli. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato da nessuna parte.</p>
-      <div class="sim-box" id="simulatore">
+      <div class="sim-box mv-sim" id="simulatore">
+      <article class="mv-card mv-area" aria-labelledby="mv-area1-h">
+        <span class="mv-area-num" aria-hidden="true">1</span>
+        <h3 id="mv-area1-h" data-i18n="mv.area1.title">Inserisci i dati</h3>
+        <p class="mv-area-desc" data-i18n="mv.area1.desc">Muovi gli slider e cambia i valori: risultato e grafico si aggiornano subito.</p>
         <div class="sim-riprendi" id="sim-riprendi-wrap" hidden>
           <button type="button" class="sim-btn primary" id="sim-riprendi-btn">&#128260; Riprendi la tua ultima simulazione</button>
           <span class="sim-riprendi-info" id="sim-riprendi-info"></span>
         </div>
 
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-importo">Quanto hai da parte?</label>
           <div class="sim-input">
             <input type="number" id="sim-importo" min="0" max="10000000" step="100" value="10000" inputmode="decimal" aria-describedby="sim-importo-hint" />
             <span class="unit" aria-hidden="true">€</span>
           </div>
           <span class="hint" id="sim-importo-hint">L'importo di cui vuoi misurare il potere d'acquisto nel tempo.</span>
+          <div class="mv-field-row">
+            <input type="range" id="sim-importo-slider" min="1000" max="100000" step="500" value="10000" aria-label="Importo con cursore" />
+            <output class="mv-field-value" id="sim-importo-out" for="sim-importo-slider">10.000 &euro;</output>
+          </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-inflazione">Inflazione annua</label>
           <div class="sim-input">
             <input type="number" id="sim-inflazione" min="0" max="30" step="0.1" value="2" inputmode="decimal" aria-describedby="sim-inflazione-hint" />
@@ -339,20 +348,26 @@
           </div>
           <span class="hint" id="sim-inflazione-hint">L'aumento medio dei prezzi ogni anno, ipotizzato costante per tutto l'orizzonte.</span>
           <div class="sim-presets" role="group" aria-label="Scenari di inflazione pronti">
-            <button type="button" class="sim-preset" data-inflazione="2" aria-pressed="true">2% · obiettivo BCE</button>
-            <button type="button" class="sim-preset" data-inflazione="5.4" aria-pressed="false">5,4% · ISTAT nov 2026</button>
-            <button type="button" class="sim-preset" data-inflazione="0" aria-pressed="false">0% · prezzi fermi</button>
+            <button type="button" class="sim-preset mv-preset" data-inflazione="2" aria-pressed="true">2% · obiettivo BCE</button>
+            <button type="button" class="sim-preset mv-preset" data-inflazione="5.4" aria-pressed="false">5,4% · ISTAT nov 2026</button>
+            <button type="button" class="sim-preset mv-preset" data-inflazione="0" aria-pressed="false">0% · prezzi fermi</button>
           </div>
         </div>
-        <div class="sim-field">
+        <div class="sim-field mv-field">
           <label for="sim-anni">Orizzonte</label>
-          <div class="sim-slider-row">
+          <div class="mv-field-row">
             <input type="range" id="sim-anni" min="1" max="10" step="1" value="10" aria-describedby="sim-anni-hint" />
-            <output id="sim-anni-out" for="sim-anni">10 anni</output>
+            <output class="mv-field-value" id="sim-anni-out" for="sim-anni">10 anni</output>
           </div>
           <span class="hint" id="sim-anni-hint">Da 1 a 10 anni.</span>
         </div>
-        <div class="sim-result" role="status" aria-live="polite">
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area2-h">
+        <span class="mv-area-num" aria-hidden="true">2</span>
+        <h3 id="mv-area2-h" data-i18n="mv.area2.title">Visualizza il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area2.desc">I numeri principali del tuo scenario, in evidenza.</p>
+        <div class="sim-result mv-result" role="status" aria-live="polite">
           <span class="sim-result-label" id="sim-risultato-label">Tra 10 anni i tuoi 10.000 € compreranno come</span>
           <span class="sim-result-value" id="sim-risultato-valore">8.203,48 €</span>
           <span class="sim-result-sub" id="sim-risultato-sub">cioè l'<strong>82,0%</strong> del valore di oggi · perdita di <strong>1.796,52 €</strong></span>
@@ -361,10 +376,11 @@
           <strong>Sul conto corrente allo 0,40% lordo</strong> (media ABI, ottobre 2026) gli stessi 10.000 €, tra 10 anni, comprerebbero come <strong>8.537,59 €</strong> di oggi: l'interesse nominale recupera 334,11 € di potere d'acquisto rispetto ai soldi fermi in contanti, ma la perdita resta di 1.462,41 €. Scenario semplificato: tasso costante, al lordo di tasse e bollo.
         </div>
         <div class="sim-actions">
-          <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
-          <button type="button" class="sim-btn" id="sim-email">Invia per email</button>
-          <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
-          <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-copia">Copia riepilogo</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-email">Invia per email</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-condividi">Condividi</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-stampa">Stampa</button>
+          <button type="button" class="sim-btn mv-btn mv-btn--ghost" id="sim-ripristina" data-i18n="sim.reset">Ripristina</button>
         </div>
         <p class="sim-status" id="sim-status" aria-live="polite"></p>
         <div class="sim-scenari" id="sim-scenari">
@@ -375,14 +391,14 @@
               <label for="sim-salva-nome">Nome scenario</label>
               <input type="text" id="sim-salva-nome" maxlength="60" autocomplete="off" />
             </div>
-            <button type="button" class="sim-btn primary" id="sim-salva-btn">Salva scenario</button>
-            <button type="button" class="sim-btn" id="sim-confronto-rapido-btn">Confronta inflazione 0% / 2% / 5,4%</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-salva-btn">Salva scenario</button>
+            <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-confronto-rapido-btn">Confronta inflazione 0% / 2% / 5,4%</button>
           </div>
           <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
           <div class="sim-actions">
-            <button type="button" class="sim-btn primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
+            <button type="button" class="sim-btn primary mv-btn mv-btn--primary" id="sim-confronta-btn" disabled>Confronta selezionati</button>
           </div>
           <div id="sim-confronto-wrap" hidden>
             <p class="sim-confronto-disclaimer">Risultati ipotetici calcolati con le ipotesi inserite: non sono previsioni n&eacute; una garanzia di rendimento.</p>
@@ -395,6 +411,31 @@
             </div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
           </div>
         </div>
+      </article>
+
+      <article class="mv-card mv-area" aria-labelledby="mv-area3-h">
+        <span class="mv-area-num" aria-hidden="true">3</span>
+        <h3 id="mv-area3-h" data-i18n="mv.area3.title">Comprendi il risultato</h3>
+        <p class="mv-area-desc" data-i18n="mv.area3.desc">Come si arriva al numero, e cosa c'&egrave; dietro.</p>
+
+        <figure class="mv-chart-wrap">
+          <svg class="mv-chart" id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il potere d'acquisto di 10.000 euro scende anno dopo anno con l'inflazione al 2 per cento, da 9.803,92 euro dopo un anno a 8.203,48 euro dopo dieci anni."></svg>
+          <p class="mv-chart-caption" id="sim-grafico-didascalia">Il potere d'acquisto di 10.000 € con inflazione al 2% annuo: da 9.803,92 € dopo un anno a 8.203,48 € dopo dieci anni. La linea tratteggiata segna l'importo iniziale.</p>
+        </figure>
+
+        <h3 class="mv-ipotesi-title" data-i18n="mv.ipotesi.title">Ipotesi utilizzate</h3>
+        <ul class="mv-ipotesi">
+          <li>L'aumento medio dei prezzi ogni anno, ipotizzato costante per tutto l'orizzonte.</li>
+          <li>L'inflazione si compone: ogni anno l'aumento si applica a prezzi gi&agrave; aumentati, come l'interesse composto ma al contrario.</li>
+          <li>Sul conto corrente lo 0,40% lordo &egrave; la media ABI di ottobre 2026.</li>
+          <li>Confronto con il conto corrente al lordo di tasse e bollo: scenario semplificato, tasso costante.</li>
+        </ul>
+
+        <div class="mv-callout mv-callout--warn" style="margin-top:24px; margin-bottom:0">
+          <h3 data-i18n="mv.avvertenza.title">Attenzione</h3>
+          <p>Il simulatore ipotizza un'inflazione costante per tutto l'orizzonte. Nella realt&agrave; l'inflazione cambia di anno in anno &mdash; a novembre 2026 era al 5,4%, ma l'obiettivo della BCE &egrave; il 2% &mdash; e nessuno sa quanto sar&agrave; tra cinque o dieci anni. Usa i preset per confrontare gli scenari, non per prevedere il futuro.</p>
+        </div>
+      </article>
 
       </div>
 
@@ -417,10 +458,6 @@
         </tbody>
       </table></div><span class="table-hint" aria-hidden="true">Scorri &rarr;</span></div>
 
-      <figure class="fig-viz sim-chart">
-        <svg id="sim-grafico" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico a barre: il potere d'acquisto di 10.000 euro scende anno dopo anno con l'inflazione al 2 per cento, da 9.803,92 euro dopo un anno a 8.203,48 euro dopo dieci anni."></svg>
-        <figcaption id="sim-grafico-didascalia">Il potere d'acquisto di 10.000 € con inflazione al 2% annuo: da 9.803,92 € dopo un anno a 8.203,48 € dopo dieci anni. La linea tratteggiata segna l'importo iniziale.</figcaption>
-      </figure>
 
       <h2 id="formula">Come si calcola (la formula)</h2>
       <p>Il valore reale di una somma dopo <em>n</em> anni con inflazione annua <em>i</em> è:</p>
@@ -479,7 +516,8 @@
           risultatoLabel = $('sim-risultato-label'), risultatoValore = $('sim-risultato-valore'),
           risultatoSub = $('sim-risultato-sub'), confrontoCc = $('sim-confronto-cc'),
           statusEl = $('sim-status'), caption = document.querySelector('table.t-anni caption'),
-          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset'));
+          presets = Array.prototype.slice.call(document.querySelectorAll('.sim-preset')),
+          importoSlider = $('sim-importo-slider'), importoOut = $('sim-importo-out');
 
       function fmtEuro(v) {
         return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }) + ' \u20AC';
@@ -512,18 +550,32 @@
         var W = 640, H = 300, padL = 16, padB = 34, padT = 56, baseY = H - padB,
             plotH = baseY - padT, barW = Math.min(44, (W - padL * 2) / anni * 0.62),
             step = (W - padL * 2) / anni, svg = '';
-        svg += '<text x="20" y="24" fill="#ffffff" font-size="15" font-weight="800">Potere d\u2019acquisto anno per anno</text>';
-        svg += '<text x="' + (W - padL) + '" y="24" fill="#4ADE80" font-size="11" text-anchor="end">importo iniziale: ' + fmtEuro(importo) + '</text>';
-        svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + (W - padL) + '" y2="' + padT + '" stroke="#4ADE80" stroke-width="2" stroke-dasharray="6 4"/>';
-        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="#94A3B8" stroke-width="1" opacity="0.5"/>';
+        /* Colori del testo dal tema corrente (come nell'anteprima del modello):
+           in tema chiaro il bianco su fondo chiaro sarebbe illeggibile. */
+        var temaChiaro = document.documentElement.getAttribute('data-theme') === 'light';
+        var colTesto = temaChiaro ? '#0f172a' : '#ffffff';
+        var colSecondario = temaChiaro ? '#475569' : '#94a3b8';
+        var colVerde = temaChiaro ? '#16a34a' : '#4ADE80';
+        svg += '<text x="20" y="24" fill="' + colTesto + '" font-size="15" font-weight="800">Potere d\u2019acquisto anno per anno</text>';
+        svg += '<text x="' + (W - padL) + '" y="24" fill="' + colVerde + '" font-size="11" text-anchor="end">importo iniziale: ' + fmtEuro(importo) + '</text>';
+        svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + (W - padL) + '" y2="' + padT + '" stroke="' + colVerde + '" stroke-width="2" stroke-dasharray="6 4"/>';
+        svg += '<line x1="' + padL + '" y1="' + baseY + '" x2="' + (W - padL) + '" y2="' + baseY + '" stroke="' + colSecondario + '" stroke-width="1" opacity="0.5"/>';
         for (var a = 1; a <= anni; a++) {
           var v = valoreReale(importo, infl, a);
           var h = importo > 0 ? (v / importo) * plotH * 0.88 : 0;
           var x = padL + step * (a - 1) + (step - barW) / 2;
           var y = baseY - h;
           svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="5" fill="#4ADE80"/>';
-          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">' + fmtEuro(v) + '</text>';
-          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="#94A3B8" font-size="12" text-anchor="middle">anno ' + a + '</text>';
+          /* Etichette valore solo ogni 5 anni (e sull'ultima barra): con
+             10 barre i valori "9.803,92 euro" si sovrappongono. */
+          if (anni <= 5 || a % 5 === 0 || a === anni) {
+            var lastBar = a === anni;
+            var lx = lastBar ? (W - padL) : (x + barW / 2);
+            var anchor = lastBar ? 'end' : 'middle';
+            svg += '<text x="' + lx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" fill="' + colTesto + '" font-size="10" font-weight="700" text-anchor="' + anchor + '">' + fmtEuro(v) + '</text>';
+          }
+          /* Asse x: solo il numero dell'anno ("anno N" non entra con 10 barre). */
+          svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (baseY + 20) + '" fill="' + colSecondario + '" font-size="12" text-anchor="middle">' + a + '</text>';
         }
         grafico.innerHTML = svg;
         var finale = valoreReale(importo, infl, anni);
@@ -555,6 +607,12 @@
         caption.textContent = 'Potere d\u2019acquisto anno per anno (importo iniziale ' + fmtEuro(s.importo) + ', inflazione ' + fmtPct(s.inflPct) + ' annua)';
         disegnaGrafico(s.importo, s.infl, s.anni);
         aggiornaPreset(s.inflPct);
+        /* Sincronizza slider importo + lettura con il valore corrente
+           (lo slider copre 1.000-100.000 euro; il campo numerico resta libero). */
+        if (importoSlider) {
+          importoSlider.value = Math.min(100000, Math.max(1000, s.importo));
+          importoOut.textContent = fmtEuro(s.importo).replace(',00', '');
+        }
       }
       function testoRisultato() {
         /* Riepilogo letto dal DOM: etichetta, valore e dettaglio sono quelli
@@ -568,6 +626,13 @@
       }
       importoEl.addEventListener('input', aggiorna);
       inflEl.addEventListener('input', aggiorna);
+      if (importoSlider) importoSlider.addEventListener('input', function () {
+        importoEl.value = importoSlider.value;
+        importoEl.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      /* Il cambio di tema ridisegna il grafico con i colori del nuovo tema. */
+      var themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', function () { setTimeout(aggiorna, 0); });
       anniEl.addEventListener('input', aggiorna);
       presets.forEach(function (b) {
         b.addEventListener('click', function () {
@@ -909,6 +974,15 @@
       return { nome: 'Inflazione ' + fmtPct(infl), importo: base.importo, inflazione: infl, anni: base.anni, finale: r.finale, perdita: r.perdita };
     });
     mostraConfronto('Confronto rapido: stesso importo (' + fmtEuro(base.importo) + ') e stessa durata (' + base.anni + ' anni), tre inflazioni \u2014 non salvato', righe);
+  });
+
+  /* --- D. Ripristina (modello v1): reset ai default del live --- */
+  var ripristinaBtn = $('sim-ripristina');
+  if (ripristinaBtn) ripristinaBtn.addEventListener('click', function () {
+    impostaInput(DEFAULTS);
+    nomeSporco = false;
+    aggiornaNomeDefault();
+    statusEl.textContent = (window.PDR_I18N ? window.PDR_I18N.t('sim.reset.done') : 'Valori ripristinati ai valori iniziali.');
   });
 
   /* --- init --- */
