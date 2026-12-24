@@ -18,18 +18,17 @@
 (function () {
   "use strict";
 
-  /* --- Configurazione Firebase: SEGNAPOSTO ---
-     Non esiste ancora un progetto Firebase per il sito. Finche' questa
-     variabile resta null, la classifica resta "non ancora attiva" e il
-     sito non contatta Firebase. Dopo la creazione del progetto (vedi
-     GUIDA-FIREBASE.md), sostituire null con la configurazione web vera:
-       var FIREBASE_CONFIG = {
-         apiKey: "...", authDomain: "...", projectId: "...",
-         storageBucket: "...", messagingSenderId: "...", appId: "..."
-       };
+  /* --- Configurazione Firebase (progetto attivo) ---
      L'apiKey Firebase e' un identificatore pubblico, non un segreto: la
      vera protezione sono le Security Rules (firestore.rules). */
-  var FIREBASE_CONFIG = null;
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCPWKpRkf_-heRs29kwV5t9Cdz1Fo165jg",
+    authDomain: "palestra-del-risparmio.firebaseapp.com",
+    projectId: "palestra-del-risparmio",
+    storageBucket: "palestra-del-risparmio.firebasestorage.app",
+    messagingSenderId: "1066930963124",
+    appId: "1:1066930963124:web:66d42079d9f62c66b28de1"
+  };
 
   var ATTIVA = !!(FIREBASE_CONFIG && typeof FIREBASE_CONFIG === "object"
     && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "SEGNAPOSTO"
