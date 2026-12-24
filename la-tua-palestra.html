@@ -147,6 +147,26 @@
     .giochi-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
     .giochi-box h3 { margin: 0 0 6px; }
     .giochi-box p { margin: 0 0 10px; }
+    .classifica-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
+    .classifica-box h2 { margin: 0 0 8px; }
+    .classifica-box p { margin: 0 0 10px; }
+    .classifica-stato { font-weight: 700; color: #fff; }
+    .classifica-tabella { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
+    .classifica-tabella th, .classifica-tabella td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.10); text-align: left; }
+    .classifica-tabella th { color: #fff; }
+    .classifica-tabella td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .classifica-tabella tr.mio { background: rgba(74,222,128,.08); }
+    .classifica-form label { display: block; margin: 10px 0 4px; font-weight: 700; color: #fff; }
+    .classifica-form input[type="text"] { width: 100%; max-width: 320px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; font: inherit; }
+    .classifica-form .consenso { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+    .classifica-form .consenso input { width: 20px; height: 20px; margin-top: 2px; accent-color: #4ADE80; flex: 0 0 auto; }
+    .classifica-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+    .classifica-azioni button { padding: 9px 16px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer; font-family: inherit; }
+    .classifica-azioni button.secondary { background: transparent; color: #4ADE80; }
+    .classifica-azioni button.pericolo { background: transparent; border-color: #F87171; color: #F87171; }
+    .classifica-azioni button[disabled] { opacity: .5; cursor: default; }
+    .classifica-nota { margin: 10px 0 0; color: #4ADE80; font-weight: 700; font-size: .92rem; }
+    .classifica-nota.errore { color: #F87171; }
 
     /* Esercizio della settimana */
     .challenge-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid #4ADE80; border-radius: 14px; background: rgba(74,222,128,.07); }
@@ -169,7 +189,7 @@
     @media print {
       body { background: #fff !important; color: #000 !important; }
       .reading-controls, .site-header, header.navbar, .privacy-banner, .privacy-manage,
-      .tool-buttons, .quiz-actions, .quiz-share, .tool-feedback,
+      .tool-buttons, .quiz-actions, .quiz-share, .tool-feedback, .classifica-box,
       .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
       .lead, .progress-note { display: none !important; }
       main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -217,7 +237,7 @@
       "name": "Le medaglie valgono qualcosa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non c'è nessuna classifica: la gara è con se stessi."
+        "text": "No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non danno punti in classifica: la classifica è facoltativa e conta solo i punti quiz e la serie settimanale, mai i rendimenti."
       }
     }
   ]
@@ -306,7 +326,7 @@
       <p class="lead">Cinque livelli, un quiz per livello e una medaglia per ogni traguardo: allena i risparmi un passo alla volta, con le cifre delle guide del sito. I progressi restano salvati solo in questo browser, senza registrazione.</p>
       <p><a class="button-link" href="#livello-1">Fai il quiz livello 1 →</a></p>
       <p class="meta-date">Pubblicato il 22 dicembre 2026 &middot; Aggiornato il 24 dicembre 2026</p>
-      <div class="answer"><strong>In breve</strong><p>Il livello 1 è aperto da subito; ogni livello sblocca il successivo. Ogni quiz ha 3 domande e si passa con almeno 2 risposte giuste. I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. Non c'è nessuna classifica: la gara è con se stessi.</p></div>
+      <div class="answer"><strong>In breve</strong><p>Il livello 1 è aperto da subito; ogni livello sblocca il successivo. Ogni quiz ha 3 domande e si passa con almeno 2 risposte giuste. I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. La classifica è facoltativa: solo punti quiz e serie settimanale, mai rendimenti — chi non partecipa non invia nulla.</p></div>
 
       <div class="progress-box" role="status" aria-live="polite">
         <p id="progressText">0 di 5 livelli completati · 0%</p>
@@ -634,6 +654,39 @@
         <p><a class="button-link" href="mini-gioco-priorita.html">Metti in ordine le priorità →</a></p>
       </div>
 
+      <section class="classifica-box" id="classifica" aria-labelledby="classifica-title">
+        <h2 id="classifica-title">Classifica</h2>
+        <p>Solo punti quiz e serie settimanale — mai rendimenti o importi investiti. La classifica è facoltativa e basata sull'onestà: non c'è un controllo anti-imbroglio, perché su un sito statico non è possibile verificare i punteggi.</p>
+        <p class="classifica-stato" id="classificaStato" role="status">Classifica non ancora attiva: il servizio sarà attivato prossimamente. I tuoi progressi restano salvati solo in questo browser.</p>
+        <p id="classificaMioPunteggio">Il tuo punteggio: completa i quiz e l'esercizio della settimana per vederlo qui.</p>
+        <div class="classifica-azioni">
+          <button type="button" id="classificaMostra">Mostra la classifica</button>
+        </div>
+        <table class="classifica-tabella" id="classificaTabella" hidden>
+          <thead><tr><th>#</th><th>Nickname</th><th class="num">Punti quiz</th><th class="num">Serie (sett.)</th></tr></thead>
+          <tbody id="classificaCorpo"></tbody>
+        </table>
+        <form class="classifica-form" id="classificaForm">
+          <p><strong>Partecipa alla classifica</strong></p>
+          <label for="classificaNickname">Nickname (1–20 caratteri, sarà pubblico in classifica)</label>
+          <input type="text" id="classificaNickname" maxlength="20" autocomplete="off" placeholder="Scegli un nickname" />
+          <label class="consenso"><input type="checkbox" id="classificaConsenso" /> <span>Ho letto l'<a href="privacy-cookie.html">informativa privacy</a> e acconsento a pubblicare il mio nickname, i miei punti quiz (massimo 15) e la mia serie settimanale nella classifica. So che il nickname sarà visibile a tutti e che posso cancellarmi in qualsiasi momento.</span></label>
+          <p>Non inserire il tuo nome vero, un'email o altri dati personali nel nickname. Se hai meno di 14 anni, partecipa solo con il consenso di un genitore.</p>
+          <div class="classifica-azioni">
+            <button type="button" id="classificaPartecipa">Pubblica il mio punteggio</button>
+          </div>
+        </form>
+        <div id="classificaMio" hidden>
+          <p>Sei in classifica come <strong id="classificaMioNickname"></strong>.</p>
+          <div class="classifica-azioni">
+            <button type="button" id="classificaAggiorna">Aggiorna il mio punteggio</button>
+            <button type="button" class="pericolo" id="classificaEsci">Esci dalla classifica</button>
+          </div>
+        </div>
+        <p class="classifica-nota" id="classificaNota" role="status" aria-live="polite"></p>
+        <p>La classifica mostra i migliori 20 punteggi. I nickname offensivi o con dati personali vengono rimossi a mano. Per chiedere la rimozione di un nickname scrivi a <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a>.</p>
+      </section>
+
       <div class="caution"><strong>Nota onesta:</strong><p>i quiz di questa pagina sono esercizi educativi con le cifre delle guide del sito: non sono previsioni e non sono consigli d'acquisto o di investimento. Le cifre possono cambiare nel tempo: la guida collegata in ogni spiegazione è la fonte da controllare. Gli investimenti possono perdere valore e non garantiscono rendimenti.</p></div>
 
       <section class="faq-section" aria-labelledby="faq-title">
@@ -643,7 +696,7 @@
         <h3>Posso rifare un quiz dopo averlo superato?</h3>
         <p>Sì, quante volte vuoi: la medaglia resta tua e il livello successivo resta sbloccato. Rifare un quiz serve a ripassare, non a perdere nulla.</p>
         <h3>Le medaglie valgono qualcosa?</h3>
-        <p>No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non c'è nessuna classifica: la gara è con se stessi.</p>
+        <p>No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non danno punti in classifica: la classifica è facoltativa e conta solo i punti quiz e la serie settimanale, mai i rendimenti.</p>
       </section>
 
       <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che ti alleni con i quiz, fai il punto del mese: 15 minuti per controllare entrate, spese, fondo di emergenza e obiettivo.</p><p><a class="button-link" href="checkup-mensile.html">Fai il check-up mensile →</a></p></div>
@@ -664,6 +717,7 @@
   <script src="/pwa.js" defer></script>
   <script src="/privacy.js" defer></script>
   <script src="esercizi-settimanali.js"></script>
+  <script src="classifica.js" defer></script>
   <script>
   (function () {
     "use strict";
@@ -686,9 +740,17 @@
     } catch (e) { /* dati corrotti: si riparte da zero */ }
     if (!Array.isArray(stato.passati)) stato.passati = [];
     if (!stato.esercizio || typeof stato.esercizio !== "object") stato.esercizio = {};
+    /* Miglior punteggio per livello (0-3 risposte giuste), solo per i
+       livelli superati. File vecchi senza "risposte" ripartono da zero. */
+    if (!stato.risposte || typeof stato.risposte !== "object") stato.risposte = {};
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      var v = stato.risposte[n];
+      stato.risposte[n] = (typeof v === "number" && v >= 0 && v <= 3) ? Math.floor(v) : 0;
+    });
     stato.streak = normalizzaStreak(stato.streak);
     function salva() {
       try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch (e) { /* memoria piena o bloccata: la pagina resta usabile */ }
+      try { document.dispatchEvent(new CustomEvent("pdr-progressi-cambiati")); } catch (e) { /* eventi non supportati: la classifica si aggiorna al prossimo caricamento */ }
     }
     function passato(n) { return stato.passati.indexOf(n) >= 0; }
     function sbloccato(n) { return n === 1 || passato(n - 1); }
@@ -1024,11 +1086,15 @@
           btnRifai.hidden = false;
           quiz.setAttribute("data-ultime-giuste", String(giuste));
           quiz.querySelector(".quiz-share").hidden = false;
+          /* Punti quiz: miglior punteggio del livello (0-3 risposte
+             giuste). Totale massimo teorico: 5 livelli x 3 = 15 punti. */
+          if (!stato.risposte) stato.risposte = {};
+          stato.risposte[n] = Math.max(stato.risposte[n] || 0, giuste);
           if (!passato(n)) {
             stato.passati.push(n);
             stato.passati.sort(function (a, b) { return a - b; });
-            salva();
           }
+          salva();
           aggiornaGenerale();
           aggiornaLivelli();
         } else {
@@ -1129,6 +1195,24 @@
       });
     }
     renderArchivioSettimane();
+
+    /* --- Classifica: punteggi letti da classifica.js ---
+       Punti quiz = somma dei migliori punteggi dei livelli superati
+       (1 punto per risposta giusta, 3 domande per livello, massimo 15).
+       Serie settimanale = settimane consecutive con esercizio completato
+       (stessa regola della medaglia "Serie di 4 settimane", massimo 104). */
+    function puntiQuizTotali() {
+      var tot = 0;
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        if (passato(n)) tot += (stato.risposte && typeof stato.risposte[n] === "number") ? stato.risposte[n] : 0;
+      });
+      return Math.max(0, Math.min(15, tot));
+    }
+    window.PDR_PALESTRA = {
+      puntiQuiz: puntiQuizTotali,
+      streakSettimanale: function () { return serieSettimanale(stato.streak).n; },
+      massimi: { punti: 15, streak: 104 }
+    };
 
     aggiornaGenerale();
     aggiornaLivelli();
