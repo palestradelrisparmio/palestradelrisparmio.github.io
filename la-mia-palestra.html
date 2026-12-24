@@ -95,7 +95,7 @@
         "name": "Posso conservare i miei progressi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”."
+          "text": "Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”."
         }
       }
     ]
@@ -334,17 +334,24 @@
       <ul class="salvati-lista" id="listaSalvati"></ul>
       <p class="dettaglio" id="detSalvati"></p>
     </section>
+
+    <section class="riga" aria-labelledby="tit-backup">
+      <h2 id="tit-backup">Ultimo backup</h2>
+      <p class="valore" id="valBackup">—</p>
+      <p class="dettaglio" id="detBackup"></p>
+    </section>
   </div>
 
   <div class="btn-row">
     <button type="button" class="btn" id="btnExport">⬇ Esporta i miei progressi</button>
     <button type="button" class="btn secondario" id="btnImport">⬆ Importa i miei progressi</button>
+    <button type="button" class="btn oro" id="btnEmail">✉ Invia per email</button>
     <input type="file" id="fileImport" accept=".json,application/json">
   </div>
   <p class="nota-import" id="notaImport" role="status"></p>
 
   <div class="avviso">
-    <strong>Attenzione:</strong> i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli: contiene solo i tuoi progressi (livelli, check-up, articoli salvati), nessun dato personale.
+    <strong>Attenzione:</strong> i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli: contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e laboratorio), nessun dato personale. Le preferenze di privacy e della nota newsletter restano su questo dispositivo e non sono incluse nell'export.
   </div>
 
   <nav class="ritorni" aria-label="Torna a">
@@ -366,7 +373,7 @@
     <h3>Cosa succede ai miei progressi se cambio dispositivo o cancello i dati del browser?</h3>
     <p>Si perdono: i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono.</p>
     <h3>Posso conservare i miei progressi?</h3>
-    <p>Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”.</p>
+    <p>Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”.</p>
     </article>
   </main>
   <script src="accessibilita.js" defer></script>
@@ -379,6 +386,22 @@
   var KEY_PALESTRA = "pdr-palestra-v1";       /* la-tua-palestra.html: {passati:[n...], esercizio:{}} */
   var KEY_CHECKUP = "pdr-checkup-v1";         /* checkup-mensile.html: {numeri:{}, passi:[], sfida:null, storico:[{chiave, etichetta, risparmio, tasso, passi, sfida}]} */
   var KEY_SALVATI = "pdr-articoli-salvati-v1"; /* nuova: [{url, titolo, data}] */
+
+  /* --- Chiavi per l'export v2 --- */
+  var KEY_VISITE = "pdr-ultime-visite-v1";               /* accessibilita.js: [{t, u, d}] */
+  var KEY_SCENARI_PA = "pdr-scenari-potere-acquisto-v1"; /* [{nome, importo, inflazione, anni, data}] */
+  var KEY_ULTIMA_PA = "pdr-ultima-simulazione-potere-acquisto-v1";
+  var KEY_SCENARI_PAC = "pdr-scenari-pac-v1";            /* [{nome, iniziale, versamento, rendimento, anni, data}] */
+  var KEY_ULTIMA_PAC = "pdr-ultima-simulazione-pac-v1";
+  var KEY_SCENARI_CONFRONTO = "pdr-scenari-confronto-v1";
+  var KEY_ULTIMA_CONFRONTO = "pdr-ultima-simulazione-confronto-v1";
+  var KEY_SCENARI_FIN = "pdr-scenari-finanziamento-v1";
+  var KEY_ULTIMA_FIN = "pdr-ultima-simulazione-finanziamento-v1";
+  var KEY_LAB = "pdr-laboratorio-value-v1";              /* laboratorio-value.html: oggetto */
+  var KEY_WATCH = "pdr-watchlist-value-v1";              /* riservata, inutilizzata nella v1 del laboratorio */
+  /* Metadato locale (data/ora dell'ultimo export o import riuscito).
+     NON e nel payload di export: includerla sarebbe circolare. */
+  var KEY_ULTIMO_BACKUP = "pdr-ultimo-backup-v1";
 
   var LIVELLI = {
     1: { nome: "Primi passi", esercizio: "Calcola il fondo di emergenza", link: "checklist-fondo-emergenza.html" },
@@ -525,17 +548,81 @@
     document.getElementById("detSalvati").textContent =
       salvati.length === 0 ? "Nessun articolo salvato: quando leggi una guida, potrai salvarla qui per ritrovarla."
       : "Gli articoli salvati restano in questo browser finché non li rimuovi.";
+
+    aggiornaUltimoBackup();
   }
 
-  /* --- Export / Import --- */
+  /* --- Ultimo backup --- */
+  function fmtDataOra(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || "");
+      return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) +
+        ", ore " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return String(iso || ""); }
+  }
+  function registraBackup() {
+    /* Data/ora dell'ultimo export o import riuscito, in una chiave dedicata
+       che NON entra nel payload di export (metadato derivato). */
+    scrivi(KEY_ULTIMO_BACKUP, new Date().toISOString());
+    aggiornaUltimoBackup();
+  }
+  function aggiornaUltimoBackup() {
+    var el = document.getElementById("valBackup");
+    var det = document.getElementById("detBackup");
+    if (!el || !det) return;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY_ULTIMO_BACKUP) || "null"); } catch (e) { raw = null; }
+    if (typeof raw === "string" && raw) {
+      el.textContent = "Ultimo backup: " + fmtDataOra(raw);
+      det.textContent = "Data dell'ultimo export o import riuscito in questo browser.";
+    } else {
+      el.textContent = "Ultimo backup: mai effettuato";
+      det.textContent = "Esporta i tuoi progressi o importa un backup per registrare la data qui.";
+    }
+  }
+
+  /* --- Export / Import v2 --- */
+  /* 14 chiavi esportabili (solo se presenti in localStorage; le assenti
+     vengono omesse, non esportate vuote). pdr-privacy-choice-v1 e
+     pdr-newsletter-note-dismissed sono preferenze di dispositivo, non
+     progressi: restano escluse per disegno. pdr-watchlist-value-v1 e
+     riservata e inutilizzata nella v1 del laboratorio: viene inclusa solo
+     se esiste in localStorage. */
+  var CHIAVI_EXPORT = [
+    KEY_PALESTRA, KEY_CHECKUP, KEY_SALVATI, KEY_VISITE,
+    KEY_SCENARI_PA, KEY_ULTIMA_PA, KEY_SCENARI_PAC, KEY_ULTIMA_PAC,
+    KEY_SCENARI_CONFRONTO, KEY_ULTIMA_CONFRONTO,
+    KEY_SCENARI_FIN, KEY_ULTIMA_FIN, KEY_LAB, KEY_WATCH
+  ];
+  var NOMI_SEZIONI = {};
+  NOMI_SEZIONI[KEY_PALESTRA] = "livelli ed esercizi";
+  NOMI_SEZIONI[KEY_CHECKUP] = "check-up mensile";
+  NOMI_SEZIONI[KEY_SALVATI] = "articoli salvati";
+  NOMI_SEZIONI[KEY_VISITE] = "ultime visite";
+  NOMI_SEZIONI[KEY_SCENARI_PA] = "scenari potere d'acquisto";
+  NOMI_SEZIONI[KEY_ULTIMA_PA] = "ultima simulazione potere d'acquisto";
+  NOMI_SEZIONI[KEY_SCENARI_PAC] = "scenari piccoli investimenti";
+  NOMI_SEZIONI[KEY_ULTIMA_PAC] = "ultima simulazione piccoli investimenti";
+  NOMI_SEZIONI[KEY_SCENARI_CONFRONTO] = "scenari confronto BFP / conto deposito";
+  NOMI_SEZIONI[KEY_ULTIMA_CONFRONTO] = "ultima simulazione confronto BFP / conto deposito";
+  NOMI_SEZIONI[KEY_SCENARI_FIN] = "scenari finanziamento";
+  NOMI_SEZIONI[KEY_ULTIMA_FIN] = "ultima simulazione finanziamento";
+  NOMI_SEZIONI[KEY_LAB] = "laboratorio Value";
+  NOMI_SEZIONI[KEY_WATCH] = "watchlist Value";
+
+  function nomeSezione(chiave) { return NOMI_SEZIONI[chiave] || chiave; }
+  function isOggetto(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+
   function buildExport() {
     var dati = {};
-    var p = leggi(KEY_PALESTRA); if (p) dati[KEY_PALESTRA] = p;
-    var c = leggi(KEY_CHECKUP); if (c) dati[KEY_CHECKUP] = c;
-    var s = leggi(KEY_SALVATI); if (s) dati[KEY_SALVATI] = s;
+    CHIAVI_EXPORT.forEach(function (k) {
+      var v = leggi(k);
+      if (v !== null && v !== undefined) dati[k] = v;
+    });
     return {
       app: "palestra-del-risparmio",
-      versione: 1,
+      versione: 2,
       esportato: new Date().toISOString(),
       dati: dati
     };
@@ -543,43 +630,85 @@
 
   document.getElementById("btnExport").addEventListener("click", function () {
     var payload = buildExport();
+    var oggi = new Date().toISOString().slice(0, 10);
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "palestra-del-risparmio-progressi.json";
+    a.download = "palestra-del-risparmio-backup-" + oggi + ".json";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    registraBackup();
     document.getElementById("notaImport").textContent = "File esportato: contiene solo i tuoi progressi, nessun dato personale.";
   });
 
+  /* Validazione per sezione (se presente nel file). Una sezione malformata
+     viene scartata con avviso, senza bloccare le altre. */
+  function validaPalestra(p) {
+    return isOggetto(p) && Array.isArray(p.passati) &&
+      p.passati.every(function (n) { return typeof n === "number" && n >= 1 && n <= 5; });
+  }
+  function validaCheckup(c) {
+    return isOggetto(c) && Array.isArray(c.storico) &&
+      c.storico.every(function (x) { return x && typeof x.chiave === "string" && typeof x.etichetta === "string"; });
+  }
+  function validaSalvati(s) {
+    return Array.isArray(s) && s.every(function (a) { return a && typeof a.url === "string" && typeof a.titolo === "string" && typeof a.data === "string"; });
+  }
+  function validaVisite(v) {
+    return Array.isArray(v) && v.every(function (x) { return x && typeof x.u === "string"; });
+  }
+  function validaScenari(s) {
+    return Array.isArray(s) && s.every(function (x) { return x && typeof x.nome === "string"; });
+  }
+  function validaUltimaSim(u) { return isOggetto(u); }
+  function validaLab(l) { return isOggetto(l); }
+  function validaWatchlist(w) { return Array.isArray(w); }
+
+  var VALIDATORI = {};
+  VALIDATORI[KEY_PALESTRA] = { fn: validaPalestra, motivo: "livelli completati non validi (passati deve essere un elenco di numeri da 1 a 5)" };
+  VALIDATORI[KEY_CHECKUP] = { fn: validaCheckup, motivo: "check-up non valido (storico mancante o voci senza chiave ed etichetta)" };
+  VALIDATORI[KEY_SALVATI] = { fn: validaSalvati, motivo: "articoli salvati non validi (url, titolo e data sono obbligatori)" };
+  VALIDATORI[KEY_VISITE] = { fn: validaVisite, motivo: "ultime visite non valide" };
+  VALIDATORI[KEY_SCENARI_PA] = { fn: validaScenari, motivo: "scenari potere d'acquisto non validi (ogni scenario deve avere un nome)" };
+  VALIDATORI[KEY_ULTIMA_PA] = { fn: validaUltimaSim, motivo: "ultima simulazione potere d'acquisto non valida" };
+  VALIDATORI[KEY_SCENARI_PAC] = { fn: validaScenari, motivo: "scenari piccoli investimenti non validi (ogni scenario deve avere un nome)" };
+  VALIDATORI[KEY_ULTIMA_PAC] = { fn: validaUltimaSim, motivo: "ultima simulazione piccoli investimenti non valida" };
+  VALIDATORI[KEY_SCENARI_CONFRONTO] = { fn: validaScenari, motivo: "scenari confronto BFP / conto deposito non validi (ogni scenario deve avere un nome)" };
+  VALIDATORI[KEY_ULTIMA_CONFRONTO] = { fn: validaUltimaSim, motivo: "ultima simulazione confronto BFP / conto deposito non valida" };
+  VALIDATORI[KEY_SCENARI_FIN] = { fn: validaScenari, motivo: "scenari finanziamento non validi (ogni scenario deve avere un nome)" };
+  VALIDATORI[KEY_ULTIMA_FIN] = { fn: validaUltimaSim, motivo: "ultima simulazione finanziamento non valida" };
+  VALIDATORI[KEY_LAB] = { fn: validaLab, motivo: "laboratorio Value non valido" };
+  VALIDATORI[KEY_WATCH] = { fn: validaWatchlist, motivo: "watchlist Value non valida" };
+
   function validaImport(obj) {
-    if (!obj || typeof obj !== "object") return "Il file non contiene un oggetto JSON valido.";
-    if (obj.app !== "palestra-del-risparmio") return "Il file non è un export di Palestra del Risparmio.";
-    if (obj.versione !== 1) return "Versione dell'export non supportata.";
-    if (!obj.dati || typeof obj.dati !== "object") return "Il file non contiene dati da importare.";
-    var chiaviNote = [KEY_PALESTRA, KEY_CHECKUP, KEY_SALVATI];
+    /* Import tollerante: accetta versione 1 (3 chiavi) e versione 2.
+       Chiavi sconosciute in dati: IGNORATE e segnalate, non rifiuto totale.
+       Sezioni note ma malformate: SCARTATE con avviso, le altre restano
+       importabili. Restituisce { errore, ignorate, scartate, importabili }.
+       Con errore non nullo l'import si annulla e NESSUN dato viene toccato. */
+    var esito = { errore: null, ignorate: [], scartate: [], importabili: [] };
+    if (!isOggetto(obj)) { esito.errore = "Il file non contiene un oggetto JSON valido."; return esito; }
+    if (obj.app !== "palestra-del-risparmio") { esito.errore = "Il file non è un export di Palestra del Risparmio."; return esito; }
+    if (obj.versione !== 1 && obj.versione !== 2) { esito.errore = "Versione dell'export non supportata."; return esito; }
+    if (!isOggetto(obj.dati)) { esito.errore = "Il file non contiene dati da importare."; return esito; }
     var chiavi = Object.keys(obj.dati);
-    if (chiavi.length === 0) return "Il file non contiene progressi da importare.";
-    for (var i = 0; i < chiavi.length; i++) {
-      if (chiaviNote.indexOf(chiavi[i]) === -1) return "Il file contiene una sezione sconosciuta: " + chiavi[i] + ".";
+    if (chiavi.length === 0) { esito.errore = "Il file non contiene progressi da importare."; return esito; }
+    var i, k;
+    for (i = 0; i < chiavi.length; i++) {
+      k = chiavi[i];
+      if (CHIAVI_EXPORT.indexOf(k) === -1) { esito.ignorate.push(k); continue; }
+      var val = VALIDATORI[k];
+      if (val && !val.fn(obj.dati[k])) {
+        esito.scartate.push({ chiave: k, motivo: val.motivo });
+        continue;
+      }
+      esito.importabili.push(k);
     }
-    var p = obj.dati[KEY_PALESTRA];
-    if (p !== undefined) {
-      if (typeof p !== "object" || !Array.isArray(p.passati)) return "Progressi dei livelli non validi (manca passati).";
-      if (p.passati.some(function (n) { return typeof n !== "number" || n < 1 || n > 5; })) return "Livelli completati non validi.";
+    if (esito.importabili.length === 0) {
+      esito.errore = "Il file non contiene sezioni valide da importare: le sezioni presenti sono sconosciute o non valide.";
     }
-    var c = obj.dati[KEY_CHECKUP];
-    if (c !== undefined) {
-      if (typeof c !== "object" || !Array.isArray(c.storico)) return "Check-up non valido (manca lo storico).";
-      if (c.storico.some(function (x) { return !x || typeof x.chiave !== "string" || typeof x.etichetta !== "string"; })) return "Storico del check-up non valido.";
-    }
-    var s = obj.dati[KEY_SALVATI];
-    if (s !== undefined) {
-      if (!Array.isArray(s)) return "Articoli salvati non validi.";
-      if (s.some(function (a) { return !a || typeof a.url !== "string" || typeof a.titolo !== "string" || typeof a.data !== "string"; })) return "Articoli salvati non validi (url, titolo e data sono obbligatori).";
-    }
-    return null;
+    return esito;
   }
 
   document.getElementById("btnImport").addEventListener("click", function () {
@@ -597,23 +726,28 @@
         ev.target.value = "";
         return;
       }
-      var errore = validaImport(obj);
-      if (errore) {
-        nota.textContent = "Import non riuscito: " + errore;
+      var esito = validaImport(obj);
+      if (esito.errore) {
+        nota.textContent = "Import non riuscito: " + esito.errore;
         ev.target.value = "";
         return;
       }
-      if (!confirm("Importare i progressi dal file? Sostituirà i progressi attuali in questo browser.")) {
+      var dettaglio = "Importare i progressi dal file? Sostituirà le sezioni presenti nel file con quelle salvate (" +
+        esito.importabili.map(nomeSezione).join(", ") + "). Le altre sezioni in questo browser restano intatte.";
+      if (!confirm(dettaglio)) {
         nota.textContent = "Import annullato: i progressi attuali non sono cambiati.";
         ev.target.value = "";
         return;
       }
-      /* Sovrascrittura: solo le chiavi presenti nel file; le altre restano. */
-      if (obj.dati[KEY_PALESTRA] !== undefined) scrivi(KEY_PALESTRA, obj.dati[KEY_PALESTRA]);
-      if (obj.dati[KEY_CHECKUP] !== undefined) scrivi(KEY_CHECKUP, obj.dati[KEY_CHECKUP]);
-      if (obj.dati[KEY_SALVATI] !== undefined) scrivi(KEY_SALVATI, obj.dati[KEY_SALVATI]);
+      /* Sovrascrittura selettiva: solo le chiavi presenti nel file e valide;
+         le altre restano intatte. */
+      esito.importabili.forEach(function (k) { scrivi(k, obj.dati[k]); });
       render();
-      nota.textContent = "Import riuscito: progressi ripristinati dal file.";
+      registraBackup();
+      var msg = "Import riuscito: importati " + esito.importabili.map(nomeSezione).join(", ") + ".";
+      if (esito.ignorate.length) msg += " Ignorati (sezione sconosciuta): " + esito.ignorate.join(", ") + ".";
+      if (esito.scartate.length) msg += " Scartati (non validi): " + esito.scartate.map(function (s) { return nomeSezione(s.chiave) + " (" + s.motivo + ")"; }).join("; ") + ".";
+      nota.textContent = msg;
       ev.target.value = "";
     };
     reader.onerror = function () {
@@ -621,6 +755,97 @@
       ev.target.value = "";
     };
     reader.readAsText(file);
+  });
+
+  /* --- Invia per email (mailto:) --- */
+  function fmtEuroIntero(v) {
+    return Math.round(v).toLocaleString("it-IT") + " \u20AC";
+  }
+  function nomiScenari(chiave) {
+    var lista = leggi(chiave);
+    if (!Array.isArray(lista)) return [];
+    return lista.map(function (s) { return (s && typeof s.nome === "string") ? s.nome : ""; })
+      .filter(function (n) { return n !== ""; });
+  }
+  function riepilogoEmail() {
+    var palestra = leggi(KEY_PALESTRA) || { passati: [], esercizio: {} };
+    var passati = Array.isArray(palestra.passati) ? palestra.passati.filter(function (n) { return n >= 1 && n <= 5; }) : [];
+    var n = passati.length;
+    var prossimo = null;
+    for (var l = 1; l <= 5; l++) { if (passati.indexOf(l) === -1) { prossimo = l; break; } }
+    var checkup = leggi(KEY_CHECKUP) || { storico: [] };
+    var storico = Array.isArray(checkup.storico) ? checkup.storico : [];
+    var ultimo = storico.length ? storico.slice().sort(function (a, b) { return a.chiave < b.chiave ? -1 : 1; }).pop() : null;
+    var righe = [];
+    righe.push("I miei progressi \u2014 Palestra del Risparmio");
+    righe.push("Livello " + n + " di 5" + (n > 0 ? " (" + TITOLI[n] + ")" : ""));
+    righe.push("Prossimo esercizio: " + (prossimo ? "Livello " + prossimo + " \u2014 " + LIVELLI[prossimo].esercizio : "Esercizio della settimana: " + ESERCIZIO_SETTIMANALE.titolo));
+    if (ultimo) {
+      var rigaCheckup = "Ultimo check-up: " + ultimo.etichetta;
+      if (typeof ultimo.risparmio === "number") rigaCheckup += ", risparmio " + fmtEuroIntero(ultimo.risparmio);
+      righe.push(rigaCheckup);
+    } else {
+      righe.push("Ultimo check-up: nessuno");
+    }
+    var gruppi = [
+      ["Potere d'acquisto", nomiScenari(KEY_SCENARI_PA)],
+      ["Piccoli investimenti", nomiScenari(KEY_SCENARI_PAC)],
+      ["Confronto BFP / conto deposito", nomiScenari(KEY_SCENARI_CONFRONTO)],
+      ["Finanziamento", nomiScenari(KEY_SCENARI_FIN)]
+    ];
+    var conNomi = gruppi.filter(function (g) { return g[1].length > 0; });
+    if (conNomi.length) {
+      righe.push("Scenari salvati: " + conNomi.map(function (g) { return g[0] + ": " + g[1].join(", "); }).join("; "));
+    } else {
+      righe.push("Scenari salvati: nessuno");
+    }
+    righe.push("Dettaglio completo nel backup JSON (Esporta i miei progressi).");
+    return righe.join("\n");
+  }
+  function riepilogoEmailSenzaScenari() {
+    /* Variante senza i nomi degli scenari: primo passo del troncamento
+       quando il riepilogo completo supera ~2.000 caratteri codificati. */
+    var righe = riepilogoEmail().split("\n");
+    for (var i = 0; i < righe.length; i++) {
+      if (righe[i].indexOf("Scenari salvati: ") === 0) righe[i] = "Scenari salvati: vedi backup JSON.";
+    }
+    return righe.join("\n");
+  }
+      function mailtoHref(oggetto, corpo) {
+        /* mailto: senza destinatario precompilato: l'utente sceglie a chi
+           inviarlo (l'indirizzo del destinatario non finisce nel sorgente).
+           Il corpo codificato resta sotto ~2.000 caratteri: se e troppo
+           lungo viene accorciato e segnalato in coda. Niente allegati
+           (impossibili via mailto:) e niente invio automatico: si apre
+           solo la bozza nel programma email dell'utente. */
+        var SUFFISSO = "\n(riepilogo abbreviato: scarica il backup JSON per il dettaglio)";
+        var prefisso = "mailto:?subject=" + encodeURIComponent(oggetto) + "&body=";
+        function hrefDi(testo) { return prefisso + encodeURIComponent(testo); }
+        var href = hrefDi(corpo);
+        if (href.length <= 2000) return { href: href, abbreviato: false };
+        /* Se il corpo porta gia il suffisso (secondo passo del troncamento
+           in dashboard), lo si toglie prima di accorciare e lo si rimette
+           una sola volta in coda. */
+        var base = corpo;
+        if (base.slice(-SUFFISSO.length) === SUFFISSO) base = base.slice(0, -SUFFISSO.length);
+        var budget = 2000 - prefisso.length - encodeURIComponent(SUFFISSO).length;
+        var corto = base;
+        while (corto.length > 0 && encodeURIComponent(corto + SUFFISSO).length > budget) {
+          corto = corto.slice(0, -20);
+        }
+        return { href: hrefDi(corto.replace(/\s+$/, "") + SUFFISSO), abbreviato: true };
+      }
+  document.getElementById("btnEmail").addEventListener("click", function () {
+    var oggetto = "I miei progressi \u2014 Palestra del Risparmio";
+    var res = mailtoHref(oggetto, riepilogoEmail());
+    if (res.abbreviato) {
+      /* Primo passo del troncamento: via i nomi degli scenari in eccesso;
+         il riepilogo resta abbreviato e lo segnala in coda; mailtoHref
+         accorcia ulteriormente solo se serve ancora. */
+      res = mailtoHref(oggetto, riepilogoEmailSenzaScenari() + "\\n(riepilogo abbreviato: scarica il backup JSON per il dettaglio)");
+    }
+    window.location.href = res.href;
+    document.getElementById("notaImport").textContent = "Si apre il tuo programma email con il riepilogo già compilato: scegli tu il destinatario e premi Invia. Nessun allegato: per il dettaglio completo usa \u201C Esporta i miei progressi\u201D.";
   });
 
   render();

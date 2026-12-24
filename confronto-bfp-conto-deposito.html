@@ -376,6 +376,7 @@
         <p class="comp-note" id="comp-metodo"><strong>Come sono fatti i conti.</strong> Interessi semplici annuali, ai tassi attuali, senza commissioni. <strong>Premium:</strong> 4,00% lordo composto per 4 anni, ritenuta del 12,5% sull'interesse totale, bollo dello 0,20% all'anno sul capitale (non dovuto fino a 5.000 € di rimborso). <strong>Deposito vincolato:</strong> 2,72% lordo (media ABI, ottobre 2026) ogni anno, ritenuta del 26% e bollo dello 0,20% all'anno sul deposito. <strong>Conto corrente:</strong> 0,40% lordo ogni anno, ritenuta del 26% e bollo fisso di 34,20 € all'anno (non dovuto se la giacenza media non supera 5.000 €). I tassi dei depositi variano da banca a banca e possono cambiare: verifica il foglio informativo prima di firmare. Con l'inflazione di novembre 2026 al 5,4%, tutti e tre perdono potere d'acquisto in termini reali.</p>
         <div class="comp-actions">
           <button type="button" id="comp-copia">Copia riepilogo</button>
+          <button type="button" id="comp-email">Invia per email</button>
           <button type="button" id="comp-condividi">Condividi</button>
         </div>
         <p class="comp-feedback" id="comp-feedback" aria-live="polite"></p>
@@ -594,8 +595,38 @@
         }
       }
 
+      function mailtoHref(oggetto, corpo) {
+        /* mailto: senza destinatario precompilato: l'utente sceglie a chi
+           inviarlo (l'indirizzo del destinatario non finisce nel sorgente).
+           Il corpo codificato resta sotto ~2.000 caratteri: se e troppo
+           lungo viene accorciato e segnalato in coda. Niente allegati
+           (impossibili via mailto:) e niente invio automatico: si apre
+           solo la bozza nel programma email dell'utente. */
+        var SUFFISSO = "\n(riepilogo abbreviato: scarica il backup JSON per il dettaglio)";
+        var prefisso = "mailto:?subject=" + encodeURIComponent(oggetto) + "&body=";
+        function hrefDi(testo) { return prefisso + encodeURIComponent(testo); }
+        var href = hrefDi(corpo);
+        if (href.length <= 2000) return { href: href, abbreviato: false };
+        /* Se il corpo porta gia il suffisso (secondo passo del troncamento
+           in dashboard), lo si toglie prima di accorciare e lo si rimette
+           una sola volta in coda. */
+        var base = corpo;
+        if (base.slice(-SUFFISSO.length) === SUFFISSO) base = base.slice(0, -SUFFISSO.length);
+        var budget = 2000 - prefisso.length - encodeURIComponent(SUFFISSO).length;
+        var corto = base;
+        while (corto.length > 0 && encodeURIComponent(corto + SUFFISSO).length > budget) {
+          corto = corto.slice(0, -20);
+        }
+        return { href: hrefDi(corto.replace(/\s+$/, "") + SUFFISSO), abbreviato: true };
+      }
       document.getElementById('comp-copia').addEventListener('click', function () {
         copiaTesto(testoConfronto(), 'Riepilogo copiato negli appunti.');
+      });
+      document.getElementById('comp-email').addEventListener('click', function () {
+        /* Riusa testoConfronto(), la stessa funzione di 'Copia riepilogo'. */
+        var res = mailtoHref('Confronto buoni fruttiferi / conto deposito \u2014 Palestra del Risparmio', testoConfronto());
+        window.location.href = res.href;
+        feedback.textContent = 'Si apre il tuo programma email con il riepilogo già compilato: scegli tu il destinatario e premi Invia.';
       });
       document.getElementById('comp-condividi').addEventListener('click', function () {
         var url = 'https://palestradelrisparmio.github.io/confronto-bfp-conto-deposito.html';

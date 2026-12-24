@@ -362,6 +362,7 @@
         </div>
         <div class="sim-actions">
           <button type="button" class="sim-btn primary" id="sim-copia">Copia riepilogo</button>
+          <button type="button" class="sim-btn" id="sim-email">Invia per email</button>
           <button type="button" class="sim-btn" id="sim-condividi">Condividi</button>
           <button type="button" class="sim-btn" id="sim-stampa">Stampa</button>
         </div>
@@ -596,6 +597,30 @@
           rendimentoEl.focus();
         });
       });
+      function mailtoHref(oggetto, corpo) {
+        /* mailto: senza destinatario precompilato: l'utente sceglie a chi
+           inviarlo (l'indirizzo del destinatario non finisce nel sorgente).
+           Il corpo codificato resta sotto ~2.000 caratteri: se e troppo
+           lungo viene accorciato e segnalato in coda. Niente allegati
+           (impossibili via mailto:) e niente invio automatico: si apre
+           solo la bozza nel programma email dell'utente. */
+        var SUFFISSO = "\n(riepilogo abbreviato: scarica il backup JSON per il dettaglio)";
+        var prefisso = "mailto:?subject=" + encodeURIComponent(oggetto) + "&body=";
+        function hrefDi(testo) { return prefisso + encodeURIComponent(testo); }
+        var href = hrefDi(corpo);
+        if (href.length <= 2000) return { href: href, abbreviato: false };
+        /* Se il corpo porta gia il suffisso (secondo passo del troncamento
+           in dashboard), lo si toglie prima di accorciare e lo si rimette
+           una sola volta in coda. */
+        var base = corpo;
+        if (base.slice(-SUFFISSO.length) === SUFFISSO) base = base.slice(0, -SUFFISSO.length);
+        var budget = 2000 - prefisso.length - encodeURIComponent(SUFFISSO).length;
+        var corto = base;
+        while (corto.length > 0 && encodeURIComponent(corto + SUFFISSO).length > budget) {
+          corto = corto.slice(0, -20);
+        }
+        return { href: hrefDi(corto.replace(/\s+$/, "") + SUFFISSO), abbreviato: true };
+      }
       $('sim-copia').addEventListener('click', function () {
         var testo = testoRisultato();
         function ok() { statusEl.textContent = 'Riepilogo copiato negli appunti.'; }
@@ -624,6 +649,12 @@
         } else {
           statusEl.textContent = 'Copia il link dalla barra degli indirizzi.';
         }
+      });
+      $('sim-email').addEventListener('click', function () {
+        /* Riusa testoRisultato(), la stessa funzione di 'Copia riepilogo'. */
+        var res = mailtoHref('Simulatore piccoli investimenti \u2014 Palestra del Risparmio', testoRisultato());
+        window.location.href = res.href;
+        statusEl.textContent = 'Si apre il tuo programma email con il riepilogo già compilato: scegli tu il destinatario e premi Invia.';
       });
       $('sim-stampa').addEventListener('click', function () { window.print(); });
       aggiorna();
