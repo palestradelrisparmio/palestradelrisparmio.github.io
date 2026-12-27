@@ -234,7 +234,8 @@
       "mv.avvertenza.title": "Attenzione",
       "sim.reset": "Ripristina",
       "sim.reset.done": "Valori ripristinati ai valori iniziali.",
-      "mission.title": "La nostra missione"
+      "mission.title": "La nostra missione",
+      "mission.short": "Rendere la finanza personale semplice e praticabile per tutti: guide chiare, simulatori e allenamenti gratuiti per costruire abitudini solide, un piccolo passo alla volta."
     },
     en: {
       "meta.title": "Palestra del Risparmio | Financial education",
@@ -456,7 +457,8 @@
       "mv.avvertenza.title": "Warning",
       "sim.reset": "Reset",
       "sim.reset.done": "Values reset to the initial values.",
-      "mission.title": "Our mission"
+      "mission.title": "Our mission",
+      "mission.short": "Making personal finance simple and practical for everyone: clear guides, simulators and free training to build solid habits, one small step at a time."
     },
     es: {
       "meta.title": "Palestra del Risparmio | Educación financiera",
@@ -678,7 +680,8 @@
       "mv.avvertenza.title": "Atención",
       "sim.reset": "Restablecer",
       "sim.reset.done": "Valores restablecidos a los valores iniciales.",
-      "mission.title": "Nuestra misión"
+      "mission.title": "Nuestra misión",
+      "mission.short": "Hacer que las finanzas personales sean sencillas y prácticas para todos: guías claras, simuladores y entrenamientos gratuitos para construir hábitos sólidos, un pequeño paso a la vez."
     },
     fr: {
       "meta.title": "Palestra del Risparmio | Éducation financière",
@@ -900,7 +903,8 @@
       "mv.avvertenza.title": "Attention",
       "sim.reset": "Réinitialiser",
       "sim.reset.done": "Valeurs réinitialisées aux valeurs initiales.",
-      "mission.title": "Notre mission"
+      "mission.title": "Notre mission",
+      "mission.short": "Rendre les finances personnelles simples et praticables pour tous : des guides clairs, des simulateurs et des entraînements gratuits pour construire des habitudes solides, un petit pas à la fois."
     },
     de: {
       "meta.title": "Palestra del Risparmio | Finanzbildung",
@@ -1122,7 +1126,8 @@
       "mv.avvertenza.title": "Achtung",
       "sim.reset": "Zurücksetzen",
       "sim.reset.done": "Werte auf die Anfangswerte zurückgesetzt.",
-      "mission.title": "Unsere Mission"
+      "mission.title": "Unsere Mission",
+      "mission.short": "Persönliche Finanzen für alle einfach und praktisch machen: klare Anleitungen, Simulatoren und kostenloses Training, um solide Gewohnheiten aufzubauen – einen kleinen Schritt nach dem anderen."
     }
   };
 
