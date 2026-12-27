@@ -40,7 +40,7 @@
         "inLanguage": "it-IT",
         "url": "https://palestradelrisparmio.github.io/la-tua-palestra.html",
         "datePublished": "2026-12-22",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-27",
         "author": {
           "@type": "Organization",
           "name": "Palestra del Risparmio"
@@ -239,6 +239,14 @@
         "@type": "Answer",
         "text": "No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non danno punti in classifica: la classifica è facoltativa e conta solo i punti quiz e la serie settimanale, mai i rendimenti."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Cosa sono le medaglie delle tappe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sono 5 tappe del percorso, oltre alle 7 medaglie dei quiz e delle serie: primo budget, fondo di emergenza compreso, primo scenario salvato, cinque guide salvate e primo check-up mensile salvato. Si sbloccano da sole quando fai quelle cose nel sito — con i numeri del check-up mensile, uno scenario salvato in un simulatore o cinque guide salvate — e come le altre medaglie non danno punti in classifica."
+      }
     }
   ]
 }
@@ -249,6 +257,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -345,13 +354,19 @@
       <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#tools"></use></svg></figure>
       <p class="lead">Cinque livelli, un quiz per livello e una medaglia per ogni traguardo: allena i risparmi un passo alla volta, con le cifre delle guide del sito. I progressi restano salvati solo in questo browser, senza registrazione.</p>
       <p><a class="button-link" href="#livello-1">Fai il quiz livello 1 →</a></p>
-      <p class="meta-date">Pubblicato il 22 dicembre 2026 &middot; Aggiornato il 24 dicembre 2026</p>
-      <div class="answer"><strong>In breve</strong><p>Il livello 1 è aperto da subito; ogni livello sblocca il successivo. Ogni quiz ha 3 domande e si passa con almeno 2 risposte giuste. I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. La classifica è facoltativa: solo punti quiz e serie settimanale, mai rendimenti — chi non partecipa non invia nulla.</p></div>
+      <p class="meta-date">Pubblicato il 22 dicembre 2026 &middot; Aggiornato il 27 dicembre 2026</p>
+      <div class="mv-callout mv-callout--info">
+        <h3>In sintesi</h3>
+        <p>Il livello 1 è aperto da subito; ogni livello sblocca il successivo. Ogni quiz ha 3 domande e si passa con almeno 2 risposte giuste. I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. La classifica è facoltativa: solo punti quiz e serie settimanale, mai rendimenti — chi non partecipa non invia nulla.</p></div>
+      <div class="mv-callout mv-callout--warn">
+        <h3>Attenzione</h3>
+        <p>I quiz sono esercizi educativi con le cifre delle guide: non sono previsioni e non sono consigli d'acquisto. Le medaglie — anche le nuove tappe — sono un promemoria dei progressi: non danno punti in classifica, che conta solo i punti quiz e la serie settimanale, mai i rendimenti.</p>
+      </div>
 
       <div class="progress-box" role="status" aria-live="polite">
-        <p id="progressText">0 di 5 livelli completati · 0%</p>
+        <p id="progressText">Percorso completato: 0%</p>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progressText" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
-        <p class="progress-note" id="progressNote">Inizia dal livello 1: Primi passi.</p>
+        <p class="progress-note" id="progressNote">Inizia dal livello 1: Principiante.</p>
       </div>
 
       <section class="medaglie-box" aria-labelledby="medaglie-title">
@@ -364,10 +379,15 @@
           <li class="medaglia bloccata" data-medaglia-livello="5"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-5"></use></svg></span><span class="medaglia-nome">Autonomo</span><span class="medaglia-stato">Completa il livello 5</span></li>
           <li class="medaglia bloccata" data-medaglia-serie="1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-mesi"></use></svg></span><span class="medaglia-nome">Serie di 3 mesi</span><span class="medaglia-stato" id="serieStato">Completa il check-up mensile per 3 mesi consecutivi</span></li>
           <li class="medaglia bloccata" data-medaglia-serie-settimane="1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg></span><span class="medaglia-nome">Serie di 4 settimane</span><span class="medaglia-stato" id="serieSettimaneStato">Completa l'esercizio settimanale per 4 settimane di fila</span></li>
+          <li class="medaglia bloccata" data-medaglia-milestone="m1"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-milestone-1"></use></svg></span><span class="medaglia-nome">Primo budget</span><span class="medaglia-stato">Entrate e spese scritte nel check-up mensile</span></li>
+          <li class="medaglia bloccata" data-medaglia-milestone="m2"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-milestone-2"></use></svg></span><span class="medaglia-nome">Fondo emergenza compreso</span><span class="medaglia-stato">Il tuo fondo copre almeno 3 mesi di spese essenziali</span></li>
+          <li class="medaglia bloccata" data-medaglia-milestone="m3"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-milestone-3"></use></svg></span><span class="medaglia-nome">Primo scenario salvato</span><span class="medaglia-stato">Salva uno scenario con nome in un simulatore</span></li>
+          <li class="medaglia bloccata" data-medaglia-milestone="m4"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-milestone-4"></use></svg></span><span class="medaglia-nome">Cinque guide salvate</span><span class="medaglia-stato">5 guide salvate con &laquo;Salva articolo&raquo;</span></li>
+          <li class="medaglia bloccata" data-medaglia-milestone="m5"><span class="medaglia-simbolo" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-milestone-5"></use></svg></span><span class="medaglia-nome">Check-up mensile</span><span class="medaglia-stato">Salva il primo mese con &laquo;Salva questo mese&raquo;</span></li>
         </ul>
         <p class="progress-note" id="serieDettaglio"></p>
         <p class="progress-note" id="serieSettimaneDettaglio"></p>
-        <p class="progress-note" id="medaglieConteggio">Medaglie ottenute: 0 di 7</p>
+        <p class="progress-note" id="medaglieConteggio">Medaglie ottenute: 0 di 12</p>
       </section>
 
       <h2>I 5 livelli</h2>
@@ -377,7 +397,7 @@
       <div class="livello-testa">
         <span class="livello-numero" aria-hidden="true">1</span>
         <div>
-          <h3>Livello 1 — Primi passi</h3>
+          <h3>Livello 1 — Principiante</h3>
           <p>Il quiz livello 1 &egrave; gratuito e senza registrazione: 3 domande su budget e fondo di emergenza, le fondamenta di tutto.</p>
         </div>
         <span class="livello-medaglia" data-medaglia="1" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-1"></use></svg></span>
@@ -432,7 +452,7 @@
       <div class="livello-testa">
         <span class="livello-numero" aria-hidden="true">2</span>
         <div>
-          <h3>Livello 2 — Risparmio automatico</h3>
+          <h3>Livello 2 — Risparmiatore consapevole</h3>
           <p>Conto deposito, buoni fruttiferi e il confronto tra i due.</p>
         </div>
         <span class="livello-medaglia" data-medaglia="2" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-2"></use></svg></span>
@@ -487,7 +507,7 @@
       <div class="livello-testa">
         <span class="livello-numero" aria-hidden="true">3</span>
         <div>
-          <h3>Livello 3 — Protezione e previdenza</h3>
+          <h3>Livello 3 — Pianificatore</h3>
           <p>Fondo pensione, ISEE e 730: le tutele che contano.</p>
         </div>
         <span class="livello-medaglia" data-medaglia="3" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-3"></use></svg></span>
@@ -542,7 +562,7 @@
       <div class="livello-testa">
         <span class="livello-numero" aria-hidden="true">4</span>
         <div>
-          <h3>Livello 4 — Investire con metodo</h3>
+          <h3>Livello 4 — Investitore informato</h3>
           <p>Screening, diversificazione e orizzonte lungo.</p>
         </div>
         <span class="livello-medaglia" data-medaglia="4" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-4"></use></svg></span>
@@ -597,7 +617,7 @@
       <div class="livello-testa">
         <span class="livello-numero" aria-hidden="true">5</span>
         <div>
-          <h3>Livello 5 — Autonomia</h3>
+          <h3>Livello 5 — Autonomo</h3>
           <p>Check-up mensile e controllo periodico: la palestra non chiude mai.</p>
         </div>
         <span class="livello-medaglia" data-medaglia="5" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-5"></use></svg></span>
@@ -717,6 +737,8 @@
         <p>Sì, quante volte vuoi: la medaglia resta tua e il livello successivo resta sbloccato. Rifare un quiz serve a ripassare, non a perdere nulla.</p>
         <h3>Le medaglie valgono qualcosa?</h3>
         <p>No: sono un promemoria dei tuoi progressi, non un premio economico. Non si possono spendere, non danno sconti e non danno punti in classifica: la classifica è facoltativa e conta solo i punti quiz e la serie settimanale, mai i rendimenti.</p>
+        <h3>Cosa sono le medaglie delle tappe?</h3>
+        <p>Sono 5 tappe del percorso, oltre alle 7 medaglie dei quiz e delle serie: primo budget, fondo di emergenza compreso, primo scenario salvato, cinque guide salvate e primo check-up mensile salvato. Si sbloccano da sole quando fai quelle cose nel sito — con i numeri del check-up mensile, uno scenario salvato in un simulatore o cinque guide salvate — e come le altre medaglie non danno punti in classifica.</p>
       </section>
 
       <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che ti alleni con i quiz, fai il punto del mese: 15 minuti per controllare entrate, spese, fondo di emergenza e obiettivo.</p><p><a class="button-link" href="checkup-mensile.html">Fai il check-up mensile →</a></p></div>
@@ -873,13 +895,13 @@
     function aggiornaGenerale() {
       var fatti = stato.passati.length;
       var pct = Math.round((fatti / 5) * 100);
-      progressText.textContent = fatti + " di 5 livelli completati · " + pct + "%";
+      progressText.textContent = "Percorso completato: " + pct + "%";
       progressBar.setAttribute("aria-valuenow", String(fatti));
       progressFill.style.width = pct + "%";
-      if (fatti === 0) progressNote.textContent = "Inizia dal livello 1: Primi passi.";
+      if (fatti === 0) progressNote.textContent = "Inizia dal livello 1: Principiante.";
       else if (fatti === 5) progressNote.textContent = "Palestra completata: tutti i 5 livelli sono fatti. Torna ogni mese per il check-up.";
-      else progressNote.textContent = "Ottimo: mancano " + (5 - fatti) + " livelli.";
-      printSummaryText.textContent = "Completati " + fatti + " di 5 livelli (" + pct + "%).";
+      else progressNote.textContent = (5 - fatti) === 1 ? "Continua il tuo allenamento: manca 1 livello." : "Continua il tuo allenamento: mancano " + (5 - fatti) + " livelli.";
+      printSummaryText.textContent = "Percorso completato: " + pct + "% (" + fatti + " di 5 livelli).";
       document.querySelectorAll("[data-medaglia-livello]").forEach(function (el) {
         var n = parseInt(el.getAttribute("data-medaglia-livello"), 10);
         var ok = passato(n);
@@ -921,8 +943,47 @@
         serieSettStato.textContent = "Serie attuale: " + serieSett.n + " di 4 settimane di fila";
         serieSettDettaglio.textContent = "Continua a completare l'esercizio ogni settimana: a 4 settimane di fila ottieni la medaglia.";
       }
-      var ottenute = stato.passati.length + (serie.n >= 3 ? 1 : 0) + (serieSettOk ? 1 : 0);
-      document.getElementById("medaglieConteggio").textContent = "Medaglie ottenute: " + ottenute + " di 7";
+      /* --- Medaglie delle tappe (milestone, SW v98): lette dai dati gia' salvati,
+         nessuna nuova chiave localStorage. Non danno punti in classifica. --- */
+      var REGOLE_MILESTONE = {
+        m1: "Entrate e spese scritte nel check-up mensile",
+        m2: "Il tuo fondo copre almeno 3 mesi di spese essenziali",
+        m3: "Salva uno scenario con nome in un simulatore",
+        m4: "5 guide salvate con \u00abSalva articolo\u00bb",
+        m5: "Salva il primo mese con \u00abSalva questo mese\u00bb"
+      };
+      function milestone() {
+        var out = { m1: false, m2: false, m3: false, m4: false, m5: false };
+        var chk = null, salvati = [], scenari = false;
+        try { chk = JSON.parse(localStorage.getItem(KEY_CHECKUP) || "null"); } catch (e) { chk = null; }
+        try { salvati = JSON.parse(localStorage.getItem("pdr-articoli-salvati-v1") || "[]") || []; } catch (e) { salvati = []; }
+        ["pdr-scenari-pac-v1", "pdr-scenari-potere-acquisto-v1", "pdr-scenari-confronto-v1", "pdr-scenari-finanziamento-v1"].forEach(function (k) {
+          try { var v = JSON.parse(localStorage.getItem(k) || "[]"); if (Array.isArray(v) && v.length) scenari = true; } catch (e) {}
+        });
+        if (chk && chk.numeri) {
+          var n = chk.numeri;
+          var entrate = parseFloat(n.inEntrate), spese = parseFloat(n.inSpese);
+          out.m1 = !!(entrate > 0 && spese > 0);
+          var ess = parseFloat(n.inEssenziali), fondo = parseFloat(n.inFondo);
+          out.m2 = !!(ess > 0 && fondo >= 3 * ess);
+          out.m5 = !!(Array.isArray(chk.storico) && chk.storico.length > 0);
+        }
+        out.m3 = scenari;
+        out.m4 = Array.isArray(salvati) && salvati.length >= 5;
+        return out;
+      }
+      var ms = milestone();
+      var msOttenute = 0;
+      document.querySelectorAll("[data-medaglia-milestone]").forEach(function (el) {
+        var k = el.getAttribute("data-medaglia-milestone");
+        var ok = !!ms[k];
+        if (ok) msOttenute++;
+        el.classList.toggle("ottenuta", ok);
+        el.classList.toggle("bloccata", !ok);
+        el.querySelector(".medaglia-stato").textContent = ok ? "Ottenuta" : REGOLE_MILESTONE[k];
+      });
+      var ottenute = stato.passati.length + (serie.n >= 3 ? 1 : 0) + (serieSettOk ? 1 : 0) + msOttenute;
+      document.getElementById("medaglieConteggio").textContent = "Medaglie ottenute: " + ottenute + " di 12";
       aggiornaStreakRiga();
     }
 

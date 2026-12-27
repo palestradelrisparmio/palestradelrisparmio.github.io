@@ -41,7 +41,7 @@
         "inLanguage": "it-IT",
         "url": "https://palestradelrisparmio.github.io/la-mia-palestra.html",
         "datePublished": "2026-12-23",
-        "dateModified": "2026-12-26",
+        "dateModified": "2026-12-27",
         "author": {
           "@type": "Organization",
           "name": "Palestra del Risparmio"
@@ -80,7 +80,7 @@
         "name": "Cosa vedo nella mia Palestra?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In un colpo d'occhio: allenamenti completati, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup."
+          "text": "In un colpo d'occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup."
         }
       },
       {
@@ -241,6 +241,7 @@
 (function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
 </script>
 <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
@@ -337,7 +338,15 @@
       <p class="eyebrow">Strumento · gratuito · personale</p>
       <h1>🏋️ La mia Palestra</h1>
       <p class="lead">I tuoi progressi, in un colpo d'occhio. Niente account, niente registrazione: tutto resta in questo browser.</p>
-      <p class="meta-date">Pubblicato il 23 dicembre 2026 &middot; Aggiornato il 26 dicembre 2026</p>
+      <p class="meta-date">Pubblicato il 23 dicembre 2026 &middot; Aggiornato il 27 dicembre 2026</p>
+      <div class="mv-callout mv-callout--info">
+        <h3>In sintesi</h3>
+        <p>In un colpo d’occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup. Tutto resta in questo browser, senza account né registrazione.</p>
+      </div>
+      <div class="mv-callout mv-callout--warn">
+        <h3>Attenzione</h3>
+        <p>I progressi vivono solo in questo browser: se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli prima di cambiare dispositivo.</p>
+      </div>
 
   <div class="mp-wrap">
     <section class="riga" aria-labelledby="tit-allenamenti">
@@ -419,7 +428,7 @@
     <h3>Serve registrarsi per usare “La mia Palestra”?</h3>
     <p>No. Niente account, niente registrazione: tutto resta in questo browser.</p>
     <h3>Cosa vedo nella mia Palestra?</h3>
-    <p>In un colpo d'occhio: allenamenti completati, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup.</p>
+    <p>In un colpo d'occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup.</p>
     <h3>Cosa succede ai miei progressi se cambio dispositivo o cancello i dati del browser?</h3>
     <p>Si perdono: i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono.</p>
     <h3>Posso conservare i miei progressi?</h3>
@@ -455,11 +464,11 @@
   var KEY_ULTIMO_BACKUP = "pdr-ultimo-backup-v1";
 
   var LIVELLI = {
-    1: { nome: "Primi passi", esercizio: "Calcola il fondo di emergenza", link: "checklist-fondo-emergenza.html" },
-    2: { nome: "Risparmio automatico", esercizio: "Confronta conto deposito e buoni fruttiferi", link: "confronto-bfp-conto-deposito.html" },
-    3: { nome: "Protezione e previdenza", esercizio: "Leggi la guida al fondo pensione", link: "fondo-pensione-2027.html" },
-    4: { nome: "Investire con metodo", esercizio: "Simula 100 € al mese per 20 anni", link: "simulatore-piccoli-investimenti.html" },
-    5: { nome: "Autonomia", esercizio: "Fai il check-up mensile", link: "checkup-mensile.html" }
+    1: { nome: "Principiante", esercizio: "Calcola il fondo di emergenza", link: "checklist-fondo-emergenza.html" },
+    2: { nome: "Risparmiatore consapevole", esercizio: "Confronta conto deposito e buoni fruttiferi", link: "confronto-bfp-conto-deposito.html" },
+    3: { nome: "Pianificatore", esercizio: "Leggi la guida al fondo pensione", link: "fondo-pensione-2027.html" },
+    4: { nome: "Investitore informato", esercizio: "Simula 100 € al mese per 20 anni", link: "simulatore-piccoli-investimenti.html" },
+    5: { nome: "Autonomo", esercizio: "Fai il check-up mensile", link: "checkup-mensile.html" }
   };
   var TITOLI = {
     0: "Alle prime armi",
@@ -662,6 +671,11 @@
       x.beginPath(); x.arc(W / 2, 560, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
       x.fillStyle = "#78350F"; x.font = "900 200px Arial, sans-serif";
       x.fillText(String(v.livello), W / 2, 630);
+    } else if (v.simbolo.indexOf("medaglia-milestone") === 0) {
+      x.beginPath(); x.arc(W / 2, 560, 190, 0, Math.PI * 2); x.fillStyle = "#FBBF24"; x.fill();
+      x.beginPath(); x.arc(W / 2, 560, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
+      x.fillStyle = "#78350F"; x.font = "900 260px Arial, sans-serif";
+      x.fillText("\u2713", W / 2, 650);
     } else if (v.simbolo === "medaglia-serie-mesi") {
       disegnaFiammaCanvas(x, W / 2, 560, 4.4, "#FDE68A", "#DC2626");
     } else {
@@ -699,7 +713,7 @@
 
 
     /* 1. Allenamenti completati */
-    document.getElementById("valAllenamenti").textContent = "Allenamenti completati: " + n + "/5";
+    document.getElementById("valAllenamenti").textContent = "Percorso completato: " + Math.round(n / 5 * 100) + "%";
     var fill = document.getElementById("barraFill");
     fill.style.width = (n / 5 * 100) + "%";
     document.getElementById("barraAllenamenti").setAttribute("aria-valuenow", String(n));
@@ -807,13 +821,38 @@
       ottenuta: serieMesi.n >= 3,
       stato: serieMesi.n === 0 ? "Completa il check-up mensile per 3 mesi consecutivi"
         : serieMesi.n >= 3 ? "Ottenuta" : "Serie attuale: " + serieMesi.n + " di 3 mesi consecutivi" });
+    /* --- Medaglie delle tappe (milestone, SW v98): stesse regole dell'hub,
+       lette dai dati gia' salvati, nessuna nuova chiave. Non danno punti. --- */
+    var chkM = leggi(KEY_CHECKUP) || {};
+    var numM = (chkM && chkM.numeri) || {};
+    var entrateM = parseFloat(numM.inEntrate), speseM = parseFloat(numM.inSpese);
+    var essM = parseFloat(numM.inEssenziali), fondoM = parseFloat(numM.inFondo);
+    var scenariM = [KEY_SCENARI_PA, KEY_SCENARI_PAC, KEY_SCENARI_CONFRONTO, KEY_SCENARI_FIN].some(function (k) {
+      var v = leggi(k); return Array.isArray(v) && v.length > 0;
+    });
+    var salvatiM = leggi(KEY_SALVATI); if (!Array.isArray(salvatiM)) salvatiM = [];
+    voci.push({ simbolo: "medaglia-milestone-1", nome: "Primo budget", livello: 0,
+      ottenuta: !!(entrateM > 0 && speseM > 0),
+      stato: (entrateM > 0 && speseM > 0) ? "Ottenuta" : "Entrate e spese scritte nel check-up mensile" });
+    voci.push({ simbolo: "medaglia-milestone-2", nome: "Fondo emergenza compreso", livello: 0,
+      ottenuta: !!(essM > 0 && fondoM >= 3 * essM),
+      stato: (essM > 0 && fondoM >= 3 * essM) ? "Ottenuta" : "Il tuo fondo copre almeno 3 mesi di spese essenziali" });
+    voci.push({ simbolo: "medaglia-milestone-3", nome: "Primo scenario salvato", livello: 0,
+      ottenuta: scenariM,
+      stato: scenariM ? "Ottenuta" : "Salva uno scenario con nome in un simulatore" });
+    voci.push({ simbolo: "medaglia-milestone-4", nome: "Cinque guide salvate", livello: 0,
+      ottenuta: salvatiM.length >= 5,
+      stato: salvatiM.length >= 5 ? "Ottenuta" : "5 guide salvate con \u00abSalva articolo\u00bb" });
+    voci.push({ simbolo: "medaglia-milestone-5", nome: "Check-up mensile", livello: 0,
+      ottenuta: !!(chkM.storico && chkM.storico.length > 0),
+      stato: (chkM.storico && chkM.storico.length > 0) ? "Ottenuta" : "Salva il primo mese con \u00abSalva questo mese\u00bb" });
     voci.push({ simbolo: "medaglia-serie-settimane", nome: "Serie di 4 settimane", livello: 0,
       ottenuta: serieSett.ottenuta4,
       stato: serieSett.ottenuta4 ? "Ottenuta"
         : serieSett.n === 0 ? "Completa l'esercizio settimanale per 4 settimane di fila"
         : "Serie attuale: " + serieSett.n + " di 4 settimane di fila" });
     var ottenute = voci.filter(function (v) { return v.ottenuta; }).length;
-    document.getElementById("valMedaglie").textContent = "Medaglie ottenute: " + ottenute + " di 7";
+    document.getElementById("valMedaglie").textContent = "Medaglie ottenute: " + ottenute + " di 12";
     var lista = document.getElementById("listaMedaglie");
     lista.innerHTML = "";
     voci.forEach(function (v) {
@@ -844,9 +883,9 @@
       }
       lista.appendChild(li);
     });
-    document.getElementById("detMedaglie").textContent = ottenute === 7
-      ? "Tutte le medaglie ottenute: 5 dai quiz, 1 dalla serie mensile del check-up e 1 dalla serie settimanale."
-      : "Le medaglie si ottengono con i quiz, con il check-up mensile per 3 mesi di fila e con l'esercizio settimanale per 4 settimane di fila. Le immagini delle medaglie ottenute si possono condividere.";
+    document.getElementById("detMedaglie").textContent = ottenute === 12
+      ? "Tutte le medaglie ottenute: 5 dai quiz, 1 dalla serie mensile del check-up, 1 dalla serie settimanale e 5 dalle tappe del percorso."
+      : "Le medaglie si ottengono con i quiz, con le tappe del percorso (numeri del check-up, scenari salvati, guide salvate), con il check-up mensile per 3 mesi di fila e con l'esercizio settimanale per 4 settimane di fila. Le immagini delle medaglie ottenute si possono condividere.";
   }
 
   /* --- Ultimo backup --- */

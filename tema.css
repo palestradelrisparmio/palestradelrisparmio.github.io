@@ -601,7 +601,7 @@ html[data-theme="light"] .comp-actions button:hover { border-color: #16a34a; }
 html[data-theme="light"] .comp-feedback { color: #15803d; }
 
 /* --- Dashboard "La mia Palestra" --- */
-html[data-theme="light"] .mp-wrap { --border: rgba(15, 60, 40, .16); --border-glow: rgba(22, 163, 74, .5); --border-gold: rgba(180, 130, 10, .5); --shadow-3d: 0 18px 40px rgba(15, 60, 40, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
+html[data-theme="light"] .mp-wrap { --border: rgba(15, 60, 40, .16); --border-glow: rgba(22, 163, 74, .5); --border-gold: rgba(180, 130, 10, .5); --shadow-3d: 0 18px 40px rgba(15, 60, 40, .14), inset 0 1px 0 rgba(255, 255, 255, .9);  --text: #10231a; --muted: #47564e; --green-light: #15803d;}
 html[data-theme="light"] .mp-wrap .riga { background: #fff; }
 html[data-theme="light"] .mp-wrap .badge { background: #fbbf24; color: #020c24; }
 html[data-theme="light"] .mp-wrap .badge.ok { background: #4ade80; color: #020c24; }

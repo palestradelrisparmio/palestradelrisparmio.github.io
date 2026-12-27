@@ -190,6 +190,44 @@
     <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
     <text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#78350F">5</text>
   </symbol>
+  <symbol id="medaglia-milestone-1" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <path d="M68 66h24M80 54v24" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="medaglia-milestone-2" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <path d="M80 50 L92 66 L80 82 L68 66 Z" fill="none" stroke="#78350F" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="80" cy="66" r="4" fill="#78350F"/>
+  </symbol>
+  <symbol id="medaglia-milestone-3" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <path d="M66 78 L74 70 L82 76 L94 58" fill="none" stroke="#78350F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 58h6v6" fill="none" stroke="#78350F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="medaglia-milestone-4" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <path d="M66 56h28M66 66h28M66 76h18" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="medaglia-milestone-5" viewBox="0 0 160 110">
+    <polygon points="58,6 78,6 72,42 52,42" fill="#DC2626"/>
+    <polygon points="102,6 82,6 88,42 108,42" fill="#38BDF8"/>
+    <circle cx="80" cy="66" r="30" fill="url(#medagliaOro)" stroke="#78350F" stroke-width="3"/>
+    <circle cx="80" cy="66" r="23" fill="none" stroke="#78350F" stroke-width="1.5" opacity="0.45"/>
+    <path d="M68 76 L76 68 L84 74 L94 58" fill="none" stroke="#78350F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 78h22" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
   <symbol id="medaglia-serie-mesi" viewBox="0 0 160 110">
     <path d="M80 12 C 89 30, 106 40, 106 62 A 26 26 0 1 1 54 62 C 54 51, 61 45, 65 36 C 67 43, 72 47, 77 47 C 75 35, 76 22, 80 12 Z" fill="url(#fiammaArancio)"/>
     <path d="M80 50 C 87 59, 93 63, 93 72 A 13 13 0 1 1 67 72 C 67 65, 71 60, 74 56 C 75 60, 78 62, 80 62 C 79 58, 79 54, 80 50 Z" fill="#FDE68A" opacity="0.9"/>
