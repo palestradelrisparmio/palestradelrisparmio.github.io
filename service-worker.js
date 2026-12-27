@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v95";
+var CACHE_NAME = "palestra-risparmio-v96";
 var APP_SHELL = [
   "/",
   "/index.html",
