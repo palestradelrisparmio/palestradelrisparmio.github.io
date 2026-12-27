@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "UkMJtXjiIwg",
+      "title": "Buon Natale e Felice Anno Nuovo dalla Palestra del Risparmio! 🎄✨",
+      "url": "https://www.youtube.com/watch?v=UkMJtXjiIwg",
+      "thumbnail": "/images/youtube/UkMJtXjiIwg.jpg",
+      "published": "20261224"
+    },
+    {
       "id": "8NtorkrBC2w",
       "title": "Pacchetti Streaming + Internet: Conviene Davvero o È Solo un Vincolo? (Guida Pratica)",
       "url": "https://www.youtube.com/watch?v=8NtorkrBC2w",
@@ -33,13 +40,6 @@
       "title": "Inflazione 2026: il conto corrente ti fa perdere soldi (10.000 € → 8.200 €)",
       "url": "https://www.youtube.com/watch?v=Qr3bENpQYZY",
       "thumbnail": "/images/youtube/Qr3bENpQYZY.jpg",
-      "published": "20261217"
-    },
-    {
-      "id": "H8w2Wx-6uz0",
-      "title": "10.000 € sul conto? Tra 10 anni valgono 8.200 €",
-      "url": "https://www.youtube.com/watch?v=H8w2Wx-6uz0",
-      "thumbnail": "/images/youtube/H8w2Wx-6uz0.jpg",
       "published": "20261217"
     }
   ]
