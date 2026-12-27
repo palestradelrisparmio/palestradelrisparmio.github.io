@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v94";
+var CACHE_NAME = "palestra-risparmio-v95";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -41,6 +41,7 @@ var APP_SHELL = [
   "/risparmiare-o-investire.html",
   "/scheda-liquidita.html",
   "/etf-all-world-pac/",
+  "/etf-all-world-pac/index.html",
   "/site.webmanifest",
   "/pwa.js",
   "/accessibilita.css",
@@ -59,6 +60,7 @@ var APP_SHELL = [
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
   "/icons/apple-touch-icon.png",
+  "/favicon.ico",
   "/checklist-5-passi.pdf",
   "/foglio-budget-mensile.xlsx",
   "/robots.txt",
