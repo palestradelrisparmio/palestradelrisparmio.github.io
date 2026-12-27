@@ -234,7 +234,10 @@
     nota.setAttribute("role", "status");
     wrap.appendChild(btn);
     wrap.appendChild(nota);
-    h1.insertAdjacentElement("afterend", wrap);
+    /* Copertina (SW v97): se la pagina ha una .pdr-cover, il pulsante
+       "Salva articolo" va dopo la copertina, non tra H1 e copertina. */
+    var anchor = document.querySelector(".pdr-cover") || h1;
+    anchor.insertAdjacentElement("afterend", wrap);
 
     function aggiorna() {
       var salvato = isSalvato();
