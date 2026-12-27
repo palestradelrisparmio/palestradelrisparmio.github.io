@@ -172,7 +172,7 @@ html[data-theme="light"] .mv-card p{ color: #334155; }
 .mv-compare-list li{
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   border: 1px solid var(--mv-border); border-radius: var(--mv-radius-sm);
-  padding: 12px 14px; font-size: .98rem; background: var(--mv-surface);
+  padding: 12px 14px; font-size: 1rem; background: var(--mv-surface); /* Voce 6 (26 dic 2026): .98rem -> 1rem */
 }
 .mv-compare-list li strong{ font-variant-numeric: tabular-nums; }
 

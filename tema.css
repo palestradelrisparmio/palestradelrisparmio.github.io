@@ -656,3 +656,97 @@ html[data-theme="light"] .pillar-icon-3d { background: rgba(15, 60, 40, .05); bo
 html[data-theme="light"] .pdr-jumpnav a { border-color: rgba(15, 60, 40, .25); background: rgba(15, 60, 40, .04); }
 html[data-theme="light"] .pdr-jumpnav a:hover,
 html[data-theme="light"] .pdr-jumpnav a:focus-visible { border-color: #15803d; color: #15803d; }
+
+/* ==========================================================================
+   VOCE 6 — Testi secondari a 16px (26 dic 2026, "Piccoli ritocchi noti")
+   Le regole originali vivono negli <style> inline di index.html,
+   archivio-cosa-cambia.html, la-mia-palestra.html, simulatore-piccoli-
+   investimenti.html e mini-gioco-priorita.html (file HTML non toccati da
+   questa voce): gli override stanno qui perche' tema.css e' caricato dopo
+   gli <style> inline in tutte le pagine e da tutte le pagine del sito,
+   quindi a parita' di specificita' queste regole vincono. I selettori
+   sono copiati identici a quelli originali (stessa specificita').
+   Salgono a 1rem (16px) solo i testi di contenuto: descrizioni di card,
+   estratti delle guide, meta descrittivi, note e messaggi. Restano sotto
+   i 16px navigazione, pulsanti, chip/badge/etichette, ticker, didascalie
+   di grafici e note legali minute: elenco e motivi in REPORT.md (item6).
+   Le regole @media originali (es. .section-desc .94rem <=520px,
+   .cc-row-title .88rem <=640px, .sim-confronto-tabella .85rem <=640px)
+   sono coperte da questi override incondizionati, che vincono a ogni
+   larghezza. Due selettori (.meta-date, .arc-footer p) sono corretti
+   anche nel file d'origine articolo.css: qui serve l'override perche'
+   index.html, archivio-cosa-cambia.html e mini-gioco-priorita.html li
+   ridefiniscono inline dopo il <link> ad articolo.css.
+   Gia' a 16px dalla SW v94 (modello.css, sezione "TESTI >= 16px") e
+   quindi NON ripetuti qui: .sim-cc, .sim-status, .sim-scenari-intro,
+   .sim-vuoto, .sim-confronto-disclaimer, .sim-riprendi-info,
+   .sim-scenario-dati, .sim-scenario-risultato small, .sim-field .hint,
+   .sim-salva-row label, .pdr-ultime-visite-data/nota,
+   .newsletter-cookie-note p (verificato staticamente: tutti dentro
+   .mv-area in simulatore-piccoli-investimenti.html).
+   ========================================================================== */
+
+/* Homepage: hero, sezioni, descrizioni card, estratti guide */
+.hero-sub,
+.section-desc,
+.comparison-copy p,
+.highlight-box,
+.tool-preview-copy p,
+.pillar-card p,
+.path-card p,
+.glossary-card p,
+.transparency-note p,
+.resource-card p,
+.home-page-card p,
+.text-link,
+.budget-intro > p:not(.sim-note),
+.sim-note,
+.loan-verdict,
+.stat-big span,
+.tbl-wrap table,
+.art-row-text h3,
+.art-row-text p,
+.cc-edition,
+.cc-feature p,
+.cc-feature a,
+.cc-row-title,
+.cc-istat-title,
+.preset-panel p,
+.gam-progress-note,
+.gam-livello-desc,
+.pdr-search-results a small,
+.pdr-search-empty,
+.pdr-news-note,
+.pdr-news-error,
+.youtube-dialog-fallback { font-size: 1rem; }
+
+/* Archivio: stesse classi della homepage + sue sezioni */
+.radar-wrap table,
+.article-card p,
+.install-instructions,
+.growth-copy p,
+.growth-note,
+.advanced-guide p,
+.modal-art-content p,
+.modal-art-content ul,
+.modal-art-content ol,
+.modal-art-content table,
+.mission-card p { font-size: 1rem; }
+
+/* Footer e dateline articolo (regola anche in articolo.css) */
+.arc-footer p,
+.meta-date { font-size: 1rem; }
+
+/* Simulatori: le due regole inline non coperte da modello.css
+   (.sim-result-label usa la classe vecchia, non .mv-result-label) */
+.sim-confronto-tabella,
+.sim-result .sim-result-label { font-size: 1rem; }
+
+/* Dashboard "La mia Palestra" (regole inline in la-mia-palestra.html) */
+.mp-wrap .riga .dettaglio,
+.mp-wrap .avviso,
+.mp-wrap .nota-import { font-size: 1rem; }
+
+/* Mini-gioco (regole inline in mini-gioco-priorita.html) */
+.gioco-carta .carta-testo span,
+.gioco-ordine li span { font-size: 1rem; }

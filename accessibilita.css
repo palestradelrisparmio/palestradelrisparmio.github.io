@@ -104,3 +104,9 @@ html { font-size: var(--reader-text-scale, 100%); }
   html.has-floating-toggle body:has(.mobile-menu.open) .floating-toggle,
   html.has-floating-toggle body:has(.mobile-menu.open) .reading-controls { display: none; }
 }
+
+/* Stampa (26 dic 2026, "Piccoli ritocchi noti"): il pulsante "Salva articolo"
+   iniettato da accessibilita.js non deve apparire nelle stampe. */
+@media print {
+  .pdr-salva-wrap { display: none !important; }
+}
