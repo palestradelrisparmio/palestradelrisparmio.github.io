@@ -14,6 +14,7 @@
   <meta name="description" content="Check-up finanziario gratuito in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Senza registrazione." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/checkup-mensile.html" />
+  <link rel="alternate" type="application/rss+xml" title="Palestra del Risparmio — Aggiornamenti" href="/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
@@ -111,6 +112,19 @@
     .tool-buttons button:hover { opacity: .9; }
     .tool-buttons button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .tool-feedback { min-height: 1.4em; margin: 0 0 8px; color: #4ADE80; font-weight: 700; }
+    /* Box newsletter dopo il check-up (SW v102, punto 2): nascosto di default, si apre solo a 20/20 al salvataggio. */
+    .nl-prompt { position: relative; margin: 16px 0; padding: 18px 20px; border: 1px solid #4ADE80; border-radius: 14px; background: rgba(74,222,128,.07); }
+    .nl-prompt h3 { margin: 0 0 6px; color: var(--text); }
+    .nl-prompt p { margin: 0 0 10px; color: var(--muted); }
+    .nl-prompt p:last-of-type { margin-bottom: 0; }
+    .nl-prompt a.nl-cta { display: inline-block; padding: 11px 18px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; text-decoration: none; }
+    .nl-prompt a.nl-cta:hover { opacity: .9; }
+    .nl-prompt a.nl-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .nl-prompt .nl-note { font-size: .88rem; }
+    .nl-prompt .nl-already button { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
+    .nl-prompt .nl-close { position: absolute; top: 4px; right: 6px; min-width: 44px; min-height: 44px; background: none; border: 0; padding: 10px 12px; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+    html[data-theme="light"] .nl-prompt { border-color: #16a34a; background: rgba(22,163,74,.08); }
+    html[data-theme="light"] .nl-prompt a.nl-cta:focus-visible { outline-color: #020c24; }
     .print-summary { display: none; }
     @media (max-width: 480px) {
       .checklist label { padding: 12px; }
@@ -121,7 +135,7 @@
     }
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .reading-controls, .site-header, .navbar, .privacy-banner, .privacy-manage, .calc-box, .tool-buttons, .tool-feedback,
+      .reading-controls, .site-header, .navbar, .privacy-banner, .privacy-manage, .calc-box, .tool-buttons, .tool-feedback, .nl-prompt,
       .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
       .lead, .progress-note, .progress-track { display: none !important; }
       main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -406,8 +420,17 @@
         <button type="button" id="btnSalva">Salva questo mese</button>
         <button type="button" class="secondary" id="btnCopy">Copia riepilogo</button>
         <button type="button" class="secondary" id="btnPrint">Stampa il check-up</button>
+        <button type="button" class="secondary" id="btnCalendario" hidden>📅 Aggiungi al calendario</button>
       </div>
       <p class="tool-feedback" id="toolFeedback" role="status" aria-live="polite"></p>
+      <div class="nl-prompt" id="nlPromptCheckup" hidden>
+        <button type="button" class="nl-close" id="nlPromptCheckupClose" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">×</button>
+        <h3 data-i18n="nl.prompt.checkup.title">Check-up fatto. E il prossimo mese?</h3>
+        <p data-i18n="nl.prompt.checkup.body">Hai chiuso tutti i 20 passi: la newsletter ti ricorda il check-up del mese prossimo e ti manda un consiglio pratico alla settimana, gratis.</p>
+        <p><a class="nl-cta" href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.checkup.cta">Iscriviti alla newsletter ↗</a></p>
+        <p class="nl-note" data-i18n="nl.prompt.checkup.note">Si apre Steady in una nuova scheda: bastano email e conferma.</p>
+        <p class="nl-already"><button type="button" id="nlPromptCheckupAlready" data-i18n="nl.prompt.already">Già iscritto? Nascondi questi inviti</button></p>
+      </div>
       <p class="progress-note">Salvato solo in questo browser, nessun tracciamento.</p>
 
       <h2>5. Storico</h2>
@@ -554,7 +577,7 @@
       if (done === 0) {
         progressNote.textContent = "Inizia dal passo 1: fai il punto sul budget.";
       } else if (done === TOTAL_PASSI) {
-        progressNote.textContent = "Check-up completato: tutti i 5 passi sono fatti. Salva il mese e torna il prossimo.";
+        progressNote.textContent = "Check-up completato: tutti i 20 passi sono fatti. Salva il mese e torna il prossimo.";
       } else {
         progressNote.textContent = "Ottimo: mancano " + (TOTAL_PASSI - done) + " passi.";
       }
@@ -716,6 +739,12 @@
     document.getElementById("btnSalva").addEventListener("click", function () {
       var r = updateRiepilogo();
       var m = meseCorrente();
+      /* La proposta newsletter si mostra solo al PRIMO salvataggio a 20/20 del mese:
+         #btnSalva funziona anche a 0 passi, quindi la condizione è passi === 20,
+         mai il solo clic; e il mese non deve essere già stato salvato a 20/20 prima. */
+      var giaSalvato2020 = stato.storico.some(function (x) { return x.chiave === m.chiave && x.passi === TOTAL_PASSI; });
+      var nlChiuso = false;
+      try { nlChiuso = !!localStorage.getItem(FLAG_NL_CHECKUP); } catch (e) {}
       var snap = { chiave: m.chiave, etichetta: m.etichetta,
                    risparmio: r.c.risparmio, tasso: r.c.tasso,
                    passi: r.p.done, sfida: r.s.trovati };
@@ -725,6 +754,10 @@
       salva();
       renderStorico();
       showFeedback("Mese salvato nello storico: " + m.etichetta + ".");
+      aggiornaBtnCalendario();
+      if (r.p.done === TOTAL_PASSI && !giaSalvato2020 && !nlChiuso) {
+        nlBox.hidden = false;
+      }
     });
     document.getElementById("btnCopy").addEventListener("click", function () {
       copyText(buildSummary(), "Riepilogo copiato negli appunti.", "Copia non riuscita: seleziona il testo manualmente.");
@@ -737,11 +770,117 @@
       stato.storico = [];
       salva();
       renderStorico();
+      aggiornaBtnCalendario();
       showFeedback("Storico cancellato.");
+    });
+
+    /* --- Promemoria calendario (.ics, SW v102 punto 1) --- */
+    /* Evento singolo, senza RRULE: primo lunedì del mese successivo, 18:30–18:45
+       ora locale, allarme 1 ora prima. Generato al clic con Blob + download,
+       stesso pattern dell'export JSON della dashboard. */
+    var KEY_ICS = "pdr-checkup-ics-v1";
+    var FLAG_NL_CHECKUP = "pdr-nl-prompt-checkup";
+    var FLAG_NL_QUIZ = "pdr-nl-prompt-quiz";
+    var FLAG_NL_SIM = "pdr-nl-prompt-sim";
+    var btnCalendario = document.getElementById("btnCalendario");
+    var nlBox = document.getElementById("nlPromptCheckup");
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function primoLunedi(anno, mese) { /* mese 0-11: il 1º lunedì del mese */
+      var d = new Date(anno, mese, 1);
+      d.setDate(1 + ((8 - d.getDay()) % 7));
+      return d;
+    }
+    function icsDataOra(d) { /* "AAAAMMGGTHHMMSSZ" in UTC, dall'ora locale:
+                                i getUTC* leggono già l'istante in UTC, senza
+                                nessuno spostamento (lo spostamento con
+                                getTimezoneOffset() sbagliava di 1 ora). */
+      return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" +
+             pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + "Z";
+    }
+    function prossimoCheckup() {
+      var ora = new Date();
+      var anno = ora.getFullYear(), mese = ora.getMonth() + 1; /* mese successivo, 0-11 */
+      if (mese === 12) { anno++; mese = 0; }
+      var giorno = primoLunedi(anno, mese);
+      return {
+        inizio: new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate(), 18, 30, 0),
+        fine: new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate(), 18, 45, 0),
+        chiave: anno + "-" + pad2(mese + 1)
+      };
+    }
+    function meseCorrenteSalvato() {
+      var m = meseCorrente().chiave;
+      return stato.storico.some(function (x) { return x.chiave === m; });
+    }
+    function aggiornaBtnCalendario() {
+      /* Segnale B (mese salvato nello storico, anche incompleto): il pulsante
+         compare solo quando il mese corrente è salvato. */
+      if (!meseCorrenteSalvato()) { btnCalendario.hidden = true; return; }
+      btnCalendario.hidden = false;
+      var ev = prossimoCheckup();
+      var gia = null;
+      try { gia = localStorage.getItem(KEY_ICS); } catch (e) {}
+      btnCalendario.textContent = (gia === ev.chiave)
+        ? "📅 Promemoria già aggiunto — scarica di nuovo"
+        : "📅 Aggiungi al calendario";
+    }
+    btnCalendario.addEventListener("click", function () {
+      var ev = prossimoCheckup();
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Palestra del Risparmio//Check-up mensile//IT",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:checkup-" + ev.chiave + "@palestradelrisparmio.github.io",
+        "DTSTAMP:" + icsDataOra(new Date()),
+        "DTSTART:" + icsDataOra(ev.inizio),
+        "DTEND:" + icsDataOra(ev.fine),
+        "SUMMARY:Check-up mensile — Palestra del Risparmio",
+        "DESCRIPTION:È il primo lunedì del mese: 15 minuti per il check-up finanziario (entrate\\, spese\\, fondo di emergenza e obiettivo).\\nhttps://palestradelrisparmio.github.io/checkup-mensile.html",
+        "URL:https://palestradelrisparmio.github.io/checkup-mensile.html",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT60M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Check-up mensile — Palestra del Risparmio",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        ""
+      ].join("\r\n");
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "checkup-mensile-" + ev.chiave + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      try { localStorage.setItem(KEY_ICS, ev.chiave); } catch (e) {}
+      aggiornaBtnCalendario();
+      showFeedback("File calendario scaricato: aprilo per aggiungere il promemoria al tuo calendario.");
+    });
+
+    /* --- Box newsletter dopo il check-up (SW v102 punto 2) --- */
+    document.getElementById("nlPromptCheckupClose").addEventListener("click", function () {
+      try { localStorage.setItem(FLAG_NL_CHECKUP, "1"); } catch (e) {}
+      nlBox.hidden = true;
+    });
+    document.getElementById("nlPromptCheckupAlready").addEventListener("click", function () {
+      try {
+        localStorage.setItem(FLAG_NL_CHECKUP, "1");
+        localStorage.setItem(FLAG_NL_QUIZ, "1");
+        localStorage.setItem(FLAG_NL_SIM, "1");
+      } catch (e) {}
+      nlBox.hidden = true;
     });
 
     aggiornaTutto();
     renderStorico();
+    aggiornaBtnCalendario();
   })();
   </script>
 <script>

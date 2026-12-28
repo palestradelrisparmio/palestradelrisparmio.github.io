@@ -755,5 +755,5 @@ html[data-theme="light"] .pdr-jumpnav a:focus-visible { border-color: #15803d; c
    (regola qui, non nello stile iniettato da pwa.js, cosi la stampa resta
    pulita anche se lo script e bloccato). */
 @media print {
-  .pdr-install-wrap, .pdr-install-dialog { display: none !important; }
+  .pdr-install-wrap, .pdr-install-dialog, #btnCalendario, .tool-buttons { display: none !important; }
 }

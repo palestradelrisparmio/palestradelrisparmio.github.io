@@ -193,6 +193,78 @@
     return PDR_I18N.t("cc.countdown.days", { n: diff });
   }
   function capFirst(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  // --- Riga rituale "primo lunedì: check-up" (sotto "Il tuo prossimo
+  // allenamento", #nwCheckupRituale in index.html) -------------------------
+  // Riusa todayKeyRome() / daysUntil() / countdownLabel() della banda
+  // "Cosa cambia" e il chip .cc-countdown già in pagina. Nessun CSS nuovo:
+  // il giorno stesso il link diventa un pulsante .btn-primary (verde).
+  function primoLunedi(y, m) { /* m: 0-11; primo lunedì del mese */
+    var d = new Date(Date.UTC(y, m, 1, 12));
+    var dow = (d.getUTCDay() + 6) % 7; /* lunedì = 0, stesso idioma di lunediCorrente() */
+    return new Date(Date.UTC(y, m, 1 + ((7 - dow) % 7), 12));
+  }
+  function prossimoCheckupISO() { /* "AAAA-MM-GG" del primo lunedì corrente o successivo */
+    var oggi = todayKeyRome();
+    var n = new Date();
+    var t = primoLunedi(n.getFullYear(), n.getMonth());
+    if (t.toISOString().slice(0, 10) < oggi)
+      t = primoLunedi(n.getMonth() === 11 ? n.getFullYear() + 1 : n.getFullYear(), (n.getMonth() + 1) % 12);
+    return t.toISOString().slice(0, 10);
+  }
+  function formatRitualDate(isoDate) { /* "4 gennaio 2027" nella lingua corrente, senza giorno della settimana (il "lunedì" è già nella chiave ritual.done) */
+    try {
+      return new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(isoDate + "T12:00:00Z"));
+    } catch (e) { return isoDate; }
+  }
+  function checkupFattoQuestoMese() {
+    try {
+      var v = JSON.parse(localStorage.getItem("pdr-checkup-v1") || "null");
+      if (!v || !Array.isArray(v.storico)) return false;
+      var chiave = todayKeyRome().slice(0, 7);
+      for (var i = 0; i < v.storico.length; i++) {
+        if (v.storico[i] && v.storico[i].chiave === chiave) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  var nwRituale = document.getElementById("nwCheckupRituale");
+  function renderCheckupRituale() {
+    if (!nwRituale || !window.PDR_I18N) return;
+    var iso = prossimoCheckupISO();
+    var diff = daysUntil(iso);
+    if (diff === null) return;
+    var target = new Date(iso + "T12:00:00Z");
+    var oggi = new Date(todayKeyRome() + "T12:00:00Z");
+    var meseCorrente = PDR_I18N.monthName(oggi);
+    var chip, testo, cta;
+    if (checkupFattoQuestoMese()) {
+      /* Già fatto: il conto alla rovescia punta al primo lunedì del mese
+         successivo; la frase parla del mese appena chiuso. */
+      var y = oggi.getUTCFullYear(), m = oggi.getUTCMonth();
+      target = primoLunedi(m === 11 ? y + 1 : y, (m + 1) % 12);
+      iso = target.toISOString().slice(0, 10);
+      diff = daysUntil(iso);
+      chip = capFirst(countdownLabel(diff));
+      testo = PDR_I18N.t("ritual.done", { mese: meseCorrente, data: formatRitualDate(iso), label: countdownLabel(diff) });
+      cta = '<a href="checkup-mensile.html">' + escapeHtml(PDR_I18N.t("ritual.cta.review", { mese: meseCorrente })) + '</a>';
+      nwRituale.innerHTML = '<span class="cc-countdown">' + escapeHtml(chip) + '</span> ' + escapeHtml(testo) + ' · ' + cta;
+      return;
+    }
+    var meseTarget = PDR_I18N.monthName(target);
+    if (diff === 0) {
+      chip = capFirst(countdownLabel(0));
+      testo = PDR_I18N.t("ritual.today");
+      cta = '<a class="btn btn-primary btn-sm" href="checkup-mensile.html">' + escapeHtml(PDR_I18N.t("ritual.cta.today", { mese: meseTarget })) + '</a>';
+      nwRituale.innerHTML = '<span class="cc-countdown is-today">' + escapeHtml(chip) + '</span> ' + escapeHtml(testo) + ' · ' + cta;
+      return;
+    }
+    chip = capFirst(countdownLabel(diff));
+    testo = PDR_I18N.t("ritual.next", { label: countdownLabel(diff) });
+    cta = '<a href="checkup-mensile.html">' + escapeHtml(PDR_I18N.t("ritual.cta", { mese: meseTarget })) + '</a>';
+    nwRituale.innerHTML = '<span class="cc-countdown">' + escapeHtml(chip) + '</span> ' + escapeHtml(testo) + ' · ' + cta;
+  }
+  renderCheckupRituale();
+  document.addEventListener("pdr:langchange", renderCheckupRituale);
   function shortDayMonth(isoDate) {
     try {
       return new Intl.DateTimeFormat((window.PDR_I18N ? PDR_I18N.locale() : "it-IT"), { timeZone: "UTC", day: "numeric", month: "short" }).format(new Date(isoDate + "T12:00:00Z")).replace(".", "");

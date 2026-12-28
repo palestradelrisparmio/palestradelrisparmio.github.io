@@ -14,6 +14,7 @@
   <meta name="description" content="La tua palestra: 5 livelli con quiz e medaglie su budget, risparmio, previdenza e investimenti. Progressi salvati nel browser, senza registrazione." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/la-tua-palestra.html" />
+  <link rel="alternate" type="application/rss+xml" title="Palestra del Risparmio — Aggiornamenti" href="/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
@@ -142,6 +143,24 @@
     .quiz-share button { padding: 9px 16px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: .95rem; cursor: pointer; font-family: inherit; }
     .quiz-share button.secondary { background: transparent; color: #4ADE80; }
     .quiz-share-note { width: 100%; margin: 4px 0 0; color: #4ADE80; font-weight: 700; font-size: .92rem; }
+    /* Punto 2 (SW v102): riga newsletter dentro .quiz-share, ultima riga.
+       Nascosta di default: la regola [hidden] sotto vince sul display del
+       blocco (lo stesso schema di .quiz-share[hidden] sopra). In stampa
+       non compare mai perche' .quiz-share e' display:none nel @media print. */
+    .quiz-nl { width: 100%; margin: 12px 0 0; padding: 12px 14px; border: 1px dashed #4ADE80; border-radius: 12px; background: rgba(74,222,128,.07); color: #fff; font-size: .95rem; line-height: 1.55; }
+    .quiz-nl[hidden] { display: none; }
+    .quiz-nl strong { display: block; margin: 0 34px 2px 0; color: #4ADE80; }
+    .quiz-nl a { color: #4ADE80; font-weight: 800; }
+    .quiz-nl .quiz-nl-nota { display: block; margin-top: 2px; color: var(--muted); font-size: .88rem; }
+    /* I due pulsanti devono vincere su ".quiz-share button" di tema.css
+       (sfondo verde #4ADE80, anche in tema chiaro): per questo sono
+       qualificati con .quiz-share davanti (specificita 0,3,0). */
+    .quiz-share .quiz-nl .quiz-nl-gia { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .88rem; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .quiz-share .quiz-nl .quiz-nl-chiudi { float: right; min-width: 32px; min-height: 32px; margin: -6px -6px 0 8px; padding: 2px 8px; border: 0; border-radius: 8px; background: transparent; color: #fff; font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+    html[data-theme="light"] .quiz-nl { background: rgba(22,163,74,.08); border-color: #16a34a; color: #10231a; }
+    html[data-theme="light"] .quiz-nl strong, html[data-theme="light"] .quiz-nl a { color: #15803d; }
+    html[data-theme="light"] .quiz-nl .quiz-nl-nota, html[data-theme="light"] .quiz-share .quiz-nl .quiz-nl-gia { color: #47564e; }
+    html[data-theme="light"] .quiz-share .quiz-nl .quiz-nl-chiudi { color: #10231a; }
     .streak-riga { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; font-weight: 700; color: #fff; }
     .streak-riga svg { width: 28px; height: 20px; flex: 0 0 auto; }
     .giochi-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
@@ -444,6 +463,14 @@
           <button type="button" class="quiz-copia secondary">Copia testo</button>
           <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
           <p class="quiz-share-note" role="status" aria-live="polite"></p>
+          <div class="quiz-nl" hidden>
+            <button type="button" class="quiz-nl-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <strong data-i18n="nl.prompt.quiz.title">Livello superato &mdash; vuoi il prossimo consiglio via email?</strong>
+            <span data-i18n="nl.prompt.quiz.body">Ogni settimana un consiglio pratico e l'avviso quando esce una nuova guida. Gratis, niente spam.</span>
+            <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.quiz.cta">Iscriviti alla newsletter &#8599;</a>
+            <span class="quiz-nl-nota" data-i18n="nl.prompt.quiz.note">Si apre Steady in una nuova scheda.</span>
+            <button type="button" class="quiz-nl-gia" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</button>
+          </div>
         </div>
       </div>
     </section>
@@ -499,6 +526,14 @@
           <button type="button" class="quiz-copia secondary">Copia testo</button>
           <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
           <p class="quiz-share-note" role="status" aria-live="polite"></p>
+          <div class="quiz-nl" hidden>
+            <button type="button" class="quiz-nl-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <strong data-i18n="nl.prompt.quiz.title">Livello superato &mdash; vuoi il prossimo consiglio via email?</strong>
+            <span data-i18n="nl.prompt.quiz.body">Ogni settimana un consiglio pratico e l'avviso quando esce una nuova guida. Gratis, niente spam.</span>
+            <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.quiz.cta">Iscriviti alla newsletter &#8599;</a>
+            <span class="quiz-nl-nota" data-i18n="nl.prompt.quiz.note">Si apre Steady in una nuova scheda.</span>
+            <button type="button" class="quiz-nl-gia" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</button>
+          </div>
         </div>
       </div>
     </section>
@@ -554,6 +589,14 @@
           <button type="button" class="quiz-copia secondary">Copia testo</button>
           <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
           <p class="quiz-share-note" role="status" aria-live="polite"></p>
+          <div class="quiz-nl" hidden>
+            <button type="button" class="quiz-nl-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <strong data-i18n="nl.prompt.quiz.title">Livello superato &mdash; vuoi il prossimo consiglio via email?</strong>
+            <span data-i18n="nl.prompt.quiz.body">Ogni settimana un consiglio pratico e l'avviso quando esce una nuova guida. Gratis, niente spam.</span>
+            <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.quiz.cta">Iscriviti alla newsletter &#8599;</a>
+            <span class="quiz-nl-nota" data-i18n="nl.prompt.quiz.note">Si apre Steady in una nuova scheda.</span>
+            <button type="button" class="quiz-nl-gia" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</button>
+          </div>
         </div>
       </div>
     </section>
@@ -609,6 +652,14 @@
           <button type="button" class="quiz-copia secondary">Copia testo</button>
           <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
           <p class="quiz-share-note" role="status" aria-live="polite"></p>
+          <div class="quiz-nl" hidden>
+            <button type="button" class="quiz-nl-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <strong data-i18n="nl.prompt.quiz.title">Livello superato &mdash; vuoi il prossimo consiglio via email?</strong>
+            <span data-i18n="nl.prompt.quiz.body">Ogni settimana un consiglio pratico e l'avviso quando esce una nuova guida. Gratis, niente spam.</span>
+            <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.quiz.cta">Iscriviti alla newsletter &#8599;</a>
+            <span class="quiz-nl-nota" data-i18n="nl.prompt.quiz.note">Si apre Steady in una nuova scheda.</span>
+            <button type="button" class="quiz-nl-gia" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</button>
+          </div>
         </div>
       </div>
     </section>
@@ -664,6 +715,14 @@
           <button type="button" class="quiz-copia secondary">Copia testo</button>
           <button type="button" class="quiz-immagine secondary">Scarica immagine</button>
           <p class="quiz-share-note" role="status" aria-live="polite"></p>
+          <div class="quiz-nl" hidden>
+            <button type="button" class="quiz-nl-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <strong data-i18n="nl.prompt.quiz.title">Livello superato &mdash; vuoi il prossimo consiglio via email?</strong>
+            <span data-i18n="nl.prompt.quiz.body">Ogni settimana un consiglio pratico e l'avviso quando esce una nuova guida. Gratis, niente spam.</span>
+            <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.quiz.cta">Iscriviti alla newsletter &#8599;</a>
+            <span class="quiz-nl-nota" data-i18n="nl.prompt.quiz.note">Si apre Steady in una nuova scheda.</span>
+            <button type="button" class="quiz-nl-gia" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</button>
+          </div>
         </div>
       </div>
     </section>
@@ -799,6 +858,16 @@
       try { document.dispatchEvent(new CustomEvent("pdr-progressi-cambiati")); } catch (e) { /* eventi non supportati: la classifica si aggiorna al prossimo caricamento */ }
     }
     function passato(n) { return stato.passati.indexOf(n) >= 0; }
+    /* Punto 2 (SW v102): flag anti-ripetizione della proposta newsletter.
+       "pdr-nl-prompt-quiz" = riga chiusa dopo un quiz; "pdr-nl-prompt-checkup"
+       e "pdr-nl-prompt-sim" li impostano gli altri due momenti (check-up e
+       simulatori) e qui li imposta solo il link "Gia iscritto?". */
+    function nlQuizChiusa() {
+      try { return !!localStorage.getItem("pdr-nl-prompt-quiz"); } catch (e) { return false; }
+    }
+    function nlImpostaFlag(chiave) {
+      try { localStorage.setItem(chiave, "1"); } catch (e) { /* storage non disponibile */ }
+    }
     function sbloccato(n) { return n === 1 || passato(n - 1); }
 
     /* --- Elementi --- */
@@ -1164,6 +1233,10 @@
 
       btnVerifica.addEventListener("click", function () {
         var giuste = risposteGiuste();
+        /* Punto 2 (SW v102): "primaVolta" va letto prima del push in
+           stato.passati: la riga newsletter si mostra solo al primo
+           superamento di questo livello. */
+        var primaVolta = !passato(n);
         if (giuste >= 2) {
           esito.textContent = "✓ Livello superato: " + giuste + " risposte giuste su 3. Medaglia ottenuta" + (n < 5 ? " e livello " + (n + 1) + " sbloccato." : ".");
           esito.className = "quiz-esito passato";
@@ -1179,6 +1252,12 @@
             stato.passati.push(n);
             stato.passati.sort(function (a, b) { return a - b; });
           }
+          /* Punto 2 (SW v102): riga newsletter dentro .quiz-share, solo al
+             primo superamento di questo livello e solo se l'utente non l'ha
+             mai chiusa (flag pdr-nl-prompt-quiz). Chi ripete un quiz gia
+             superato o chi non passa (0-1/3) non la vede. */
+          var nlRiga = quiz.querySelector(".quiz-nl");
+          if (nlRiga) nlRiga.hidden = !(primaVolta && !nlQuizChiusa());
           salva();
           aggiornaGenerale();
           aggiornaLivelli();
@@ -1198,6 +1277,24 @@
       var btnCondividi = quiz.querySelector(".quiz-condividi");
       var btnCopia = quiz.querySelector(".quiz-copia");
       var btnImmagine = quiz.querySelector(".quiz-immagine");
+      /* --- Riga newsletter (Punto 2, SW v102): chiusura e "Gia iscritto?" ---
+         La x imposta solo pdr-nl-prompt-quiz; "Gia iscritto?" imposta tutti
+         e tre i flag (check-up, quiz, simulatori) e nasconde la riga. */
+      var nlBox = quiz.querySelector(".quiz-nl");
+      if (nlBox) {
+        var nlChiudi = nlBox.querySelector(".quiz-nl-chiudi");
+        if (nlChiudi) nlChiudi.addEventListener("click", function () {
+          nlImpostaFlag("pdr-nl-prompt-quiz");
+          nlBox.hidden = true;
+        });
+        var nlGia = nlBox.querySelector(".quiz-nl-gia");
+        if (nlGia) nlGia.addEventListener("click", function () {
+          nlImpostaFlag("pdr-nl-prompt-checkup");
+          nlImpostaFlag("pdr-nl-prompt-quiz");
+          nlImpostaFlag("pdr-nl-prompt-sim");
+          nlBox.hidden = true;
+        });
+      }
       function testoCondivisione() {
         var g = parseInt(quiz.getAttribute("data-ultime-giuste") || "0", 10);
         return "Livello " + n + " completato su Palestra del Risparmio: " + g +

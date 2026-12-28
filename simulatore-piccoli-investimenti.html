@@ -15,6 +15,7 @@
   <meta name="description" content="100 € al mese per 20 anni al 4% diventano 36.384 € lordi, 33.164 € netti dopo il 26%. Simulatore gratuito con tabella anno per anno e grafico." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/simulatore-piccoli-investimenti.html" />
+  <link rel="alternate" type="application/rss+xml" title="Palestra del Risparmio — Aggiornamenti" href="/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
@@ -161,8 +162,15 @@
       .sim-scenario-riga .sim-scenario-risultato { width: 100%; }
       .sim-confronto-tabella { font-size: .85rem; }
     }
+    /* --- Invito newsletter dopo il primo scenario salvato --- */
+    .sim-nl-prompt { position: relative; }
+    .sim-nl-prompt[hidden] { display: none; }
+    .sim-nl-prompt h3 { padding-right: 34px; }
+    .sim-nl-prompt .sim-nl-close { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 8px 10px; }
+    .sim-nl-prompt .sim-nl-cta { margin-top: 12px; }
+    .sim-nl-prompt .sim-nl-nota { font-size: .88rem; color: var(--mv-muted); margin-top: 10px; }
     @media print {
-      .reading-controls, .sim-actions, .site-header, .table-hint, #sim-riprendi-wrap { display: none !important; }
+      .reading-controls, .sim-actions, .site-header, .table-hint, #sim-riprendi-wrap, .sim-nl-prompt { display: none !important; }
     }
   </style>
   <script type="application/ld+json">
@@ -416,6 +424,14 @@
             <button type="button" class="sim-btn mv-btn mv-btn--secondary" id="sim-confronto-rapido-btn">Confronta 100 / 150 / 200 &euro;</button>
           </div>
           <p class="sim-status" id="sim-scenari-status" aria-live="polite"></p>
+          <div class="mv-callout sim-nl-prompt" id="sim-nl-prompt" hidden role="note">
+            <button type="button" class="sim-nl-close" id="sim-nl-prompt-chiudi" aria-label="Chiudi" data-i18n-aria="nl.prompt.close">&times;</button>
+            <h3 data-i18n="nl.prompt.sim.title">Scenario salvato. Vuoi confrontarlo con i prossimi?</h3>
+            <p data-i18n="nl.prompt.sim.body">Hai appena salvato il tuo primo scenario: la newsletter ti avvisa quando esce una nuova guida o un nuovo strumento, cos&igrave; torni a confrontarlo con i numeri aggiornati.</p>
+            <p class="sim-nl-cta"><a class="mv-btn mv-btn--primary" href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.sim.cta">Iscriviti alla newsletter &#8599;</a></p>
+            <p class="sim-nl-nota" data-i18n="nl.prompt.sim.note">Si apre Steady in una nuova scheda: bastano email e conferma.</p>
+            <p class="sim-nl-nota"><a href="#" id="sim-nl-prompt-gia-iscritto" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</a></p>
+          </div>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
           <div class="sim-actions">
@@ -959,6 +975,7 @@
     var sc = leggiInput();
     var nome = nomeEl.value.trim() || nomeDefault(sc);
     var list = leggiScenari();
+    var eraVuoto = (list.length === 0);
     var idx = -1;
     for (var i = 0; i < list.length; i++) {
       if (list[i].nome.toLowerCase() === nome.toLowerCase()) { idx = i; break; }
@@ -973,7 +990,27 @@
     salvaScenari(list);
     renderLista();
     statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB salvato.';
+    if (eraVuoto && !localStorage.getItem('pdr-nl-prompt-sim')) { $('sim-nl-prompt').hidden = false; }
   });
+
+  /* --- Newsletter: invito dopo il primo scenario salvato --- */
+  (function () {
+    var box = $('sim-nl-prompt');
+    if (!box) return;
+    $('sim-nl-prompt-chiudi').addEventListener('click', function () {
+      try { localStorage.setItem('pdr-nl-prompt-sim', '1'); } catch (e) {}
+      box.hidden = true;
+    });
+    $('sim-nl-prompt-gia-iscritto').addEventListener('click', function (e) {
+      e.preventDefault();
+      try {
+        localStorage.setItem('pdr-nl-prompt-checkup', '1');
+        localStorage.setItem('pdr-nl-prompt-quiz', '1');
+        localStorage.setItem('pdr-nl-prompt-sim', '1');
+      } catch (e2) {}
+      box.hidden = true;
+    });
+  })();
 
   /* --- B. Confronta scenari --- */
   function onScrollConfronto(e) {

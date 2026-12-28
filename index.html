@@ -248,7 +248,7 @@
       "url": "https://palestradelrisparmio.github.io/fondo-pensione-2027.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/fondo-pensione-2027.html",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-27",
       "inLanguage": "it-IT",
       "author": {
         "@type": "Organization",
@@ -267,7 +267,7 @@
       "url": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/mutuo-prima-casa-under-36.html",
       "datePublished": "2026-12-19",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-27",
       "inLanguage": "it-IT",
       "author": {
         "@type": "Organization",
@@ -1990,6 +1990,12 @@
     .newsletter-cookie-note p{margin:0;font-size:.95rem;line-height:1.5}
     .newsletter-cookie-note a{color:#FBBF24;font-weight:700}
     .newsletter-cookie-note-close{flex:0 0 auto;background:none;border:0;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer;padding:2px 6px}
+    /* Stampa (SW v102): il pulsante del modulo Steady e le righe che lo
+       richiamano ("premi il pulsante qui sotto", "mostra il modulo qui
+       sotto") non si stampano; il link diretto resta come testo. */
+    @media print {
+      [data-load-steady], [data-steady-status], [data-i18n="nl.module.alt"] { display: none !important; }
+    }
     .pdr-newsletter{display:grid;gap:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px}
     .pdr-newsletter label{font-weight:700;color:#fff}
     .pdr-newsletter input[type="email"],.pdr-newsletter input[type="text"]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(2,12,36,.55);color:#fff;font-size:1rem;outline:none}
@@ -2424,6 +2430,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <span class="nw-ring-next" id="nwRingNext">Prossimo livello</span>
           </div>
         </div>
+        <p class="nw-checkup-rituale" id="nwCheckupRituale"><span class="cc-countdown">Tra 7 giorni</span> Il prossimo check-up è tra 7 giorni — primo lunedì del mese · <a href="checkup-mensile.html">Fai il check-up di gennaio →</a></p>
       </div>
     </section>
     <script src="esercizi-settimanali.js"></script>
@@ -3076,12 +3083,11 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <h2 class="section-title" data-i18n="nl.title">Un consiglio alla settimana, gratis</h2>
           <p class="section-desc" data-i18n-html="nl.desc">Un consiglio pratico alla settimana, gratis, in 2-3 minuti. Iscriviti e ricevi subito la guida <strong>I 7 errori che ti fanno perdere soldi</strong> in PDF. Quando pubblichiamo una nuova guida, te la segnaliamo via email. Niente spam.</p>
         </div>
-        <div class="newsletter-cookie-note" id="newsletterCookieNote" hidden role="note">
-          <p data-i18n-html="nl.cookie">Il modulo di iscrizione richiede i cookie di terze parti. Li hai rifiutati: puoi comunque <a href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer">iscriverti direttamente da qui &rarr;</a></p>
-          <button type="button" class="newsletter-cookie-note-close" id="newsletterCookieNoteClose" aria-label="Chiudi questo avviso">&times;</button>
-        </div>
         <div class="faq-list">
           <div data-steady-container>
+            <p class="section-desc" data-i18n-html="nl.direct.note">Si apre la pagina di iscrizione di Steady: inserisci l'email, conferma e ricevi subito la guida <strong>I 7 errori che ti fanno perdere soldi</strong> in PDF. Nessun modulo da caricare qui, nessun cookie di terze parti finché non apri il link.</p>
+            <a class="btn btn-primary" href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.direct">Iscriviti alla newsletter ↗</a>
+            <p class="section-desc" data-i18n="nl.module.alt">Preferisci iscriverti senza uscire dal sito? Mostra il modulo qui sotto (richiede i servizi esterni: vedi le preferenze privacy).</p>
             <div id="steady_newsletter_signup_embed" style="display: none;"></div>
             <p data-steady-status data-i18n="nl.note">Il modulo di iscrizione viene caricato solo quando lo richiedi: premi il pulsante qui sotto.</p>
             <button type="button" class="btn btn-primary" data-load-steady data-i18n="nl.show">Mostra il modulo di iscrizione</button>
@@ -3846,59 +3852,6 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
       toggle.setAttribute("aria-pressed", "true");
       toggle.textContent = PDR_I18N.t("clock.ticker.resume");
     }, { passive: true });
-  })();
-  </script>
-  <script>
-  (function () {
-    "use strict";
-    // Banner newsletter: visibile solo se i cookie di terze parti (servizi
-    // esterni) sono stati esplicitamente rifiutati. Se il consenso non e
-    // stato dato, o e stato dato, resta nascosto: in quel caso ci sono gia
-    // il banner privacy e il pulsante "Mostra il modulo di iscrizione".
-    var KEY = "pdr-privacy-choice-v1";
-    var DISMISSED_KEY = "pdr-newsletter-note-dismissed";
-    var note = document.getElementById("newsletterCookieNote");
-    var closeBtn = document.getElementById("newsletterCookieNoteClose");
-    if (!note) return;
-    function readChoice() {
-      try {
-        var value = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (value && value.expires > Date.now()) return value;
-      } catch (ignore) {}
-      return null;
-    }
-    function isDismissed() {
-      try { return localStorage.getItem(DISMISSED_KEY) === "1"; } catch (ignore) { return false; }
-    }
-    function update() {
-      var choice = readChoice();
-      if (choice && choice.external === false && !isDismissed()) {
-        note.hidden = false;
-      } else {
-        note.hidden = true;
-      }
-    }
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function () {
-        try { localStorage.setItem(DISMISSED_KEY, "1"); } catch (ignore) {}
-        note.hidden = true;
-      });
-    }
-    // privacy.js imposta data-external-content su <html> quando applica la
-    // scelta, anche se l'utente cambia idea dalle impostazioni senza
-    // ricaricare la pagina: se i servizi esterni tornano consentiti il
-    // banner sparisce e la chiusura viene azzerata, cosi un futuro rifiuto
-    // lo mostra di nuovo.
-    var observer = new MutationObserver(function () {
-      if (document.documentElement.dataset.externalContent === "allowed") {
-        try { localStorage.removeItem(DISMISSED_KEY); } catch (ignore) {}
-        note.hidden = true;
-      } else {
-        update();
-      }
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-external-content"] });
-    update();
   })();
   </script>
   <script>

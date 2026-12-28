@@ -15,6 +15,7 @@
   <meta name="description" content="La mia Palestra: livelli completati, prossimo esercizio, check-up mensile e articoli salvati. Tutto resta in questo browser, senza registrazione." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/la-mia-palestra.html" />
+  <link rel="alternate" type="application/rss+xml" title="Palestra del Risparmio — Aggiornamenti" href="/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
@@ -495,6 +496,38 @@
     return MESI[d.getMonth()] + " " + d.getFullYear();
   }
 
+  /* Punto 4 (SW v102): primo lunedi del mese e riga rituale del check-up.
+     Stessa formula del REPORT punto 4 §3.2 (gennaio 2027 = lunedi 4,
+     febbraio = lunedi 1, marzo = lunedi 1). La dashboard non carica
+     home-widgets.js, quindi l'helper e duplicato qui. Date calcolate in JS,
+     mai hardcodate; testo in italiano in tutte le lingue (la dashboard e
+     in italiano). */
+  function primoLunedi(y, m) { /* m: 0-11; primo lunedi del mese */
+    var d = new Date(Date.UTC(y, m, 1, 12));
+    var dow = (d.getUTCDay() + 6) % 7; /* lunedi = 0 */
+    return new Date(Date.UTC(y, m, 1 + ((7 - dow) % 7), 12));
+  }
+  function giorniFinoA(dataUtc) {
+    var o = new Date();
+    var oggi = Date.UTC(o.getFullYear(), o.getMonth(), o.getDate(), 12);
+    return Math.round((dataUtc.getTime() - oggi) / 86400000);
+  }
+  function rigaRitualeCheckup(fatto) {
+    var o = new Date();
+    var y = o.getFullYear(), m = o.getMonth();
+    var prossimo;
+    if (fatto) {
+      prossimo = primoLunedi(m === 11 ? y + 1 : y, (m + 1) % 12);
+    } else {
+      prossimo = primoLunedi(y, m);
+      if (giorniFinoA(prossimo) < 0)
+        prossimo = primoLunedi(m === 11 ? y + 1 : y, (m + 1) % 12);
+    }
+    var dataIt = prossimo.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    if (fatto) return "Prossimo appuntamento fisso: " + dataIt + ".";
+    return "Prossimo appuntamento fisso: " + dataIt + " (tra " + giorniFinoA(prossimo) + " giorni).";
+  }
+
   function leggi(chiave) {
     try {
       var v = JSON.parse(localStorage.getItem(chiave) || "null");
@@ -745,6 +778,7 @@
     var valCheckup = document.getElementById("valCheckup");
     var detCheckup = document.getElementById("detCheckup");
     var corrente = meseCorrente();
+    var checkupFatto = false;
     if (storico.length === 0) {
       valCheckup.innerHTML = 'Ultimo check-up: nessuno<span class="badge">da aggiornare</span>';
       detCheckup.innerHTML = 'Non hai ancora salvato un check-up. <a href="checkup-mensile.html">Fai il check-up di ' + meseCorrenteEtichetta() + "</a>.";
@@ -753,12 +787,16 @@
       if (ultimo.chiave === corrente) {
         valCheckup.innerHTML = "Ultimo check-up: " + ultimo.etichetta + '<span class="badge ok">aggiornato</span>';
         detCheckup.textContent = "Check-up di questo mese completato.";
+        checkupFatto = true;
       } else {
         valCheckup.innerHTML = "Ultimo check-up: " + ultimo.etichetta + '<span class="badge">da aggiornare</span>';
         detCheckup.innerHTML = "Il check-up di " + meseCorrenteEtichetta() + " non è ancora stato fatto. " +
           '<a href="checkup-mensile.html">Fai il check-up di questo mese</a>.';
       }
     }
+    /* Punto 4 (SW v102): riga rituale in coda al dettaglio esistente, una
+       riga di testo, data calcolata (non hardcodata). */
+    detCheckup.innerHTML += " " + rigaRitualeCheckup(checkupFatto);
 
     /* 5. Articoli salvati */
     document.getElementById("valSalvati").textContent = "Articoli salvati: " + salvati.length;
