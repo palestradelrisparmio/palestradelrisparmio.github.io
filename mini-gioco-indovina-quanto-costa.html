@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Indovina quanto costa | Palestra del Risparmio</title>
+  <meta name="description" content="Un mini-gioco gratuito: indovina quanto costa un'abitudine al mese, tra 3 opzioni, e scopri quanto diventa in un anno e in 20 anni. Senza punteggio salvato e senza classifica." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/mini-gioco-indovina-quanto-costa.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Indovina quanto costa | Palestra del Risparmio" />
+  <meta property="og:description" content="Un mini-gioco gratuito: indovina quanto costa un'abitudine al mese, tra 3 opzioni, e scopri quanto diventa in un anno e in 20 anni. Senza punteggio salvato e senza classifica." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Attrezzi da Palestra" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/mini-gioco-indovina-quanto-costa.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta name="twitter:title" content="Indovina quanto costa | Palestra del Risparmio" />
+  <meta name="twitter:description" content="Un mini-gioco gratuito: indovina quanto costa un'abitudine al mese, tra 3 opzioni, e scopri quanto diventa in un anno e in 20 anni. Senza punteggio salvato e senza classifica." />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Indovina quanto costa | Palestra del Risparmio",
+    "description": "Un mini-gioco gratuito: indovina quanto costa un'abitudine al mese, tra 3 opzioni, e scopri quanto diventa in un anno e in 20 anni. Senza punteggio salvato e senza classifica.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/mini-gioco-indovina-quanto-costa.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Indovina quanto costa"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Le cifre sono prezzi reali?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: sono esempi indicativi, scelti per essere plausibili in Italia nel dicembre 2026. Il prezzo vero di un caffè al bar o di un abbonamento cambia da città a città e nel tempo. Il gioco serve a far percepire l'ordine di grandezza, non a fissare un prezzo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Il mio risultato viene salvato o condiviso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi rigiocare quante volte vuoi, senza lasciare traccia."
+        }
+      }
+    ]
+  }
+  </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+  <style>
+    /* Mini-gioco n. 2 — "Indovina quanto costa" (stesso modello del n. 1). */
+    .gioco-progresso { font-weight: 800; color: var(--gold); margin: 0 0 12px; }
+    .gioco-abitudine { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); margin: 0 0 16px; }
+    .gioco-abitudine .carta-simbolo { flex: 0 0 auto; width: 76px; height: 52px; border-radius: 10px; background: rgba(255,255,255,.06); padding: 4px; }
+    .gioco-abitudine .gioco-euro-tile { flex: 0 0 auto; width: 76px; height: 52px; border-radius: 10px; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 900; }
+    .gioco-abitudine strong { display: block; font-size: 1.15rem; }
+    .gioco-abitudine span { color: var(--muted); font-size: .95rem; }
+    .gioco-opzioni { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gioco-opzione { width: 100%; min-height: 56px; padding: 12px 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-family: inherit; font-size: 1.25rem; font-weight: 800; }
+    .gioco-opzione:hover { border-color: #4ADE80; }
+    .gioco-opzione:disabled { cursor: default; opacity: .55; }
+    .gioco-opzione.corretta { border-color: #4ADE80; background: rgba(74,222,128,.14); opacity: 1; box-shadow: 0 0 0 1px #4ADE80; }
+    .gioco-opzione.sbagliata { border-color: #F87171; background: rgba(248,113,113,.12); opacity: 1; }
+    .gioco-opzione small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .gioco-pannello[hidden] { display: none; }
+    .gioco-feedback { margin: 16px 0 0; }
+    .gioco-feedback[hidden] { display: none; }
+    .gioco-feedback .fb-carta { padding: 14px 16px; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.03); }
+    .gioco-feedback .fb-carta.giusta { border-color: #4ADE80; }
+    .gioco-feedback .fb-carta.sbagliata { border-color: #F87171; }
+    .gioco-feedback .fb-carta h3 { margin: 0 0 4px; font-size: 1rem; }
+    .gioco-feedback .fb-carta p { margin: 4px 0 0; }
+    .gioco-feedback .fb-numeri { font-size: 1.05rem; }
+    .gioco-feedback .fb-numeri strong { color: var(--accent); }
+    .gioco-riepilogo { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .gioco-riepilogo th, .gioco-riepilogo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .gioco-riepilogo td:last-child, .gioco-riepilogo th:last-child { text-align: right; }
+    .gioco-risultato { font-size: 1.15rem; }
+    .gioco-risultato strong { color: var(--accent); }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+    .tool-buttons button { min-height: 44px; padding: 11px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; cursor: pointer; font-family: inherit; }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:disabled { opacity: .45; cursor: not-allowed; }
+    .tool-feedback { min-height: 1.4em; margin: 10px 0 0; color: #4ADE80; font-weight: 700; }
+    .meta-date { color: var(--muted); font-size: 1rem; }
+    html[data-theme="light"] .gioco-opzione { color: #10231a; background: #fff; }
+    html[data-theme="light"] .gioco-opzione:hover { border-color: #16a34a; }
+    html[data-theme="light"] .gioco-opzione:disabled { opacity: .55; }
+    html[data-theme="light"] .gioco-opzione.corretta { border-color: #16a34a; background: rgba(22,163,74,.12); }
+    html[data-theme="light"] .gioco-opzione.sbagliata { border-color: #b91c1c; background: rgba(185,28,28,.08); }
+    html[data-theme="light"] .gioco-feedback .fb-carta { background: #fff; }
+    html[data-theme="light"] .gioco-feedback .fb-carta.giusta { border-color: #16a34a; }
+    html[data-theme="light"] .gioco-feedback .fb-carta.sbagliata { border-color: #b91c1c; }
+    html[data-theme="light"] .gioco-riepilogo td, html[data-theme="light"] .gioco-riepilogo th { border-color: rgba(15,60,40,.16); }
+    html[data-theme="light"] .gioco-euro-tile { background: rgba(15,60,40,.06); }
+    html[data-theme="light"] .tool-buttons button.secondary { color: #15803d; border-color: #15803d; }
+    html[data-theme="light"] .tool-feedback { color: #15803d; }
+    @media (max-width: 640px) {
+      .gioco-opzioni { grid-template-columns: 1fr; }
+      .gioco-opzione { min-height: 56px; }
+      .gioco-abitudine .carta-simbolo, .gioco-euro-tile { width: 64px; height: 44px; }
+    }
+    @media print {
+      .tool-buttons, .gioco-opzioni { display: none !important; }
+    }
+  </style>
+<script>
+/* Pacchetto v93: applica subito tema e lingua salvati (niente flash del tema). */
+(function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="tema.css" />
+<script src="i18n.js"></script>
+<script defer src="theme-lang.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo" data-i18n-aria="a11y.group">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo" data-i18n-aria="a11y.decrease">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo" data-i18n-aria="a11y.current">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo" data-i18n-aria="a11y.increase">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+        <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+        <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+        <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+        <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
+      </nav>
+
+<div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Passa al tema chiaro" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <select class="lang-select" id="langSelect" aria-label="Lingua" data-i18n-aria="nav.lang.label">
+          <option value="it">IT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" data-i18n-aria="nav.menu.open" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+      <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+      <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+      <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+      <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/" data-i18n="nav.home">Home</a><span aria-hidden="true">›</span><span aria-current="page">Indovina quanto costa</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Gioco · gratuito</p>
+      <h1>Indovina quanto costa</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#compound"></use></svg></figure>
+      <p class="lead">Cinque abitudini, tre prezzi ciascuna: indovina quanto costa ognuna al mese. Poi scopri quanto diventa in un anno — e in 20 anni, se quei soldi li mettessi da parte.</p>
+      <p class="meta-date">Pubblicato il 28 dicembre 2026</p>
+      <div class="answer"><strong>In breve</strong><p>Ogni partita è di 5 round: per ogni abitudine scegli tra 3 costi mensili e scopri subito se hai indovinato. Le cifre sono esempi indicativi, non prezzi reali: servono a far vedere quanto pesano le piccole spese quando si sommano. Il gioco non salva punteggi e non ha classifiche.</p></div>
+
+      <noscript>
+        <div class="caution"><strong>Per giocare serve JavaScript.</strong> Senza JavaScript puoi comunque leggere le regole qui sopra e provare il simulatore dei piccoli investimenti, che usa la stessa matematica: <a href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti →</a></div>
+      </noscript>
+
+      <h2>Il gioco</h2>
+      <p class="gioco-progresso" id="giocoProgresso" role="status" aria-live="polite">Pronto? 5 abitudini, 3 prezzi ciascuna, 1 punto per ogni indovinata.</p>
+
+      <section class="gioco-pannello" id="giocoAvvio">
+        <div class="tool-buttons">
+          <button type="button" id="giocoInizia">Inizia il gioco</button>
+        </div>
+        <p>Le 12 abitudini del gioco: caffè al bar, streaming video, palestra, pranzo fuori, sigarette, parcheggio in centro, acqua in bottiglia, snack e bibite, telefono cellulare, cena in delivery, musica in streaming, caffè in capsule. A ogni partita ne escono 5 a caso.</p>
+      </section>
+
+      <section class="gioco-pannello" id="giocoRound" hidden>
+        <div class="gioco-abitudine" id="giocoAbitudine"></div>
+        <ul class="gioco-opzioni" id="giocoOpzioni"></ul>
+        <div class="gioco-feedback" id="giocoFeedback" hidden></div>
+        <div class="tool-buttons">
+          <button type="button" id="giocoAvanti" hidden>Prossima abitudine →</button>
+        </div>
+      </section>
+
+      <section class="gioco-pannello" id="giocoFinale" hidden>
+        <p class="gioco-risultato" id="giocoRisultato"></p>
+        <table class="gioco-riepilogo" id="giocoRiepilogo"></table>
+        <p id="giocoTotale"></p>
+        <p>Per confronto: con la stessa ipotesi (4% annuo, versamenti mensili), <strong>100 € al mese diventano circa 36.384 € in 20 anni</strong> — è la stessa matematica del simulatore dei piccoli investimenti. I risultati non sono previsioni: sono esempi con ipotesi semplificate.</p>
+        <div class="tool-buttons">
+          <button type="button" id="giocoRigioca">Rigioca</button>
+          <button type="button" class="secondary" id="giocoVaiSimulatore">Prova il simulatore →</button>
+        </div>
+      </section>
+
+      <aside class="caution"><strong>Nota:</strong> tutte le cifre di questo gioco sono <strong>esempi indicativi</strong>, non prezzi rilevati: il costo reale di ogni abitudine dipende da dove vivi, da quanto consumi e dai prezzi del momento. Il valore a 20 anni usa l'ipotesi del simulatore del sito (4% annuo, versamenti mensili, senza imposte né inflazione) e non è una previsione di rendimento.</aside>
+
+      <h2>Domande frequenti</h2>
+      <h3>Le cifre sono prezzi reali?</h3>
+      <p>No: sono esempi indicativi, scelti per essere plausibili in Italia nel dicembre 2026. Il prezzo vero di un caffè al bar o di un abbonamento cambia da città a città e nel tempo. Il gioco serve a far percepire l'ordine di grandezza, non a fissare un prezzo.</p>
+      <h3>Il mio risultato viene salvato o condiviso?</h3>
+      <p>No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi rigiocare quante volte vuoi, senza lasciare traccia.</p>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che hai visto quanto pesano le piccole spese, prova a calcolare il tuo caso con il simulatore dei piccoli investimenti.</p><p><a class="button-link" href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti →</a></p><p><a class="button-link" href="la-tua-palestra.html">La tua palestra →</a></p></div>
+
+      <nav class="related" aria-label="Giochi e strumenti correlati">
+        <a href="mini-gioco-priorita.html">Mini-gioco n. 1: Metti in ordine le priorità</a>
+        <a href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Le cifre del gioco sono esempi indicativi; il valore a 20 anni è un esempio con ipotesi semplificate (4% annuo, senza imposte né inflazione) e non è una previsione. Gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: le cifre sono esempi indicativi; la matematica a 20 anni è la stessa del simulatore dei piccoli investimenti del sito (100 €/mese → circa 36.384 € lordi in 20 anni al 4% annuo).</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p data-i18n-html="ft.contacts.html">Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="ft.about.h">Chi siamo</h2>
+        <p data-i18n="ft.about.p">Palestra del Risparmio: guide gratuite e indipendenti su budget, risparmio e investimenti.</p>
+        <p><a href="chi-siamo.html" data-i18n="ft.about.link">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2 data-i18n="ft.links.h">Link utili</h2>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="glossario.html" data-i18n="ft.links.glossario">Glossario essenziale</a>
+        <a href="note-legali.html" data-i18n="ft.links.notelegali">Note legali e copyright</a>
+        <a href="privacy-cookie.html" data-i18n="ft.links.privacy">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html" data-i18n="ft.links.chi">Chi siamo</a>
+        <a href="metodo-editoriale.html" data-i18n="ft.links.metodo">Metodo editoriale</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="arc-disclaimer" data-i18n-html="ft.disclaimer.html"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer">Aggiornato il 28 dicembre 2026. Le simulazioni usano ipotesi semplificate: i risultati non sono previsioni e possono escludere costi, imposte e inflazione.</p>
+    </div>
+  </footer>
+<script src="accessibilita.js"></script>
+<script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  /* Mini-gioco n. 2 — "Indovina quanto costa".
+     12 abitudini scritte a mano, 5 round a partita, 3 opzioni ciascuna.
+     Matematica a 20 anni: stessa del simulatore PAC live — versamento
+     mensile, 4% annuo effettivo, fine mese:
+     FV = m * ((1.04^20 - 1) / (1.04^(1/12) - 1)); per m = 100 -> 36.384,17 €.
+     NESSUN punteggio salvato: niente localStorage, nessuna classifica. */
+  var ABITUDINI = [{"id": "caffe-bar", "nome": "Caffè al bar", "desc": "Uno al giorno, dal lunedì al venerdì, preso al banco.", "mensile": 26, "opzioni": [15, 26, 45], "simbolo": null, "accento": "#FBBF24"}, {"id": "streaming-video", "nome": "Streaming video", "desc": "Un abbonamento a una piattaforma di film e serie TV.", "mensile": 14, "opzioni": [8, 14, 25], "simbolo": null, "accento": "#38BDF8"}, {"id": "palestra", "nome": "Palestra", "desc": "Abbonamento mensile in una palestra di quartiere.", "mensile": 35, "opzioni": [20, 35, 60], "simbolo": "tools", "accento": "#4ADE80"}, {"id": "pranzo-fuori", "nome": "Pranzo fuori", "desc": "Due pranzi a settimana fuori casa, in pausa pranzo.", "mensile": 80, "opzioni": [50, 80, 130], "simbolo": null, "accento": "#F87171"}, {"id": "sigarette", "nome": "Sigarette", "desc": "Un pacchetto al giorno, ogni giorno.", "mensile": 195, "opzioni": [90, 195, 300], "simbolo": "risk", "accento": "#A78BFA"}, {"id": "parcheggio", "nome": "Parcheggio in centro", "desc": "Strisce blu per andare al lavoro, 20 giorni al mese.", "mensile": 40, "opzioni": [20, 40, 75], "simbolo": "route", "accento": "#2DD4BF"}, {"id": "acqua-bottiglia", "nome": "Acqua in bottiglia", "desc": "Per una famiglia di tre persone, a casa.", "mensile": 25, "opzioni": [10, 25, 50], "simbolo": null, "accento": "#FB923C"}, {"id": "snack-macchinette", "nome": "Snack e bibite", "desc": "Macchinette in ufficio: uno snack e una bibita al giorno.", "mensile": 30, "opzioni": [15, 30, 55], "simbolo": null, "accento": "#F472B6"}, {"id": "telefono", "nome": "Telefono cellulare", "desc": "Offerta mensile con minuti, SMS e qualche GB di dati.", "mensile": 12, "opzioni": [6, 12, 25], "simbolo": null, "accento": "#A3E635"}, {"id": "delivery", "nome": "Cena in delivery", "desc": "Due cene a domicilio al mese, per due persone.", "mensile": 50, "opzioni": [30, 50, 90], "simbolo": null, "accento": "#818CF8"}, {"id": "musica", "nome": "Musica in streaming", "desc": "Abbonamento mensile per ascoltare musica senza pubblicità.", "mensile": 11, "opzioni": [6, 11, 20], "simbolo": null, "accento": "#22D3EE"}, {"id": "capsule", "nome": "Caffè in capsule", "desc": "A casa, due al giorno, tra capsule e macchina.", "mensile": 20, "opzioni": [10, 20, 35], "simbolo": null, "accento": "#FDE047"}];
+  var FATTORE_20_ANNI = (Math.pow(1.04, 20) - 1) / (Math.pow(1.04, 1 / 12) - 1);
+  var ROUND_TOTALI = 5;
+  var scelti = [], round = 0, punti = 0, risposte = [], haRisposto = false;
+
+  var elProgresso = document.getElementById("giocoProgresso");
+  var elAvvio = document.getElementById("giocoAvvio");
+  var elRound = document.getElementById("giocoRound");
+  var elFinale = document.getElementById("giocoFinale");
+  var elAbitudine = document.getElementById("giocoAbitudine");
+  var elOpzioni = document.getElementById("giocoOpzioni");
+  var elFeedback = document.getElementById("giocoFeedback");
+  var btnAvanti = document.getElementById("giocoAvanti");
+
+  function fmt(n) { return Math.round(n).toLocaleString("it-IT"); }
+  function euro(n) { return fmt(n) + " €"; }
+  function fv20(m) { return m * FATTORE_20_ANNI; }
+  function mescola(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function simboloHtml(a) {
+    if (a.simbolo) {
+      return '<svg class="carta-simbolo" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#' + a.simbolo + '"></use></svg>';
+    }
+    return '<span class="gioco-euro-tile" style="color:' + a.accento + '" aria-hidden="true">€</span>';
+  }
+  function mostraPannello(p) {
+    elAvvio.hidden = p !== "avvio";
+    elRound.hidden = p !== "round";
+    elFinale.hidden = p !== "finale";
+  }
+  function mostraRound() {
+    var a = scelti[round];
+    haRisposto = false;
+    elProgresso.textContent = "Round " + (round + 1) + " di " + ROUND_TOTALI + " — punti: " + punti;
+    elAbitudine.innerHTML = simboloHtml(a) + "<span><strong></strong><span></span></span>";
+    elAbitudine.querySelector("strong").textContent = a.nome;
+    elAbitudine.querySelector("span span").textContent = a.desc + " Quanto costa al mese? (esempio indicativo)";
+    elOpzioni.innerHTML = "";
+    a.opzioni.forEach(function (v) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gioco-opzione";
+      b.dataset.euro = String(v);
+      b.innerHTML = "<span></span><small>al mese</small>";
+      b.querySelector("span").textContent = euro(v);
+      b.addEventListener("click", function () { rispondi(v, b); });
+      li.appendChild(b);
+      elOpzioni.appendChild(li);
+    });
+    elFeedback.hidden = true;
+    elFeedback.innerHTML = "";
+    btnAvanti.hidden = true;
+    mostraPannello("round");
+  }
+  function rispondi(v, bottone) {
+    if (haRisposto) return;
+    haRisposto = true;
+    var a = scelti[round];
+    var ok = v === a.mensile;
+    if (ok) punti++;
+    risposte.push({ id: a.id, scelta: v, corretta: ok });
+    var bottoni = elOpzioni.querySelectorAll(".gioco-opzione");
+    bottoni.forEach(function (b) {
+      b.disabled = true;
+      if (Number(b.dataset.euro) === a.mensile) b.classList.add("corretta");
+      else if (b === bottone) b.classList.add("sbagliata");
+    });
+    var div = document.createElement("div");
+    div.className = "fb-carta " + (ok ? "giusta" : "sbagliata");
+    var h = document.createElement("h3");
+    h.textContent = ok ? "✓ Indovinato!" : "✗ Non è " + euro(v) + ": è " + euro(a.mensile) + " al mese.";
+    div.appendChild(h);
+    var p = document.createElement("p");
+    p.className = "fb-numeri";
+    p.innerHTML = "";
+    var t1 = document.createElement("span");
+    t1.textContent = a.nome + ": ";
+    var s1 = document.createElement("strong");
+    s1.textContent = euro(a.mensile) + " al mese";
+    var t2 = document.createElement("span");
+    t2.textContent = " → " + euro(a.mensile * 12) + " all'anno";
+    p.appendChild(t1); p.appendChild(s1); p.appendChild(t2);
+    div.appendChild(p);
+    var p2 = document.createElement("p");
+    p2.className = "fb-numeri";
+    var t3 = document.createElement("span");
+    t3.textContent = "Se quei soldi li mettessi da parte ogni mese, in 20 anni (esempio al 4% annuo) diventerebbero circa ";
+    var s2 = document.createElement("strong");
+    s2.textContent = euro(fv20(a.mensile));
+    var t4 = document.createElement("span");
+    t4.textContent = ".";
+    p2.appendChild(t3); p2.appendChild(s2); p2.appendChild(t4);
+    div.appendChild(p2);
+    elFeedback.innerHTML = "";
+    elFeedback.appendChild(div);
+    elFeedback.hidden = false;
+    elProgresso.textContent = "Round " + (round + 1) + " di " + ROUND_TOTALI + " — punti: " + punti;
+    btnAvanti.hidden = false;
+    btnAvanti.textContent = round + 1 === ROUND_TOTALI ? "Vedi il risultato →" : "Prossima abitudine →";
+  }
+  function mostraFinale() {
+    var totMensile = 0, totAnnuo = 0;
+    var righe = "";
+    risposte.forEach(function (r) {
+      var a = null;
+      ABITUDINI.forEach(function (x) { if (x.id === r.id) a = x; });
+      totMensile += a.mensile;
+      totAnnuo += a.mensile * 12;
+      righe += "<tr><td>" + a.nome + (r.corretta ? " ✓" : "") + "</td><td>" + euro(a.mensile) + " / mese</td><td>" + euro(a.mensile * 12) + "</td></tr>";
+    });
+    var tot20 = fv20(totMensile);
+    document.getElementById("giocoRisultato").textContent =
+      punti === ROUND_TOTALI ? "Punteggio perfetto: 5 su 5! Hai un buon occhio per i costi nascosti."
+      : punti >= 3 ? "Hai indovinato " + punti + " abitudini su 5: non male, le piccole spese ingannano."
+      : "Hai indovinato " + punti + (punti === 1 ? " abitudine" : " abitudini") + " su 5: le piccole spese sono più pesanti di quanto sembrano.";
+    document.getElementById("giocoRiepilogo").innerHTML =
+      "<tr><th>Abitudine</th><th>Costo (esempio)</th><th>All'anno</th></tr>" + righe;
+    document.getElementById("giocoTotale").innerHTML = "";
+    var p = document.getElementById("giocoTotale");
+    var t1 = document.createElement("span");
+    t1.textContent = "Le 5 abitudini di questa partita costano insieme circa ";
+    var s1 = document.createElement("strong");
+    s1.textContent = euro(totMensile) + " al mese";
+    var t2 = document.createElement("span");
+    t2.textContent = ", cioè " + euro(totAnnuo) + " all'anno. Messe da parte ogni mese, in 20 anni (esempio al 4% annuo) diventerebbero circa ";
+    var s2 = document.createElement("strong");
+    s2.textContent = euro(tot20);
+    var t3 = document.createElement("span");
+    t3.textContent = ".";
+    p.appendChild(t1); p.appendChild(s1); p.appendChild(t2); p.appendChild(s2); p.appendChild(t3);
+    elProgresso.textContent = "Partita finita — punti: " + punti + " su " + ROUND_TOTALI;
+    mostraPannello("finale");
+  }
+  function nuovaPartita() {
+    scelti = mescola(ABITUDINI).slice(0, ROUND_TOTALI);
+    round = 0; punti = 0; risposte = [];
+    mostraRound();
+  }
+  document.getElementById("giocoInizia").addEventListener("click", nuovaPartita);
+  document.getElementById("giocoRigioca").addEventListener("click", nuovaPartita);
+  document.getElementById("giocoVaiSimulatore").addEventListener("click", function () {
+    window.location.href = "simulatore-piccoli-investimenti.html";
+  });
+  btnAvanti.addEventListener("click", function () {
+    round++;
+    if (round < ROUND_TOTALI) mostraRound();
+    else mostraFinale();
+  });
+  /* Stato esposto per i test automatici (solo lettura). */
+  window.PDR_GIOCO2 = {
+    abitudini: ABITUDINI,
+    fattore20: FATTORE_20_ANNI,
+    fv20: fv20,
+    stato: function () {
+      return { round: round, punti: punti, scelti: scelti.map(function (a) { return a.id; }), risposte: risposte.slice(), haRisposto: haRisposto };
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? PDR_I18N.t("nav.menu.close") : PDR_I18N.t("nav.menu.open"));
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", PDR_I18N.t("nav.menu.open"));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
