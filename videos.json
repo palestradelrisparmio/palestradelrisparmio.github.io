@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "6cKhBG5SzZE",
+      "title": "Quanto costa davvero un cane di taglia media? 🐶💸 #shorts",
+      "url": "https://www.youtube.com/watch?v=6cKhBG5SzZE",
+      "thumbnail": "/images/youtube/6cKhBG5SzZE.jpg",
+      "published": "20261228"
+    },
+    {
       "id": "O0wHD7gA7Rc",
       "title": "Conto corrente: stai perdendo soldi senza accorgertene (3 errori)",
       "url": "https://www.youtube.com/watch?v=O0wHD7gA7Rc",
@@ -34,13 +41,6 @@
       "url": "https://www.youtube.com/watch?v=HrOx-S4Rnas",
       "thumbnail": "/images/youtube/HrOx-S4Rnas.jpg",
       "published": "20261219"
-    },
-    {
-      "id": "AcuTeTijAsE",
-      "title": "Conto deposito 2027: dove mettere i soldi fermi (e quanto ti costa lasciarli sul conto)",
-      "url": "https://www.youtube.com/watch?v=AcuTeTijAsE",
-      "thumbnail": "/images/youtube/AcuTeTijAsE.jpg",
-      "published": "20261218"
     }
   ]
 }
