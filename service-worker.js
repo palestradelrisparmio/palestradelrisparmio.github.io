@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v101";
+var CACHE_NAME = "palestra-risparmio-v102";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -117,7 +117,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  if (requestUrl.pathname === "/videos.json" || requestUrl.pathname === "/agenda.json" || requestUrl.pathname === "/cosa-cambia.json") {
+  if (requestUrl.pathname === "/videos.json" || requestUrl.pathname === "/agenda.json" || requestUrl.pathname === "/cosa-cambia.json" || requestUrl.pathname === "/feed.xml") {
     event.respondWith(
       fetch(request)
         .then(function (response) {
