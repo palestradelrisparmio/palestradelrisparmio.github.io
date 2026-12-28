@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palestra" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Scegli e scopri le conseguenze | Palestra del Risparmio</title>
+  <meta name="description" content="Un mini-gioco gratuito: quattro scenari quotidiani, tre scelte ciascuno; ogni scelta mostra le conseguenze a 1, 5 e 20 anni, con le ipotesi dichiarate. Senza punteggio, senza risposte giuste, senza classifica." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/mini-gioco-scegli-conseguenze.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Scegli e scopri le conseguenze | Palestra del Risparmio" />
+  <meta property="og:description" content="Un mini-gioco gratuito: quattro scenari quotidiani, tre scelte ciascuno; ogni scelta mostra le conseguenze a 1, 5 e 20 anni, con le ipotesi dichiarate. Senza punteggio, senza risposte giuste, senza classifica." />
+  <meta property="og:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Attrezzi da Palestra" />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/mini-gioco-scegli-conseguenze.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://palestradelrisparmio.github.io/social/attrezzi.png" />
+  <meta name="twitter:title" content="Scegli e scopri le conseguenze | Palestra del Risparmio" />
+  <meta name="twitter:description" content="Un mini-gioco gratuito: quattro scenari quotidiani, tre scelte ciascuno; ogni scelta mostra le conseguenze a 1, 5 e 20 anni, con le ipotesi dichiarate. Senza punteggio, senza risposte giuste, senza classifica." />
+  <link rel="stylesheet" href="articolo.css" />
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="accessibilita.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Scegli e scopri le conseguenze | Palestra del Risparmio",
+    "description": "Un mini-gioco gratuito: quattro scenari quotidiani, tre scelte ciascuno; ogni scelta mostra le conseguenze a 1, 5 e 20 anni, con le ipotesi dichiarate. Senza punteggio, senza risposte giuste, senza classifica.",
+    "inLanguage": "it-IT",
+    "url": "https://palestradelrisparmio.github.io/mini-gioco-scegli-conseguenze.html",
+    "author": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio"
+    },
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://palestradelrisparmio.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Scegli e scopri le conseguenze"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Le cifre sono previsioni?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: sono esempi indicativi con le ipotesi dichiarate in ogni scenario (4% annuo per l'investimento, 12% annuo per il debito costoso, fondo emergenza senza interessi; tutti senza imposte né inflazione). Servono a confrontare le conseguenze delle scelte, non a prevedere quanto guadagnerai."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "C'è una scelta migliore delle altre?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, ed è il punto del gioco: non ci sono voti né risposte giuste. Mettere da parte, estinguere un debito o investire sono strade diverse con compromessi diversi: quello che conta è cosa ti serve ora, quanto puoi aspettare e quanto rischio accetti."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Il mio risultato viene salvato o condiviso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi provare tutti gli scenari e tutte le scelte quante volte vuoi, senza lasciare traccia."
+        }
+      }
+    ]
+  }
+  </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
+  <style>
+    /* Mini-gioco n. 3 — "Scegli e scopri le conseguenze" (stesso modello del n. 2). */
+    .gioco-progresso { font-weight: 800; color: var(--gold); margin: 0 0 12px; }
+    .gioco-abitudine { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); margin: 0 0 16px; }
+    .gioco-abitudine .carta-simbolo { flex: 0 0 auto; width: 76px; height: 52px; border-radius: 10px; background: rgba(255,255,255,.06); padding: 4px; }
+    .gioco-abitudine strong { display: block; font-size: 1.15rem; }
+    .gioco-abitudine span { color: var(--muted); font-size: .95rem; }
+    .gioco-opzioni { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gioco-opzione { width: 100%; min-height: 56px; padding: 12px 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-family: inherit; font-size: 1.25rem; font-weight: 800; }
+    .gioco-opzione:hover { border-color: #4ADE80; }
+    .gioco-opzione:disabled { cursor: default; opacity: .55; }
+    .gioco-opzione small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .gioco-pannello[hidden] { display: none; }
+    .gioco-feedback { margin: 16px 0 0; }
+    .gioco-feedback[hidden] { display: none; }
+    .gioco-feedback .fb-carta { padding: 14px 16px; margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.03); }
+    .gioco-riepilogo { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .gioco-riepilogo th, .gioco-riepilogo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .gioco-riepilogo td:last-child, .gioco-riepilogo th:last-child { text-align: right; }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+    .tool-buttons button { min-height: 44px; padding: 11px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; cursor: pointer; font-family: inherit; }
+    .tool-buttons button.secondary { background: transparent; color: #4ADE80; }
+    .tool-buttons button:disabled { opacity: .45; cursor: not-allowed; }
+    .meta-date { color: var(--muted); font-size: 1rem; }
+    html[data-theme="light"] .gioco-opzione { color: #10231a; background: #fff; }
+    html[data-theme="light"] .gioco-opzione:hover { border-color: #16a34a; }
+    html[data-theme="light"] .gioco-opzione:disabled { opacity: .55; }
+    html[data-theme="light"] .gioco-feedback .fb-carta { background: #fff; }
+    html[data-theme="light"] .gioco-riepilogo td, html[data-theme="light"] .gioco-riepilogo th { border-color: rgba(15,60,40,.16); }
+    html[data-theme="light"] .tool-buttons button.secondary { color: #15803d; border-color: #15803d; }
+    @media (max-width: 640px) {
+      .gioco-opzioni { grid-template-columns: 1fr; }
+      .gioco-opzione { min-height: 56px; }
+      .gioco-abitudine .carta-simbolo { width: 64px; height: 44px; }
+    }
+    @media print {
+      .tool-buttons, .gioco-opzioni { display: none !important; }
+    }
+
+    /* Mini-gioco n. 3 — "Scegli e scopri le conseguenze". */
+    .gioco-scenari .gioco-opzione, .gioco-scelte .gioco-opzione { text-align: left; padding: 14px 16px; min-height: 64px; }
+    .gioco-scenari .gioco-opzione strong, .gioco-scelte .gioco-opzione strong { display: block; font-size: 1.05rem; }
+    .gioco-scenari .gioco-opzione small, .gioco-scelte .gioco-opzione small { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .gioco-opzione.aperta { border-color: var(--gold); background: rgba(251,191,36,.10); opacity: 1; box-shadow: 0 0 0 1px var(--gold); }
+    .cons-titolo { margin: 0 0 4px; font-size: 1.05rem; }
+    .cons-riepilogo td:last-child, .cons-riepilogo th:last-child { text-align: left; }
+    .cons-riepilogo td:first-child { white-space: nowrap; font-weight: 700; vertical-align: top; }
+    .gioco-ipotesi { font-size: .9rem; color: var(--muted); margin: 8px 0 0; }
+    html[data-theme="light"] .gioco-opzione.aperta { border-color: #b45309; background: rgba(180,83,9,.08); opacity: 1; }
+    /* Riga di stato: in chiaro l'oro #92600a scende a 3,96:1 sull'estremo più
+       scuro del gradiente di pagina; #7a4d05 arriva a 5,34:1 anche lì. */
+    html[data-theme="light"] .gioco-progresso { color: #7a4d05; }
+  </style>
+<script>
+/* Pacchetto v93: applica subito tema e lingua salvati (niente flash del tema). */
+(function(){try{var t=localStorage.getItem("pdr-tema-v1");var th=(t==="light"||t==="dark")?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",th);var l=localStorage.getItem("pdr-lingua-v1");if(["it","en","es","fr","de"].indexOf(l)>=0)document.documentElement.lang=l;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="tema.css" />
+<script src="i18n.js"></script>
+<script defer src="theme-lang.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <div class="reading-controls" role="group" aria-label="Dimensione del testo" data-i18n-aria="a11y.group">
+    <button type="button" data-font-decrease aria-label="Diminuisci la dimensione del testo" data-i18n-aria="a11y.decrease">A−</button>
+    <output aria-live="polite" aria-label="Dimensione attuale del testo" data-i18n-aria="a11y.current">100%</output>
+    <button type="button" data-font-increase aria-label="Aumenta la dimensione del testo" data-i18n-aria="a11y.increase">A+</button>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+        <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+        <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+        <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+        <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+        <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
+      </nav>
+
+<div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Passa al tema chiaro" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <select class="lang-select" id="langSelect" aria-label="Lingua" data-i18n-aria="nav.lang.label">
+          <option value="it">IT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Apri menu mobile" data-i18n-aria="nav.menu.open" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="percorso-da-zero.html" data-i18n="nav.percorso">Percorso da zero</a>
+      <a href="piramide.html" data-i18n="nav.piramide">Piramide</a>
+      <a href="attrezzi.html" data-i18n="nav.attrezzi">Attrezzi da Palestra</a>
+      <a href="articoli.html" data-i18n="nav.articoli">Articoli</a>
+      <a href="risorse.html" data-i18n="nav.risorse">Risorse</a>
+      <a href="percorso-da-zero.html" class="nav-cta" data-i18n="nav.cta">Inizia ora</a>
+    </div>
+  </header>
+
+  <div class="crumbs-wrap">
+    <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/" data-i18n="nav.home">Home</a><span aria-hidden="true">›</span><span aria-current="page">Scegli e scopri le conseguenze</span></nav>
+  </div>
+  <main id="contenuto" class="article">
+    <article>
+      <p class="eyebrow">Gioco · gratuito</p>
+      <h1>Scegli e scopri le conseguenze</h1>
+      <figure class="topic-illustration" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#route"></use></svg></figure>
+      <p class="lead">Quattro situazioni quotidiane, tre scelte ciascuna: scegli una strada e scopri cosa succede tra 1, 5 e 20 anni. Non c'è una risposta giusta — c'è solo il compromesso che fa per te.</p>
+      <p class="meta-date">Pubblicato il 28 dicembre 2026</p>
+      <div class="answer"><strong>In breve</strong><p>Quattro scenari, tre scelte ciascuno: ogni scelta mostra le conseguenze a 1, 5 e 20 anni, con le ipotesi dichiarate. Non c'è punteggio e non c'è una risposta giusta: il punto è confrontare i compromessi. Le cifre sono esempi indicativi, non previsioni. Il gioco non salva nulla e non ha classifiche.</p></div>
+
+      <noscript>
+        <div class="caution"><strong>Per giocare serve JavaScript.</strong> Senza JavaScript puoi comunque leggere le regole qui sopra e provare il simulatore dei piccoli investimenti, che usa la stessa matematica: <a href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti →</a></div>
+      </noscript>
+
+      <h2>Il gioco</h2>
+      <p class="gioco-progresso" id="giocoProgresso" role="status" aria-live="polite">Scegli uno scenario: 4 situazioni, 3 scelte ciascuna. Non c'è una risposta giusta.</p>
+
+      <section class="gioco-pannello" id="giocoScenari">
+        <ul class="gioco-opzioni gioco-scenari" id="giocoScenariLista"></ul>
+        <p>Ogni scenario è una situazione quotidiana con cifre di esempio. Scegline uno, poi prova le 3 scelte una alla volta: ogni scelta mostra le conseguenze a 1, 5 e 20 anni.</p>
+      </section>
+
+      <section class="gioco-pannello" id="giocoScenario" hidden>
+        <div class="gioco-abitudine" id="giocoSituazione"></div>
+        <ul class="gioco-opzioni gioco-scelte" id="giocoScelte"></ul>
+        <div class="gioco-feedback" id="giocoConseguenze"></div>
+        <p id="giocoChiusura" hidden><strong>Hai visto tutte e tre le strade.</strong> Non c'è una risposta giusta: dipende da cosa ti serve ora, da quanto puoi aspettare e da quanto rischio accetti.</p>
+        <div class="tool-buttons">
+          <button type="button" id="giocoAltroScenario">Prova un altro scenario →</button>
+          <button type="button" class="secondary" id="giocoRigioca">Rigioca questo scenario</button>
+        </div>
+      </section>
+
+      <aside class="caution"><strong>Nota:</strong> tutte le cifre di questo gioco sono <strong>esempi indicativi</strong>, con le ipotesi dichiarate in ogni scenario: investimento al 4% annuo, debito al 12% annuo, fondo emergenza senza interessi, tutti senza imposte né inflazione. Nessuna cifra è una previsione di rendimento: servono a confrontare le strade, non a promettere un risultato.</aside>
+
+      <h2>Domande frequenti</h2>
+      <h3>Le cifre sono previsioni?</h3>
+      <p>No: sono esempi indicativi con le ipotesi dichiarate in ogni scenario (4% annuo per l'investimento, 12% annuo per il debito costoso, fondo emergenza senza interessi; tutti senza imposte né inflazione). Servono a confrontare le conseguenze delle scelte, non a prevedere quanto guadagnerai.</p>
+      <h3>C'è una scelta migliore delle altre?</h3>
+      <p>No, ed è il punto del gioco: non ci sono voti né risposte giuste. Mettere da parte, estinguere un debito o investire sono strade diverse con compromessi diversi: quello che conta è cosa ti serve ora, quanto puoi aspettare e quanto rischio accetti.</p>
+      <h3>Il mio risultato viene salvato o condiviso?</h3>
+      <p>No: il gioco non salva nulla in questo browser e non ha classifiche. Puoi provare tutti gli scenari e tutte le scelte quante volte vuoi, senza lasciare traccia.</p>
+
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che hai visto le conseguenze, prova a calcolare il tuo caso con il simulatore dei piccoli investimenti — o controlla il tuo fondo emergenza con la checklist in 12 passi.</p><p><a class="button-link" href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti →</a></p><p><a class="button-link" href="checklist-fondo-emergenza.html">Checklist fondo emergenza →</a></p><p><a class="button-link" href="la-tua-palestra.html">La tua palestra →</a></p></div>
+
+      <nav class="related" aria-label="Giochi e strumenti correlati">
+        <a href="mini-gioco-priorita.html">Mini-gioco n. 1: Metti in ordine le priorità</a>
+        <a href="mini-gioco-indovina-quanto-costa.html">Mini-gioco n. 2: Indovina quanto costa</a>
+        <a href="simulatore-piccoli-investimenti.html">Simulatore piccoli investimenti</a>
+        <a href="attrezzi.html">Attrezzi da Palestra</a>
+      </nav>
+      <footer class="article-footer">
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. Le cifre del gioco sono esempi indicativi con ipotesi dichiarate (investimento 4% annuo, debito 12% annuo, fondo emergenza senza interessi; tutti senza imposte né inflazione) e non sono previsioni. Gli investimenti possono perdere valore. Se serve, rivolgiti a un professionista.</p>
+        <p class="article-meta">Fonte: le cifre sono esempi indicativi; la matematica è la stessa dei simulatori del sito (100 €/mese → circa 36.384 € lordi in 20 anni al 4% annuo; 1.000 € una tantum → 2.191,12 € in 20 anni al 4% annuo).</p>
+        <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+  <footer class="arc-footer">
+    <div class="container arc-footer-grid">
+      <div>
+        <p class="arc-footer-brand">Palestra del <span class="brand-accent">Risparmio</span> © 2026</p>
+        <p data-i18n-html="ft.contacts.html">Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      </div>
+      <div>
+        <h2 data-i18n="ft.about.h">Chi siamo</h2>
+        <p data-i18n="ft.about.p">Palestra del Risparmio: guide gratuite e indipendenti su budget, risparmio e investimenti.</p>
+        <p><a href="chi-siamo.html" data-i18n="ft.about.link">Scopri il progetto →</a></p>
+      </div>
+      <nav aria-label="Link utili">
+        <h2 data-i18n="ft.links.h">Link utili</h2>
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="glossario.html" data-i18n="ft.links.glossario">Glossario essenziale</a>
+        <a href="note-legali.html" data-i18n="ft.links.notelegali">Note legali e copyright</a>
+        <a href="privacy-cookie.html" data-i18n="ft.links.privacy">Informativa privacy e cookie</a>
+        <a href="chi-siamo.html" data-i18n="ft.links.chi">Chi siamo</a>
+        <a href="metodo-editoriale.html" data-i18n="ft.links.metodo">Metodo editoriale</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="arc-disclaimer" data-i18n-html="ft.disclaimer.html"><strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.</p>
+      <p class="arc-disclaimer">Aggiornato il 28 dicembre 2026. Le simulazioni usano ipotesi semplificate: i risultati non sono previsioni e possono escludere costi, imposte e inflazione.</p>
+    </div>
+  </footer>
+<script src="accessibilita.js"></script>
+<script src="/pwa.js"></script>
+  <script src="/privacy.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  /* Mini-gioco n. 3 — "Scegli e scopri le conseguenze".
+     4 scenari scritti a mano, 3 scelte ciascuno; ogni scelta mostra le
+     conseguenze a 1, 5 e 20 anni con le ipotesi dichiarate.
+     Matematica: stessa dei simulatori live — versamento mensile fine mese,
+     4% annuo effettivo: FV = m * ((1.04^n - 1) / (1.04^(1/12) - 1));
+     somma una tantum: FV = P * 1.04^n; debito: interessi = P * (1.12^n - 1).
+     Per m = 100 -> 36.384,17 € in 20 anni; per P = 1.000 -> 2.191,12 €.
+     NESSUN punteggio, NESSUNA risposta giusta: niente localStorage, nessuna
+     classifica. Le cifre sono esempi indicativi, non previsioni. */
+  var SCENARI = [
+    { "id": "soldi-inattesi", "titolo": "Ricevi 1.000 € inattesi",
+      "testo": "Un rimborso, un regalo, un lavoro extra: ti arrivano 1.000 € che non avevi previsto. Cosa ne fai?",
+      "simbolo": "emergency",
+      "scelte": [
+        { "id": "fondo", "titolo": "Li metti nel fondo emergenza",
+          "desc": "Li tieni da parte, sempre disponibili, per il prossimo imprevisto.",
+          "tipo": "fisso", "importo": 1000,
+          "ipotesi": "Valore nominale: il fondo emergenza non rende interessi e non tiene conto dell'inflazione.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai {c} pronti: se si rompe la lavatrice o l'auto, non devi chiedere un prestito." },
+            { "anni": 5, "testo": "Il cuscinetto è ancora lì, intatto: {c} pronti in qualsiasi momento." },
+            { "anni": 20, "testo": "Non sono cresciuti di un euro, ma per 20 anni non hai mai dovuto indebitarti per un imprevisto." } ] },
+        { "id": "debito", "titolo": "Estingui un debito costoso",
+          "desc": "Hai un debito di 1.000 € al 12% annuo (come una carta revolving costosa): lo chiudi subito.",
+          "tipo": "debito", "importo": 1000, "tasso": 0.12,
+          "ipotesi": "Debito di 1.000 € al 12% annuo, interessi che si capitalizzano, nessuna rata pagata: esempio estremo per far vedere quanto costa lasciarlo lì.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai risparmiato {c} di interessi: il debito non c'è più." },
+            { "anni": 5, "testo": "Hai evitato {c} di interessi: il debito, lasciato lì, sarebbe cresciuto fino a 1.762,34 €." },
+            { "anni": 20, "testo": "Hai evitato {c} di interessi: il debito, lasciato lì, sarebbe diventato 9.646,29 €." } ] },
+        { "id": "investi", "titolo": "Li investi",
+          "desc": "Li metti in un investimento diversificato e li lasci lavorare.",
+          "tipo": "lump", "importo": 1000, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, senza imposte né inflazione: non è una previsione di rendimento, e il valore può anche scendere.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Il tuo capitale, nell'esempio al 4% annuo, vale {c}. Ma può anche scendere: non è un rendimento garantito." },
+            { "anni": 5, "testo": "Nell'esempio al 4% annuo, {c}. Se nel frattempo ti servivano, dovevi venderli — magari nel momento sbagliato." },
+            { "anni": 20, "testo": "Nell'esempio al 4% annuo, {c}: più del doppio. Ma solo se non ti sono serviti prima e se hai retto gli alti e bassi." } ] }
+      ] },
+    { "id": "cento-al-mese", "titolo": "Hai 100 € in più al mese",
+      "testo": "Aumento, straordinari, un abbonamento disdetto: da questo mese hai 100 € in più. Cosa ne fai, ogni mese?",
+      "simbolo": "budget",
+      "scelte": [
+        { "id": "fondo", "titolo": "Li metti nel fondo emergenza",
+          "desc": "100 € al mese da parte, sempre disponibili.",
+          "tipo": "nominale", "importo": 100,
+          "ipotesi": "Valore nominale: il fondo emergenza non rende interessi e non tiene conto dell'inflazione.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai messo da parte {c}: un primo cuscinetto per gli imprevisti." },
+            { "anni": 5, "testo": "Hai {c} da parte: per molti, 3-6 mesi di spese essenziali." },
+            { "anni": 20, "testo": "Hai {c} fermi: una bella somma, ma senza interessi non è cresciuta di un euro." } ] },
+        { "id": "spendi", "titolo": "Li spendi, un po' alla volta",
+          "desc": "100 € in più al mese per piccole spese: pranzi fuori, streaming, extra.",
+          "tipo": "nominale", "importo": 100,
+          "ipotesi": "Somma spesa ogni mese, senza interessi né inflazione.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai speso {c} in più: te li sei goduti, in mano resta 0 €." },
+            { "anni": 5, "testo": "Hai speso {c} in più: piccoli piaceri, nessuna traccia." },
+            { "anni": 20, "testo": "Hai speso {c} in più: vent'anni di piccole spese, in mano resta 0 €." } ] },
+        { "id": "investi", "titolo": "Li investi ogni mese",
+          "desc": "100 € al mese in un piano di accumulo, stessa ipotesi del simulatore del sito.",
+          "tipo": "mensile", "importo": 100, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, versamenti mensili, senza imposte né inflazione: non è una previsione di rendimento.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai versato 1.200 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 5, "testo": "Hai versato 6.000 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 20, "testo": "Hai versato 24.000 € e, nell'esempio al 4% annuo, valgono {c}. La differenza — 12.384,17 € — è l'interesse composto." } ] }
+      ] },
+    { "id": "rimborso-730", "titolo": "Rimborso di 500 € dal 730",
+      "testo": "La dichiarazione dei redditi ti restituisce 500 €. Non li aspettavi: cosa ne fai?",
+      "simbolo": "pensione",
+      "scelte": [
+        { "id": "previdenza", "titolo": "Li versi nel fondo pensione",
+          "desc": "Un versamento una tantum nel fondo pensione complementare.",
+          "tipo": "lump", "importo": 500, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, senza imposte né inflazione; il versamento è deducibile entro i limiti di legge (fino a 5.300 € l'anno).",
+          "orizzonti": [
+            { "anni": 1, "testo": "Nell'esempio al 4% annuo, {c}. In più, il versamento è deducibile entro i limiti di legge." },
+            { "anni": 5, "testo": "Nell'esempio al 4% annuo, {c}, ma non puoi toccarli: restano bloccati fino alla pensione." },
+            { "anni": 20, "testo": "Nell'esempio al 4% annuo, {c}: più del doppio. Li vedrai alla pensione, non prima." } ] },
+        { "id": "fondo", "titolo": "Li metti nel fondo emergenza",
+          "desc": "500 € da parte, sempre disponibili.",
+          "tipo": "fisso", "importo": 500,
+          "ipotesi": "Valore nominale: il fondo emergenza non rende interessi e non tiene conto dell'inflazione.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai {c} pronti per il prossimo imprevisto." },
+            { "anni": 5, "testo": "Hai ancora {c} pronti: non sono cresciuti, ma non ti sono mai mancati quando servivano." },
+            { "anni": 20, "testo": "Hai ancora {c} pronti: la stessa cifra, ma 20 anni di tranquillità." } ] },
+        { "id": "investi", "titolo": "Li investi",
+          "desc": "Li metti in un investimento diversificato, libero.",
+          "tipo": "lump", "importo": 500, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, senza imposte né inflazione: non è una previsione di rendimento, e il valore può anche scendere.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Nell'esempio al 4% annuo, {c} — la stessa crescita del fondo pensione, ma puoi riprenderli quando vuoi." },
+            { "anni": 5, "testo": "Nell'esempio al 4% annuo, {c}, disponibili quando vuoi: nessuna deduzione, ma nessuna attesa." },
+            { "anni": 20, "testo": "Nell'esempio al 4% annuo, {c}. A parità di crescita, la differenza con la pensione è solo quando puoi usare i soldi." } ] }
+      ] },
+    { "id": "quando-iniziare", "titolo": "100 € al mese: inizi oggi, tra 5 anni, o a metà?",
+      "testo": "Vuoi iniziare a mettere da parte 100 € al mese. La domanda non è solo quanto, ma quando.",
+      "simbolo": "compound",
+      "scelte": [
+        { "id": "oggi", "titolo": "Inizi oggi, 100 € al mese",
+          "desc": "Da questo mese, 100 € al mese, esempio al 4% annuo.",
+          "tipo": "mensile", "importo": 100, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, versamenti mensili, senza imposte né inflazione: non è una previsione di rendimento.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai versato 1.200 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 5, "testo": "Hai versato 6.000 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 20, "testo": "Hai versato 24.000 € e, nell'esempio al 4% annuo, valgono {c}." } ] },
+        { "id": "tra-5-anni", "titolo": "Inizi tra 5 anni",
+          "desc": "Aspetti: stessi 100 € al mese, ma parti tra 5 anni.",
+          "tipo": "ritardo", "importo": 100, "tasso": 0.04, "attesa": 5,
+          "ipotesi": "Esempio al 4% annuo, versamenti mensili da quando inizi, senza imposte né inflazione: non è una previsione di rendimento.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Non hai ancora iniziato: {c} da parte. I 100 € di questo mese sono andati altrove." },
+            { "anni": 5, "testo": "Non hai ancora iniziato: {c} da parte. I 5 anni sono passati e si parte da zero." },
+            { "anni": 20, "testo": "Hai versato solo 15 anni: 18.000 € versati, che nell'esempio valgono {c}. Aspettare 5 anni ti è costato 11.918,47 €." } ] },
+        { "id": "meta", "titolo": "Metà impegno: 50 € al mese da oggi",
+          "desc": "Parti subito, ma con la metà: 50 € al mese.",
+          "tipo": "mensile", "importo": 50, "tasso": 0.04,
+          "ipotesi": "Esempio al 4% annuo, versamenti mensili, senza imposte né inflazione: non è una previsione di rendimento.",
+          "orizzonti": [
+            { "anni": 1, "testo": "Hai versato 600 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 5, "testo": "Hai versato 3.000 € e, nell'esempio al 4% annuo, valgono {c}." },
+            { "anni": 20, "testo": "Hai versato 12.000 € e, nell'esempio al 4% annuo, valgono {c}: la metà esatta di chi ha messo 100 €." } ] }
+      ] }
+  ];
+  var ANNI = [1, 5, 20];
+  var scenario = null, scelteViste = [];
+
+  var elProgresso = document.getElementById("giocoProgresso");
+  var elScenari = document.getElementById("giocoScenari");
+  var elScenario = document.getElementById("giocoScenario");
+  var elLista = document.getElementById("giocoScenariLista");
+  var elSituazione = document.getElementById("giocoSituazione");
+  var elScelte = document.getElementById("giocoScelte");
+  var elConseguenze = document.getElementById("giocoConseguenze");
+  var elChiusura = document.getElementById("giocoChiusura");
+
+  function fmt(n) {
+    if (Math.abs(n - Math.round(n)) < 0.005) return Math.round(n).toLocaleString("it-IT");
+    return n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function euro(n) { return fmt(n) + " €"; }
+  function valore(scelta, anni) {
+    var r = scelta.tasso || 0, p = scelta.importo;
+    if (scelta.tipo === "lump") return p * Math.pow(1 + r, anni);
+    if (scelta.tipo === "debito") return p * (Math.pow(1 + r, anni) - 1);
+    if (scelta.tipo === "nominale") return p * 12 * anni;
+    if (scelta.tipo === "fisso") return p;
+    if (scelta.tipo === "ritardo") {
+      if (anni <= scelta.attesa) return 0;
+      return fvMensile(p, r, anni - scelta.attesa);
+    }
+    return fvMensile(p, r, anni); /* mensile */
+  }
+  function fvMensile(m, r, nAnni) {
+    var i = Math.pow(1 + r, 1 / 12) - 1;
+    return m * ((Math.pow(1 + i, nAnni * 12) - 1) / i);
+  }
+  function mostraPannello(p) {
+    elScenari.hidden = p !== "scenari";
+    elScenario.hidden = p !== "scenario";
+  }
+  function mostraScenari() {
+    scenario = null;
+    elLista.innerHTML = "";
+    SCENARI.forEach(function (s) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gioco-opzione";
+      b.dataset.scenario = s.id;
+      var t = document.createElement("strong");
+      t.textContent = s.titolo;
+      var d = document.createElement("small");
+      d.textContent = s.testo;
+      b.appendChild(t); b.appendChild(d);
+      b.addEventListener("click", function () { apriScenario(s.id); });
+      li.appendChild(b);
+      elLista.appendChild(li);
+    });
+    elProgresso.textContent = "Scegli uno scenario: 4 situazioni, 3 scelte ciascuna. Non c'è una risposta giusta.";
+    mostraPannello("scenari");
+  }
+  function apriScenario(id) {
+    SCENARI.forEach(function (s) { if (s.id === id) scenario = s; });
+    scelteViste = [];
+    elSituazione.innerHTML = '<svg class="carta-simbolo" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#' + scenario.simbolo + '"></use></svg><span><strong></strong><span></span></span>';
+    elSituazione.querySelector("strong").textContent = scenario.titolo;
+    elSituazione.querySelector("span span").textContent = scenario.testo;
+    elScelte.innerHTML = "";
+    scenario.scelte.forEach(function (sc) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "gioco-opzione";
+      b.dataset.scelta = sc.id;
+      var t = document.createElement("strong");
+      t.textContent = sc.titolo;
+      var d = document.createElement("small");
+      d.textContent = sc.desc;
+      b.appendChild(t); b.appendChild(d);
+      b.addEventListener("click", function () { mostraConseguenza(sc.id, b); });
+      li.appendChild(b);
+      elScelte.appendChild(li);
+    });
+    elConseguenze.innerHTML = "";
+    elChiusura.hidden = true;
+    elProgresso.textContent = scenario.titolo + " — prova una scelta: le altre due restano aperte per confrontare.";
+    mostraPannello("scenario");
+  }
+  function mostraConseguenza(idScelta, bottone) {
+    var sc = null;
+    scenario.scelte.forEach(function (x) { if (x.id === idScelta) sc = x; });
+    if (scelteViste.indexOf(idScelta) >= 0) return;
+    scelteViste.push(idScelta);
+    bottone.disabled = true;
+    bottone.classList.add("aperta");
+    var card = document.createElement("div");
+    card.className = "fb-carta";
+    card.dataset.scelta = idScelta;
+    var h = document.createElement("h3");
+    h.className = "cons-titolo";
+    h.textContent = sc.titolo;
+    card.appendChild(h);
+    var tab = document.createElement("table");
+    tab.className = "gioco-riepilogo cons-riepilogo";
+    var righe = "<tr><th>Quando</th><th>Cosa succede (esempio)</th></tr>";
+    sc.orizzonti.forEach(function (o) {
+      var v = valore(sc, o.anni);
+      var testo = o.testo.split("{c}").join(euro(v));
+      righe += "<tr><td>Tra " + o.anni + (o.anni === 1 ? " anno" : " anni") + "</td><td>" + testo + "</td></tr>";
+    });
+    tab.innerHTML = righe;
+    card.appendChild(tab);
+    var ip = document.createElement("p");
+    ip.className = "gioco-ipotesi";
+    ip.textContent = "Ipotesi: " + sc.ipotesi;
+    card.appendChild(ip);
+    elConseguenze.appendChild(card);
+    if (scelteViste.length === scenario.scelte.length) {
+      elChiusura.hidden = false;
+      elProgresso.textContent = scenario.titolo + " — hai visto tutte e tre le strade.";
+    } else {
+      elProgresso.textContent = scenario.titolo + " — " + scelteViste.length + " di 3 scelte viste: prova anche le altre per confrontare.";
+    }
+  }
+  document.getElementById("giocoAltroScenario").addEventListener("click", mostraScenari);
+  document.getElementById("giocoRigioca").addEventListener("click", function () {
+    if (scenario) apriScenario(scenario.id);
+  });
+  mostraScenari();
+  /* Stato esposto per i test automatici (solo lettura). */
+  window.PDR_GIOCO3 = {
+    scenari: SCENARI,
+    valore: valore,
+    fvMensile: fvMensile,
+    stato: function () {
+      return { scenario: scenario ? scenario.id : null, viste: scelteViste.slice() };
+    }
+  };
+})();
+</script>
+
+<script>
+(function () {
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function () {
+    var isOpen = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? PDR_I18N.t("nav.menu.close") : PDR_I18N.t("nav.menu.open"));
+  });
+  mobileMenu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", PDR_I18N.t("nav.menu.open"));
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
