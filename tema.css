@@ -750,3 +750,10 @@ html[data-theme="light"] .pdr-jumpnav a:focus-visible { border-color: #15803d; c
 /* Mini-gioco (regole inline in mini-gioco-priorita.html) */
 .gioco-carta .carta-testo span,
 .gioco-ordine li span { font-size: 1rem; }
+
+/* Stampa: il pulsante "Installa l'app" e il suo modale non si stampano
+   (regola qui, non nello stile iniettato da pwa.js, cosi la stampa resta
+   pulita anche se lo script e bloccato). */
+@media print {
+  .pdr-install-wrap, .pdr-install-dialog { display: none !important; }
+}

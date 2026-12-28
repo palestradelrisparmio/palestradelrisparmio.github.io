@@ -177,6 +177,11 @@
     var path = window.location.pathname || "/";
     /* Esclusione dashboard: è lei a mostrare gli articoli salvati. */
     if (/(^|\/)la-mia-palestra\.html$/.test(path)) return;
+    /* Esclusione homepage: lì "Salva articolo" è sostituito dal pulsante
+       "Installa l'app" (iniettato da pwa.js dopo l'H1 dell'hero).
+       Confronto esatto: la pagina ETF è /etf-all-world-pac/index.html
+       e deve tenere "Salva articolo". */
+    if (path === "/" || path === "/index.html") return;
     var h1 = document.querySelector("h1");
     if (!h1) return;
 
