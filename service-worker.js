@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v102";
+var CACHE_NAME = "palestra-risparmio-v103";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -65,6 +65,7 @@ var APP_SHELL = [
   "/favicon.ico",
   "/checklist-5-passi.pdf",
   "/foglio-budget-mensile.xlsx",
+  "/kit-docenti.pdf",
   "/robots.txt",
   "/videos.json"
 ];
