@@ -1107,6 +1107,20 @@
       gap: 14px;
       margin-bottom: 26px;
     }
+    .hero-alt-link {
+      margin: -8px 0 26px;
+    }
+    .hero-alt-link a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 2px;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      font-size: .95rem;
+    }
 
     .hero-trust {
       display: flex;
@@ -1905,8 +1919,9 @@
       .hero-badge { margin-bottom: 16px; font-size: 0.76rem; }
       .hero h1 { font-size: clamp(1.85rem, 10vw, 2.35rem); line-height: 1.08; }
       .hero-sub { font-size: 0.98rem; line-height: 1.65; margin-bottom: 22px; }
-      .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
       .hero-actions .btn-primary { grid-column: 1 / -1; width: 100%; min-height: 50px; font-size: 1rem; }
+      .hero-actions .btn-outline { grid-column: 1 / -1; width: 100%; min-height: 48px; }
       .hero-actions .btn-youtube, .hero-actions .btn-install { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.25; }
       .hero-actions .btn svg { flex: 0 0 auto; }
       .hero-trust { display: grid; grid-template-columns: 1fr; gap: 7px; }
@@ -2248,11 +2263,13 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <p class="hero-sub" data-i18n="hero.sub">
             Impara a gestire il denaro con guide semplici, simulatori e allenamenti pratici gratuiti.
           </p>
+          <!-- Due scelte sopra la piega (30 dicembre 2026): solo check-up e simulatore
+               nei pulsanti; "Inizia il percorso" come link testuale sotto. -->
           <div class="hero-actions">
-            <a href="percorso-da-zero.html" class="btn btn-primary" data-i18n="hero.cta1">Inizia il percorso</a>
+            <a href="checkup-mensile.html" class="btn btn-primary" data-i18n="hero.cta3">Fai il check-up</a>
             <a href="attrezzi.html" class="btn btn-outline" data-i18n="hero.cta2">Prova un simulatore</a>
-            <a href="checkup-mensile.html" class="btn btn-outline" data-i18n="hero.cta3">Fai il check-up</a>
           </div>
+          <p class="hero-alt-link"><a href="percorso-da-zero.html" data-i18n="hero.cta1.alt">oppure inizia il percorso da zero →</a></p>
           <form class="pdr-search" id="pdrSearch" role="search" action="#" onsubmit="return false;">
             <label for="pdrSearchInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);" data-i18n="hero.search.label">Cerca guide, glossario e strumenti</label>
             <input type="search" id="pdrSearchInput" placeholder="Cerca: fondo di emergenza, PAC, ETF, budget…" data-i18n-ph="hero.search.ph" autocomplete="off" aria-describedby="pdrSearchResults" />
