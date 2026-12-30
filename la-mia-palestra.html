@@ -42,7 +42,7 @@
         "inLanguage": "it-IT",
         "url": "https://palestradelrisparmio.github.io/la-mia-palestra.html",
         "datePublished": "2026-12-23",
-        "dateModified": "2026-12-27",
+        "dateModified": "2026-12-30",
         "author": {
           "@type": "Organization",
           "name": "Palestra del Risparmio"
@@ -89,7 +89,7 @@
         "name": "Cosa succede ai miei progressi se cambio dispositivo o cancello i dati del browser?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Si perdono: i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono."
+          "text": "Di base si perdono: i progressi vivono solo in questo browser. Ma puoi attivare il salvataggio con email nella sezione qui sotto: una copia resta collegata alla tua email e puoi ripristinarla su un altro dispositivo, anche dopo aver cancellato i dati del browser."
         }
       },
       {
@@ -97,7 +97,7 @@
         "name": "Posso conservare i miei progressi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”."
+          "text": "Sì, in due modi. Con “Esporta i miei progressi” scarichi un file con solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”. Oppure con “Salva i progressi con email”: ti arriva un link, lo apri e una copia dei progressi resta collegata alla tua email, senza password e senza account da ricordare."
         }
       }
     ]
@@ -236,6 +236,23 @@
     .mp-wrap .riga .valore { font-size: 1.2rem; }
     .mp-wrap .salvati-lista li { gap: 6px; }
   }
+
+  /* Salvataggio progressi con email (SW v106) */
+  .mp-wrap .sp-box .sp-campo { margin: 12px 0 0; }
+  .mp-wrap .sp-box .sp-campo label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+  .mp-wrap .sp-box input[type="email"] { width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; }
+  .mp-wrap .sp-box input[type="email"]:focus { outline: 2px solid var(--green-light); outline-offset: 1px; }
+  .mp-wrap .sp-box input[type="email"][readonly] { opacity: .75; }
+  .mp-wrap .sp-box h2 { color: var(--text); }
+  .mp-wrap .sp-box .dettaglio { color: var(--text); }
+  .mp-wrap .sp-box .sp-campo label { color: var(--text); }
+  .mp-wrap .sp-consenso { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: .95rem; color: var(--text); cursor: pointer; }
+  .mp-wrap .sp-consenso input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--green-light); }
+  .mp-wrap .sp-consenso a { color: var(--green-light); }
+  .mp-wrap .sp-btns { margin: 14px 0 0; }
+  .mp-wrap .sp-pericolo { border-color: #f87171 !important; color: #f87171 !important; }
+  .mp-wrap .sp-box [hidden] { display: none !important; }
+  @media print { .mp-wrap .sp-box { display: none !important; } }
   </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
 <script>
@@ -339,15 +356,15 @@
 
       <p class="eyebrow">Strumento · gratuito · personale</p>
       <h1>🏋️ La mia Palestra</h1>
-      <p class="lead">I tuoi progressi, in un colpo d'occhio. Niente account, niente registrazione: tutto resta in questo browser.</p>
-      <p class="meta-date">Pubblicato il 23 dicembre 2026 &middot; Aggiornato il 27 dicembre 2026</p>
+      <p class="lead">I tuoi progressi, in un colpo d'occhio. Niente account obbligatorio: tutto resta in questo browser, e se vuoi puoi salvarne una copia con la tua email per ritrovarli su un altro dispositivo.</p>
+      <p class="meta-date">Pubblicato il 23 dicembre 2026 &middot; Aggiornato il 30 dicembre 2026</p>
       <div class="mv-callout mv-callout--info">
         <h3>In sintesi</h3>
-        <p>In un colpo d’occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup. Tutto resta in questo browser, senza account né registrazione.</p>
+        <p>In un colpo d’occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup. Tutto resta in questo browser, senza account obbligatorio: se vuoi, puoi salvare una copia con la tua email dalla sezione qui sotto.</p>
       </div>
       <div class="mv-callout mv-callout--warn">
         <h3>Attenzione</h3>
-        <p>I progressi vivono solo in questo browser: se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli prima di cambiare dispositivo.</p>
+        <p>Di base i progressi vivono solo in questo browser: se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli, oppure attiva il salvataggio con email qui sotto: una copia resta collegata alla tua email e puoi ripristinarla su un altro dispositivo.</p>
       </div>
 
   <div class="mp-wrap">
@@ -400,6 +417,22 @@
       <p class="valore" id="valBackup">—</p>
       <p class="dettaglio" id="detBackup"></p>
     </section>
+    <section class="riga sp-box" id="spBox" aria-labelledby="spTitolo">
+      <h2 id="spTitolo" data-i18n="sp.title">Salva i progressi con email</h2>
+      <p class="dettaglio" data-i18n="sp.intro">Di base i progressi restano solo in questo browser. Se attivi il salvataggio con email, una copia viene salvata in modo sicuro e puoi ritrovarla su un altro dispositivo o dopo aver cancellato i dati del browser.</p>
+      <div class="sp-campo">
+        <label for="spEmail" data-i18n="sp.email.label">La tua email</label>
+        <input type="email" id="spEmail" name="email" autocomplete="email" inputmode="email" data-i18n-ph="sp.email.ph" placeholder="nome@esempio.it" maxlength="254">
+      </div>
+      <label class="sp-consenso" id="spConsensoWrap"><input type="checkbox" id="spConsenso"> <span data-i18n-html="sp.consent">Ho letto l'<a href="privacy-cookie.html">informativa privacy</a> e acconsento a salvare i miei progressi collegandoli alla mia email. Posso cancellarli in qualsiasi momento.</span></label>
+      <div class="btn-row sp-btns">
+        <button type="button" class="btn" id="spBtnSalva" data-i18n="sp.btn.save">✉ Salva i progressi con email</button>
+        <button type="button" class="btn secondario" id="spBtnRipristina" data-i18n="sp.btn.restore">↺ Ripristina i progressi</button>
+        <button type="button" class="btn secondario sp-pericolo" id="spBtnElimina" data-i18n="sp.btn.delete" hidden>🗑 Elimina i miei dati</button>
+      </div>
+      <p class="nota-import" id="spStato" role="status"></p>
+      <p class="nota-import" id="spDettaglio"></p>
+    </section>
   </div>
 
   <div class="btn-row">
@@ -411,7 +444,7 @@
   <p class="nota-import" id="notaImport" role="status"></p>
 
   <div class="avviso">
-    <strong>Attenzione:</strong> i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli: contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e laboratorio), nessun dato personale. Le preferenze di privacy e della nota newsletter restano su questo dispositivo e non sono incluse nell'export.
+    <strong>Attenzione:</strong> di base i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono. Esporta il file per conservarli, oppure attiva il salvataggio con email qui sotto: contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e laboratorio), nessun dato personale. Le preferenze di privacy e della nota newsletter restano su questo dispositivo e non sono incluse nell'export né nel salvataggio con email.
   </div>
 
   <nav class="ritorni" aria-label="Torna a">
@@ -422,7 +455,7 @@
     <a href="index.html">🏠 Homepage</a>
   </nav>
       <footer class="article-footer">
-        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. I progressi, i livelli e gli articoli salvati restano solo in questo browser: non c'è un account e niente viene inviato a nessuno. Se cancelli i dati del browser o cambi dispositivo, i progressi si perdono: esporta il file per conservarli.</p>
+        <p class="article-disclaimer"><strong>Disclaimer:</strong> questa pagina è informazione educativa, non consulenza finanziaria o di investimento. I progressi, i livelli e gli articoli salvati restano solo in questo browser: non c'è un account obbligatorio e niente viene inviato a nessuno, salvo che tu attivi il salvataggio con email. Se cancelli i dati del browser o cambi dispositivo, i progressi si perdono: esporta il file per conservarli oppure attiva il salvataggio con email.</p>
         <p class="article-meta">Fonte: i tuoi progressi in <a href="la-tua-palestra.html">La tua palestra</a>, <a href="checkup-mensile.html">check-up mensile</a> e articoli salvati da questo sito.</p>
         <p class="arc-disclaimer"><a href="metodo-editoriale.html">Metodo editoriale &rarr;</a> · <a href="privacy-cookie.html">Informativa privacy e cookie &rarr;</a></p>
       </footer>
@@ -432,14 +465,15 @@
     <h3>Cosa vedo nella mia Palestra?</h3>
     <p>In un colpo d'occhio: percorso completato, livello raggiunto, prossimo esercizio, ultimo check-up, articoli salvati, serie settimanale, le tue medaglie e ultimo backup.</p>
     <h3>Cosa succede ai miei progressi se cambio dispositivo o cancello i dati del browser?</h3>
-    <p>Si perdono: i progressi vivono solo in questo browser. Se cancelli i dati del browser o cambi dispositivo, si perdono.</p>
+    <p>Di base si perdono: i progressi vivono solo in questo browser. Ma puoi attivare il salvataggio con email nella sezione qui sotto: una copia resta collegata alla tua email e puoi ripristinarla su un altro dispositivo, anche dopo aver cancellato i dati del browser.</p>
     <h3>Posso conservare i miei progressi?</h3>
-    <p>Sì, con “Esporta i miei progressi”: il file contiene solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”.</p>
+    <p>Sì, in due modi. Con “Esporta i miei progressi” scarichi un file con solo i tuoi progressi (livelli, check-up, articoli salvati, scenari dei simulatori e analisi del Laboratorio Value), nessun dato personale, e puoi reimportarlo con “Importa i miei progressi”. Oppure con “Salva i progressi con email”: ti arriva un link, lo apri e una copia dei progressi resta collegata alla tua email, senza password e senza account da ricordare.</p>
     </article>
   </main>
   <script src="accessibilita.js" defer></script>
   <script src="/pwa.js" defer></script>
   <script src="/privacy.js" defer></script>
+  <script src="salva-progressi.js" defer></script>
   <script src="esercizi-settimanali.js"></script>
   <script>
 (function () {"use strict";
@@ -1235,6 +1269,19 @@
     window.location.href = res.href;
     document.getElementById("notaImport").textContent = "Si apre il tuo programma email con il riepilogo già compilato: scegli tu il destinatario e premi Invia. Nessun allegato: per il dettaglio completo usa \u201C Esporta i miei progressi\u201D.";
   });
+
+  /* API per salva-progressi.js: riusa export v2, validazione e render
+     della dashboard invece di duplicarli. */
+  window.PDR_BACKUP = {
+    buildExport: buildExport,
+    validaImport: validaImport,
+    CHIAVI_EXPORT: CHIAVI_EXPORT,
+    render: render,
+    registraBackup: registraBackup,
+    leggi: leggi,
+    scrivi: scrivi,
+    nomeSezione: nomeSezione
+  };
 
   render();
 })();
