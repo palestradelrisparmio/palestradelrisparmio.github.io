@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v105";
+var CACHE_NAME = "palestra-risparmio-v106";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -54,6 +54,7 @@ var APP_SHELL = [
   "/privacy.js",
   "/home-widgets.js",
   "/ics.js",
+  "/salva-progressi.js",
   "/i18n.js",
   "/theme-lang.js",
   "/tema.css",
