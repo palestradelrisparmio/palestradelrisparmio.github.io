@@ -177,6 +177,8 @@
     var path = window.location.pathname || "/";
     /* Esclusione dashboard: è lei a mostrare gli articoli salvati. */
     if (/(^|\/)la-mia-palestra\.html$/.test(path)) return;
+    /* Esclusione 404 (SW v105): una pagina di errore non è un articolo salvabile. */
+    if (/(^|\/)404\.html$/.test(path)) return;
     /* Esclusione homepage: lì "Salva articolo" è sostituito dal pulsante
        "Installa l'app" (iniettato da pwa.js dopo l'H1 dell'hero).
        Confronto esatto: la pagina ETF è /etf-all-world-pac/index.html
@@ -279,3 +281,15 @@
     document.addEventListener("pdr:langchange", function () { aggiorna(); });
   } catch (e) { /* il pulsante resta assente, la pagina funziona comunque */ }
 })();
+
+/* Clic verso l'iscrizione alla newsletter (Umami, SW v105): un solo listener
+   delegato per tutte le ancore Steady del sito (13 in 8 pagine). Umami è fuori
+   dal consenso per design dichiarato (privacy-cookie.html:226), quindi niente
+   gating. L'iframe Steady incorporato NON è tracciabile (dominio diverso):
+   qui si conta solo il clic verso la pagina Steady. */
+document.addEventListener("click", function (e) {
+  try {
+    var t = e.target && e.target.closest ? e.target.closest('a[href*="steady.page"]') : null;
+    if (t && window.umami) window.umami.track('newsletter-click');
+  } catch (err) { /* il clic resta funzionante comunque */ }
+});

@@ -239,6 +239,7 @@
 <link rel="stylesheet" href="tema.css" />
   <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
+<script src="ics.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
 <body>
@@ -443,6 +444,7 @@
             <p class="sim-nl-cta"><a class="mv-btn mv-btn--primary" href="https://steady.page/it/palestra-del-risparmio/newsletter/sign_up" target="_blank" rel="noopener noreferrer" data-i18n="nl.prompt.sim.cta">Iscriviti alla newsletter &#8599;</a></p>
             <p class="sim-nl-nota" data-i18n="nl.prompt.sim.note">Si apre Steady in una nuova scheda: bastano email e conferma.</p>
             <p class="sim-nl-nota"><a href="#" id="sim-nl-prompt-gia-iscritto" data-i18n="nl.prompt.already">Gi&agrave; iscritto? Nascondi questi inviti</a></p>
+            <p class="sim-nl-cta"><button type="button" class="sim-ics-btn mv-btn mv-btn--secondary" id="sim-ics-btn" data-i18n="ics.btn">📅 Aggiungi il check-up del mese prossimo al calendario</button></p>
           </div>
           <h3 style="margin-top:18px">I tuoi scenari salvati</h3>
           <div id="sim-lista-scenari"></div>
@@ -1031,7 +1033,24 @@
     salvaScenari(list);
     renderLista();
     statusScenari.textContent = 'Scenario \u00AB' + nome + '\u00BB salvato.';
-    if (eraVuoto && !localStorage.getItem('pdr-nl-prompt-sim')) { $('sim-nl-prompt').hidden = false; }
+    /* Evento Umami (SW v105): solo al salvataggio dello scenario, mai al
+       ricalcolo. Anonimo: mai importi, email o nickname. */
+    if (window.umami) window.umami.track('simulatore-scenario-salvato');
+    if (eraVuoto && !localStorage.getItem('pdr-nl-prompt-sim')) {
+      $('sim-nl-prompt').hidden = false;
+      /* Promemoria .ics (SW v105): etichetta "già aggiunto" se già scaricato
+         (flag dedicato ai simulatori). Avvertenza nota: il box si mostra una
+         sola volta in assoluto; chi lo chiude senza scaricare l'.ics non lo
+         rivede più (il bottone resta nel check-up a mese salvato). */
+      var ib = document.getElementById('sim-ics-btn');
+      if (ib && window.PDR_ICS) {
+        var evI = PDR_ICS.prossimoCheckup();
+        var giaI = null;
+        try { giaI = localStorage.getItem('pdr-checkup-ics-sim-v1'); } catch (eI) {}
+        ib.textContent = (giaI === evI.chiave) ? PDR_I18N.t('ics.btn.done') : PDR_I18N.t('ics.btn');
+        ib.setAttribute('data-i18n', (giaI === evI.chiave) ? 'ics.btn.done' : 'ics.btn');
+      }
+    }
   });
 
   /* --- Newsletter: invito dopo il primo scenario salvato --- */
@@ -1050,6 +1069,16 @@
         localStorage.setItem('pdr-nl-prompt-sim', '1');
       } catch (e2) {}
       box.hidden = true;
+    });
+    /* Promemoria .ics (SW v105): evento check-up del mese prossimo. */
+    var icsBtnSim = document.getElementById('sim-ics-btn');
+    if (icsBtnSim) icsBtnSim.addEventListener('click', function () {
+      if (!window.PDR_ICS) return;
+      var ev = PDR_ICS.prossimoCheckup();
+      PDR_ICS.scaricaIcs(ev);
+      try { localStorage.setItem('pdr-checkup-ics-sim-v1', ev.chiave); } catch (e) {}
+      icsBtnSim.textContent = PDR_I18N.t('ics.btn.done');
+      icsBtnSim.setAttribute('data-i18n', 'ics.btn.done');
     });
   })();
 

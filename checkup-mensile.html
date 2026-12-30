@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Palestra" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Check-up mensile: il tuo allenamento finanziario in 15 minuti</title>
+  <title>Check-up mensile: il tuo allenamento in 15 minuti</title>
   <meta name="description" content="Check-up finanziario gratuito in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Senza registrazione." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://palestradelrisparmio.github.io/checkup-mensile.html" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:site_name" content="Palestra del Risparmio" />
-  <meta property="og:title" content="Check-up mensile: il tuo allenamento finanziario in 15 minuti" />
+  <meta property="og:title" content="Check-up mensile: il tuo allenamento in 15 minuti" />
   <meta property="og:description" content="Check-up mensile in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Progressi salvati solo nel tuo browser." />
   <meta property="og:image" content="https://palestradelrisparmio.github.io/social/og-checkup-mensile.png" />
   <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Check-up mensile: il tuo allenamento finanziario in 15 minuti",
+        "name": "Check-up mensile: il tuo allenamento in 15 minuti",
         "description": "Check-up mensile in 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese. Progressi salvati nel browser, senza registrazione.",
         "inLanguage": "it-IT",
         "url": "https://palestradelrisparmio.github.io/checkup-mensile.html",
@@ -199,6 +199,7 @@
 <link rel="stylesheet" href="tema.css" />
   <link rel="stylesheet" href="modello.css" />
 <script src="i18n.js"></script>
+<script src="ics.js"></script>
 <script defer src="theme-lang.js"></script>
 </head>
 <body>
@@ -456,7 +457,7 @@
         <p>Sì: ogni mese c'è una sfida nuova. Questo mese, gennaio 2027, la sfida è trovare 30 € di spese evitabili. Lo storico dei mesi resta e mostra i tuoi progressi.</p>
       </section>
 
-      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che hai fatto il punto, guarda cosa possono diventare i soldi messi da parte ogni mese, con un esempio concreto.</p><p><a class="button-link" href="simulatore-piccoli-investimenti.html">Simula 100 € al mese per 20 anni →</a></p></div>
+      <div class="action"><strong>Prossimo allenamento:</strong><p>Ora che hai fatto il punto, guarda cosa possono diventare i soldi messi da parte ogni mese, con un esempio concreto.</p><p><a class="button-link" href="simulatore-piccoli-investimenti.html">Simula 100 € al mese per 20 anni →</a></p><p>Vedi lo storico dei tuoi check-up in <a href="la-mia-palestra.html">La mia Palestra</a>.</p></div>
 
       <nav class="related" aria-label="Guide correlate">
         <a href="checklist-fondo-emergenza.html">Checklist fondo di emergenza</a>
@@ -714,11 +715,21 @@
         aggiornaTutto();
       });
     });
+    /* Evento Umami (SW v105): "avvio" = prima checkbox spuntata, una sola
+       volta per sessione (sessionStorage); il check-up non ha un concetto
+       di avvio, questa è la definizione scelta. */
+    var umamiAvviato = false;
+    try { umamiAvviato = !!sessionStorage.getItem("pdr-umami-avviato-v1"); } catch (e) {}
     boxes.forEach(function (b) {
       var i = parseInt(b.getAttribute("data-passo"), 10);
       b.checked = !!stato.passi[i];
       b.addEventListener("change", function () {
         stato.passi[i] = b.checked;
+        if (b.checked && !umamiAvviato) {
+          umamiAvviato = true;
+          try { sessionStorage.setItem("pdr-umami-avviato-v1", "1"); } catch (e2) {}
+          if (window.umami) window.umami.track('checkup-avviato');
+        }
         salva();
         updatePassi();
         updateRiepilogo();
@@ -756,6 +767,9 @@
       showFeedback("Mese salvato nello storico: " + m.etichetta + ".");
       aggiornaBtnCalendario();
       if (r.p.done === TOTAL_PASSI && !giaSalvato2020 && !nlChiuso) {
+        /* Evento Umami (SW v105): solo al primo salvataggio a 20/20 del mese.
+           Mai al solo clic di salvataggio: #btnSalva funziona anche a 0 passi. */
+        if (window.umami) window.umami.track('checkup-completato');
         nlBox.hidden = false;
       }
     });
@@ -774,7 +788,8 @@
       showFeedback("Storico cancellato.");
     });
 
-    /* --- Promemoria calendario (.ics, SW v102 punto 1) --- */
+    /* --- Promemoria calendario (.ics, SW v102 punto 1; generatore condiviso
+       in ics.js da SW v105: PDR_ICS.prossimoCheckup / scaricaIcs) --- */
     /* Evento singolo, senza RRULE: primo lunedì del mese successivo, 18:30–18:45
        ora locale, allarme 1 ora prima. Generato al clic con Blob + download,
        stesso pattern dell'export JSON della dashboard. */
@@ -785,30 +800,6 @@
     var btnCalendario = document.getElementById("btnCalendario");
     var nlBox = document.getElementById("nlPromptCheckup");
 
-    function pad2(n) { return String(n).padStart(2, "0"); }
-    function primoLunedi(anno, mese) { /* mese 0-11: il 1º lunedì del mese */
-      var d = new Date(anno, mese, 1);
-      d.setDate(1 + ((8 - d.getDay()) % 7));
-      return d;
-    }
-    function icsDataOra(d) { /* "AAAAMMGGTHHMMSSZ" in UTC, dall'ora locale:
-                                i getUTC* leggono già l'istante in UTC, senza
-                                nessuno spostamento (lo spostamento con
-                                getTimezoneOffset() sbagliava di 1 ora). */
-      return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" +
-             pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + "Z";
-    }
-    function prossimoCheckup() {
-      var ora = new Date();
-      var anno = ora.getFullYear(), mese = ora.getMonth() + 1; /* mese successivo, 0-11 */
-      if (mese === 12) { anno++; mese = 0; }
-      var giorno = primoLunedi(anno, mese);
-      return {
-        inizio: new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate(), 18, 30, 0),
-        fine: new Date(giorno.getFullYear(), giorno.getMonth(), giorno.getDate(), 18, 45, 0),
-        chiave: anno + "-" + pad2(mese + 1)
-      };
-    }
     function meseCorrenteSalvato() {
       var m = meseCorrente().chiave;
       return stato.storico.some(function (x) { return x.chiave === m; });
@@ -818,7 +809,7 @@
          compare solo quando il mese corrente è salvato. */
       if (!meseCorrenteSalvato()) { btnCalendario.hidden = true; return; }
       btnCalendario.hidden = false;
-      var ev = prossimoCheckup();
+      var ev = PDR_ICS.prossimoCheckup();
       var gia = null;
       try { gia = localStorage.getItem(KEY_ICS); } catch (e) {}
       btnCalendario.textContent = (gia === ev.chiave)
@@ -826,39 +817,8 @@
         : "📅 Aggiungi al calendario";
     }
     btnCalendario.addEventListener("click", function () {
-      var ev = prossimoCheckup();
-      var ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Palestra del Risparmio//Check-up mensile//IT",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        "UID:checkup-" + ev.chiave + "@palestradelrisparmio.github.io",
-        "DTSTAMP:" + icsDataOra(new Date()),
-        "DTSTART:" + icsDataOra(ev.inizio),
-        "DTEND:" + icsDataOra(ev.fine),
-        "SUMMARY:Check-up mensile — Palestra del Risparmio",
-        "DESCRIPTION:È il primo lunedì del mese: 15 minuti per il check-up finanziario (entrate\\, spese\\, fondo di emergenza e obiettivo).\\nhttps://palestradelrisparmio.github.io/checkup-mensile.html",
-        "URL:https://palestradelrisparmio.github.io/checkup-mensile.html",
-        "BEGIN:VALARM",
-        "TRIGGER:-PT60M",
-        "ACTION:DISPLAY",
-        "DESCRIPTION:Check-up mensile — Palestra del Risparmio",
-        "END:VALARM",
-        "END:VEVENT",
-        "END:VCALENDAR",
-        ""
-      ].join("\r\n");
-      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "checkup-mensile-" + ev.chiave + ".ics";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      var ev = PDR_ICS.prossimoCheckup();
+      PDR_ICS.scaricaIcs(ev);
       try { localStorage.setItem(KEY_ICS, ev.chiave); } catch (e) {}
       aggiornaBtnCalendario();
       showFeedback("File calendario scaricato: aprilo per aggiungere il promemoria al tuo calendario.");
