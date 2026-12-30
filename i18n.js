@@ -1,4 +1,4 @@
-/* Palestra del Risparmio — dizionario i18n (pacchetto pubblicazione SW v93; chiavi nl.direct / nl.prompt.* / ritual.* aggiunte in SW v102; chiavi ics.* aggiunte in SW v105, chiavi sp.* aggiunte in SW v106 — traduzioni EN/ES/FR/DE prodotte dall'AI, NON revisionate da un madrelingua).
+/* Palestra del Risparmio — dizionario i18n (pacchetto pubblicazione SW v93; chiavi nl.direct / nl.prompt.* / ritual.* aggiunte in SW v102; chiavi ics.* aggiunte in SW v105, chiavi sp.* aggiunte in SW v106; testo di sp.status.link.sent rivisto in SW v107 — traduzioni EN/ES/FR/DE prodotte dall'AI, NON revisionate da un madrelingua).
    Traduzioni scritte a mano, nessun servizio esterno, nessuna chiamata di rete.
    Chiavi: PDR_I18N.t("chiave", {var: valore}). Lingua in localStorage "pdr-lingua-v1".
    I nomi propri del sito (Palestra del Risparmio, ISEE, PAC, ETF, Istat, Steady,
@@ -211,7 +211,7 @@
       "sp.btn.save": "✉ Salva i progressi con email",
       "sp.btn.restore": "↺ Ripristina i progressi",
       "sp.btn.delete": "🗑 Elimina i miei dati",
-      "sp.status.link.sent": "Link inviato a {email}: aprilo per completare il salvataggio.",
+      "sp.status.link.sent": "Link inviato a {email}: aprilo per completare il salvataggio. Non trovi la mail? Controlla la cartella spam o posta indesiderata.",
       "sp.status.linked": "Progressi collegati a {email}. Ultimo salvataggio: {data}.",
       "sp.status.notlinked": "Salvataggio con email non attivo.",
       "sp.status.restored": "Progressi ripristinati da {email}.",
@@ -482,7 +482,7 @@
       "sp.btn.save": "✉ Save my progress by email",
       "sp.btn.restore": "↺ Restore my progress",
       "sp.btn.delete": "🗑 Delete my data",
-      "sp.status.link.sent": "Link sent to {email}: open it to finish saving.",
+      "sp.status.link.sent": "Link sent to {email}: open it to finish saving. Can't find the email? Check your spam or junk folder.",
       "sp.status.linked": "Progress linked to {email}. Last saved: {data}.",
       "sp.status.notlinked": "Email saving is not on.",
       "sp.status.restored": "Progress restored from {email}.",
@@ -753,7 +753,7 @@
       "sp.btn.save": "✉ Guarda mi progreso por email",
       "sp.btn.restore": "↺ Recupera mi progreso",
       "sp.btn.delete": "🗑 Elimina mis datos",
-      "sp.status.link.sent": "Enlace enviado a {email}: ábrelo para completar el guardado.",
+      "sp.status.link.sent": "Enlace enviado a {email}: ábrelo para completar el guardado. ¿No encuentras el correo? Revisa la carpeta de spam o correo no deseado.",
       "sp.status.linked": "Progreso vinculado a {email}. Último guardado: {data}.",
       "sp.status.notlinked": "El guardado por email no está activo.",
       "sp.status.restored": "Progreso recuperado de {email}.",
@@ -1024,7 +1024,7 @@
       "sp.btn.save": "✉ Sauvegarder ma progression par email",
       "sp.btn.restore": "↺ Restaurer ma progression",
       "sp.btn.delete": "🗑 Supprimer mes données",
-      "sp.status.link.sent": "Lien envoyé à {email} : ouvre-le pour terminer la sauvegarde.",
+      "sp.status.link.sent": "Lien envoyé à {email} : ouvre-le pour terminer la sauvegarde. Tu ne trouves pas l'email ? Vérifie le dossier spam ou courriers indésirables.",
       "sp.status.linked": "Progression liée à {email}. Dernière sauvegarde : {data}.",
       "sp.status.notlinked": "La sauvegarde par email n'est pas active.",
       "sp.status.restored": "Progression restaurée depuis {email}.",
@@ -1295,7 +1295,7 @@
       "sp.btn.save": "✉ Fortschritt per E-Mail speichern",
       "sp.btn.restore": "↺ Fortschritt wiederherstellen",
       "sp.btn.delete": "🗑 Meine Daten löschen",
-      "sp.status.link.sent": "Link an {email} gesendet: Öffne ihn, um das Speichern abzuschließen.",
+      "sp.status.link.sent": "Link an {email} gesendet: Öffne ihn, um das Speichern abzuschließen. Findest du die E-Mail nicht? Schau im Spam- oder Junk-Ordner nach.",
       "sp.status.linked": "Fortschritt verknüpft mit {email}. Zuletzt gespeichert: {data}.",
       "sp.status.notlinked": "Speichern per E-Mail ist nicht aktiv.",
       "sp.status.restored": "Fortschritt von {email} wiederhergestellt.",
