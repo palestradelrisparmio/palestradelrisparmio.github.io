@@ -2052,6 +2052,10 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     .gam-medaglie-riepilogo { margin: 14px 0 0; font-weight: 700; }
     .gam-medaglie-riepilogo a { color: #4ADE80; }
     html[data-theme="light"] .gam-medaglie-riepilogo a { color: #15803d; }
+    /* Nota salvataggio automatico (SW v111). */
+    .gam-salvataggio-nota { margin: 10px 0 0; font-size: 0.95rem; color: var(--muted); }
+    .gam-salvataggio-nota a { color: #4ADE80; }
+    html[data-theme="light"] .gam-salvataggio-nota a { color: #15803d; }
     .gam-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; text-decoration: none; }
     .gam-cta:hover { text-decoration: none; }
     /* Secondo pulsante della banda #palestra (dashboard personale La mia Palestra). */
@@ -2517,6 +2521,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <span class="gam-medaglia bloccata" data-gam-medaglia-serie-settimane title="Medaglia Serie di 4 settimane: completa l'esercizio settimanale per 4 settimane di fila"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-settimane"/></svg></span><span class="gam-medaglia-nome" data-i18n="gam.medal.streak4">Serie di 4 settimane</span><span class="gam-medaglia-stato" id="gamSerieSettimaneStato" aria-hidden="true">&#128274;</span></span>
           </div>
           <p class="gam-medaglie-riepilogo" id="gamMedaglieRiepilogo"></p>
+          <p class="gam-salvataggio-nota" data-i18n-html="gam.save.auto">Si salvano da soli, senza che tu debba fare niente. Per ritrovarli anche su un altro dispositivo, <a href="la-mia-palestra.html">salvali con l'email dalla tua dashboard</a>.</p>
           <a class="gam-cta" href="la-tua-palestra.html" data-i18n="gam.cta1">Inizia il percorso &rarr;</a>
           <a class="gam-cta gam-cta-secondary" href="la-mia-palestra.html" data-i18n="gam.cta2">&#127947; Entra nella tua palestra</a>
         </div>

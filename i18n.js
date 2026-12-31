@@ -1,4 +1,4 @@
-/* Palestra del Risparmio — dizionario i18n (pacchetto pubblicazione SW v93; chiavi nl.direct / nl.prompt.* / ritual.* aggiunte in SW v102; chiavi ics.* aggiunte in SW v105, chiavi sp.* aggiunte in SW v106; chiavi gam.streak.week.* / gam.streak.unit.* / gam.streak.of / gam.streak.best / gam.medals.* / hero.alt.* / nw.eyebrow.new aggiunte in SW v109 (chiave gam.streak.n rimossa, sostituita dai frammenti per il plurale corretto); testo di sp.status.link.sent rivisto in SW v107 — traduzioni EN/ES/FR/DE prodotte dall'AI, NON revisionate da un madrelingua).
+/* Palestra del Risparmio — dizionario i18n (pacchetto pubblicazione SW v93; chiavi nl.direct / nl.prompt.* / ritual.* aggiunte in SW v102; chiavi ics.* aggiunte in SW v105, chiavi sp.* aggiunte in SW v106; chiavi gam.streak.week.* / gam.streak.unit.* / gam.streak.of / gam.streak.best / gam.medals.* / hero.alt.* / nw.eyebrow.new aggiunte in SW v109 (chiave gam.streak.n rimossa, sostituita dai frammenti per il plurale corretto); testo di sp.status.link.sent rivisto in SW v107; chiave gam.save.auto aggiunta in SW v111 — traduzioni EN/ES/FR/DE prodotte dall'AI, NON revisionate da un madrelingua).
    Traduzioni scritte a mano, nessun servizio esterno, nessuna chiamata di rete.
    Chiavi: PDR_I18N.t("chiave", {var: valore}). Lingua in localStorage "pdr-lingua-v1".
    I nomi propri del sito (Palestra del Risparmio, ISEE, PAC, ETF, Istat, Steady,
@@ -127,6 +127,7 @@
       "gam.streak.week.todo": "Questa settimana: da fare",
       "gam.medals.summary": "Medaglie: {x} di 12",
       "gam.medals.all": "Vedi tutte le medaglie →",
+      "gam.save.auto": "Si salvano da soli, senza che tu debba fare niente. Per ritrovarli anche su un altro dispositivo, <a href=\"la-mia-palestra.html\">salvali con l'email dalla tua dashboard</a>.",
       "gam.cta1": "Inizia il percorso →",
       "gam.cta2": "🏋 Entra nella tua palestra",
       "uv.title": "Riprendi da dove eri rimasto",
@@ -408,6 +409,7 @@
       "gam.streak.week.todo": "This week: to do",
       "gam.medals.summary": "Medals: {x} of 12",
       "gam.medals.all": "See all medals →",
+      "gam.save.auto": "They save themselves \u2014 you don't have to do anything. To find them again on another device, <a href=\"la-mia-palestra.html\">save them by email from your dashboard</a>.",
       "gam.cta1": "Start the path →",
       "gam.cta2": "🏋️ Enter your gym",
       "uv.title": "Pick up where you left off",
@@ -689,6 +691,7 @@
       "gam.streak.week.todo": "Esta semana: por hacer",
       "gam.medals.summary": "Medallas: {x} de 12",
       "gam.medals.all": "Ver todas las medallas →",
+      "gam.save.auto": "Se guardan solos, sin que tengas que hacer nada. Para encontrarlos tambi\u00e9n en otro dispositivo, <a href=\"la-mia-palestra.html\">gu\u00e1rdalos con tu correo desde tu panel</a>.",
       "gam.cta1": "Empieza el recorrido →",
       "gam.cta2": "🏋️ Entra en tu gimnasio",
       "uv.title": "Retoma donde lo dejaste",
@@ -970,6 +973,7 @@
       "gam.streak.week.todo": "Cette semaine : à faire",
       "gam.medals.summary": "Médailles : {x} sur 12",
       "gam.medals.all": "Voir toutes les médailles →",
+      "gam.save.auto": "Ils s'enregistrent tout seuls, sans que vous ayez rien \u00e0 faire. Pour les retrouver aussi sur un autre appareil, <a href=\"la-mia-palestra.html\">enregistrez-les avec votre e-mail depuis votre tableau de bord</a>.",
       "gam.cta1": "Commencer le parcours →",
       "gam.cta2": "🏋️ Entre dans ta salle de sport",
       "uv.title": "Reprenez là où vous vous étiez arrêté",
@@ -1251,6 +1255,7 @@
       "gam.streak.week.todo": "Diese Woche: noch offen",
       "gam.medals.summary": "Medaillen: {x} von 12",
       "gam.medals.all": "Alle Medaillen ansehen →",
+      "gam.save.auto": "Sie speichern sich von selbst, ohne dass du etwas tun musst. Um sie auch auf einem anderen Ger\u00e4t wiederzufinden, <a href=\"la-mia-palestra.html\">speichere sie mit deiner E-Mail \u00fcber dein Dashboard</a>.",
       "gam.cta1": "Starte den Weg →",
       "gam.cta2": "🏋️ Betritt dein Fitnessstudio",
       "uv.title": "Mach da weiter, wo du aufgehört hast",
