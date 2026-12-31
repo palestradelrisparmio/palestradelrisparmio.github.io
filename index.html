@@ -420,7 +420,7 @@
       "url": "https://palestradelrisparmio.github.io/confronto-bfp-conto-deposito.html",
       "mainEntityOfPage": "https://palestradelrisparmio.github.io/confronto-bfp-conto-deposito.html",
       "inLanguage": "it-IT",
-      "description": "Buoni fruttiferi o conto deposito? Il Premium 4 anni rende 3,52% netto, deposito vincolato 1,81% dopo tasse e bollo: tabella e mini-comparatore per scegliere.",
+      "description": "Buoni fruttiferi o conto deposito? Il Premium 4 anni rendeva 3,52% netto (chiuso il 29 dicembre 2026), deposito vincolato 1,81% dopo tasse e bollo: tabella e mini-comparatore per scegliere.",
       "author": {
         "@type": "Organization",
         "name": "Palestra del Risparmio",
@@ -1935,6 +1935,13 @@
        sotto") non si stampano; il link diretto resta come testo. */
     @media print {
       [data-load-steady], [data-steady-status], [data-i18n="nl.module.alt"] { display: none !important; }
+      .gam-streak-chip { display: none !important; }
+      /* Stampa (SW v109): le sezioni sotto la piega restano in classe .rv
+         (opacity: 0) perché lo scroll-reveal non scatta mai in stampa: senza
+         questo, .section-head, .nw-card, .gam-box e le schede confronto hero
+         si stampano come riquadri vuoti. Difetto pre-esistente, verificato
+         anche sulla v108. */
+      .rv { opacity: 1 !important; transform: none !important; }
     }
     .pdr-newsletter{display:grid;gap:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:22px}
     .pdr-newsletter label{font-weight:700;color:#fff}
@@ -2005,10 +2012,10 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     .home-palestra .section-title { font-size: 1.5rem; }
     .home-palestra .section-desc { margin: 8px 0 0; }
     .gam-box { padding: 16px 18px; }
-    .gam-progress-text { margin: 0; font-weight: 800; }
-    .gam-progress-track { height: 12px; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .gam-progress-text { margin: 0; font-weight: 800; font-size: 1.2rem; }
+    .gam-progress-track { height: 20px; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
     .gam-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width 0.3s ease; }
-    .gam-progress-note { margin: 8px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .gam-progress-note { margin: 8px 0 0; font-size: 1rem; color: var(--muted); }
     .gam-livelli { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .gam-livello { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.03); color: inherit; text-decoration: none; }
     .gam-livello:hover { border-color: var(--border-glow); text-decoration: none; }
@@ -2031,8 +2038,20 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
     .gam-medaglia.bloccata { opacity: 0.55; }
     .gam-medaglia.bloccata .gam-medaglia-emoji { filter: grayscale(1); }
     .gam-medaglia-emoji svg { width: 20px; height: 14px; display: block; }
-    .gam-streak { margin: 12px 0 0; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center; }
-    .gam-streak svg { width: 22px; height: 16px; flex: 0 0 auto; }
+    /* Chip della serie settimanale (SW v109, variante B): stessa logica di
+       gam.streak.0 / fmtStreak (frammenti gam.streak.unit.1/.n, .of, .best),
+       con in più lo stato della settimana in
+       corso ("Questa settimana: fatta / da fare"). In stampa è nascosto. */
+    .gam-streak-chip { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 14px; padding: 12px 16px; border: 1px solid #4ADE80; border-radius: 12px; background: rgba(74,222,128,.08); font-size: 1rem; }
+    .gam-streak-chip svg { width: 26px; height: 19px; flex: 0 0 auto; }
+    .gam-streak-chip .gam-streak-testo { font-weight: 700; }
+    .gam-streak-chip .gam-streak-week { margin-left: auto; font-weight: 700; color: var(--muted); }
+    .gam-streak-chip .gam-streak-week.fatta { color: #4ADE80; }
+    html[data-theme="light"] .gam-streak-chip .gam-streak-week.fatta { color: #15803d; }
+    /* Riepilogo medaglie (SW v109): "Medaglie: X di 12 · Vedi tutte le medaglie →". */
+    .gam-medaglie-riepilogo { margin: 14px 0 0; font-weight: 700; }
+    .gam-medaglie-riepilogo a { color: #4ADE80; }
+    html[data-theme="light"] .gam-medaglie-riepilogo a { color: #15803d; }
     .gam-cta { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 999px; border: 1px solid #4ADE80; background: #4ADE80; color: #020c24; font-weight: 800; font-size: 1rem; text-decoration: none; }
     .gam-cta:hover { text-decoration: none; }
     /* Secondo pulsante della banda #palestra (dashboard personale La mia Palestra). */
@@ -2450,6 +2469,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <p class="section-desc" data-i18n="gam.desc">Cinque livelli, un quiz per livello e una medaglia per livello &mdash; i progressi restano salvati in questo browser, senza account.</p>
         </div>
         <div class="gam-box glass-card">
+          <p class="gam-streak-chip" id="gamStreakChip"><svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"/></svg><span class="gam-streak-testo"></span><span class="gam-streak-week" hidden></span></p>
           <div class="gam-progress">
             <p class="gam-progress-text" id="gamProgressText">Percorso completato: 0%</p>
             <div class="gam-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="gamProgressText" id="gamProgressBar"><div class="gam-progress-fill" id="gamProgressFill"></div></div>
@@ -2496,7 +2516,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <span class="gam-medaglia bloccata" data-gam-medaglia-serie title="Medaglia Serie di 3 mesi: completa il check-up mensile per 3 mesi consecutivi"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-mesi"/></svg></span><span class="gam-medaglia-nome" data-i18n="gam.medal.streak3">Serie di 3 mesi</span><span class="gam-medaglia-stato" id="gamSerieStato" aria-hidden="true">&#128274;</span></span>
             <span class="gam-medaglia bloccata" data-gam-medaglia-serie-settimane title="Medaglia Serie di 4 settimane: completa l'esercizio settimanale per 4 settimane di fila"><span class="gam-medaglia-emoji" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#medaglia-serie-settimane"/></svg></span><span class="gam-medaglia-nome" data-i18n="gam.medal.streak4">Serie di 4 settimane</span><span class="gam-medaglia-stato" id="gamSerieSettimaneStato" aria-hidden="true">&#128274;</span></span>
           </div>
-          <p class="gam-streak" id="gamStreak"></p>
+          <p class="gam-medaglie-riepilogo" id="gamMedaglieRiepilogo"></p>
           <a class="gam-cta" href="la-tua-palestra.html" data-i18n="gam.cta1">Inizia il percorso &rarr;</a>
           <a class="gam-cta gam-cta-secondary" href="la-mia-palestra.html" data-i18n="gam.cta2">&#127947; Entra nella tua palestra</a>
         </div>
@@ -2540,9 +2560,9 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
             <p class="cc-edition">Edizione di dicembre 2026 · Aggiornata ogni mese: la prossima edizione a gennaio 2027</p>
             <div class="cc-feature">
               <svg class="cc-feature-ico" viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#buoni"></use></svg>
-              <span class="cc-countdown">Chiude il 29 dicembre</span>
-              <h3>Buoni fruttiferi postali Premium: la sottoscrizione chiude il 29 dicembre</h3>
-              <p>Il Buono Premium 4 anni rende il 4,00% lordo (3,52% netto) ma si può sottoscrivere solo con nuova liquidità e solo fino al 29 dicembre 2026.</p>
+              <span class="cc-countdown">Chiuso il 29 dicembre</span>
+              <h3>Buoni fruttiferi postali Premium: la sottoscrizione ha chiuso il 29 dicembre</h3>
+              <p>Il Buono Premium 4 anni rendeva il 4,00% lordo (3,52% netto) ed era sottoscrivibile solo con nuova liquidità: la sottoscrizione ha chiuso il 29 dicembre 2026.</p>
               <a href="buoni-fruttiferi-postali.html">Leggi la guida ai buoni fruttiferi postali →</a>
             </div>
             <div class="cc-timeline" role="list" aria-label="Scadenze di dicembre 2026">
@@ -2976,7 +2996,7 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
           <p class="section-desc" data-i18n="guide.desc">Una selezione delle guide più utili: quelle che rispondono alle domande più frequenti.</p>
         </div>
         <div class="art-list">
-              <a class="art-row" href="buoni-fruttiferi-postali.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#buoni"></use></svg></span><span class="art-row-text"><h3>Buoni fruttiferi postali</h3><p>Quanto rendono le serie di dicembre 2026, il Premium 4% fino al 29 dicembre e come si comprano.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span data-i18n-readtime="9">9 min di lettura</span></span></span><span class="art-row-go" data-i18n="guide.read">Leggi &rarr;</span></a>
+              <a class="art-row" href="buoni-fruttiferi-postali.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#buoni"></use></svg></span><span class="art-row-text"><h3>Buoni fruttiferi postali</h3><p>Quanto rendono le serie di dicembre 2026, il Premium 4% (chiuso il 29 dicembre) e come si comprano.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span data-i18n-readtime="9">9 min di lettura</span></span></span><span class="art-row-go" data-i18n="guide.read">Leggi &rarr;</span></a>
               <a class="art-row" href="conto-deposito-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#conto-deposito"></use></svg></span><span class="art-row-text"><h3>Conto deposito 2027</h3><p>Tasso medio 2,72% lordo sui nuovi vincolati, tasse 26% e bollo, garanzia FITD fino a 100.000 €: la guida per far fruttare i soldi fermi.</p><span class="art-row-meta"><span class="article-cat">Risparmio</span><span data-i18n-readtime="10">10 min di lettura</span></span></span><span class="art-row-go" data-i18n="guide.read">Leggi &rarr;</span></a>
               <a class="art-row" href="modello-730-2027.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#730"></use></svg></span><span class="art-row-text"><h3>Modello 730 2027</h3><p>Scadenze, precompilata, aliquote IRPEF 2026 (23%, 33%, 43%) e detrazioni al 19%: la guida per farlo da soli.</p><span class="art-row-meta"><span class="article-cat">Tasse</span><span data-i18n-readtime="10">10 min di lettura</span></span></span><span class="art-row-go" data-i18n="guide.read">Leggi &rarr;</span></a>
               <a class="art-row" href="mutuo-prima-casa-under-36.html"><span class="art-row-icon" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="illustrazioni.svg#casa"></use></svg></span><span class="art-row-text"><h3>Mutuo prima casa under 36</h3><p>Garanzia Consap fino all'80%, requisiti e ISEE, tassi di dicembre 2026 e esempio di rata.</p><span class="art-row-meta"><span class="article-cat">Casa</span><span data-i18n-readtime="10">10 min di lettura</span></span></span><span class="art-row-go" data-i18n="guide.read">Leggi &rarr;</span></a>
@@ -3804,6 +3824,11 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
        livelli e medaglie. Stessa logica del hub: livello n sbloccato se n==1
        o se n-1 è completato; serie = mesi consecutivi di check-up, >=3 = medaglia. */
     (function () {
+      function fmtStreak(n, m) {
+        var u1 = PDR_I18N.t("gam.streak.unit.1"), un = PDR_I18N.t("gam.streak.unit.n");
+        return n + " " + (n === 1 ? u1 : un) + " " + PDR_I18N.t("gam.streak.of") + " · " +
+          PDR_I18N.t("gam.streak.best") + " " + m + " " + (m === 1 ? u1 : un) + ".";
+      }
       function renderGam() {
       var KEY = "pdr-palestra-v1";
       var KEY_CHECKUP = "pdr-checkup-v1";
@@ -3912,12 +3937,12 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         var atteso = null;
         if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
         else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
-        else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+        else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4, fattaQuesta: false };
         var set = {};
         st.settimane.forEach(function (x) { set[x] = true; });
         var n = 0;
         while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
-        return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+        return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4, fattaQuesta: st.settimane.indexOf(oggi) >= 0 };
       }
 
       var serie = serieCheckup();
@@ -3940,13 +3965,87 @@ body { background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transpare
         if (stSett) stSett.textContent = okSett ? "\u2713" : "\uD83D\uDD12";
         serieSettEl.setAttribute("title", okSett ? PDR_I18N.t("gam.medal.title.got", { nome: PDR_I18N.t("gam.medal.streak4") }) : serieSett.n === 0 ? PDR_I18N.t("gam.serie.sett.title.0", { nome: PDR_I18N.t("gam.medal.streak4") }) : PDR_I18N.t("gam.serie.sett.title.n", { nome: PDR_I18N.t("gam.medal.streak4"), n: serieSett.n }));
       }
-      var gamStreak = document.getElementById("gamStreak");
-      if (gamStreak) {
-        gamStreak.innerHTML = '<svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg><span>' +
-          (serieSett.n === 0 ? PDR_I18N.t("gam.streak.0") : PDR_I18N.t("gam.streak.n", { n: serieSett.n, m: serieSett.migliore })) + "</span>";
-      }      }
+      /* --- Chip della serie (SW v109, variante B) --- */
+      var chip = document.getElementById("gamStreakChip");
+      if (chip) {
+        var chipTesto = chip.querySelector(".gam-streak-testo");
+        var chipWeek = chip.querySelector(".gam-streak-week");
+        if (chipTesto) chipTesto.textContent = serieSett.n === 0 ? PDR_I18N.t("gam.streak.0") : fmtStreak(serieSett.n, serieSett.migliore);
+        if (chipWeek) {
+          chipWeek.hidden = false;
+          if (serieSett.fattaQuesta) { chipWeek.textContent = PDR_I18N.t("gam.streak.week.done"); chipWeek.classList.add("fatta"); }
+          else { chipWeek.textContent = PDR_I18N.t("gam.streak.week.todo"); chipWeek.classList.remove("fatta"); }
+        }
+      }
+      /* --- Medaglie totali (12) e riepilogo (SW v109) ---
+         5 livelli + serie 3 mesi + serie 4 settimane + 5 tappe (milestone,
+         stesse regole dell'hub, lette dai dati gia' salvati). */
+      function milestone() {
+        var out = { m1: false, m2: false, m3: false, m4: false, m5: false };
+        var chk = null, salvati = [], scenari = false;
+        try { chk = JSON.parse(localStorage.getItem(KEY_CHECKUP) || "null"); } catch (e) { chk = null; }
+        try { salvati = JSON.parse(localStorage.getItem("pdr-articoli-salvati-v1") || "[]") || []; } catch (e) { salvati = []; }
+        ["pdr-scenari-pac-v1", "pdr-scenari-potere-acquisto-v1", "pdr-scenari-confronto-v1", "pdr-scenari-finanziamento-v1"].forEach(function (k) {
+          try { var v = JSON.parse(localStorage.getItem(k) || "[]"); if (Array.isArray(v) && v.length) scenari = true; } catch (e) {}
+        });
+        if (chk && chk.numeri) {
+          var n = chk.numeri;
+          var entrate = parseFloat(n.inEntrate), spese = parseFloat(n.inSpese);
+          out.m1 = !!(entrate > 0 && spese > 0);
+          var ess = parseFloat(n.inEssenziali), fondo = parseFloat(n.inFondo);
+          out.m2 = !!(ess > 0 && fondo >= 3 * ess);
+          out.m5 = !!(Array.isArray(chk.storico) && chk.storico.length > 0);
+        }
+        out.m3 = scenari;
+        out.m4 = Array.isArray(salvati) && salvati.length >= 5;
+        return out;
+      }
+      var ms = milestone();
+      var msOttenute = ["m1", "m2", "m3", "m4", "m5"].filter(function (k) { return ms[k]; }).length;
+      var ottenute = passati.length + (serie.n >= 3 ? 1 : 0) + (serieSett.ottenuta4 ? 1 : 0) + msOttenute;
+      var riepilogo = document.getElementById("gamMedaglieRiepilogo");
+      if (riepilogo) riepilogo.innerHTML = PDR_I18N.t("gam.medals.summary", { x: ottenute }) + " &middot; " +
+        '<a href="la-tua-palestra.html#medaglie-title">' + PDR_I18N.t("gam.medals.all") + "</a>";
+      }
       renderGam();
       document.addEventListener("pdr:langchange", renderGam);
+
+      /* --- Hero B per i nuovi visitatori (SW v109) ---
+         Nuovo = nessun livello completato in pdr-palestra-v1 E nessuna visita
+         oltre la home in pdr-ultime-visite-v1 (chi ha fatto check-up o usato
+         un simulatore ha per forza visitato un'altra pagina, quindi la regola
+         copre anche quelli). Un solo passo principale: "Inizia il percorso";
+         check-up e simulatore diventano link testuali. La banda "La tua
+         palestra" resta visibile anche ai nuovi (0 medaglie): non si nasconde. */
+      function isNuovo() {
+        var pal = null;
+        try { pal = JSON.parse(localStorage.getItem("pdr-palestra-v1") || "null"); } catch (e) { pal = null; }
+        var lv = (pal && Array.isArray(pal.passati)) ? pal.passati : [];
+        if (lv.length > 0) return false;
+        var visite = [];
+        try { visite = JSON.parse(localStorage.getItem("pdr-ultime-visite-v1") || "[]") || []; } catch (e) { visite = []; }
+        if (!Array.isArray(visite)) visite = [];
+        function isHome(u) { return u === "/" || u === "/index.html" || u === "index.html"; }
+        var altre = visite.filter(function (v) { return v && v.u && !isHome(v.u); });
+        return altre.length === 0;
+      }
+      function renderHeroNuovo() {
+        if (!isNuovo()) return;
+        var azioni = document.querySelector(".hero-actions");
+        if (azioni) azioni.innerHTML = '<a href="percorso-da-zero.html" class="btn btn-primary">' + PDR_I18N.t("hero.cta1") + "</a>";
+        var alt = document.querySelector(".hero-alt-link");
+        if (alt) alt.innerHTML = '<a href="checkup-mensile.html">' + PDR_I18N.t("hero.alt.checkup") + "</a> &middot; " +
+          '<a href="attrezzi.html">' + PDR_I18N.t("hero.alt.sim") + "</a>";
+        var eyebrow = document.querySelector("#prossimo-allenamento .section-eyebrow");
+        if (eyebrow) {
+          eyebrow.textContent = PDR_I18N.t("nw.eyebrow.new");
+          /* L'etichetta ha data-i18n: senza toglierlo, applyStatic la
+             riscrive con il testo del dizionario dopo questo script. */
+          eyebrow.removeAttribute("data-i18n");
+        }
+      }
+      renderHeroNuovo();
+      document.addEventListener("pdr:langchange", renderHeroNuovo);
     })();
   </script>
 </body>

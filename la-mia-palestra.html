@@ -163,7 +163,7 @@
 
   /* Barra di progresso */
   .mp-wrap .progress-track {
-    height: 12px; border-radius: 999px;
+    height: 20px; border-radius: 999px;
     background: rgba(255, 255, 255, 0.12);
     margin-top: 12px; overflow: hidden;
   }
@@ -173,6 +173,14 @@
     border-radius: 999px;
     transition: width 0.4s ease;
   }
+
+  /* Chip della serie settimanale (SW v109, variante B): stesso componente
+     e stessi dati di home e hub, con lo stato della settimana in corso. */
+  .mp-wrap .riga .valore.mp-streak-chip { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 16px; border: 1px solid var(--green-light); border-radius: 12px; background: rgba(74,222,128,.08); font-size: 1rem; font-weight: 700; }
+  .mp-wrap .mp-streak-chip svg { width: 26px; height: 19px; flex: 0 0 auto; }
+  .mp-wrap .mp-streak-chip .mp-streak-testo { font-weight: 800; }
+  .mp-wrap .mp-streak-chip .mp-streak-week { margin-left: auto; font-weight: 700; color: var(--muted); }
+  .mp-wrap .mp-streak-chip .mp-streak-week.fatta { color: var(--green-light); }
 
   /* Articoli salvati */
   .mp-wrap .salvati-lista { list-style: none; margin: 12px 0 0; padding: 0; }
@@ -252,7 +260,7 @@
   .mp-wrap .sp-btns { margin: 14px 0 0; }
   .mp-wrap .sp-pericolo { border-color: #f87171 !important; color: #f87171 !important; }
   .mp-wrap .sp-box [hidden] { display: none !important; }
-  @media print { .mp-wrap .sp-box { display: none !important; } }
+  @media print { .mp-wrap .sp-box { display: none !important; } .mp-wrap .bacheca-voce .btn-rimuovi, .mp-wrap .salvati-lista .btn-rimuovi { display: none !important; } .mp-wrap .mp-streak-chip { border-color: #999 !important; background: #fff !important; } }
   </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="37ae7ef6-9b17-425d-a9fc-ad9f1642deec"></script>
 <script>
@@ -401,7 +409,7 @@
 
     <section class="riga" aria-labelledby="tit-serie">
       <h2 id="tit-serie">Serie settimanale</h2>
-      <p class="valore" id="valSerie">—</p>
+      <p class="valore mp-streak-chip" id="valSerie">—</p>
       <p class="dettaglio" id="detSerie"></p>
     </section>
 
@@ -631,12 +639,12 @@
     var atteso = null;
     if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
     else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
-    else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+    else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4, fattaQuesta: false };
     var set = {};
     st.settimane.forEach(function (x) { set[x] = true; });
     var n = 0;
     while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
-    return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+    return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4, fattaQuesta: st.settimane.indexOf(oggi) >= 0 };
   }
 
   /* --- Serie di 3 mesi (legge lo storico del check-up) ---
@@ -865,11 +873,20 @@
       salvati.length === 0 ? "Nessun articolo salvato: quando leggi una guida, potrai salvarla qui per ritrovarla."
       : "Gli articoli salvati restano in questo browser finché non li rimuovi.";
 
-    /* 6. Serie settimanale */
+    /* 6. Serie settimanale: chip (SW v109, variante B), stesso componente
+       e stessi dati di home e hub. */
     var serieSett = serieSettimanale(palestra.streak);
-    document.getElementById("valSerie").textContent = serieSett.n > 0
-      ? "Serie settimanale: " + serieSett.n + (serieSett.n === 1 ? " settimana di fila" : " settimane di fila")
-      : "Serie settimanale: non ancora iniziata";
+    var valSerie = document.getElementById("valSerie");
+    if (valSerie) {
+      var testoSerie = serieSett.n > 0
+        ? serieSett.n + (serieSett.n === 1 ? " settimana di fila" : " settimane di fila") +
+          " · migliore: " + serieSett.migliore + (serieSett.migliore === 1 ? " settimana" : " settimane") + "."
+        : "Serie settimanale non ancora iniziata: completa l'esercizio della settimana.";
+      valSerie.innerHTML = '<svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg>' +
+        '<span class="mp-streak-testo">' + testoSerie + '</span>' +
+        '<span class="mp-streak-week' + (serieSett.fattaQuesta ? " fatta" : "") + '">' +
+        (serieSett.fattaQuesta ? "Questa settimana: fatta" : "Questa settimana: da fare") + "</span>";
+    }
     document.getElementById("detSerie").textContent = serieSett.n > 0
       ? "Migliore serie: " + serieSett.migliore + (serieSett.migliore === 1 ? " settimana" : " settimane") + ". Completa l'esercizio della settimana nell'hub per continuare la serie."
       : "Completa l'esercizio della settimana nell'hub per iniziare la serie: 4 settimane di fila valgono la medaglia «Serie di 4 settimane».";

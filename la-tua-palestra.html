@@ -68,7 +68,7 @@
       border-radius: 12px; background: rgba(255,255,255,.04);
     }
     .progress-box p { margin: 0 0 10px; font-weight: 800; color: #fff; }
-    .progress-track { height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .progress-track { height: 20px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #4ADE80; transition: width .3s ease; }
     .progress-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
     .tool-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
@@ -161,8 +161,25 @@
     html[data-theme="light"] .quiz-nl strong, html[data-theme="light"] .quiz-nl a { color: #15803d; }
     html[data-theme="light"] .quiz-nl .quiz-nl-nota, html[data-theme="light"] .quiz-share .quiz-nl .quiz-nl-gia { color: #47564e; }
     html[data-theme="light"] .quiz-share .quiz-nl .quiz-nl-chiudi { color: #10231a; }
-    .streak-riga { display: flex; gap: 8px; align-items: center; margin: 10px 0 0; font-weight: 700; color: #fff; }
-    .streak-riga svg { width: 28px; height: 20px; flex: 0 0 auto; }
+    /* Chip della serie settimanale (SW v109, variante B): la riga serie
+       esistente diventa chip, con lo stato della settimana in corso.
+       Stesso componente e stessi dati della home. */
+    .streak-riga { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0 0; padding: 12px 16px; border: 1px solid #4ADE80; border-radius: 12px; background: rgba(74,222,128,.08); font-weight: 700; color: #fff; }
+    .streak-riga svg { width: 26px; height: 19px; flex: 0 0 auto; }
+    .streak-riga .streak-testo { font-weight: 700; }
+    .streak-riga .streak-week { margin-left: auto; font-weight: 700; color: var(--muted); }
+    .streak-riga .streak-week.fatta { color: #4ADE80; }
+    html[data-theme="light"] .streak-riga .streak-week.fatta { color: #15803d; }
+    /* Condivisione medaglie (SW v109): riga medagliere (stesso stile dei
+       .quiz-share) + pulsante "Condividi" su ogni medaglia ottenuta. */
+    .medaglie-share button { min-height: 44px; }
+    html[data-theme="light"] .medaglie-share button.secondary { color: #15803d; border-color: #16a34a; }
+    .medaglia-condividi { display: block; margin: 8px auto 0; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid #4ADE80; background: transparent; color: #4ADE80; font-weight: 800; font-size: .85rem; cursor: pointer; font-family: inherit; }
+    /* [hidden] va riaffermato: la regola display:block sopra vince sullo
+       stile UA di [hidden], e i pulsanti delle medaglie bloccate resterebbero
+       visibili (trovato nel render di verifica SW v109). */
+    .medaglia-condividi[hidden] { display: none !important; }
+    html[data-theme="light"] .medaglia-condividi { color: #15803d; border-color: #16a34a; }
     .giochi-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.04); }
     .giochi-box h3 { margin: 0 0 6px; }
     .giochi-box p { margin: 0 0 10px; }
@@ -210,7 +227,7 @@
       .reading-controls, .site-header, header.navbar, .privacy-banner, .privacy-manage,
       .tool-buttons, .quiz-actions, .quiz-share, .tool-feedback, .classifica-box,
       .faq-section, .related, .article-footer, .topic-illustration, .answer, .caution, .example,
-      .lead, .progress-note { display: none !important; }
+      .lead, .progress-note, .medaglia-condividi { display: none !important; }
       main.article, article { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
       h1, h2, h3, p, .livello-stato, .quiz-domanda legend, .medaglia .medaglia-nome,
       .quiz-esito, .challenge-box label.esercizio-fatto { color: #000 !important; }
@@ -224,6 +241,8 @@
       .progress-track { border: 1px solid #999; background: #eee; }
       .progress-fill { background: #000; }
       .challenge-box { border: 1px solid #999 !important; background: #fff !important; }
+      .streak-riga { border-color: #999 !important; background: #fff !important; color: #000 !important; }
+      .streak-riga .streak-week { color: #000 !important; }
       .archivio-settimane th, .archivio-settimane td { border-bottom: 1px solid #999 !important; }
       .print-summary { display: block; margin-top: 16px; font-size: .9rem; }
       .print-summary p { margin: 4px 0; }
@@ -408,6 +427,12 @@
         <p class="progress-note" id="serieDettaglio"></p>
         <p class="progress-note" id="serieSettimaneDettaglio"></p>
         <p class="progress-note" id="medaglieConteggio">Medaglie ottenute: 0 di 12</p>
+        <div class="quiz-share medaglie-share">
+          <button type="button" id="medagliereCondividi">Condividi il medagliere</button>
+          <button type="button" class="secondary" id="medagliereCopia">Copia testo</button>
+          <button type="button" class="secondary" id="medagliereImmagine">Scarica immagine</button>
+          <p class="quiz-share-note" id="medaglieShareNote" role="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <h2>I 5 livelli</h2>
@@ -837,7 +862,7 @@
        aggiornare ogni lunedì). La prima voce è quella corrente. */
     var ESERCIZI = (window.PDR_ESERCIZI && window.PDR_ESERCIZI.length) ? window.PDR_ESERCIZI : [];
     /* Spiegazioni e link dei quiz, per livello e per domanda (stesso ordine dell'HTML). */
-    var QUIZ_DATA = {"1": [{"spiegazione": "La riserva deve restare accessibile e a bassa volatilità, separata dal conto delle spese quotidiane: se perde valore o non è disponibile quando serve, non è più una riserva.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "Da 3 a 6 mesi di spese essenziali; prima tappa: 1.000 €. Con 1.200 € di spese essenziali l'obiettivo è 3.600–7.200 €.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "È un riferimento, non un obbligo: se l'affitto pesa, le percentuali cambiano. Conta la direzione, non il numero esatto.", "link": "percorso-da-zero.html", "linkTesto": "Percorso da zero"}], "2": [{"spiegazione": "La garanzia copre fino a 100.000 € per depositante e per banca; oltre quella cifra la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca).", "link": "conto-deposito-2027.html", "linkTesto": "Conto deposito 2027"}, {"spiegazione": "Sugli interessi del conto deposito si paga il 26% e l'imposta di bollo dello 0,20% annuo; sui buoni fruttiferi la tassazione è del 12,5%, come sui titoli di Stato.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}, {"spiegazione": "Il Premium si può sottoscrivere solo fino al 29 dicembre 2026 e solo con nuova liquidità; dopo quella data non è più sottoscrivibile. Restano le altre serie di buoni.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}], "3": [{"spiegazione": "I versamenti al fondo pensione sono deducibili fino a 5.300 € all'anno, escluso il TFR.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 1° luglio 2026 i neoassunti di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo; se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 2026 il secondo scaglione IRPEF è al 33% (prima era al 35%). Il modello ufficiale 730/2027 arriva in primavera.", "link": "modello-730-2027.html", "linkTesto": "Modello 730 2027"}], "4": [{"spiegazione": "La volatilità è il prezzo del biglietto per esporsi a rendimenti incerti: i ribassi temporanei, anche marcati, fanno parte del percorso, e il recupero non è garantito.", "link": "rischio-e-diversificazione.html", "linkTesto": "Rischio e diversificazione"}, {"spiegazione": "La guida lo dice chiaro: la diversificazione, anche nella parte centrale, non impedisce a un intero mercato di scendere.", "link": "livello-avanzato.html", "linkTesto": "Livello avanzato"}, {"spiegazione": "Con 100 € al mese per 20 anni al 4% si arriva a 36.384 € lordi; dopo la tassa del 26% sul guadagno restano 33.164 €. È un esempio con un tasso ipotizzato, non una promessa: i rendimenti non sono garantiti.", "link": "simulatore-piccoli-investimenti.html", "linkTesto": "Simulatore di piccoli investimenti"}], "5": [{"spiegazione": "Il check-up mensile dura 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese.", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "Il passo 5 del check-up dice: «Se ho usato il fondo, ho pianificato come ricostituirlo».", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "«Cosa cambia per te» traduce le notizie Istat in pratica per chi ha un mutuo, un PAC o un fondo di emergenza, giorno per giorno.", "link": "archivio-cosa-cambia.html", "linkTesto": "Cosa cambia per te"}]};
+    var QUIZ_DATA = {"1": [{"spiegazione": "La riserva deve restare accessibile e a bassa volatilità, separata dal conto delle spese quotidiane: se perde valore o non è disponibile quando serve, non è più una riserva.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "Da 3 a 6 mesi di spese essenziali; prima tappa: 1.000 €. Con 1.200 € di spese essenziali l'obiettivo è 3.600–7.200 €.", "link": "checklist-fondo-emergenza.html", "linkTesto": "Checklist fondo di emergenza"}, {"spiegazione": "È un riferimento, non un obbligo: se l'affitto pesa, le percentuali cambiano. Conta la direzione, non il numero esatto.", "link": "percorso-da-zero.html", "linkTesto": "Percorso da zero"}], "2": [{"spiegazione": "La garanzia copre fino a 100.000 € per depositante e per banca; oltre quella cifra la parte eccedente non è coperta, e non sono coperti gli investimenti (azioni e obbligazioni della banca).", "link": "conto-deposito-2027.html", "linkTesto": "Conto deposito 2027"}, {"spiegazione": "Sugli interessi del conto deposito si paga il 26% e l'imposta di bollo dello 0,20% annuo; sui buoni fruttiferi la tassazione è del 12,5%, come sui titoli di Stato.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}, {"spiegazione": "Il Premium si poteva sottoscrivere solo fino al 29 dicembre 2026 e solo con nuova liquidità; dopo quella data non è più sottoscrivibile. Restano le altre serie di buoni.", "link": "confronto-bfp-conto-deposito.html", "linkTesto": "Confronto BFP / conto deposito"}], "3": [{"spiegazione": "I versamenti al fondo pensione sono deducibili fino a 5.300 € all'anno, escluso il TFR.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 1° luglio 2026 i neoassunti di prima assunzione sono iscritti automaticamente al fondo previsto dal contratto collettivo; se non vogliono aderire devono rinunciare per iscritto entro 60 giorni dall'assunzione.", "link": "fondo-pensione-2027.html", "linkTesto": "Fondo pensione 2027"}, {"spiegazione": "Dal 2026 il secondo scaglione IRPEF è al 33% (prima era al 35%). Il modello ufficiale 730/2027 arriva in primavera.", "link": "modello-730-2027.html", "linkTesto": "Modello 730 2027"}], "4": [{"spiegazione": "La volatilità è il prezzo del biglietto per esporsi a rendimenti incerti: i ribassi temporanei, anche marcati, fanno parte del percorso, e il recupero non è garantito.", "link": "rischio-e-diversificazione.html", "linkTesto": "Rischio e diversificazione"}, {"spiegazione": "La guida lo dice chiaro: la diversificazione, anche nella parte centrale, non impedisce a un intero mercato di scendere.", "link": "livello-avanzato.html", "linkTesto": "Livello avanzato"}, {"spiegazione": "Con 100 € al mese per 20 anni al 4% si arriva a 36.384 € lordi; dopo la tassa del 26% sul guadagno restano 33.164 €. È un esempio con un tasso ipotizzato, non una promessa: i rendimenti non sono garantiti.", "link": "simulatore-piccoli-investimenti.html", "linkTesto": "Simulatore di piccoli investimenti"}], "5": [{"spiegazione": "Il check-up mensile dura 15 minuti: entrate, spese, fondo di emergenza e obiettivo, con la sfida del mese.", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "Il passo 5 del check-up dice: «Se ho usato il fondo, ho pianificato come ricostituirlo».", "link": "checkup-mensile.html", "linkTesto": "Check-up mensile"}, {"spiegazione": "«Cosa cambia per te» traduce le notizie Istat in pratica per chi ha un mutuo, un PAC o un fondo di emergenza, giorno per giorno.", "link": "archivio-cosa-cambia.html", "linkTesto": "Cosa cambia per te"}]};
     var KEY = "pdr-palestra-v1";
     var KEY_CHECKUP = "pdr-checkup-v1";
     var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
@@ -962,15 +987,18 @@
       var atteso = null;
       if (st.settimane.indexOf(oggi) >= 0) atteso = oggi;
       else if (st.settimane.indexOf(prec) >= 0) atteso = prec;
-      else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4 };
+      else return { n: 0, migliore: st.migliore, ottenuta4: st.serie4, fattaQuesta: false };
       var set = {};
       st.settimane.forEach(function (x) { set[x] = true; });
       var n = 0;
       while (set[atteso]) { n++; atteso = lunediPrecedente(atteso); }
-      return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4 };
+      return { n: n, migliore: Math.max(st.migliore, n), ottenuta4: st.serie4 || n >= 4, fattaQuesta: st.settimane.indexOf(oggi) >= 0 };
     }
 
     /* --- Riepilogo generale + medaglie --- */
+    /* Medaglie ottenute (0-12), aggiornata da aggiornaGenerale: serve al
+       testo di condivisione del medagliere (SW v109). */
+    var medaglieOttenute = 0;
     function aggiornaGenerale() {
       var fatti = stato.passati.length;
       var pct = Math.round((fatti / 5) * 100);
@@ -1063,19 +1091,31 @@
       });
       var ottenute = stato.passati.length + (serie.n >= 3 ? 1 : 0) + (serieSettOk ? 1 : 0) + msOttenute;
       document.getElementById("medaglieConteggio").textContent = "Medaglie ottenute: " + ottenute + " di 12";
+      medaglieOttenute = ottenute;
+      /* Pulsanti "Condividi" sulle singole medaglie (SW v109): visibili
+         solo sulle medaglie ottenute. */
+      document.querySelectorAll("#medaglieGrid .medaglia").forEach(function (el) {
+        var btn = el.querySelector(".medaglia-condividi");
+        if (btn) btn.hidden = !el.classList.contains("ottenuta");
+      });
       aggiornaStreakRiga();
     }
 
+    /* --- Chip della serie (SW v109, variante B): stessa riga di prima,
+       con in più lo stato della settimana in corso. Testo della serie non
+       iniziata unificato con la home (SW v109): "…completa l'esercizio
+       della settimana." (prima qui diceva "di questa settimana"). --- */
     function aggiornaStreakRiga() {
       var el = document.getElementById("streakRiga");
       if (!el) return;
       var s = serieSettimanale(stato.streak);
       var fiamma = '<svg viewBox="0 0 160 110" aria-hidden="true"><use href="illustrazioni.svg#medaglia-serie-settimane"></use></svg>';
-      if (s.n === 0) {
-        el.innerHTML = fiamma + "<span>Serie settimanale non ancora iniziata: completa l'esercizio di questa settimana.</span>";
-      } else {
-        el.innerHTML = fiamma + "<span>" + s.n + (s.n === 1 ? " settimana di fila" : " settimane di fila") + " · migliore: " + s.migliore + (s.migliore === 1 ? " settimana" : " settimane") + ".</span>";
-      }
+      var testo = s.n === 0
+        ? "Serie settimanale non ancora iniziata: completa l'esercizio della settimana."
+        : s.n + (s.n === 1 ? " settimana di fila" : " settimane di fila") + " · migliore: " + s.migliore + (s.migliore === 1 ? " settimana" : " settimane") + ".";
+      el.innerHTML = fiamma + '<span class="streak-testo">' + testo + '</span>' +
+        '<span class="streak-week' + (s.fattaQuesta ? " fatta" : "") + '">' +
+        (s.fattaQuesta ? "Questa settimana: fatta" : "Questa settimana: da fare") + "</span>";
     }
 
 
@@ -1136,6 +1176,126 @@
       x.fillText("palestradelrisparmio.github.io", W / 2, 990);
       return cv;
     }
+
+    /* --- Condivisione medaglie (SW v109): medagliere + singola medaglia.
+       Stesso meccanismo dei risultati quiz (Web Share API / Copia testo /
+       PNG 1080x1080 da canvas). L'immagine del medagliere mostra al massimo
+       3 nomi + "e altre N medaglie", per non sovrapporre il testo all'URL. */
+    function disegnaPngMedagliere(cont, nomi) {
+      var W = 1080, H = 1080;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var x = cv.getContext("2d");
+      x.fillStyle = "#020c24"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#062238"; x.fillRect(0, 0, W, 200);
+      x.fillStyle = "#4ADE80"; x.font = "800 44px Arial, sans-serif"; x.textAlign = "center";
+      x.fillText("PALESTRA DEL RISPARMIO", W / 2, 120);
+      x.beginPath(); x.arc(W / 2, 480, 190, 0, Math.PI * 2); x.fillStyle = "#FBBF24"; x.fill();
+      x.beginPath(); x.arc(W / 2, 480, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
+      x.fillStyle = "#78350F"; x.font = "900 150px Arial, sans-serif";
+      x.fillText(cont + "/12", W / 2, 540);
+      x.fillStyle = "#FFFFFF"; x.font = "800 64px Arial, sans-serif";
+      x.fillText("medaglie ottenute", W / 2, 780);
+      x.fillStyle = "#CBD5E1"; x.font = "700 40px Arial, sans-serif";
+      var visibili = nomi.slice(0, 3);
+      visibili.forEach(function (n, i) { x.fillText(n, W / 2, 840 + i * 48); });
+      if (nomi.length > 3) x.fillText("e altre " + (nomi.length - 3) + " medaglie", W / 2, 840 + 3 * 48);
+      x.fillStyle = "#4ADE80"; x.font = "700 40px Arial, sans-serif";
+      x.fillText("palestradelrisparmio.github.io", W / 2, 1035);
+      return cv;
+    }
+    function disegnaPngMedaglia(nome) {
+      var W = 1080, H = 1080;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var x = cv.getContext("2d");
+      x.fillStyle = "#020c24"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#062238"; x.fillRect(0, 0, W, 200);
+      x.fillStyle = "#4ADE80"; x.font = "800 44px Arial, sans-serif"; x.textAlign = "center";
+      x.fillText("PALESTRA DEL RISPARMIO", W / 2, 120);
+      x.beginPath(); x.arc(W / 2, 480, 190, 0, Math.PI * 2); x.fillStyle = "#FBBF24"; x.fill();
+      x.beginPath(); x.arc(W / 2, 480, 165, 0, Math.PI * 2); x.fillStyle = "#FDE68A"; x.fill();
+      x.fillStyle = "#78350F"; x.font = "900 200px Arial, sans-serif";
+      x.fillText("★", W / 2, 550);
+      x.fillStyle = "#FFFFFF"; x.font = "800 64px Arial, sans-serif";
+      var parole = nome.split(" ");
+      var righe = [parole.slice(0, 2).join(" "), parole.slice(2).join(" ")].filter(function (r) { return !!r; });
+      righe.forEach(function (r, i) { x.fillText(r, W / 2, 790 + i * 70); });
+      x.fillStyle = "#CBD5E1"; x.font = "700 52px Arial, sans-serif";
+      x.fillText("Medaglia ottenuta", W / 2, 930);
+      x.fillStyle = "#4ADE80"; x.font = "700 40px Arial, sans-serif";
+      x.fillText("palestradelrisparmio.github.io", W / 2, 1010);
+      return cv;
+    }
+    function nomiMedaglieOttenute() {
+      var nomi = [];
+      document.querySelectorAll("#medaglieGrid [data-medaglia-livello]").forEach(function (el) {
+        if (el.classList.contains("ottenuta")) nomi.push((el.querySelector(".medaglia-nome") || {}).textContent || "");
+      });
+      document.querySelectorAll("#medaglieGrid [data-medaglia-serie], #medaglieGrid [data-medaglia-serie-settimane]").forEach(function (el) {
+        if (el.classList.contains("ottenuta")) nomi.push((el.querySelector(".medaglia-nome") || {}).textContent || "");
+      });
+      document.querySelectorAll("#medaglieGrid [data-medaglia-milestone]").forEach(function (el) {
+        if (el.classList.contains("ottenuta")) nomi.push((el.querySelector(".medaglia-nome") || {}).textContent || "");
+      });
+      return nomi.filter(function (n) { return !!n; });
+    }
+    function testoMedagliere() {
+      var nomi = nomiMedaglieOttenute();
+      return "Ho ottenuto " + medaglieOttenute + " medaglie su 12 su Palestra del Risparmio" +
+        (nomi.length ? ": " + nomi.join(", ") : "") +
+        ". Prova anche tu: https://palestradelrisparmio.github.io/la-tua-palestra.html";
+    }
+    function testoMedaglia(nome) {
+      return "Ho ottenuto la medaglia «" + nome + "» su Palestra del Risparmio. Prova anche tu: https://palestradelrisparmio.github.io/la-tua-palestra.html";
+    }
+    /* Pulsanti di condivisione del medagliere (sempre visibili; "Condividi"
+       nascosto dove navigator.share manca, come per i risultati quiz). */
+    var medaglieShareNote = document.getElementById("medaglieShareNote");
+    var btnMedagliere = document.getElementById("medagliereCondividi");
+    var btnMedagliereCopia = document.getElementById("medagliereCopia");
+    var btnMedagliereImmagine = document.getElementById("medagliereImmagine");
+    if (btnMedagliere && !navigator.share) btnMedagliere.hidden = true;
+    if (btnMedagliere) btnMedagliere.addEventListener("click", function () {
+      navigator.share({ title: "Palestra del Risparmio — Le mie medaglie",
+        text: testoMedagliere(), url: "https://palestradelrisparmio.github.io/la-tua-palestra.html" }).then(function () {
+        medaglieShareNote.textContent = "Medagliere condiviso.";
+      }, function () {
+        medaglieShareNote.textContent = "Condivisione annullata: puoi usare «Copia testo».";
+      });
+    });
+    if (btnMedagliereCopia) btnMedagliereCopia.addEventListener("click", function () {
+      var testo = testoMedagliere();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(testo).then(function () {
+          medaglieShareNote.textContent = "Testo copiato: incollalo dove vuoi.";
+        }, function () { copiaFallback(testo); medaglieShareNote.textContent = "Testo copiato: incollalo dove vuoi."; });
+      } else { copiaFallback(testo); medaglieShareNote.textContent = "Testo copiato: incollalo dove vuoi."; }
+    });
+    if (btnMedagliereImmagine) btnMedagliereImmagine.addEventListener("click", function () {
+      scaricaOCondividiPng(disegnaPngMedagliere(medaglieOttenute, nomiMedaglieOttenute()),
+        "palestra-medaglie.png", medaglieShareNote, "Immagine scaricata: puoi condividerla dove vuoi.");
+    });
+    /* Un pulsante "Condividi" su ogni medaglia: creato una volta qui,
+       mostrato solo sulle ottenute da aggiornaGenerale. */
+    document.querySelectorAll("#medaglieGrid .medaglia").forEach(function (el) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "medaglia-condividi";
+      b.textContent = "Condividi";
+      b.hidden = true;
+      b.addEventListener("click", function () {
+        var nome = (el.querySelector(".medaglia-nome") || {}).textContent || "";
+        if (navigator.share && navigator.canShare) {
+          scaricaOCondividiPng(disegnaPngMedaglia(nome),
+            "palestra-medaglia.png", medaglieShareNote, "Immagine scaricata: puoi condividerla dove vuoi.");
+        } else {
+          copiaFallback(testoMedaglia(nome));
+          medaglieShareNote.textContent = "Testo copiato: incollalo dove vuoi.";
+        }
+      });
+      el.appendChild(b);
+    });
 
     /* --- Livelli e quiz --- */
     function statoLivello(n) {
