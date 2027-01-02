@@ -1,4 +1,4 @@
-var CACHE_NAME = "palestra-risparmio-v113";
+var CACHE_NAME = "palestra-risparmio-v114";
 var APP_SHELL = [
   "/",
   "/index.html",
@@ -42,6 +42,7 @@ var APP_SHELL = [
   "/risorse.html",
   "/risparmiare-o-investire.html",
   "/quanto-costa-un-cane.html",
+  "/riconoscere-truffa-finanziaria.html",
   "/scheda-liquidita.html",
   "/etf-all-world-pac/",
   "/etf-all-world-pac/index.html",
