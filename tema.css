@@ -169,6 +169,8 @@
       bianco su sfondo chiaro).
    3) .mobile-menu a[aria-current] a #14532d (l'anteprima usava
       #15803d su sfondo azzurrino: 4,0:1, sotto 4,5:1).
+   4) .mv-callout a a #166534 (il verde #15803d su #eff6ff misurava
+      4,36:1 dai pixel renderizzati, sotto 4,5:1; tema scuro invariato).
    ============================================================ */
 html[data-theme="light"] {
   color-scheme: light;
@@ -218,6 +220,16 @@ html[data-theme="light"] .brand-accent {
   background-clip: text;
 }
 html[data-theme="light"] .gam-livello.completato .gam-numero { color: #052e16; }
+
+/* Link verdi dentro le callout (.mv-callout) in tema chiaro: il verde
+   #15803d sullo sfondo #eff6ff (info) misurava 4,36:1 dai pixel
+   renderizzati, sotto 4,5:1; #166534 porta il contrasto oltre 6:1
+   (su #fffbeb delle warn: 6,88:1). Tema scuro invariato (7,27:1). */
+html[data-theme="light"] .mv-callout a { color: #166534; }
+/* L'hover resta oro come nel resto del sito: senza questa regola la
+   specificita' di .mv-callout a (0,2,2) batterebbe a:hover (0,1,1)
+   e il link non cambierebbe colore al passaggio del mouse. */
+html[data-theme="light"] .mv-callout a:hover { color: #92600a; }
 
 /* Navigazione */
 html[data-theme="light"] .navbar {
