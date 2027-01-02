@@ -245,4 +245,9 @@
     <ellipse cx="110" cy="40" rx="9" ry="12" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
     <ellipse cx="81" cy="74" rx="27" ry="19" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
   </symbol>
+  <symbol id="scudo" viewBox="0 0 160 110">
+    <path d="m80 16 43 16v26c0 25-18 40-43 50-25-10-43-25-43-50V32l43-16Z" fill="#fbbf24" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="74" y="34" width="12" height="32" rx="6" fill="#ffffff"/>
+    <circle cx="80" cy="78" r="7" fill="#ffffff"/>
+  </symbol>
 </svg>
