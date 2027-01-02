@@ -5,12 +5,19 @@
     <link>https://palestradelrisparmio.github.io/</link>
     <description>Educazione finanziaria per principianti: guide per organizzare il budget, creare un fondo di emergenza e orientarsi tra risparmio e investimenti.</description>
     <language>it-IT</language>
-    <lastBuildDate>Sat, 02 Jan 2027 13:50:31 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:50:50 +0100</lastBuildDate>
     <item>
       <title>Quanto costa un cane?</title>
       <link>https://palestradelrisparmio.github.io/quanto-costa-un-cane.html</link>
       <guid>https://palestradelrisparmio.github.io/quanto-costa-un-cane.html</guid>
       <description>Un cane di taglia media costa in media 1.263 € l'anno: il conto voce per voce, la forbice per la taglia media e quanto costa il primo anno.</description>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Riconoscere una truffa finanziaria</title>
+      <link>https://palestradelrisparmio.github.io/riconoscere-truffa-finanziaria.html</link>
+      <guid>https://palestradelrisparmio.github.io/riconoscere-truffa-finanziaria.html</guid>
+      <description>Cinque segnali per riconoscere una truffa finanziaria — phishing, finti consulenti, pagamenti per sbloccare i soldi — e come verificare chi hai davanti negli elenchi ufficiali.</description>
       <pubDate>Sat, 02 Jan 2027 09:00:00 +0100</pubDate>
     </item>
     <item>
@@ -207,13 +214,6 @@
       <link>https://palestradelrisparmio.github.io/livello-avanzato.html</link>
       <guid>https://palestradelrisparmio.github.io/livello-avanzato.html</guid>
       <description>Analisi fondamentale e screener con un esempio lavorato su un'azienda reale, più le regole fiscali italiane: rischio, rendimento e criteri di lettura.</description>
-      <pubDate>Thu, 03 Dec 2026 09:00:00 +0100</pubDate>
-    </item>
-    <item>
-      <title>Rischio e diversificazione, senza promesse</title>
-      <link>https://palestradelrisparmio.github.io/rischio-e-diversificazione.html</link>
-      <guid>https://palestradelrisparmio.github.io/rischio-e-diversificazione.html</guid>
-      <description>Comprendi rischio e diversificazione e impara a leggere filtri e screener azionari come strumenti educativi, senza interpretarli come segnali.</description>
       <pubDate>Thu, 03 Dec 2026 09:00:00 +0100</pubDate>
     </item>
   </channel>
